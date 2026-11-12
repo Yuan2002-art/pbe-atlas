@@ -14,6 +14,10 @@ const NAV = [
   { href: "/events", label: "Events", tier: "primary" },
   { href: "/brands", label: "Brands", tier: "primary" },
   { href: "/cases", label: "Register", tier: "secondary" },
+  /* The research layer is a separate system from the register and sits behind
+     the same Research button rather than competing with the three primaries.
+     It is one entry for now: the domain pages arrive with the snapshot. */
+  { href: "/research", label: "Research layer", tier: "secondary" },
   { href: "/about", label: "Method", tier: "secondary" },
 ] as const;
 

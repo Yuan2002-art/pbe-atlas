@@ -334,6 +334,409 @@ body {
     .glass::before { display: none; }
   }
 
+  /* ========================================================================
+     RESEARCH LAYER
+
+     A separate visual register from the Atlas on purpose. Atlas records are
+     published research; these are working evidence, and the two should not be
+     mistaken for each other at a glance. So: no glass, no soft card shadow,
+     hairline rules and a flatter surface — closer to a working document than
+     to the register.
+
+     Uncertainty is drawn with marks, not colour washes. A tinted card reads as
+     a category; a rule under a figure reads as a qualification of that figure,
+     which is what is meant.
+     ===================================================================== */
+
+  /* --- status badge --- */
+  .research-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+  .research-badge--sm { font-size: 9px; }
+  .research-badge__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    flex: none;
+  }
+  /* Early stages warn; settled ones stay quiet. The confident end is
+     deliberately undecorated — see the component comment. */
+  .research-badge--caution { color: var(--red); }
+  .research-badge--caution .research-badge__dot { background: transparent; }
+  .research-badge--settled .research-badge__dot { background: currentColor; }
+  .research-badge--unset { color: var(--pencil); font-style: italic; }
+
+  /* --- citation --- */
+  .research-citation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .research-citation--compact { padding: 0.35rem 0; font-size: 12.5px; }
+  .research-citation__title a { text-decoration: underline; text-underline-offset: 2px; }
+  .research-citation__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--graphite);
+  }
+  .research-citation__first { color: var(--ink); }
+  .research-citation__gap { color: var(--pencil); font-style: italic; }
+  .research-citation--missing { border-color: var(--red); }
+  .research-citation__flag {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .research-citation__detail { color: var(--graphite); font-size: 12.5px; }
+
+  /* --- banner / empty states --- */
+  .research-banner {
+    border: var(--hairline) solid var(--rule);
+    border-left-width: 3px;
+    border-radius: var(--radius-card);
+    padding: 0.9rem 1.1rem;
+    background: var(--paper-raised);
+  }
+  .research-banner--neutral { border-left-color: var(--rule-strong); }
+  .research-banner--warning { border-left-color: var(--red); }
+  .research-banner--error { border-left-color: var(--red); background: var(--red-sunk); }
+  .research-banner__headline { color: var(--ink); }
+  .research-banner__detail {
+    margin-top: 0.35rem;
+    max-width: 78ch;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .research-empty {
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.1rem;
+  }
+  .research-empty__title { color: var(--ink); }
+  .research-empty__reason {
+    margin-top: 0.3rem;
+    max-width: 72ch;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .research-empty--reading { border-color: var(--red); }
+
+  .research-structure-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 13px;
+    color: var(--graphite);
+  }
+  .research-structure-note__flag { color: var(--red); }
+
+  /* --- metric --- */
+  .research-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-height: 13rem;
+    padding: 1rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+  }
+  .research-metric__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .research-metric__label { color: var(--ink); }
+  .research-metric__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 2rem;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  /* The certainty marks. A hatched rule under an estimate, an operator glyph
+     before a derived figure, a struck slot for an unknown. */
+  .research-metric__value--estimated {
+    border-bottom: 3px solid transparent;
+    border-image: repeating-linear-gradient(
+      90deg, var(--graphite) 0 3px, transparent 3px 6px) 1;
+    padding-bottom: 2px;
+  }
+  .research-metric__value--derived::before {
+    content: "= ";
+    color: var(--pencil);
+    font-size: 1.2rem;
+  }
+  .research-metric__value--unknown { color: var(--pencil); }
+  .research-metric--absent .research-metric__value { color: var(--pencil); }
+  .research-metric__absence,
+  .research-metric__certainty {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .research-metric__delta {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .research-metric__delta span { color: var(--graphite); letter-spacing: 0.04em; }
+  .research-metric__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 0.75rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-metric__meta .data { font-size: 11.5px; }
+  .research-metric__limits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--graphite);
+  }
+  .research-metric__flag,
+  .research-evidence__flag {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  /* A figure with nothing behind it must not look like one with sources. */
+  .research-metric--unsourced { border-style: dashed; border-color: var(--red); }
+  .research-metric__trace {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--pencil);
+  }
+
+  /* --- evidence --- */
+  .research-evidence {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+  }
+  .research-evidence--unsourced { border-style: dashed; border-color: var(--red); }
+  .research-evidence__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .research-evidence__domain { color: var(--ink); }
+  .research-evidence__claim { font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .research-evidence__verbatim {
+    padding-left: 0.8rem;
+    border-left: 2px solid var(--rule-strong);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .research-evidence__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.2rem 0.75rem;
+  }
+  .research-evidence__meta .data { font-size: 11.5px; }
+  .research-evidence__counter {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .research-evidence__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 12px;
+  }
+  .research-evidence__id { font-size: 10.5px; color: var(--pencil); }
+  .research-evidence__atlas { text-decoration: underline; text-underline-offset: 2px; }
+  .research-evidence__open {
+    margin-left: auto;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* --- chart --- */
+  .research-chart {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    background: var(--paper-raised);
+  }
+  .research-chart__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+  .research-chart__unit { font-size: 11px; color: var(--graphite); }
+  .research-chart__svg { width: 100%; height: auto; display: block; }
+  .research-chart__grid { stroke: var(--grid); stroke-width: 1; }
+  .research-chart__axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .research-chart__tick {
+    fill: var(--graphite);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+  }
+  .research-chart__line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .research-chart__dot { fill: var(--ink); }
+  /* Hollow means modelled, not observed. */
+  .research-chart__dot--estimated {
+    fill: var(--paper-raised);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 2;
+  }
+  .research-chart__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-chart__note { font-size: 12.5px; line-height: 1.45; color: var(--graphite); }
+  .research-chart__trace {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--pencil);
+  }
+
+  /* --- timeline --- */
+  .research-timeline { display: flex; flex-direction: column; gap: 0.5rem; }
+  .research-timeline__title { color: var(--ink); }
+  .research-timeline__axis {
+    position: relative;
+    height: 1.2rem;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+  }
+  .research-timeline__year {
+    position: absolute;
+    transform: translateX(-50%);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    color: var(--graphite);
+  }
+  .research-timeline__items { display: flex; flex-direction: column; }
+  .research-timeline__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .research-timeline__mark {
+    position: absolute;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: translateX(-50%);
+  }
+  .research-timeline__mark--estimated {
+    background: var(--paper-raised);
+    border: 1.5px dashed var(--ink);
+  }
+  .research-timeline__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 13.5px;
+  }
+  .research-timeline__date { font-size: 11px; color: var(--graphite); }
+  .research-timeline__est { color: var(--pencil); font-size: 12px; }
+  .research-timeline__note { font-size: 12.5px; color: var(--graphite); max-width: 74ch; }
+  .research-timeline__undated {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-left: 0.9rem;
+    border-left: 2px dashed var(--rule-strong);
+  }
+  .research-timeline__undated li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 13.5px;
+  }
+  .research-timeline__undated .data { font-size: 11px; color: var(--pencil); }
+
+  /* --- skeletons --- */
+  .research-skeleton {
+    display: block;
+    background: var(--grid);
+    border-radius: 3px;
+  }
+  .research-skeleton--label { width: 40%; height: 10px; }
+  .research-skeleton--value { width: 55%; height: 30px; }
+  .research-skeleton--line { width: 100%; height: 10px; }
+  .research-skeleton--line-short { width: 60%; height: 10px; }
+
+  /* --- phone --- */
+  @media (max-width: 640px) {
+    .research-metric { min-height: 0; }
+    .research-metric__meta,
+    .research-evidence__meta { grid-template-columns: 1fr; }
+    .research-chart__svg { min-width: 520px; }
+    .research-chart { overflow-x: auto; }
+  }
+
   .quiet-scroll { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
   .quiet-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .quiet-scroll::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }

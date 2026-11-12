@@ -7,11 +7,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "validate": "tsx scripts/validate-data.ts",
+    "validate": "tsx scripts/validate-data.ts && tsx scripts/check-fixture-isolation.ts",
     "new-case": "tsx scripts/new-case.ts",
-    "map-style": "node scripts/build-map-style.mjs"
+    "map-style": "node scripts/build-map-style.mjs",
+    "check-fixtures": "tsx scripts/check-fixture-isolation.ts"
   },
   "dependencies": {
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.1.0",
     "maplibre-gl": "^6.9.1",
@@ -23,6 +26,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.0",
     "@types/react": "^19.3.0",

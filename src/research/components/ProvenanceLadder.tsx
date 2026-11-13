@@ -1,4 +1,4 @@
-import type { ProvenanceVM } from "@/research/view/transform";
+import { originLabel, type ProvenanceVM } from "@/research/view/transform";
 
 /* ===========================================================================
    Eleven figures are not eleven readings.
@@ -64,7 +64,7 @@ export function ProvenanceLadder({ provenance }: { provenance: ProvenanceVM }) {
             <th scope="col">Documents</th>
             <th scope="col">Figures</th>
             <th scope="col">Collected by</th>
-            <th scope="col">Origin</th>
+            <th scope="col">Origin named in the records</th>
           </tr>
         </thead>
         <tbody>
@@ -75,10 +75,18 @@ export function ProvenanceLadder({ provenance }: { provenance: ProvenanceVM }) {
               <td className="data">{p.figures}</td>
               <td>{p.methods.join(", ")}</td>
               <td>
-                {p.produced ? (
-                  "produced these figures"
+                {p.claimOrigins.length > 0 ? (
+                  <span className="lineage__carried">
+                    {p.claimOrigins.map(originLabel).join(", ")}
+                    {p.carriedFigures < p.figures
+                      ? ` (${p.carriedFigures} of ${p.figures})`
+                      : ""}
+                  </span>
                 ) : (
-                  <span className="lineage__carried">carried, not produced</span>
+                  /* Silence, reported as silence. The records cited to this
+                     publisher name no other originator; that is not the same
+                     as the publisher being confirmed as the source. */
+                  <span className="lineage__unrecorded">not recorded</span>
                 )}
               </td>
             </tr>
@@ -86,11 +94,22 @@ export function ProvenanceLadder({ provenance }: { provenance: ProvenanceVM }) {
         </tbody>
       </table>
 
-      {carried > 0 && (
+      {(carried > 0 || provenance.sharedOrigins.length > 0) && (
         <figcaption className="lineage__caption">
-          {carried} of the {figures} figures were published by an organisation
-          that did not produce them. Counting publishers would count those
-          twice over.
+          {carried > 0 && (
+            <>
+              {carried} of the {figures} figures name an originator other than
+              the publisher that printed them.{" "}
+            </>
+          )}
+          {provenance.sharedOrigins.map((s) => (
+            <span key={s.origin} className="lineage__shared">
+              {s.figures} come from {originLabel(s.origin)}, printed under{" "}
+              {s.publishers.length} different publisher names (
+              {s.publishers.join("; ")}) — which is {s.publishers.length}{" "}
+              citations and one body of data.
+            </span>
+          ))}
         </figcaption>
       )}
     </figure>

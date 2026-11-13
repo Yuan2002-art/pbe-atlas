@@ -21,8 +21,21 @@ import type { CoverageVM, CoverageMarkVM } from "@/research/view/transform";
    count of how many times someone opened a PDF.
    =========================================================================== */
 
+function describe(mark: CoverageMarkVM): string {
+  return [
+    mark.evidenceId,
+    mark.label,
+    mark.valueLabel,
+    mark.periodLabel ?? "no period stated",
+    mark.geoLabel,
+    mark.spanFrom !== null ? `looks back to ${mark.spanFrom}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 function Mark({ mark }: { mark: CoverageMarkVM }) {
-  const title = `${mark.evidenceId} · ${mark.label} · ${mark.valueLabel} · ${mark.periodLabel} · ${mark.geoLabel}`;
+  const title = describe(mark);
   return (
     <span
       className={`coverage__mark coverage__mark--${mark.geo}`}
@@ -73,7 +86,25 @@ export function CoverageGrid({ coverage }: { coverage: CoverageVM }) {
                     {cell.marks.length === 0 ? (
                       <span className="coverage__none" aria-hidden="true" />
                     ) : (
-                      cell.marks.map((m) => <Mark key={m.evidenceId} mark={m} />)
+                      cell.marks.map((m) => (
+                        <span key={m.evidenceId} className="coverage__stack">
+                          {/* A record that transcribes earlier years draws a
+                              tail back to the first of them. The tail is how
+                              far the SOURCE looked, not years the research
+                              read — which is why a tail passing through an
+                              empty year never fills it. */}
+                          {m.spanFrom !== null && m.spanTo !== null && (
+                            <span
+                              className="coverage__span"
+                              style={{
+                                width: `${(m.spanTo - m.spanFrom) * 100}%`,
+                              }}
+                              aria-hidden="true"
+                            />
+                          )}
+                          <Mark mark={m} />
+                        </span>
+                      ))
                     )}
                   </td>
                 ))}
@@ -90,7 +121,11 @@ export function CoverageGrid({ coverage }: { coverage: CoverageVM }) {
         </span>
         <span className="coverage__key-item">
           <span className="coverage__mark coverage__mark--global" aria-hidden="true" />
-          Global
+          Global or multi-country
+        </span>
+        <span className="coverage__key-item">
+          <span className="coverage__span coverage__span--key" aria-hidden="true" />
+          earlier years transcribed in the same record
         </span>
         <span className="coverage__key-item">
           <span className="coverage__none" aria-hidden="true" />
@@ -98,11 +133,32 @@ export function CoverageGrid({ coverage }: { coverage: CoverageVM }) {
         </span>
         {coverage.emptyYears.length > 0 && (
           <span className="coverage__key-note">
-            {coverage.emptyYears.join(" and ")} {coverage.emptyYears.length === 1 ? "has" : "have"}{" "}
-            no market evidence at all.
+            {coverage.emptyYears.length} of the {coverage.years.length} years
+            carry no reading at all
+            {coverage.emptyYears.length <= 6
+              ? ` (${coverage.emptyYears.join(", ")})`
+              : ""}
+            .
           </span>
         )}
       </figcaption>
+
+      {coverage.offAxis.length > 0 && (
+        <div className="coverage__off">
+          <p className="label">Not on the axis</p>
+          <ul className="coverage__off-list">
+            {coverage.offAxis.map((m) => (
+              <li key={m.evidenceId} data-evidence={m.evidenceId}>
+                <span className="data">{m.evidenceId}</span> {m.label} —{" "}
+                {m.forwardLooking
+                  ? "an expectation of what people will do, not an observation of what they did"
+                  : "no period stated"}
+                . Listed here rather than placed on a year it cannot be put in.
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </figure>
   );
 }

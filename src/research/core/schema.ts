@@ -142,15 +142,26 @@ const CoreEvidenceBase = z.object({
  */
 export const CoreMarketEvidenceSchema = CoreEvidenceBase.extend({
   domain: z.literal("market"),
+  /** Nullable, and the OTC-01 snapshot is why: MKT-000080 records a published
+   *  statement about a change whose level the source never printed. A record
+   *  with no figure is still evidence; it is simply not plottable. */
   value: z.number().nullable(),
-  /** `exact`, `approximate`, `rounded`, … — how precisely the record claims to
-   *  reproduce the printed figure. */
-  value_qualifier: z.string(),
+  /** `exact`, `greater_than`, … — how precisely the record claims to
+   *  reproduce the printed figure. Absent where the source stated no figure. */
+  value_qualifier: z.string().optional(),
   /** `reported` (the source printed it) vs a derived or modelled value. */
   value_status: z.string(),
-  /** The figure as it appears in the document, as a string, verbatim. */
+  /** The figure as it appears in the document, as a string, verbatim.
+   *
+   *  **It is a transcription, not a data structure.** Several OTC-01 records
+   *  transcribe a whole chart into it — "49,459 / 50,052 / … (2018-2023)".
+   *  That is six numbers and a year range in one string, and nothing in the
+   *  schema says which number belongs to which year. See the note on series
+   *  reconstruction in `transform.ts`: this layer prints it and does not
+   *  parse it. */
   value_as_printed: z.string().optional(),
-  unit: z.string(),
+  /** Absent on a record whose source stated no quantity. */
+  unit: z.string().optional(),
   currency: z.string().optional(),
   nominal_or_real: z.string().optional(),
   metric_label: z.string(),
@@ -159,18 +170,31 @@ export const CoreMarketEvidenceSchema = CoreEvidenceBase.extend({
   segment_definition: z.string(),
   population_base: z.number().optional(),
   sample_size: z.number().optional(),
-  /** `survey`, `national_accounts`, `model_estimate`, `other`. Drives the
-   *  certainty mapping — a modelled total is not a counted one. */
+  /** `survey`, `national_accounts`, `model_estimate`, `platform_data`,
+   *  `other`. Drives the certainty mapping — a modelled total is not a
+   *  counted one, and a platform's own registrations are not a survey. */
   collection_method: z.string(),
   period_basis: z.string(),
-  period_start: PartialDate,
-  period_end: PartialDate,
+  /** Both absent on a record with no stated period — MKT-000086 asks people
+   *  what they expect to do, which has no observation period at all. A record
+   *  without these never reaches a time axis. */
+  period_start: PartialDate.optional(),
+  period_end: PartialDate.optional(),
   date_precision: z.string(),
   geography_scope: z.string(),
   geography_label: z.string(),
   country_code: z.string().optional(),
   vintage_label: z.string().optional(),
   promoted_from_lead_id: z.string().optional(),
+  /** Research Core's own record of where two pieces of evidence disagree.
+   *  Structured, bidirectional-ish, and the only mechanical statement of
+   *  conflict in the snapshot — everything the conflict view draws comes from
+   *  here rather than from comparing numbers in the frontend. */
+  conflicts_with_ids: z.array(z.string()).optional(),
+  /** Set when the record is an expectation rather than an observation
+   *  (`respondent_expectation`). It must never be drawn on a timeline of what
+   *  happened, and the page says why. */
+  forward_looking: z.string().optional(),
 });
 
 export type CoreMarketEvidence = z.infer<typeof CoreMarketEvidenceSchema>;

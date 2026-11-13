@@ -12,17 +12,23 @@ import { TrendChart } from "@/research/components/TrendChart";
 import { CoverageGrid } from "@/research/components/CoverageGrid";
 import { ReadingsInTime } from "@/research/components/ReadingsInTime";
 import { ProvenanceLadder } from "@/research/components/ProvenanceLadder";
+import { ConflictPairs } from "@/research/components/ConflictPairs";
 import {
   familyOf,
   groupMetrics,
+  synthesisFilteredCount,
+  toConflicts,
   toCounterPairs,
   toCoverage,
   toEvidence,
   toMetric,
   toProvenance,
   toReadingRows,
+  toSharedInstrument,
   toSource,
   toTrends,
+  originLabel,
+  unresolvedConflictCount,
   METRIC_FAMILY_LABEL,
   METRIC_FAMILY_ORDER,
   MIN_SERIES_POINTS,
@@ -78,6 +84,7 @@ export const metadata: Metadata = {
 
 const FAMILY_TITLE: Record<MetricFamily, string> = {
   people: "How many people",
+  frequency: "How often",
   money: "How much money",
   share: "What share",
   other: "Other measures",
@@ -85,10 +92,13 @@ const FAMILY_TITLE: Record<MetricFamily, string> = {
 
 const FAMILY_NOTE: Record<MetricFamily, string> = {
   people:
-    "Participation counts. Every one of these rests on a survey, and the definition of a participant differs between them — which is why the definition is printed under each figure rather than in a footnote.",
+    "Participation counts. Almost every one rests on a survey, and the definition of a participant differs between them — which is why the definition is printed under each figure rather than in a footnote. Some are recorded in thousands and some in millions; they share a family, never a scale.",
+  frequency:
+    "How often, not how many. A rate per participant and a total number of occasions are different questions from a headcount, and putting any of the three on one axis would answer none of them.",
   money:
-    "Market and economic size. Three different things are being sized here — a national accounts measure, a modelled global total and two retail market estimates — and they are not parts of one number.",
-  share: "A proportion rather than a total.",
+    "Market and economic size. Different things are being sized here — a national accounts measure, a modelled global total and two retail market estimates — and they are not parts of one number.",
+  share:
+    "Proportions. Each has a different base — all retail sales, retailers surveyed, adults in Great Britain — so they share a family and never a scale.",
   other: "Measures that do not fall into the groups above.",
 };
 
@@ -112,25 +122,32 @@ export default function MarketDataPage() {
     (g) => g.records.length > 1 && g.records.length < MIN_SERIES_POINTS,
   );
 
-  const periods = records.map((e) => e.period_start).sort();
+  const periods = records
+    .map((e) => e.period_start)
+    .filter((p): p is string => Boolean(p))
+    .sort();
   const periodRange =
     periods.length > 0
       ? `${periods[0].slice(0, 4)}–${periods[periods.length - 1].slice(0, 4)}`
       : "—";
   const places = [...new Set(records.map((e) => e.geography_label))];
 
-  /* The three derived views. All three are computed in `transform.ts`, so a
+  /* The derived views. All of them are computed in `transform.ts`, so a
      component can never quietly compute data of its own. */
   const coverage = toCoverage(records);
   const readingRows = toReadingRows(records, "people");
   const provenance = toProvenance(records, snap.sources);
   const counterPairs = toCounterPairs(records);
+  const conflicts = toConflicts(records, snap.sources);
+  const unresolvedConflicts = unresolvedConflictCount(records);
+  const shared = toSharedInstrument(records, snap.sources);
+  const filteredNotes = synthesisFilteredCount(records);
 
   const byFamily = METRIC_FAMILY_ORDER.map((family) => ({
     family,
     records: records
       .filter((e) => familyOf(e) === family)
-      .sort((a, b) => b.period_start.localeCompare(a.period_start)),
+      .sort((a, b) => (b.period_start ?? "").localeCompare(a.period_start ?? "")),
   })).filter((g) => g.records.length > 0);
 
   return (
@@ -211,32 +228,60 @@ export default function MarketDataPage() {
               <h2 className="findings__head">What this evidence amounts to</h2>
               <ol className="findings__list">
                 <li className="findings__item">
-                  <span className="findings__n">{provenance.publishers.length}</span>
+                  <span className="findings__n">
+                    {provenance.sharedOrigins[0]?.figures ??
+                      provenance.publishers.length}
+                  </span>
                   <span className="findings__say">
-                    publishers behind {records.length} figures, and{" "}
-                    {provenance.carried > 0
-                      ? `${provenance.carried} of those figures were published by an organisation that did not produce them`
-                      : "every figure was published by the organisation that produced it"}
-                    . Counting citations over-counts corroboration.{" "}
+                    {provenance.sharedOrigins[0] ? (
+                      <>
+                        of the {records.length} figures record the same
+                        originator — the{" "}
+                        {originLabel(provenance.sharedOrigins[0].origin)} survey
+                        — printed under{" "}
+                        {provenance.sharedOrigins[0].publishers.length}{" "}
+                        different publisher names. Two citations, one body of
+                        data.{" "}
+                      </>
+                    ) : (
+                      <>
+                        publishers behind {records.length} figures.{" "}
+                      </>
+                    )}
                     <a href="#what-was-read">See the ladder</a>
                   </span>
                 </li>
                 <li className="findings__item">
                   <span className="findings__n">{trends.length}</span>
                   <span className="findings__say">
-                    series. The one measure read twice is recorded by the
-                    research as two report editions that are not merged, so no
-                    line is drawn anywhere on this page.{" "}
+                    series, so no line is drawn anywhere on this page.{" "}
+                    {paired.length > 0
+                      ? `${paired.length} measure${paired.length === 1 ? " was" : "s were"} read twice, which is a difference rather than a direction, and `
+                      : ""}
+                    the multi-year figures in the snapshot are transcriptions of
+                    charts rather than recorded series.{" "}
                     <a href="#change-over-time">See the readings</a>
                   </span>
                 </li>
                 <li className="findings__item">
                   <span className="findings__n">{coverage.emptyYears.length}</span>
                   <span className="findings__say">
-                    years inside the covered period with no market evidence at
-                    all{coverage.emptyYears.length > 0 ? ` (${coverage.emptyYears.join(", ")})` : ""}
-                    , against {coverage.years.length} years on the axis.{" "}
+                    of the {coverage.years.length} years on the axis carry no
+                    reading of their own. The axis reaches back to{" "}
+                    {coverage.years[0]} only because one record transcribes a
+                    chart that far; the research&apos;s own readings start much
+                    later.{" "}
                     <a href="#what-exists">See the coverage</a>
+                  </span>
+                </li>
+                <li className="findings__item">
+                  <span className="findings__n">{conflicts.length}</span>
+                  <span className="findings__say">
+                    places where the research has recorded that two of its own
+                    figures disagree — same measure, different publisher,
+                    different number. Not reconciled here, because choosing
+                    between them is a reading.{" "}
+                    <a href="#disagreements">See the disagreements</a>
                   </span>
                 </li>
                 <li className="findings__item">
@@ -255,11 +300,11 @@ export default function MarketDataPage() {
                 </li>
               </ol>
               <p className="findings__bound">
-                All four are statements about the evidence: how much of it there
-                is, how it is spread, how independent it is. None is a statement
-                about the market. Nothing on this page says what the market is
-                doing, because that is a reading and no reading has been
-                written.
+                Every line above is a statement about the evidence: how much of
+                it there is, how it is spread, how independent it is, where it
+                contradicts itself. None is a statement about the market.
+                Nothing on this page says what the market is doing, because that
+                is a reading and no reading has been written.
               </p>
             </section>
 
@@ -326,6 +371,17 @@ export default function MarketDataPage() {
                     No chart is drawn, because no series exists.
                   </p>
                   <p>
+                    The snapshot does contain multi-year figures — six records
+                    transcribe a whole chart, 2012 to 2024 in one case. They
+                    are held as a single string in the record's printed-value
+                    field, with no field saying which number belongs to which
+                    year. Reading a series out of that means assuming the order,
+                    and one of those records says plainly: &ldquo;Possible
+                    label/year misalignment in chart — unresolved, do not use as
+                    a clean series.&rdquo; So they are printed as transcriptions
+                    beside their figures and not plotted.
+                  </p>
+                  <p>
                     A line needs {MIN_SERIES_POINTS} readings of the same measure
                     on the same basis. {paired.length === 0
                       ? "No measure here was read more than once."
@@ -351,10 +407,12 @@ export default function MarketDataPage() {
                           </li>
                         ))}
                       </ol>
-                      {/* The research's own reason, not this page's. */}
+                      {/* The research's own reason, not this page's — taken
+                          through the same synthesis filter as every other
+                          limitation, so a market-shift role assignment cannot
+                          arrive here by the back door. */}
                       {g.records
-                        .map((e) => e.notes_limitations)
-                        .filter((n): n is string => Boolean(n))
+                        .flatMap((e) => toMetric(e).limitations)
                         .slice(-1)
                         .map((n) => (
                           <p key={n} className="research-pair__why">
@@ -368,27 +426,71 @@ export default function MarketDataPage() {
               )}
             </section>
 
+            {/* ---- where the evidence disagrees with itself ---- */}
+            {conflicts.length > 0 && (
+              <section id="disagreements" className="scroll-mt-28">
+                <SectionHeading
+                  index={`§${byFamily.length + 3}`}
+                  note="recorded by the research, not computed here"
+                >
+                  Where the evidence disagrees with itself
+                </SectionHeading>
+                <p className="research-section-note">
+                  Research Core records conflicts as a field. Every pair below
+                  comes from it — nothing on this page compares two numbers and
+                  decides they disagree. They are shown facing each other and
+                  left that way: picking a winner, averaging them or calling one
+                  a restatement would all be readings, and no reading has been
+                  written.
+                </p>
+                <ConflictPairs
+                  conflicts={conflicts}
+                  unresolved={unresolvedConflicts}
+                />
+              </section>
+            )}
+
             {/* ---- sources ---- */}
             <section id="what-was-read" className="scroll-mt-28">
               <SectionHeading
-                index={`§${byFamily.length + 3}`}
+                index={`§${byFamily.length + 4}`}
                 note={`${sources.length} documents`}
               >
                 What was read
               </SectionHeading>
               <p className="research-section-note">
-                Eleven sourced figures can look eleven times checked. They are
-                not. Before the list, the same evidence counted the other way:
+                {records.length} sourced figures can look {records.length} times
+                checked. They are not. Before the list, the same evidence
+                counted the other way:
               </p>
               <ProvenanceLadder provenance={provenance} />
-              <p className="research-section-note">
-                One thing this cannot tell you: whether two publishers share a
-                survey instrument. The SFIA records name the Physical Activity
-                Council survey (MKT-000020, MKT-000070); no OIA record names
-                its instrument at all. That is an absence in the snapshot, not
-                evidence of independence, and no shared-lineage line is drawn
-                from it.
-              </p>
+              {shared && (
+                <div className="shared">
+                  <p className="shared__head">
+                    Different publishers, one survey
+                  </p>
+                  <p className="shared__body">
+                    {shared.publishers.join(" and ")} publish separately, and{" "}
+                    {shared.figures} of the {records.length} figures here rest
+                    on them. Their records state the relationship themselves —
+                    this is not inferred from a shared keyword:
+                  </p>
+                  <ul className="shared__quotes">
+                    {shared.statements.map((st) => (
+                      <li key={st.evidenceId}>
+                        <span className="data">{st.evidenceId}</span>
+                        <q>{st.quote}</q>
+                        <span className="shared__pub">{st.publisher}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="shared__body">
+                    Two names on a citation list look like two readings. Where
+                    the survey underneath is one survey, they are one reading
+                    reported twice.
+                  </p>
+                </div>
+              )}
               <p className="research-section-note">
                 Every figure above traces to one of the documents below. Where a
                 document restricts redistribution, it is cited in full and not
@@ -427,7 +529,7 @@ export default function MarketDataPage() {
 
             {/* ---- limits ---- */}
             <section>
-              <SectionHeading index={`§${byFamily.length + 4}`}>
+              <SectionHeading index={`§${byFamily.length + 5}`}>
                 What this page does not show
               </SectionHeading>
               <ul className="research-limits">
@@ -437,6 +539,18 @@ export default function MarketDataPage() {
                   about what the figures mean together would be written here
                   rather than researched, so none is made.
                 </li>
+                {filteredNotes > 0 && (
+                  <li>
+                    <strong>Synthesis annotations inside the limitations.</strong>{" "}
+                    {filteredNotes} of the {records.length} records carry
+                    market-shift role assignments and staging tags in the same
+                    field as their limitations. Those are statements about the
+                    synthesis, not about the measurement, so they are withheld
+                    here and everything else in the field is printed exactly as
+                    written. The unedited text is in the snapshot file, which
+                    this page does not alter.
+                  </li>
+                )}
                 <li>
                   <strong>The figures are not comparable with each other.</strong>{" "}
                   Different populations, periods, definitions and methods. They
@@ -496,7 +610,14 @@ function Figure({
         >
           {m.valueLabel}
         </span>
-        <span className="data research-figure__period">{m.asOf}</span>
+        <span className="data research-figure__period">
+          {m.asOf ?? "no period stated"}
+        </span>
+        {record.forward_looking && (
+          <span className="research-figure__forward">
+            an expectation, not an observation
+          </span>
+        )}
       </div>
 
       <div className="research-figure__body">
@@ -517,6 +638,16 @@ function Figure({
             <div>
               <dt className="label">As printed in the source</dt>
               <dd className="research-figure__printed">{m.sourceWording}</dd>
+              {/* Several OTC-01 records transcribe a whole chart into this
+                  field. It is printed as recorded and never parsed — see the
+                  note in the Change over time section. */}
+              {m.sourceWording.length > 60 && (
+                <dd className="research-figure__transcript-note">
+                  A transcription of several years from one chart, held in the
+                  record as one string. It is shown as written and not read as
+                  a series.
+                </dd>
+              )}
             </div>
           )}
           <div>

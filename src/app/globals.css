@@ -1096,6 +1096,150 @@ body {
   .coverage__key-item { display: inline-flex; align-items: center; gap: 0.5rem; }
   .coverage__key-note { color: var(--red); }
 
+  /* A record that transcribes earlier years draws a tail back to the first of
+     them. Hairline, behind the mark, and visibly not a reading — it is how far
+     the source looked, not years the research took. */
+  .coverage__stack { position: relative; display: inline-block; }
+  .coverage__span {
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg, var(--rule-strong) 0 4px, transparent 4px 7px);
+  }
+  .coverage__span--key {
+    position: static;
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+  }
+  .coverage__off {
+    max-width: 70ch;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: var(--hairline) dashed var(--rule-strong);
+  }
+  .coverage__off-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .coverage__off-list .data { color: var(--pencil); }
+
+  /* --- conflicts: two figures facing each other, left that way --- */
+  .conflicts { max-width: 68rem; margin-top: 1.75rem; }
+  .conflicts__item {
+    padding: 1.5rem 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .conflicts__faces {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3.5rem;
+  }
+  .conflicts__side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .conflicts__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .conflicts__label { font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .conflicts__meta { font-size: 10.5px; color: var(--pencil); }
+  .conflicts__pub { font-size: 12.5px; color: var(--graphite); }
+  /* The word sits in the gutter between the two sides. It is the only thing
+     on this page that reads as an argument, and it is the research's. */
+  .conflicts__versus {
+    position: absolute;
+    top: 0.4rem;
+    right: -2.4rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .conflicts__onesided {
+    max-width: 70ch;
+    margin-top: 1rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--red);
+  }
+  .conflicts__note {
+    max-width: 74ch;
+    margin-top: 0.85rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule-strong);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .conflicts__note-id { display: block; font-size: 10px; color: var(--pencil); }
+  .conflicts__unresolved {
+    max-width: 70ch;
+    margin-top: 1.25rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+  }
+
+  /* --- different publishers, one survey --- */
+  .shared {
+    max-width: 68rem;
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-card);
+    background: var(--paper-sunk);
+  }
+  .shared__head { font-size: 15px; color: var(--ink); }
+  .shared__body {
+    max-width: 72ch;
+    margin-top: 0.75rem;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--graphite);
+  }
+  .shared__quotes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin: 1.1rem 0 0;
+  }
+  .shared__quotes li {
+    max-width: 72ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--red);
+  }
+  .shared__quotes .data { display: block; font-size: 10px; color: var(--pencil); }
+  .shared__quotes q { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  .shared__pub { display: block; font-size: 11.5px; color: var(--graphite); }
+
+  /* --- figure additions --- */
+  .research-figure__forward {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--red);
+  }
+  .research-figure__transcript-note {
+    margin-top: 0.4rem;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--pencil);
+  }
+
   /* --- readings in time: positions, never a line --- */
   .readings { max-width: 68rem; margin-top: 1.75rem; }
   .readings__axis {
@@ -1220,6 +1364,8 @@ body {
   .lineage__table tbody th { font-weight: 400; color: var(--ink); }
   .lineage__table td { color: var(--graphite); }
   .lineage__carried { color: var(--red); }
+  .lineage__unrecorded { color: var(--pencil); }
+  .lineage__shared { display: block; margin-top: 0.5rem; color: var(--ink); }
   .lineage__caption {
     max-width: 70ch;
     margin-top: 1rem;
@@ -1258,6 +1404,12 @@ body {
     .research-lede__facts { gap: 1rem 1.5rem; }
     .findings__item { grid-template-columns: 1fr; gap: 0.35rem; }
     .findings__n { text-align: left; font-size: 1.8rem; }
+
+    /* The two sides of a disagreement stack, and the gutter word moves
+       inline — there is no gutter at 375px. */
+    .conflicts__faces { grid-template-columns: 1fr; gap: 1.25rem; }
+    .conflicts__versus { position: static; display: block; margin-top: 0.5rem; }
+    .shared { padding: 1.1rem; }
     .research-sources__head { flex-direction: column; gap: 0.2rem; }
 
     /* The coverage grid keeps its proportions and scrolls sideways — seven

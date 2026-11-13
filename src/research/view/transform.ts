@@ -59,8 +59,10 @@ function partialDate(value: string): string {
 }
 
 /** The period a figure describes, which is routinely not the year on the
- *  report cover. */
-function periodLabel(e: CoreMarketEvidence): string {
+ *  report cover. Null when the record states none — MKT-000086 asks what
+ *  people expect to do next year, which has no observation period. */
+function periodLabel(e: CoreMarketEvidence): string | null {
+  if (!e.period_start || !e.period_end) return null;
   const from = partialDate(e.period_start);
   const to = partialDate(e.period_end);
   return from === to ? from : `${from} – ${to}`;
@@ -106,14 +108,36 @@ function plainNumber(v: number): string {
   return v.toLocaleString("en-US", { maximumFractionDigits: 6 });
 }
 
-/** The editorial display figure. */
+/** The editorial display figure.
+ *
+ *  A qualified figure keeps its qualifier: "surpassed 50 million" is recorded
+ *  as `value: 50` with `value_qualifier: greater_than`, and rendering that as
+ *  a bare "50M people" would turn a floor into a measurement. */
+const QUALIFIER_PREFIX: Record<string, string> = {
+  greater_than: "more than ",
+  less_than: "fewer than ",
+  approximate: "about ",
+};
+
 function valueLabel(e: CoreMarketEvidence): string {
-  if (e.value === null) return e.value_as_printed ?? "—";
-  const render = DISPLAY_UNITS[e.unit];
-  if (render) return render(plainNumber(e.value));
-  /* Unknown unit: do not interpret it. The source's own wording is the better
-     answer, and the plain figure the honest last resort. */
-  return e.value_as_printed ?? `${plainNumber(e.value)} ${e.unit}`;
+  if (e.value === null) {
+    /* No figure at all. The source's own wording, where it printed words
+       instead of a number, and otherwise an explicit absence. */
+    return e.value_as_printed && e.value_as_printed.length <= 40
+      ? e.value_as_printed
+      : "no figure stated";
+  }
+  const prefix = e.value_qualifier ? (QUALIFIER_PREFIX[e.value_qualifier] ?? "") : "";
+  const render = e.unit ? DISPLAY_UNITS[e.unit] : undefined;
+  if (render) return prefix + render(plainNumber(e.value));
+  /* Unknown unit: do not interpret it. The plain figure with the unit as
+     recorded, which is honest if less tidy.
+
+     Note what this no longer does: fall back to `value_as_printed`. In the
+     OTC-01 snapshot that field often holds a whole transcribed chart — six
+     numbers and a year range — and putting it where a headline figure goes
+     would print a paragraph in display type. */
+  return prefix + `${plainNumber(e.value)}${e.unit ? ` ${e.unit}` : ""}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -184,26 +208,45 @@ function linkable(s: CoreSource): boolean {
    DECISION 3 — produced the figure, or carried it?
    ------------------------------------------------------------------------ */
 
-/** "First party" here means the publisher generated the number it printed,
- *  not that the publisher is a primary institution in general.
+/** THE RULE: say the publisher produced a figure only where the record does
+ *  not say otherwise — and never assert it from the publisher's type.
  *
- *  The distinction is live in this snapshot: On Holding's IPO prospectus is a
- *  first-party document about On, and the two market figures taken from it are
- *  Euromonitor's, quoted inside it. For those figures the prospectus is a
- *  conduit, and the record's own label says so.
+ *  The first version of this inferred origin from `source_type` plus
+ *  `collection_method`: government and industry associations produced their
+ *  figures, everything else carried them. On the v1.2/G4 snapshot that
+ *  happened to be right nine times out of nine. On OTC-01 it immediately
+ *  libelled three publishers — RunSignup's figures come from RunSignup's own
+ *  platform, Salesforce ran its own survey, YouGov ran its own poll, and all
+ *  three were typed `other` and so marked as carrying someone else's numbers.
  *
- *  Research Core records no `claim_origin` on market evidence, so this is
- *  computed from two recorded fields and nothing else: the source's type, and
- *  the collection method of the figure being cited. A statistical agency or an
- *  industry association publishing its own survey, national accounts or model
- *  produced the figure. Everything else is treated as carrying it — the
- *  cautious direction, and the one that cannot flatter a source. */
-const PRODUCING_SOURCE_TYPES = new Set(["government", "industry_association"]);
-const PRODUCING_METHODS = new Set(["survey", "national_accounts", "model_estimate"]);
+ *  An inference that calls a publisher a conduit is an accusation, and this
+ *  layer does not make one from a type code. What it reads instead is what
+ *  the record states: Research Core writes `claim_origin=<party>` into the
+ *  record's own text when the figure originated somewhere other than the
+ *  publisher. Twelve of the twenty-five market records do; the rest say
+ *  nothing, and "nothing recorded" is reported as nothing recorded.
+ *
+ *  This is also what makes the shared-survey finding mechanical rather than
+ *  inferred: ten figures across two different publishers carry the same
+ *  recorded origin.
+ */
+const CLAIM_ORIGIN = /claim[_ ]origin[=:\s]+([A-Za-z_]+)/i;
 
-function producedFigure(source: CoreSource, citing: CoreMarketEvidence[]): boolean {
-  if (!PRODUCING_SOURCE_TYPES.has(source.source_type)) return false;
-  return citing.some((e) => PRODUCING_METHODS.has(e.collection_method));
+export function claimOriginOf(e: CoreMarketEvidence): string | null {
+  const text = [
+    e.notes_limitations,
+    e.confidence_reason,
+    e.segment_definition,
+    e.label,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return CLAIM_ORIGIN.exec(text)?.[1]?.toLowerCase() ?? null;
+}
+
+/** A recorded origin, as words. Research Core writes these as keys. */
+export function originLabel(key: string): string {
+  return key.replace(/_/g, " ").replace(/\w/g, (c) => c.toUpperCase());
 }
 
 /** Research Core's own source vocabulary, shown as words. Unknown values pass
@@ -236,16 +279,89 @@ function sourceTypeLabel(t: string): string {
    Market evidence → MetricVM
    ------------------------------------------------------------------------ */
 
-/** Limitations, in the words they were recorded in.
+/* ---------------------------------------------------------------------------
+   THE SYNTHESIS FILTER — and why a fact-layer field now needs one.
+
+   `notes_limitations` is the evidence layer's field for what could not be
+   verified. In the OTC-01 snapshot it also carries workflow and synthesis
+   annotations: 12 of the 25 market records contain a market-shift role
+   assignment ("Role for MSC-01: counter."), a staging tag
+   ("[PROPOSED/NEW - not in research-staging; MSC-01 strengthening …]") and an
+   integration note ("[G5 … integrated by captain (t35u); ID confirmed.]").
+   Two mention OTC.
+
+   Those are statements about the synthesis, not about the measurement, and
+   this page is the factual layer. Printing them verbatim would put market
+   shift roles on a page whose whole premise is that no shift has been drawn.
+
+   So they are removed before display, and three rules keep that from becoming
+   quiet editing of the record:
+
+     1. Only these specific annotation shapes are removed. Anything else in
+        the field — including sentences this layer finds inconvenient — is
+        printed exactly as written, in whatever language it was written in.
+     2. The page states that synthesis annotations are withheld and where the
+        unedited text lives.
+     3. What was removed is counted, not merely dropped, so the page can say
+        how many records were affected.
+
+   This is a display filter at the boundary. Nothing is written back, and
+   the snapshot on disk is untouched.
+   ------------------------------------------------------------------------ */
+
+/** Matched on CONTENT, not on shape.
  *
- *  These are not rewritten or translated. Several were written in Chinese by
- *  the researcher; one records an arithmetic inconsistency inside a published
- *  report. Editing them for tone on the way to the page would make the page
- *  the record, which is the wrong way round. */
+ *  The first pattern removes a bracketed aside only when the bracket contains
+ *  a workflow or synthesis marker — a shift id, a staging note, an
+ *  integration record. Shape-matching was tried first and was wrong within a
+ *  day: it handled `[PROPOSED/NEW …]` and `[G5 …]` and then the next export
+ *  arrived with `[OTC-01 integration … integrated into research-staging by
+ *  captain.]`, which sailed through. Matching what the bracket says rather
+ *  than how it is punctuated survives the next variant too.
+ *
+ *  A bracket containing none of these markers is left alone, so a genuine
+ *  parenthetical limitation is never removed. */
+const SYNTHESIS_PATTERNS: RegExp[] = [
+  /\[[^\]]*(?:MSC-\d|MP-\d|OTC-\d|PROPOSED\/NEW|research-staging|integrated into|by captain)[^\]]*\]/gi,
+  /Role for (MSC|MP|OTC)-\d+\s*:\s*[^.]*\.?/gi,
+];
+
+export interface FilteredNote {
+  text: string;
+  /** True when a synthesis annotation was taken out of this note. */
+  filtered: boolean;
+}
+
+function stripSynthesis(raw: string): FilteredNote {
+  let out = raw;
+  for (const p of SYNTHESIS_PATTERNS) out = out.replace(p, " ");
+  out = out.replace(/\s{2,}/g, " ").trim();
+  return { text: out, filtered: out !== raw.trim() };
+}
+
+/** Limitations, in the words they were recorded in, minus synthesis
+ *  annotations.
+ *
+ *  Nothing here is rewritten or translated. Several notes were written in
+ *  Chinese by the researcher; one records an arithmetic inconsistency inside a
+ *  published report; one says plainly "do not use as a clean series". Editing
+ *  those for tone would make the page the record, which is the wrong way
+ *  round. */
+function limitationNotes(e: CoreMarketEvidence): FilteredNote[] {
+  return [e.notes_limitations, e.date_notes]
+    .filter((s): s is string => typeof s === "string" && s.trim().length > 0)
+    .map(stripSynthesis)
+    .filter((n) => n.text.length > 0);
+}
+
 function limitationsOf(e: CoreMarketEvidence): string[] {
-  return [e.notes_limitations, e.date_notes].filter(
-    (s): s is string => typeof s === "string" && s.trim().length > 0,
-  );
+  return limitationNotes(e).map((n) => n.text);
+}
+
+/** How many records had a synthesis annotation taken out of them. Counted so
+ *  the page can say so rather than asserting a number that could go stale. */
+export function synthesisFilteredCount(records: CoreMarketEvidence[]): number {
+  return records.filter((e) => limitationNotes(e).some((n) => n.filtered)).length;
 }
 
 export function toMetric(e: CoreMarketEvidence): MetricVM {
@@ -253,7 +369,7 @@ export function toMetric(e: CoreMarketEvidence): MetricVM {
     id: e.evidence_id,
     label: e.label,
     value: e.value,
-    unit: e.unit,
+    unit: e.unit ?? "",
     valueLabel: valueLabel(e),
     /* Carried on every metric, so no view can show a normalised figure
        without the original being one line away. */
@@ -291,7 +407,7 @@ export function toMetric(e: CoreMarketEvidence): MetricVM {
  *  definitions, and joining them would invent a trend out of a methodology
  *  change. */
 function seriesKey(e: CoreMarketEvidence): string {
-  return [e.metric_label, e.unit, e.geography_label].join(" · ");
+  return [e.metric_label, e.unit ?? "(no unit)", e.geography_label].join(" · ");
 }
 
 export interface MetricGroup {
@@ -312,7 +428,7 @@ export function groupMetrics(records: CoreMarketEvidence[]): MetricGroup[] {
     const g = by.get(key) ?? {
       key,
       label: e.metric_label,
-      unit: e.unit,
+      unit: e.unit ?? "",
       geography: e.geography_label,
       records: [],
     };
@@ -321,7 +437,9 @@ export function groupMetrics(records: CoreMarketEvidence[]): MetricGroup[] {
   }
   return [...by.values()].map((g) => ({
     ...g,
-    records: [...g.records].sort((a, b) => a.period_start.localeCompare(b.period_start)),
+    records: [...g.records].sort((a, b) =>
+      (a.period_start ?? "").localeCompare(b.period_start ?? ""),
+    ),
   }));
 }
 
@@ -343,11 +461,13 @@ export function toTrends(records: CoreMarketEvidence[]): TrendVM[] {
       id: g.key,
       label: g.label,
       unit: g.unit,
-      points: g.records.map((e) => ({
-        t: e.period_start,
-        v: e.value,
-        estimated: certaintyOf(e) === "estimated",
-      })),
+      points: g.records
+        .filter((e) => Boolean(e.period_start))
+        .map((e) => ({
+          t: e.period_start as string,
+          v: e.value,
+          estimated: certaintyOf(e) === "estimated",
+        })),
       geography: g.geography,
       limitations: g.records.flatMap(limitationsOf),
       evidenceIds: g.records.map((e) => e.evidence_id),
@@ -386,7 +506,10 @@ export function toSource(
     sourceType: s.source_type,
     sourceTypeLabel: sourceTypeLabel(s.source_type),
     accessed: s.access_date ?? null,
-    firstParty: producedFigure(s, mine),
+    /* "First party" now means only this: no figure cited to this document
+       records an originator other than its publisher. It is never asserted
+       from the document's type. */
+    firstParty: mine.every((e) => claimOriginOf(e) === null),
     evidenceCount: mine.length,
     linkable: linkable(s),
     hostLabel: s.host_label ?? null,
@@ -448,22 +571,40 @@ export function toEvidence(e: CoreMarketEvidence): EvidenceVM {
  *  incompatible measures end up on one scale. If a unit is unfamiliar the
  *  record lands in `other` and is shown as its own row rather than folded in
  *  somewhere plausible. */
-export type MetricFamily = "people" | "money" | "share" | "other";
+export type MetricFamily = "people" | "frequency" | "money" | "share" | "other";
 
 export const METRIC_FAMILY_LABEL: Record<MetricFamily, string> = {
   people: "People counted",
+  frequency: "How often",
   money: "Money",
   share: "Share",
   other: "Other measures",
 };
 
-export const METRIC_FAMILY_ORDER: MetricFamily[] = ["people", "money", "share", "other"];
+export const METRIC_FAMILY_ORDER: MetricFamily[] = [
+  "people",
+  "frequency",
+  "money",
+  "share",
+  "other",
+];
 
 export function familyOf(e: CoreMarketEvidence): MetricFamily {
-  const unit = e.unit.toLowerCase();
+  const unit = (e.unit ?? "").toLowerCase();
+  /* `thousand people` and `million people` are the same dimension at
+     different magnitudes, so they share a family — but they are never put on
+     one scale, because that would need rescaling one of them. The family is
+     what is being counted; the unit stays on each figure. */
   if (unit.includes("people")) return "people";
+  /* Behavioural measures: how often, not how many. The OTC-01 snapshot added
+     "times per participant per year" and "billion occasions", and folding
+     either into the headcounts would put a rate on a scale of totals. */
+  if (unit.includes("times per") || unit.includes("occasions")) return "frequency";
   if (e.currency || unit.startsWith("usd") || unit.includes("dollar")) return "money";
-  if (unit.includes("percent")) return "share";
+  /* "percent", "% of retailers surveyed", "% of GB adults" — all proportions,
+     and all of different bases, which is exactly why they share a family and
+     never a scale. */
+  if (unit.includes("percent") || unit.includes("%")) return "share";
   return "other";
 }
 
@@ -489,12 +630,19 @@ export interface CoverageMarkVM {
   evidenceId: string;
   label: string;
   valueLabel: string;
-  periodLabel: string;
+  periodLabel: string | null;
   geo: GeoKind;
   geoLabel: string;
-  /** `year` or `month`. A month-precision reading is marked, because a
-   *  quarter sitting in a column of annual figures is not the same thing. */
+  /** `year`, `month`, `day`, `unknown`. A quarter sitting in a column of
+   *  annual figures is not the same thing, and the mark says so. */
   precision: string;
+  /** The record covers more than one year, with the earlier years transcribed
+   *  rather than recorded as separate readings. Drawn as a span behind the
+   *  mark, so a reader can see how far back the source looked. */
+  spanFrom: number | null;
+  spanTo: number | null;
+  /** An expectation rather than an observation. Never placed on the axis. */
+  forwardLooking: boolean;
 }
 
 export interface CoverageRowVM {
@@ -512,53 +660,95 @@ export interface CoverageVM {
   /** Years on the axis with no reading at all, counted rather than eyeballed
    *  so the caption cannot go stale. */
   emptyYears: number[];
+  /** Records that state no period, or state only an expectation. They are
+   *  listed beside the grid rather than placed on it — the same rule the
+   *  edition timeline already follows for undated cases. */
+  offAxis: CoverageMarkVM[];
   total: number;
 }
 
-function yearOf(e: CoreMarketEvidence): number {
-  return Number(e.period_start.slice(0, 4));
+/** The year a record is placed at: the END of its period.
+ *
+ *  A record covering 2012-2024 is one reading of 2024 with earlier years
+ *  transcribed alongside it; placing it at 2012 would put the newest figure
+ *  at the left edge. The span is drawn separately.
+ *
+ *  Null when the record states no period at all, which keeps it off every
+ *  time axis rather than at year zero. */
+function yearOf(e: CoreMarketEvidence): number | null {
+  const at = e.period_end ?? e.period_start;
+  return at ? Number(at.slice(0, 4)) : null;
+}
+
+function startYearOf(e: CoreMarketEvidence): number | null {
+  return e.period_start ? Number(e.period_start.slice(0, 4)) : null;
+}
+
+function toMark(e: CoreMarketEvidence): CoverageMarkVM {
+  const from = startYearOf(e);
+  const to = yearOf(e);
+  const spans = from !== null && to !== null && to > from;
+  return {
+    evidenceId: e.evidence_id,
+    label: e.metric_label,
+    valueLabel: valueLabel(e),
+    periodLabel: periodLabel(e),
+    geo: geoKind(e),
+    geoLabel: e.geography_label,
+    precision: e.date_precision,
+    spanFrom: spans ? from : null,
+    spanTo: spans ? to : null,
+    forwardLooking: Boolean(e.forward_looking),
+  };
 }
 
 export function toCoverage(records: CoreMarketEvidence[]): CoverageVM {
-  if (records.length === 0) {
-    return { years: [], rows: [], emptyYears: [], total: 0 };
+  /* Two records never reach the axis: one with no stated period, and any
+     that asks what people expect to do. An expectation on a timeline of what
+     happened is a forecast, and this layer does not draw forecasts. */
+  const onAxis = records.filter(
+    (e) => yearOf(e) !== null && !e.forward_looking,
+  );
+  const offAxis = records
+    .filter((e) => yearOf(e) === null || e.forward_looking)
+    .map(toMark);
+
+  if (onAxis.length === 0) {
+    return { years: [], rows: [], emptyYears: [], offAxis, total: records.length };
   }
-  const ys = records.map(yearOf);
-  const from = Math.min(...ys);
-  const to = Math.max(...ys);
-  /* Every year between the first and last reading appears, including the ones
-     with nothing in them. Showing only the years that have data would hide
-     exactly the gap this graphic exists to show. */
+
+  /* The axis runs from the earliest year any record LOOKS AT to the latest
+     year any record reports. A record transcribing 2012-2024 pulls the left
+     edge back to 2012, because that is genuinely how far the evidence
+     reaches. */
+  const ends = onAxis.map((e) => yearOf(e) as number);
+  const starts = onAxis.map((e) => startYearOf(e) ?? (yearOf(e) as number));
+  const from = Math.min(...starts);
+  const to = Math.max(...ends);
   const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
   const rows: CoverageRowVM[] = METRIC_FAMILY_ORDER.map((family) => {
-    const mine = records.filter((e) => familyOf(e) === family);
+    const mine = onAxis.filter((e) => familyOf(e) === family);
     return {
       family,
       label: METRIC_FAMILY_LABEL[family],
       total: mine.length,
       cells: years.map((year) => ({
         year,
-        marks: mine
-          .filter((e) => yearOf(e) === year)
-          .map((e) => ({
-            evidenceId: e.evidence_id,
-            label: e.metric_label,
-            valueLabel: valueLabel(e),
-            periodLabel: periodLabel(e),
-            geo: geoKind(e),
-            geoLabel: e.geography_label,
-            precision: e.date_precision,
-          })),
+        marks: mine.filter((e) => yearOf(e) === year).map(toMark),
       })),
     };
   }).filter((r) => r.total > 0);
 
-  const covered = new Set(ys);
+  /* A year is covered if any record REPORTS it. A span passing through a year
+     is context the source printed, not a reading the research took, so it
+     does not fill the gap. */
+  const covered = new Set(ends);
   return {
     years,
     rows,
     emptyYears: years.filter((y) => !covered.has(y)),
+    offAxis,
     total: records.length,
   };
 }
@@ -616,19 +806,24 @@ export function toReadingRows(
     return {
       key: g.key,
       label: g.label,
-      readings: g.records.map((e) => ({
-        evidenceId: e.evidence_id,
-        year: yearOf(e),
-        valueLabel: valueLabel(e),
-        sourceLabel: e.vintage_label ?? `${e.period_start} data`,
-      })),
+      readings: g.records
+        .filter((e) => yearOf(e) !== null && !e.forward_looking)
+        .map((e) => ({
+          evidenceId: e.evidence_id,
+          year: yearOf(e) as number,
+          valueLabel: valueLabel(e),
+          sourceLabel: e.vintage_label ?? `${e.period_start ?? "undated"} data`,
+        })),
       breakNote:
         g.records.length > 1
           ? (g.records[g.records.length - 1].notes_limitations ?? null)
           : null,
       relatedIds: [...related],
     };
-  });
+  })
+  /* A group whose every record is undated or forward-looking has nothing to
+     place, so it is not drawn as an empty row. */
+  .filter((row) => row.readings.length > 0);
 }
 
 /* ---------------------------------------------------------------------------
@@ -646,17 +841,23 @@ export interface PublisherVM {
   figures: number;
   /** Recorded `collection_method` values across this publisher's figures. */
   methods: string[];
-  /** False when the publisher printed a figure it did not produce — the On
-   *  prospectus carrying Euromonitor's market sizes is the live case. */
-  produced: boolean;
+  /** Origins this publisher's figures record as other than itself. Empty
+   *  means no record said anything — which is reported as silence, not as
+   *  proof the publisher produced them. */
+  claimOrigins: string[];
+  /** How many of this publisher's figures record an origin elsewhere. */
+  carriedFigures: number;
 }
 
 export interface ProvenanceVM {
   figures: number;
   documents: number;
   publishers: PublisherVM[];
-  /** Figures whose publisher carried rather than produced them. */
+  /** Figures whose record names an originator other than the publisher. */
   carried: number;
+  /** Origins shared by more than one publisher — the mechanical form of
+   *  "these two citations are one reading". */
+  sharedOrigins: { origin: string; publishers: string[]; figures: number }[];
 }
 
 export function toProvenance(
@@ -684,23 +885,51 @@ export function toProvenance(
 
   const publishers: PublisherVM[] = [...groups.entries()]
     .map(([key, g]) => {
-      const anySource = [...g.docs].map((id) => byId.get(id)!).filter(Boolean);
+      const origins = g.figs
+        .map(claimOriginOf)
+        .filter((o): o is string => o !== null);
       return {
         key,
         label: g.label,
         documents: g.docs.size,
         figures: g.figs.length,
         methods: [...new Set(g.figs.map((e) => e.collection_method.replace(/_/g, " ")))],
-        produced: anySource.some((s) => producedFigure(s, g.figs)),
+        claimOrigins: [...new Set(origins)],
+        carriedFigures: origins.length,
       };
     })
     .sort((a, b) => b.figures - a.figures || a.label.localeCompare(b.label));
+
+  /* An origin recorded under more than one publisher is the finding: two
+     names on a citation list, one body of data underneath. */
+  const originMap = new Map<string, { publishers: Set<string>; figures: number }>();
+  for (const p of publishers) {
+    for (const o of p.claimOrigins) {
+      const slot = originMap.get(o) ?? { publishers: new Set<string>(), figures: 0 };
+      slot.publishers.add(p.label);
+      slot.figures += records.filter(
+        (e) =>
+          claimOriginOf(e) === o &&
+          e.source_ids.some((id) => byId.get(id)?.publisher_key === p.key),
+      ).length;
+      originMap.set(o, slot);
+    }
+  }
+  const sharedOrigins = [...originMap.entries()]
+    .filter(([, v]) => v.publishers.size > 1)
+    .map(([origin, v]) => ({
+      origin,
+      publishers: [...v.publishers],
+      figures: v.figures,
+    }))
+    .sort((a, b) => b.figures - a.figures);
 
   return {
     figures: records.length,
     documents: cited.length,
     publishers,
-    carried: publishers.filter((p) => !p.produced).reduce((a, p) => a + p.figures, 0),
+    carried: publishers.reduce((a, p) => a + p.carriedFigures, 0),
+    sharedOrigins,
   };
 }
 
@@ -719,7 +948,7 @@ export interface CounterPairVM {
   valueLabel: string;
   headline: string;
   counter: string;
-  periodLabel: string;
+  periodLabel: string | null;
 }
 
 export function toCounterPairs(records: CoreMarketEvidence[]): CounterPairVM[] {
@@ -733,6 +962,150 @@ export function toCounterPairs(records: CoreMarketEvidence[]): CounterPairVM[] {
       counter: e.notes_limitations as string,
       periodLabel: periodLabel(e),
     }));
+}
+
+/* ---------------------------------------------------------------------------
+   5 — Where the evidence disagrees with itself
+
+   New in OTC-01, and the most useful thing in it: `conflicts_with_ids` is a
+   recorded, structured statement that two records do not agree. Everything
+   below comes from that field. Nothing here compares two numbers and decides
+   they conflict — a frontend that did that would be doing research.
+
+   Pairs are de-duplicated: a conflict recorded on both sides is one
+   disagreement, not two.
+   ------------------------------------------------------------------------ */
+
+export interface ConflictSideVM {
+  evidenceId: string;
+  valueLabel: string;
+  label: string;
+  periodLabel: string | null;
+  publisher: string;
+  /** The record's own account of the disagreement, synthesis annotations
+   *  removed. */
+  note: string | null;
+}
+
+export interface ConflictVM {
+  key: string;
+  sides: ConflictSideVM[];
+  /** True when only one side records the conflict. Worth showing: a one-sided
+   *  conflict is a claim the other record has not answered. */
+  oneSided: boolean;
+}
+
+export function toConflicts(
+  records: CoreMarketEvidence[],
+  sources: CoreSource[],
+): ConflictVM[] {
+  const byId = new Map(records.map((e) => [e.evidence_id, e]));
+  const srcById = new Map(sources.map((s) => [s.source_id, s]));
+  const seen = new Set<string>();
+  const out: ConflictVM[] = [];
+
+  const side = (e: CoreMarketEvidence): ConflictSideVM => ({
+    evidenceId: e.evidence_id,
+    valueLabel: valueLabel(e),
+    label: e.metric_label,
+    periodLabel: periodLabel(e),
+    publisher: srcById.get(e.source_ids[0])?.publisher ?? "Publisher not recorded",
+    note: limitationNotes(e)[0]?.text ?? null,
+  });
+
+  for (const e of records) {
+    for (const otherId of e.conflicts_with_ids ?? []) {
+      const other = byId.get(otherId);
+      /* A conflict pointing outside the market domain is recorded but not
+         resolvable here. It is skipped rather than drawn half-empty, and the
+         page reports how many were skipped. */
+      if (!other) continue;
+      const key = [e.evidence_id, otherId].sort().join("↔");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const mutual = (other.conflicts_with_ids ?? []).includes(e.evidence_id);
+      out.push({ key, sides: [side(e), side(other)], oneSided: !mutual });
+    }
+  }
+  return out;
+}
+
+/** Conflicts recorded against a record this layer cannot resolve — the target
+ *  is not a market record, so there is nothing to put beside it. Counted so
+ *  the page can say so. */
+export function unresolvedConflictCount(records: CoreMarketEvidence[]): number {
+  const ids = new Set(records.map((e) => e.evidence_id));
+  return records.reduce(
+    (n, e) => n + (e.conflicts_with_ids ?? []).filter((id) => !ids.has(id)).length,
+    0,
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   6 — Different publishers, same underlying survey
+
+   The question direction 4 of the brief asks: does publisher count mean
+   independent corroboration? In this snapshot it does not, and — unlike the
+   previous one — the records now say so themselves, in their own text:
+   "Same PAC survey underlies OIA figures, so not independent of OIA", and on
+   the other side, "Not independent of SFIA".
+
+   So this does not infer a shared instrument from a keyword. It finds the
+   records that state non-independence, quotes them, and counts how many
+   figures sit behind publishers that say it about each other.
+   ------------------------------------------------------------------------ */
+
+/** Matches a record's own statement that it is not independent of another
+ *  party. Deliberately narrow: it looks for the phrase, not for a publisher
+ *  name, so a record that does not say it is never counted as saying it. */
+const NOT_INDEPENDENT = /\bnot independent of\b[^.;]*/i;
+
+export interface SharedInstrumentVM {
+  /** Figures whose record states non-independence from another publisher. */
+  figures: number;
+  /** The publishers those figures come from. */
+  publishers: string[];
+  /** The records' own words, verbatim, with the evidence id they came from. */
+  statements: { evidenceId: string; publisher: string; quote: string }[];
+}
+
+export function toSharedInstrument(
+  records: CoreMarketEvidence[],
+  sources: CoreSource[],
+): SharedInstrumentVM | null {
+  const srcById = new Map(sources.map((s) => [s.source_id, s]));
+  const statements: SharedInstrumentVM["statements"] = [];
+  const publishers = new Set<string>();
+
+  for (const e of records) {
+    const note = limitationNotes(e)
+      .map((n) => n.text)
+      .find((t) => NOT_INDEPENDENT.test(t));
+    if (!note) continue;
+    const quote = note.match(NOT_INDEPENDENT)?.[0]?.trim();
+    if (!quote) continue;
+    const s = srcById.get(e.source_ids[0]);
+    const publisher = s?.publisher ?? "Publisher not recorded";
+    publishers.add(publisher);
+    statements.push({ evidenceId: e.evidence_id, publisher, quote });
+  }
+
+  if (statements.length === 0) return null;
+
+  /* How many figures rest on the publishers named in those statements —
+     which is the number that matters, because it is the number a reader
+     would otherwise count as independently corroborated. */
+  const keys = new Set(
+    records
+      .filter((e) => statements.some((st) => st.evidenceId === e.evidence_id))
+      .map((e) => srcById.get(e.source_ids[0])?.publisher_key)
+      .filter(Boolean) as string[],
+  );
+  const figures = records.filter((e) =>
+    keys.has(srcById.get(e.source_ids[0])?.publisher_key ?? ""),
+  ).length;
+
+  return { figures, publishers: [...publishers], statements };
 }
 
 /* ---------------------------------------------------------------------------

@@ -766,6 +766,54 @@ body {
     color: var(--graphite);
   }
 
+  /* --- the findings, at the top ---
+     What the page establishes, before the records it establishes it from. The
+     figure on the left is the finding; the sentence beside it is what the
+     figure means and where to check it. No boxes: a run of bordered cards
+     here would be the dashboard grammar the rest of the page avoids. */
+  .findings {
+    max-width: 62rem;
+    padding: 1.75rem 0 0;
+    border-top: 2px solid var(--ink);
+  }
+  .findings__head {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .findings__list { margin-top: 1.25rem; }
+  .findings__item {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding: 1rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .findings__n {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 2.1rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-align: right;
+  }
+  .findings__say {
+    max-width: 60ch;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .findings__say a { color: var(--blue); }
+  .findings__say a:hover { text-decoration: underline; }
+  .findings__bound {
+    max-width: 68ch;
+    margin-top: 1.25rem;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--pencil);
+  }
+
   /* --- one figure ---
      Capped well inside the 1400px page so the empty right-hand margin reads
      as a margin rather than as a column that failed to fill. */
@@ -1208,6 +1256,8 @@ body {
     }
     .research-figure__value { position: static; flex-direction: row; align-items: baseline; gap: 0.75rem; }
     .research-lede__facts { gap: 1rem 1.5rem; }
+    .findings__item { grid-template-columns: 1fr; gap: 0.35rem; }
+    .findings__n { text-align: left; font-size: 1.8rem; }
     .research-sources__head { flex-direction: column; gap: 0.2rem; }
 
     /* The coverage grid keeps its proportions and scrolls sideways — seven

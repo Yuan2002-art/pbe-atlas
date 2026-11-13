@@ -168,11 +168,11 @@ export default function MarketDataPage() {
                 <strong>{records.length} figures</strong> read out of{" "}
                 <strong>{sources.length} documents</strong>, covering{" "}
                 {periodRange} and {places.length === 1 ? "one geography" : `${places.length} geographies`}.
-                They are not a market picture. They were gathered one at a time,
-                they count different populations over different periods, and{" "}
-                {trends.length === 0
-                  ? "no two of them form a series this page is willing to draw as a line."
-                  : `${trends.length} of them form a series.`}
+                They are not a market picture. They were gathered one at a time
+                and they count different populations over different periods.
+                {/* The series claim used to end this paragraph and now belongs
+                    to the findings below, which state it with the number
+                    attached. Saying it twice weakened both. */}
               </p>
               <dl className="research-lede__facts">
                 <div>
@@ -189,26 +189,82 @@ export default function MarketDataPage() {
                     </span>
                   </dd>
                 </div>
-                {/* Counted, not asserted. A separate section pairing each
-                    headline against its own qualification was built and cut:
-                    it reprinted the limitations block that already sits beside
-                    every figure. What it was for survives as this number. */}
-                <div>
-                  <dt className="label">Recorded qualifications</dt>
-                  <dd>
-                    {counterPairs.length === records.length
-                      ? "on every figure"
-                      : `on ${counterPairs.length} of ${records.length}`}
-                    <span className="research-lede__note">
-                      printed in red beside the figure each belongs to
-                    </span>
-                  </dd>
-                </div>
+                {/* The recorded-qualification count sat here too; it is one of
+                    the findings below now, where it has a number beside it. */}
               </dl>
             </section>
 
+            {/* ---- the findings, at the top ----
+
+                These used to be spread through the page: the sparsity was
+                visible only once you reached the grid, and the provenance
+                narrowing only if you read as far as the source list. They are
+                what this page establishes, so they go first, each one pointing
+                at the section that shows its working.
+
+                Every line below is a statement about the EVIDENCE — how much
+                there is, how it is distributed, how independent it is. None is
+                a statement about the market. That boundary is what keeps this
+                a findings summary rather than a Reading, and it is printed on
+                the page as well as written here. */}
+            <section className="findings">
+              <h2 className="findings__head">What this evidence amounts to</h2>
+              <ol className="findings__list">
+                <li className="findings__item">
+                  <span className="findings__n">{provenance.publishers.length}</span>
+                  <span className="findings__say">
+                    publishers behind {records.length} figures, and{" "}
+                    {provenance.carried > 0
+                      ? `${provenance.carried} of those figures were published by an organisation that did not produce them`
+                      : "every figure was published by the organisation that produced it"}
+                    . Counting citations over-counts corroboration.{" "}
+                    <a href="#what-was-read">See the ladder</a>
+                  </span>
+                </li>
+                <li className="findings__item">
+                  <span className="findings__n">{trends.length}</span>
+                  <span className="findings__say">
+                    series. The one measure read twice is recorded by the
+                    research as two report editions that are not merged, so no
+                    line is drawn anywhere on this page.{" "}
+                    <a href="#change-over-time">See the readings</a>
+                  </span>
+                </li>
+                <li className="findings__item">
+                  <span className="findings__n">{coverage.emptyYears.length}</span>
+                  <span className="findings__say">
+                    years inside the covered period with no market evidence at
+                    all{coverage.emptyYears.length > 0 ? ` (${coverage.emptyYears.join(", ")})` : ""}
+                    , against {coverage.years.length} years on the axis.{" "}
+                    <a href="#what-exists">See the coverage</a>
+                  </span>
+                </li>
+                <li className="findings__item">
+                  <span className="findings__n">
+                    {counterPairs.length === records.length
+                      ? "all"
+                      : counterPairs.length}
+                  </span>
+                  <span className="findings__say">
+                    {counterPairs.length === records.length
+                      ? "figures carry a qualification the research recorded against them"
+                      : `of ${records.length} figures carry a recorded qualification`}{" "}
+                    — a restatement, a definition change, or an inconsistency
+                    inside the source itself. Each is printed beside its figure.
+                  </span>
+                </li>
+              </ol>
+              <p className="findings__bound">
+                All four are statements about the evidence: how much of it there
+                is, how it is spread, how independent it is. None is a statement
+                about the market. Nothing on this page says what the market is
+                doing, because that is a reading and no reading has been
+                written.
+              </p>
+            </section>
+
             {/* ---- what exists, and what does not ---- */}
-            <section>
+            <section id="what-exists" className="scroll-mt-28">
               <SectionHeading index="§1" note="each mark is one record">
                 What exists
               </SectionHeading>
@@ -242,7 +298,7 @@ export default function MarketDataPage() {
             ))}
 
             {/* ---- series, or the reason there is none ---- */}
-            <section>
+            <section id="change-over-time" className="scroll-mt-28">
               <SectionHeading
                 index={`§${byFamily.length + 2}`}
                 note="positions, never a line"
@@ -313,7 +369,7 @@ export default function MarketDataPage() {
             </section>
 
             {/* ---- sources ---- */}
-            <section>
+            <section id="what-was-read" className="scroll-mt-28">
               <SectionHeading
                 index={`§${byFamily.length + 3}`}
                 note={`${sources.length} documents`}

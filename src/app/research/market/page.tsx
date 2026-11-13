@@ -390,18 +390,21 @@ function Figure({
         <p className="research-figure__statement">{ev.claim}</p>
 
         {ev.verbatim && (
-          <blockquote className="research-figure__quote">
-            {ev.verbatim}
-            {record.value_as_printed && (
-              <span className="research-figure__printed">
-                printed as “{record.value_as_printed}”
-              </span>
-            )}
-          </blockquote>
+          <blockquote className="research-figure__quote">{ev.verbatim}</blockquote>
         )}
 
         {/* The annotation that makes the number mean something, next to it. */}
         <dl className="research-figure__facts">
+          {/* The figure above is normalised for the column; this is the
+              document's own wording. It prints whenever the record kept it,
+              not only when a quote was also recorded, so normalising the
+              display never costs the reader the original. */}
+          {m.sourceWording && (
+            <div>
+              <dt className="label">As printed in the source</dt>
+              <dd className="research-figure__printed">{m.sourceWording}</dd>
+            </div>
+          )}
           <div>
             <dt className="label">What was counted</dt>
             <dd>{record.segment_definition}</dd>

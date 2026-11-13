@@ -66,17 +66,54 @@ function periodLabel(e: CoreMarketEvidence): string {
   return from === to ? from : `${from} – ${to}`;
 }
 
-/** 1 — how a number is printed.
- *
- *  Where the record kept the figure as the document set it, that string wins.
- *  It is the source's own rendering, it cannot have been converted on the way
- *  in, and reformatting it would quietly undo the point of recording it. Only
- *  where it is missing does this layer format the number itself. */
+/* ---------------------------------------------------------------------------
+   DISPLAY NORMALISATION — and the line it must not cross.
+
+   Two different jobs were being done by one string, and they pulled against
+   each other. A column of figures wants one convention so the eye can run
+   down it; provenance wants the figure exactly as the document printed it.
+   Serving provenance alone produced a column reading "183.2 million" next to
+   "181.1 million people" next to "$119 billion", which looks like a bug.
+
+   So they are separated. `valueLabel` is the editorial display figure and
+   `sourceWording` is the document's own words, and both travel on every
+   metric. The rules that keep the first from eating the second:
+
+     - Normalisation is DISPLAY ONLY. It is never written back to Research
+       Core, and nothing downstream may treat it as the recorded value.
+     - Precision is never changed. Every digit in `value` survives; no
+       rounding, no rescaling between magnitudes, no dropped decimals.
+     - No unit is invented or made ambiguous. The magnitude word already in
+       `unit` becomes its standard abbreviation and nothing else is assumed.
+     - A unit this convention does not cover is NOT guessed at. The figure
+       falls back to the source's own wording, and failing that to the plain
+       number and unit.
+   ------------------------------------------------------------------------ */
+
+/** Units this layer is willing to render in house convention, and what each
+ *  becomes. Keyed on the exact unit string Research Core records. */
+const DISPLAY_UNITS: Record<string, (n: string) => string> = {
+  "million people": (n) => `${n}M people`,
+  "USD million": (n) => `$${n}M`,
+  "USD billion": (n) => `$${n}B`,
+  percent: (n) => `${n}%`,
+};
+
+/** The number itself, with thousands separators and every digit it carries.
+ *  `maximumFractionDigits` is set well above anything in the data so that this
+ *  function can never round. */
+function plainNumber(v: number): string {
+  return v.toLocaleString("en-US", { maximumFractionDigits: 6 });
+}
+
+/** The editorial display figure. */
 function valueLabel(e: CoreMarketEvidence): string {
-  if (e.value_as_printed) return e.value_as_printed;
-  if (e.value === null) return "—";
-  const n = e.value.toLocaleString("en-US", { maximumFractionDigits: 1 });
-  return `${n} ${e.unit}`;
+  if (e.value === null) return e.value_as_printed ?? "—";
+  const render = DISPLAY_UNITS[e.unit];
+  if (render) return render(plainNumber(e.value));
+  /* Unknown unit: do not interpret it. The source's own wording is the better
+     answer, and the plain figure the honest last resort. */
+  return e.value_as_printed ?? `${plainNumber(e.value)} ${e.unit}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -103,19 +140,40 @@ function certaintyOf(e: CoreMarketEvidence): Certainty {
    DECISION 4 — may the url be printed as a link?
    ------------------------------------------------------------------------ */
 
-/** Some of the documents this research read carry distribution restrictions —
- *  one is stamped "Confidential | Do not distribute" on every page and sells
- *  to non-members for $2,000; it was read from a copy someone had put on a
- *  public CDN.
+/** THE RULE: **traceable does not mean linkable.**
  *
- *  Recording where a figure came from is the research. Turning that into a
- *  one-click redistribution of the document is not, and it is not necessary
- *  for traceability: a reader can still see the publisher, the title, the
- *  edition and the host. So a restricted source is cited in full and not
- *  linked, with the restriction shown rather than hidden.
+ *  A citation's job is to let a reader find and check the document. It is not
+ *  to hand them a copy of it. Those two come apart whenever a source carries
+ *  an explicit redistribution or access restriction, and when they do, this
+ *  layer serves the first and declines the second.
  *
- *  This is an editorial call, it is reversible in one place, and the page
- *  states that it was made. */
+ *  What a restricted source keeps — all of it, without exception:
+ *    · the full source metadata: id, title, publisher, type, edition,
+ *      publication date, host, access level and access date;
+ *    · its place in the evidence chain, so every figure resting on it still
+ *      names it and is still followable;
+ *    · the recorded rights or access limitation, printed where the link would
+ *      have been, so the absence reads as a stated restriction rather than a
+ *      missing record.
+ *
+ *  What it loses: the clickable url, and nothing else. The source is never
+ *  dropped from the record, never anonymised, and never silently downgraded.
+ *
+ *  The live case is SRC-000002 (OIA 2025 Outdoor Participation Trends
+ *  Report): stamped "Confidential | Do not distribute" on every page, sold to
+ *  non-members at $2,000, and read from a copy on a public CDN. Citing it is
+ *  research. Publishing a one-click route to the file is redistribution, and
+ *  the Atlas is not the right party to decide that on the publisher's behalf.
+ *
+ *  The flags below are Research Core's own `access_flags` vocabulary, so the
+ *  rule is driven by what the record states rather than by a judgement made
+ *  here per source. `paywalled_original` and `third_party_hosted` are
+ *  deliberately NOT in the set: a paywall is the publisher's business model
+ *  and a mirror is a fact about where the copy was read, neither of which is
+ *  an instruction not to redistribute. Only an explicit restriction is.
+ *
+ *  Reversing this is one edit to this set. The page says the decision was
+ *  made, rather than leaving a reader to notice a link missing. */
 const RESTRICTED_FLAGS = new Set(["restricted_distribution"]);
 
 function linkable(s: CoreSource): boolean {
@@ -197,6 +255,9 @@ export function toMetric(e: CoreMarketEvidence): MetricVM {
     value: e.value,
     unit: e.unit,
     valueLabel: valueLabel(e),
+    /* Carried on every metric, so no view can show a normalised figure
+       without the original being one line away. */
+    sourceWording: e.value_as_printed ?? null,
     /* A market record in this snapshot always carries a figure. The absence
        states exist for the metrics a page asks for and the research has not
        reached; they are not reachable from a record that exists. */

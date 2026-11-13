@@ -182,8 +182,24 @@ export interface MetricVM extends Traceable {
   label: string;
   value: number | null;
   unit: string;
-  /** Formatted once, on the server, so the client never reformats numbers. */
+  /** The editorial display figure: `value` and `unit` rendered to one house
+   *  convention, formatted once on the server so the client never reformats a
+   *  number.
+   *
+   *  It is a display string and nothing else. It is derived mechanically, it
+   *  never changes precision, and it is never written back to Research Core.
+   *  Where the convention cannot be applied without interpreting the unit,
+   *  this falls back to `sourceWording`, and failing that to the plain figure.
+   */
   valueLabel: string;
+  /** The figure exactly as the document printed it, where Research Core kept
+   *  it. Null when the record has none.
+   *
+   *  This is the provenance half of the pair above: `valueLabel` makes a
+   *  column of figures readable, `sourceWording` is what can be checked
+   *  against the page it was read from. The detail layer shows it whenever it
+   *  exists, so normalising the display never costs the reader the original. */
+  sourceWording: string | null;
   /** Why the value is absent, when it is. Null when a value exists. */
   absenceReason: AbsenceReason | null;
   asOf: string | null;

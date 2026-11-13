@@ -21,11 +21,19 @@ export function SourceCitation({
 }: {
   source: SourceVM | null;
   compact?: boolean;
-  /** The document forbids redistribution. The citation is printed in full and
-   *  the url is not made clickable — traceability does not require handing
-   *  the reader the file, and one of the documents behind this research is
-   *  stamped "do not distribute" on every page. The reason is shown, so the
-   *  missing link never reads as a missing record. */
+  /** The document carries an explicit redistribution or access restriction.
+   *
+   *  **Traceable does not mean linkable.** Everything that lets a reader find
+   *  and check the document still prints — title, publisher, type, access
+   *  level, access date, and the restriction itself. Only the clickable url is
+   *  withheld, and the reason is stated in its place so the missing link reads
+   *  as a decision rather than as a gap in the record. The source is never
+   *  removed from the citation.
+   *
+   *  Which sources this applies to is decided in one place, by Research
+   *  Core's own `access_flags`: see `linkable()` in
+   *  `src/research/view/transform.ts`, where the rule is written out in
+   *  full. */
   restricted?: boolean;
 }) {
   if (!source || !source.title.trim()) {

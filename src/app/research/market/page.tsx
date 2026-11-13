@@ -9,14 +9,25 @@ import {
 import { SourceCitation } from "@/research/components/SourceCitation";
 import { ResearchStatusBadge } from "@/research/components/ResearchStatusBadge";
 import { TrendChart } from "@/research/components/TrendChart";
+import { CoverageGrid } from "@/research/components/CoverageGrid";
+import { ReadingsInTime } from "@/research/components/ReadingsInTime";
+import { ProvenanceLadder } from "@/research/components/ProvenanceLadder";
 import {
+  familyOf,
   groupMetrics,
+  toCounterPairs,
+  toCoverage,
   toEvidence,
   toMetric,
+  toProvenance,
+  toReadingRows,
   toSource,
   toTrends,
+  METRIC_FAMILY_LABEL,
+  METRIC_FAMILY_ORDER,
   MIN_SERIES_POINTS,
   type MarketSourceVM,
+  type MetricFamily,
 } from "@/research/view/transform";
 import { CERTAINTY_DISPLAY } from "@/research/view/types";
 import type { CoreMarketEvidence } from "@/research/core/schema";
@@ -65,16 +76,14 @@ export const metadata: Metadata = {
    Grouping — derived from the unit, not assigned by hand.
    ------------------------------------------------------------------------ */
 
-type Family = "people" | "money" | "share" | "other";
-
-const FAMILY_TITLE: Record<Family, string> = {
+const FAMILY_TITLE: Record<MetricFamily, string> = {
   people: "How many people",
   money: "How much money",
   share: "What share",
   other: "Other measures",
 };
 
-const FAMILY_NOTE: Record<Family, string> = {
+const FAMILY_NOTE: Record<MetricFamily, string> = {
   people:
     "Participation counts. Every one of these rests on a survey, and the definition of a participant differs between them — which is why the definition is printed under each figure rather than in a footnote.",
   money:
@@ -82,16 +91,6 @@ const FAMILY_NOTE: Record<Family, string> = {
   share: "A proportion rather than a total.",
   other: "Measures that do not fall into the groups above.",
 };
-
-function familyOf(e: CoreMarketEvidence): Family {
-  const unit = e.unit.toLowerCase();
-  if (unit.includes("people")) return "people";
-  if (e.currency || unit.startsWith("usd") || unit.includes("dollar")) return "money";
-  if (unit.includes("percent")) return "share";
-  return "other";
-}
-
-const FAMILY_ORDER: Family[] = ["people", "money", "share", "other"];
 
 export default function MarketDataPage() {
   const snap = getSnapshot();
@@ -114,13 +113,20 @@ export default function MarketDataPage() {
   );
 
   const periods = records.map((e) => e.period_start).sort();
-  const coverage =
+  const periodRange =
     periods.length > 0
       ? `${periods[0].slice(0, 4)}–${periods[periods.length - 1].slice(0, 4)}`
       : "—";
   const places = [...new Set(records.map((e) => e.geography_label))];
 
-  const byFamily = FAMILY_ORDER.map((family) => ({
+  /* The three derived views. All three are computed in `transform.ts`, so a
+     component can never quietly compute data of its own. */
+  const coverage = toCoverage(records);
+  const readingRows = toReadingRows(records, "people");
+  const provenance = toProvenance(records, snap.sources);
+  const counterPairs = toCounterPairs(records);
+
+  const byFamily = METRIC_FAMILY_ORDER.map((family) => ({
     family,
     records: records
       .filter((e) => familyOf(e) === family)
@@ -139,7 +145,7 @@ export default function MarketDataPage() {
           <>
             <MetaItem label="Figures" value={records.length} />
             <MetaItem label="Documents" value={sources.length} />
-            <MetaItem label="Periods" value={coverage} />
+            <MetaItem label="Periods" value={periodRange} />
             <MetaItem label="Series" value={trends.length} />
           </>
         }
@@ -161,7 +167,7 @@ export default function MarketDataPage() {
                 The market layer of this research is{" "}
                 <strong>{records.length} figures</strong> read out of{" "}
                 <strong>{sources.length} documents</strong>, covering{" "}
-                {coverage} and {places.length === 1 ? "one geography" : `${places.length} geographies`}.
+                {periodRange} and {places.length === 1 ? "one geography" : `${places.length} geographies`}.
                 They are not a market picture. They were gathered one at a time,
                 they count different populations over different periods, and{" "}
                 {trends.length === 0
@@ -183,14 +189,45 @@ export default function MarketDataPage() {
                     </span>
                   </dd>
                 </div>
+                {/* Counted, not asserted. A separate section pairing each
+                    headline against its own qualification was built and cut:
+                    it reprinted the limitations block that already sits beside
+                    every figure. What it was for survives as this number. */}
+                <div>
+                  <dt className="label">Recorded qualifications</dt>
+                  <dd>
+                    {counterPairs.length === records.length
+                      ? "on every figure"
+                      : `on ${counterPairs.length} of ${records.length}`}
+                    <span className="research-lede__note">
+                      printed in red beside the figure each belongs to
+                    </span>
+                  </dd>
+                </div>
               </dl>
+            </section>
+
+            {/* ---- what exists, and what does not ---- */}
+            <section>
+              <SectionHeading index="§1" note="each mark is one record">
+                What exists
+              </SectionHeading>
+              <p className="research-section-note">
+                Measure families down, years across. The empty cells are the
+                point: this is what{" "}
+                {records.length} readings look like spread over{" "}
+                {coverage.years.length} years, and a line chart would have hidden
+                the shape by drawing through it. Hover a mark for the record
+                behind it.
+              </p>
+              <CoverageGrid coverage={coverage} />
             </section>
 
             {/* ---- the figures ---- */}
             {byFamily.map(({ family, records: group }, i) => (
               <section key={family}>
                 <SectionHeading
-                  index={`§${i + 1}`}
+                  index={`§${i + 2}`}
                   note={`${group.length} figure${group.length === 1 ? "" : "s"}`}
                 >
                   {FAMILY_TITLE[family]}
@@ -207,11 +244,19 @@ export default function MarketDataPage() {
             {/* ---- series, or the reason there is none ---- */}
             <section>
               <SectionHeading
-                index={`§${byFamily.length + 1}`}
-                note="where a chart would go"
+                index={`§${byFamily.length + 2}`}
+                note="positions, never a line"
               >
                 Change over time
               </SectionHeading>
+              <p className="research-section-note">
+                Every participation reading on one time axis. Position says
+                when; nothing says direction, because no two of these readings
+                have been shown to measure the same population the same way.
+                Where the research recorded why two cannot be joined, its own
+                sentence sits under the row.
+              </p>
+              <ReadingsInTime rows={readingRows} years={coverage.years} />
 
               {trends.length > 0 ? (
                 <div className="mt-5 flex flex-col gap-8">
@@ -270,15 +315,28 @@ export default function MarketDataPage() {
             {/* ---- sources ---- */}
             <section>
               <SectionHeading
-                index={`§${byFamily.length + 2}`}
+                index={`§${byFamily.length + 3}`}
                 note={`${sources.length} documents`}
               >
                 What was read
               </SectionHeading>
               <p className="research-section-note">
-                Every figure above traces to one of these. Where a document
-                restricts redistribution, it is cited in full and not linked —
-                the restriction is printed instead.
+                Eleven sourced figures can look eleven times checked. They are
+                not. Before the list, the same evidence counted the other way:
+              </p>
+              <ProvenanceLadder provenance={provenance} />
+              <p className="research-section-note">
+                One thing this cannot tell you: whether two publishers share a
+                survey instrument. The SFIA records name the Physical Activity
+                Council survey (MKT-000020, MKT-000070); no OIA record names
+                its instrument at all. That is an absence in the snapshot, not
+                evidence of independence, and no shared-lineage line is drawn
+                from it.
+              </p>
+              <p className="research-section-note">
+                Every figure above traces to one of the documents below. Where a
+                document restricts redistribution, it is cited in full and not
+                linked — the restriction is printed instead.
               </p>
               <ol className="research-sources">
                 {sources.map((s) => (
@@ -313,7 +371,7 @@ export default function MarketDataPage() {
 
             {/* ---- limits ---- */}
             <section>
-              <SectionHeading index={`§${byFamily.length + 3}`}>
+              <SectionHeading index={`§${byFamily.length + 4}`}>
                 What this page does not show
               </SectionHeading>
               <ul className="research-limits">

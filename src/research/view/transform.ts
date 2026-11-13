@@ -428,6 +428,313 @@ export function toEvidence(e: CoreMarketEvidence): EvidenceVM {
   };
 }
 
+/* ===========================================================================
+   VISUALISATION VIEW MODELS
+
+   Three shapes, each answering a question the figures alone cannot: what
+   exists and what does not, which readings may sit on a time axis together,
+   and how many independent readings eleven figures really are.
+
+   They are derived here rather than in the components for the usual reason —
+   a chart that computes its own data is a chart that can quietly invent some.
+   Every field below traces to a recorded Research Core field, and where the
+   record does not say, the model carries null and the component draws the
+   absence.
+   ========================================================================= */
+
+/** What a measure measures, derived from `unit` alone.
+ *
+ *  Not hand-assigned per record: assigning families by eye is how two
+ *  incompatible measures end up on one scale. If a unit is unfamiliar the
+ *  record lands in `other` and is shown as its own row rather than folded in
+ *  somewhere plausible. */
+export type MetricFamily = "people" | "money" | "share" | "other";
+
+export const METRIC_FAMILY_LABEL: Record<MetricFamily, string> = {
+  people: "People counted",
+  money: "Money",
+  share: "Share",
+  other: "Other measures",
+};
+
+export const METRIC_FAMILY_ORDER: MetricFamily[] = ["people", "money", "share", "other"];
+
+export function familyOf(e: CoreMarketEvidence): MetricFamily {
+  const unit = e.unit.toLowerCase();
+  if (unit.includes("people")) return "people";
+  if (e.currency || unit.startsWith("usd") || unit.includes("dollar")) return "money";
+  if (unit.includes("percent")) return "share";
+  return "other";
+}
+
+/** Geography as a mark shape rather than a colour.
+ *
+ *  The Atlas's map is shape-coded so it survives colour-vision deficiency and
+ *  a black-and-white thesis printout; these graphics follow it. Two values
+ *  exist in this snapshot, which is also why there is no map: two values do
+ *  not need a projection. */
+export type GeoKind = "us" | "global" | "other";
+
+function geoKind(e: CoreMarketEvidence): GeoKind {
+  if (e.geography_scope === "global") return "global";
+  if (e.country_code) return "us";
+  return "other";
+}
+
+/* ---------------------------------------------------------------------------
+   1 — Coverage: what exists, and what does not
+   ------------------------------------------------------------------------ */
+
+export interface CoverageMarkVM {
+  evidenceId: string;
+  label: string;
+  valueLabel: string;
+  periodLabel: string;
+  geo: GeoKind;
+  geoLabel: string;
+  /** `year` or `month`. A month-precision reading is marked, because a
+   *  quarter sitting in a column of annual figures is not the same thing. */
+  precision: string;
+}
+
+export interface CoverageRowVM {
+  family: MetricFamily;
+  label: string;
+  /** One cell per year on the axis, in order. An empty cell is a cell, not a
+   *  missing one — the component draws a dot in it. */
+  cells: { year: number; marks: CoverageMarkVM[] }[];
+  total: number;
+}
+
+export interface CoverageVM {
+  years: number[];
+  rows: CoverageRowVM[];
+  /** Years on the axis with no reading at all, counted rather than eyeballed
+   *  so the caption cannot go stale. */
+  emptyYears: number[];
+  total: number;
+}
+
+function yearOf(e: CoreMarketEvidence): number {
+  return Number(e.period_start.slice(0, 4));
+}
+
+export function toCoverage(records: CoreMarketEvidence[]): CoverageVM {
+  if (records.length === 0) {
+    return { years: [], rows: [], emptyYears: [], total: 0 };
+  }
+  const ys = records.map(yearOf);
+  const from = Math.min(...ys);
+  const to = Math.max(...ys);
+  /* Every year between the first and last reading appears, including the ones
+     with nothing in them. Showing only the years that have data would hide
+     exactly the gap this graphic exists to show. */
+  const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+  const rows: CoverageRowVM[] = METRIC_FAMILY_ORDER.map((family) => {
+    const mine = records.filter((e) => familyOf(e) === family);
+    return {
+      family,
+      label: METRIC_FAMILY_LABEL[family],
+      total: mine.length,
+      cells: years.map((year) => ({
+        year,
+        marks: mine
+          .filter((e) => yearOf(e) === year)
+          .map((e) => ({
+            evidenceId: e.evidence_id,
+            label: e.metric_label,
+            valueLabel: valueLabel(e),
+            periodLabel: periodLabel(e),
+            geo: geoKind(e),
+            geoLabel: e.geography_label,
+            precision: e.date_precision,
+          })),
+      })),
+    };
+  }).filter((r) => r.total > 0);
+
+  const covered = new Set(ys);
+  return {
+    years,
+    rows,
+    emptyYears: years.filter((y) => !covered.has(y)),
+    total: records.length,
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   2 — Readings in time, and the breaks between them
+
+   The rule this model exists to make structural: a line is never drawn. Each
+   measure is a row, each reading is a mark at its year, and where the Core
+   has cross-referenced one record to another as a different definition, the
+   two rows are joined by a BREAK rather than a series.
+   ------------------------------------------------------------------------ */
+
+export interface ReadingVM {
+  evidenceId: string;
+  year: number;
+  valueLabel: string;
+  /** The edition or publisher the reading came out of — the thing that
+   *  usually differs when two readings of "the same" measure disagree. */
+  sourceLabel: string;
+}
+
+export interface ReadingRowVM {
+  key: string;
+  label: string;
+  readings: ReadingVM[];
+  /** The Core's own recorded reason these readings are not one series. Null
+   *  when the row holds a single reading and the question does not arise. */
+  breakNote: string | null;
+  /** Evidence ids this row's records name in their own limitations as a
+   *  different definition of the same thing. Detected by matching the id
+   *  pattern in recorded text — the cross-reference is Research Core's, not
+   *  this layer's inference. */
+  relatedIds: string[];
+}
+
+const EVIDENCE_ID_IN_TEXT = /\b(MKT|BRD|EXP|AGY|SGE)-[A-Z0-9-]*\d{6}\b/g;
+
+export function toReadingRows(
+  records: CoreMarketEvidence[],
+  family: MetricFamily = "people",
+): ReadingRowVM[] {
+  const mine = records.filter((e) => familyOf(e) === family);
+  return groupMetrics(mine).map((g) => {
+    const notes = g.records
+      .map((e) => e.notes_limitations ?? "")
+      .filter(Boolean);
+    const own = new Set(g.records.map((e) => e.evidence_id));
+    const related = new Set<string>();
+    for (const n of notes) {
+      for (const m of n.match(EVIDENCE_ID_IN_TEXT) ?? []) {
+        if (!own.has(m)) related.add(m);
+      }
+    }
+    return {
+      key: g.key,
+      label: g.label,
+      readings: g.records.map((e) => ({
+        evidenceId: e.evidence_id,
+        year: yearOf(e),
+        valueLabel: valueLabel(e),
+        sourceLabel: e.vintage_label ?? `${e.period_start} data`,
+      })),
+      breakNote:
+        g.records.length > 1
+          ? (g.records[g.records.length - 1].notes_limitations ?? null)
+          : null,
+      relatedIds: [...related],
+    };
+  });
+}
+
+/* ---------------------------------------------------------------------------
+   3 — Provenance: how many independent readings eleven figures are
+
+   The narrowing is the finding. Figures do not divide evenly into documents,
+   and documents do not divide evenly into publishers, so a reader counting
+   figures is over-counting corroboration.
+   ------------------------------------------------------------------------ */
+
+export interface PublisherVM {
+  key: string;
+  label: string;
+  documents: number;
+  figures: number;
+  /** Recorded `collection_method` values across this publisher's figures. */
+  methods: string[];
+  /** False when the publisher printed a figure it did not produce — the On
+   *  prospectus carrying Euromonitor's market sizes is the live case. */
+  produced: boolean;
+}
+
+export interface ProvenanceVM {
+  figures: number;
+  documents: number;
+  publishers: PublisherVM[];
+  /** Figures whose publisher carried rather than produced them. */
+  carried: number;
+}
+
+export function toProvenance(
+  records: CoreMarketEvidence[],
+  sources: CoreSource[],
+): ProvenanceVM {
+  const byId = new Map(sources.map((s) => [s.source_id, s]));
+  const cited = [...new Set(records.flatMap((e) => e.source_ids))];
+
+  const groups = new Map<string, { label: string; docs: Set<string>; figs: CoreMarketEvidence[] }>();
+  for (const id of cited) {
+    const s = byId.get(id);
+    if (!s) continue;
+    const g = groups.get(s.publisher_key) ?? {
+      label: s.publisher,
+      docs: new Set<string>(),
+      figs: [] as CoreMarketEvidence[],
+    };
+    g.docs.add(id);
+    for (const e of records) {
+      if (e.source_ids.includes(id) && !g.figs.includes(e)) g.figs.push(e);
+    }
+    groups.set(s.publisher_key, g);
+  }
+
+  const publishers: PublisherVM[] = [...groups.entries()]
+    .map(([key, g]) => {
+      const anySource = [...g.docs].map((id) => byId.get(id)!).filter(Boolean);
+      return {
+        key,
+        label: g.label,
+        documents: g.docs.size,
+        figures: g.figs.length,
+        methods: [...new Set(g.figs.map((e) => e.collection_method.replace(/_/g, " ")))],
+        produced: anySource.some((s) => producedFigure(s, g.figs)),
+      };
+    })
+    .sort((a, b) => b.figures - a.figures || a.label.localeCompare(b.label));
+
+  return {
+    figures: records.length,
+    documents: cited.length,
+    publishers,
+    carried: publishers.filter((p) => !p.produced).reduce((a, p) => a + p.figures, 0),
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   4 — Headline and its own counter-direction
+
+   Not a chart. A pairing: the claim the record makes, and the qualification
+   the same record carries. Both come from one evidence id, which is the whole
+   reason this is reporting rather than argument — nothing is being set
+   against anything the research did not already set against itself.
+   ------------------------------------------------------------------------ */
+
+export interface CounterPairVM {
+  evidenceId: string;
+  label: string;
+  valueLabel: string;
+  headline: string;
+  counter: string;
+  periodLabel: string;
+}
+
+export function toCounterPairs(records: CoreMarketEvidence[]): CounterPairVM[] {
+  return records
+    .filter((e) => (e.notes_limitations ?? "").trim().length > 0)
+    .map((e) => ({
+      evidenceId: e.evidence_id,
+      label: e.metric_label,
+      valueLabel: valueLabel(e),
+      headline: e.statement,
+      counter: e.notes_limitations as string,
+      periodLabel: periodLabel(e),
+    }));
+}
+
 /* ---------------------------------------------------------------------------
    Domain aggregation — counts, never a score
    ------------------------------------------------------------------------ */

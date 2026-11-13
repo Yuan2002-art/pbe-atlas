@@ -772,8 +772,8 @@ body {
   .research-figures { max-width: 68rem; margin-top: 2rem; }
   .research-figure {
     display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    gap: 1.5rem 3rem;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 1.5rem 2.5rem;
     padding: 2.25rem 0;
     border-top: var(--hairline) solid var(--rule);
   }
@@ -787,9 +787,13 @@ body {
   }
   .research-figure__number {
     font-family: var(--font-sans), sans-serif;
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    /* Capped lower than it was: normalised figures carry their unit noun
+       ("183.2M people"), so the longest of them has to sit on one line in a
+       17rem column. */
+    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
     font-weight: 300;
-    line-height: 1.05;
+    line-height: 1.1;
+    text-wrap: balance;
     letter-spacing: -0.028em;
     color: var(--ink);
   }
@@ -957,6 +961,225 @@ body {
   }
   .research-limits strong { color: var(--ink); font-weight: 500; }
 
+  /* =======================================================================
+     MARKET EVIDENCE GRAPHICS
+
+     Three forms, each answering something the figures alone cannot. They
+     share one discipline, which is also the Atlas's: shape carries the
+     meaning and colour is at most a second channel, so every one of them
+     survives a black-and-white thesis print.
+     ==================================================================== */
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* --- coverage grid: absence is the figure --- */
+  .coverage { max-width: 68rem; margin-top: 1.75rem; }
+  .coverage__scroll { overflow-x: auto; }
+  .coverage__table { width: 100%; border-collapse: collapse; }
+  .coverage__corner { width: 11rem; }
+  .coverage__year {
+    padding: 0 0 0.6rem;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--pencil);
+    text-align: center;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .coverage__row-head {
+    padding: 0.9rem 1.25rem 0.9rem 0;
+    font-size: 13.5px;
+    font-weight: 400;
+    text-align: left;
+    color: var(--ink);
+    white-space: nowrap;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .coverage__count { margin-left: 0.6rem; font-size: 11px; color: var(--pencil); }
+  .coverage__cell {
+    padding: 0.9rem 0.35rem;
+    text-align: center;
+    border-bottom: var(--hairline) solid var(--rule);
+    border-left: var(--hairline) solid var(--grid);
+    white-space: nowrap;
+  }
+  /* Marks. Filled square = United States, hollow ring = Global — the same
+     shape-over-colour rule the map pins follow. */
+  .coverage__mark {
+    display: inline-block;
+    width: 11px; height: 11px;
+    margin: 0 2px;
+    vertical-align: middle;
+  }
+  .coverage__mark--us { background: var(--ink); }
+  .coverage__mark--global {
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .coverage__mark--other {
+    background: var(--graphite);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  /* The empty cell gets a mark of its own. Blank space would read as "not
+     applicable"; this reads as "nothing here", which is the finding. */
+  .coverage__none {
+    display: inline-block;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    vertical-align: middle;
+  }
+  .coverage__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+    margin-top: 1rem;
+    font-size: 12.5px;
+    color: var(--graphite);
+  }
+  .coverage__key-item { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .coverage__key-note { color: var(--red); }
+
+  /* --- readings in time: positions, never a line --- */
+  .readings { max-width: 68rem; margin-top: 1.75rem; }
+  .readings__axis {
+    position: relative;
+    height: 1.2rem;
+    margin-left: 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .readings__tick {
+    position: absolute;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: var(--pencil);
+  }
+  .readings__rows { display: flex; flex-direction: column; }
+  .readings__row {
+    padding: 1.25rem 0 1.5rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .readings__label { font-size: 13.5px; color: var(--ink); }
+  .readings__related {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 12px;
+    color: var(--red);
+  }
+  .readings__track { position: relative; height: 4.4rem; margin-top: 1.1rem; }
+  .readings__rule {
+    position: absolute;
+    top: 5px; left: 0; right: 0;
+    height: var(--hairline);
+    background: var(--grid);
+  }
+  .readings__reading {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .readings__dot {
+    width: 11px; height: 11px;
+    margin: 0 auto;
+    background: var(--ink);
+  }
+  .readings__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .readings__meta { font-size: 10px; color: var(--pencil); }
+  .readings__break {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 70ch;
+    margin-top: 0.5rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .readings__break-mark {
+    flex: none;
+    font-family: var(--font-mono), monospace;
+    color: var(--red);
+  }
+  .readings__break .label { display: block; color: var(--red); }
+
+  /* --- provenance ladder: the narrowing is the message --- */
+  .lineage { max-width: 68rem; margin-top: 1.75rem; }
+  .lineage__steps { display: flex; flex-direction: column; gap: 0.9rem; }
+  .lineage__step {
+    display: grid;
+    grid-template-columns: 3.5rem 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0 0.9rem;
+  }
+  .lineage__n {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    text-align: right;
+  }
+  .lineage__step-label { color: var(--graphite); }
+  .lineage__bar {
+    height: 10px;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+  .lineage__note {
+    grid-column: 3;
+    margin-top: 0.3rem;
+    font-size: 12px;
+    color: var(--pencil);
+  }
+  .lineage__table {
+    width: 100%;
+    margin-top: 1.75rem;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .lineage__table th,
+  .lineage__table td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .lineage__table thead th {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .lineage__table tbody th { font-weight: 400; color: var(--ink); }
+  .lineage__table td { color: var(--graphite); }
+  .lineage__carried { color: var(--red); }
+  .lineage__caption {
+    max-width: 70ch;
+    margin-top: 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
   /* --- skeletons --- */
   .research-skeleton {
     display: block;
@@ -986,6 +1209,37 @@ body {
     .research-figure__value { position: static; flex-direction: row; align-items: baseline; gap: 0.75rem; }
     .research-lede__facts { gap: 1rem 1.5rem; }
     .research-sources__head { flex-direction: column; gap: 0.2rem; }
+
+    /* The coverage grid keeps its proportions and scrolls sideways — seven
+       year columns squeezed into 375px would be unreadable, and a stacked
+       version would destroy the one thing the grid is for. */
+    .coverage__table { min-width: 34rem; }
+    .coverage__corner { width: 8rem; }
+    .coverage__row-head { padding-right: 0.75rem; font-size: 12.5px; white-space: normal; }
+
+    /* Readings stack: on a phone a shared horizontal axis puts two readings
+       on top of each other. Position stops carrying the year, so the year is
+       printed on every reading instead. */
+    .readings__axis { display: none; }
+    .readings__track { height: auto; }
+    .readings__rule { display: none; }
+    .readings__reading {
+      position: static;
+      transform: none;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+      text-align: left;
+    }
+    .readings__dot { margin: 0; }
+
+    .lineage__step { grid-template-columns: 3rem minmax(0, 1fr); }
+    .lineage__step-label { grid-column: 2; }
+    .lineage__bar { grid-column: 2; margin-top: 0.3rem; }
+    .lineage__note { grid-column: 2; }
+    .lineage__table { display: block; overflow-x: auto; white-space: nowrap; }
+
   }
 
   .quiet-scroll { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }

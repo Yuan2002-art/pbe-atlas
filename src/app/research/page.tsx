@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { PageHeader, MetaItem, SectionHeading } from "@/components/ui/Primitives";
-import { getSnapshotState } from "@/research/core/version";
+import { getSnapshot } from "@/research/core/snapshot";
 import {
   SnapshotBanner,
   ResearchSectionEmpty,
@@ -9,10 +11,10 @@ import {
 } from "@/research/components/ResearchEmpty";
 import {
   RESEARCH_DOMAINS,
-  RESEARCH_DOMAIN_DISPLAY,
   RESEARCH_STATUSES,
   RESEARCH_STATUS_DISPLAY,
 } from "@/research/view/types";
+import { furthestStatus, toDomainSupport } from "@/research/view/transform";
 import { ResearchStatusBadge } from "@/research/components/ResearchStatusBadge";
 
 /* ===========================================================================
@@ -50,20 +52,36 @@ const STAGES = [
 ] as const;
 
 export default function ResearchOverviewPage() {
-  const snapshot = getSnapshotState();
+  const snap = getSnapshot();
+  const snapshot = snap.state;
   const connected = snapshot.kind === "ok";
+
+  /* Counted, never written down. The §2 figures were hardcoded zeros while no
+     snapshot existed; leaving them that way once one did would be the footer
+     banner's mistake again — a standing claim about the data that the data
+     had stopped supporting. */
+  const domains = toDomainSupport(
+    snap.domainCounts,
+    { market: "/research/market" },
+    { market: furthestStatus(snap.market) ?? undefined },
+  );
+  const evidenceTotal = domains.reduce((a, d) => a + d.evidenceCount, 0);
 
   return (
     <div>
       <PageHeader
         eyebrow="Research · method in progress"
         title="Research"
-        lede="Evidence, gathered by domain and read against itself. This layer is separate from the Atlas register and is not yet connected to it."
+        /* "Not yet connected" used to be the lede, and it stopped being true
+           the moment a snapshot landed. What stays true is the separation:
+           two record systems, two status vocabularies, no shared ids. */
+        lede="Evidence, gathered by domain and read against itself. It is a separate system from the Atlas register — its own records, its own status vocabulary, and no shared identities."
         ledeMax="82ch"
         meta={
           <>
             <MetaItem label="Domains" value={RESEARCH_DOMAINS.length} />
-            <MetaItem label="Stages" value={STAGES.length} />
+            <MetaItem label="Evidence" value={evidenceTotal} />
+            <MetaItem label="Sources" value={snap.sources.length} />
             <MetaItem label="Snapshot" value={connected ? "connected" : "not connected"} />
           </>
         }
@@ -78,9 +96,12 @@ export default function ResearchOverviewPage() {
             The method
           </SectionHeading>
           <StructureOnlyNote>
-            Each stage below is an outline. None is marked in progress or
-            complete, because no snapshot has reported on any of them — and
-            evidence existing in a domain does not make a stage complete.
+            Each stage below is an outline, and every one is empty — including
+            now that evidence is connected. The snapshot is evidence and
+            sources only; readings, market shifts and the rest of the synthesis
+            are produced in the research workstream and are not part of it. So
+            no stage has been reported on, and evidence existing in a domain
+            does not make a stage complete.
           </StructureOnlyNote>
           <ol className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-3">
             {STAGES.map((label, i) => (
@@ -97,21 +118,45 @@ export default function ResearchOverviewPage() {
 
         {/* ---- domains ---- */}
         <section>
-          <SectionHeading index="§2" note="zeros included deliberately">
+          <SectionHeading index="§2" note="counted from the snapshot">
             Where the evidence is
           </SectionHeading>
           <StructureOnlyNote>
-            Five domains, all empty. A domain with nothing in it is shown rather
-            than hidden, because the absence is itself the current finding.
+            Counts, never a score. A domain with 217 records and a domain with
+            11 are shown as 217 and 11; what that says about coverage is the
+            reader&apos;s to judge, and no weighting is applied to say it for
+            them. A domain with no page yet says so.
           </StructureOnlyNote>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-5">
-            {RESEARCH_DOMAINS.map((d) => (
-              <li key={d} className="flex flex-col gap-2 bg-paper-raised p-4">
-                <span className="label text-ink">{RESEARCH_DOMAIN_DISPLAY[d]}</span>
-                <span className="display text-[1.6rem] text-pencil">0</span>
-                <span className="data text-[10.5px] text-pencil">evidence</span>
-              </li>
-            ))}
+            {domains.map((d) => {
+              const body = (
+                <>
+                  <span className="label text-ink">{d.label}</span>
+                  <span
+                    className={`display text-[1.6rem] ${d.evidenceCount > 0 ? "text-ink" : "text-pencil"}`}
+                  >
+                    {d.evidenceCount}
+                  </span>
+                  <span className="data text-[10.5px] text-pencil">
+                    {d.href ? "evidence · open" : "evidence · no page yet"}
+                  </span>
+                </>
+              );
+              return (
+                <li key={d.domain} className="bg-paper-raised">
+                  {d.href ? (
+                    <Link
+                      href={d.href}
+                      className="flex h-full flex-col gap-2 p-4 transition-colors hover:bg-paper-sunk"
+                    >
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className="flex h-full flex-col gap-2 p-4">{body}</div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
 

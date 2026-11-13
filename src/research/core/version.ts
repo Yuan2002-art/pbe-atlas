@@ -89,7 +89,14 @@ export function describeSnapshot(state: SnapshotState): SnapshotNotice {
     case "ok":
       return {
         headline: `Research snapshot ${state.version}`,
-        detail: `Exported ${state.takenAt}. ${state.counts.evidence} evidence records, ${state.counts.sources} sources, ${state.counts.shifts} market shifts.`,
+        detail:
+          `Exported ${state.takenAt}: ${state.counts.evidence} evidence records from ${state.counts.sources} sources. ` +
+          /* Not "0 shifts" on its own, which reads as a loading failure. The
+             canonical export carries evidence and no synthesis, and saying so
+             is the difference between an empty section and a missing one. */
+          (state.counts.shifts === 0
+            ? "The export is evidence only — no readings or market shifts are part of it, so none are shown."
+            : `${state.counts.shifts} market shifts.`),
         tone: "neutral",
         renderData: true,
       };
@@ -119,12 +126,14 @@ export function describeSnapshot(state: SnapshotState): SnapshotNotice {
 }
 
 /* ---------------------------------------------------------------------------
-   Phase 5 placeholder reader.
+   Where the state now comes from.
 
-   Until the Phase 6 loader exists, every research page asks for the snapshot
-   through this one function and gets `absent`. When the real loader lands,
-   this is the only call site that changes.
+   Through Phase 5 this file ended with a placeholder that returned `absent`
+   unconditionally. The real reader landed in Phase 6 and lives in
+   `snapshot.ts`, because it touches the filesystem and this file deliberately
+   does not. Pages call `getSnapshot().state`.
+
+   Nothing else changed: the four states, their copy and the version list are
+   the same ones the components were built against, which is why connecting
+   real data needed no change to any component.
    ------------------------------------------------------------------------ */
-export function getSnapshotState(): SnapshotState {
-  return { kind: "absent" };
-}

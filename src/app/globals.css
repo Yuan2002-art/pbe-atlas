@@ -717,6 +717,246 @@ body {
   }
   .research-timeline__undated .data { font-size: 11px; color: var(--pencil); }
 
+  /* =======================================================================
+     MARKET DATA — the first page built on real evidence.
+
+     Deliberately not the card kit. Every figure on this page is a row in a
+     reading sequence: a hairline above it, the number in the left column, and
+     the annotation that makes the number usable in the right one. No box, no
+     shadow, no equal-size tiles — eleven identical cards would say these
+     figures are comparable, and they are not.
+
+     The structural devices here all carry information rather than decorate:
+     the rule separates readings, the left column is reserved for quantities
+     so the eye can run down it, and the red rule marks the limitations the
+     research recorded.
+     ==================================================================== */
+
+  .research-lede__text {
+    font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    max-width: 46ch;
+    color: var(--ink);
+  }
+  .research-lede__text strong { font-weight: 500; }
+  .research-lede__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-lede__facts dd {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+    font-size: 13.5px;
+    color: var(--graphite);
+  }
+  .research-lede__note { color: var(--pencil); }
+
+  .research-section-note {
+    max-width: 68ch;
+    margin-top: 0.85rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  /* --- one figure ---
+     Capped well inside the 1400px page so the empty right-hand margin reads
+     as a margin rather than as a column that failed to fill. */
+  .research-figures { max-width: 68rem; margin-top: 2rem; }
+  .research-figure {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.5rem 3rem;
+    padding: 2.25rem 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-figure__value {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
+  }
+  .research-figure__number {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+  /* A modelled total must not look like a counted one. Same mark the metric
+     cards use, so the two never drift apart. */
+  .research-figure__number--estimated {
+    border-bottom: 3px solid transparent;
+    border-image: repeating-linear-gradient(
+      90deg, var(--graphite) 0 3px, transparent 3px 6px) 1;
+    padding-bottom: 3px;
+  }
+  .research-figure__period { font-size: 11px; color: var(--pencil); }
+
+  .research-figure__body { display: flex; flex-direction: column; gap: 1rem; }
+  .research-figure__label {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .research-figure__statement {
+    max-width: 62ch;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--graphite);
+  }
+  .research-figure__quote {
+    max-width: 58ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule-strong);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .research-figure__printed {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    color: var(--pencil);
+  }
+  .research-figure__facts {
+    display: grid;
+    gap: 1rem 2.5rem;
+    padding-top: 0.5rem;
+  }
+  .research-figure__facts dd {
+    max-width: 62ch;
+    margin-top: 0.3rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+  /* Limitations sit in the reading flow with a red rule, not folded away in a
+     disclosure. A limit a reader has to open is a limit most readers do not
+     see. */
+  .research-figure__limits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 66ch;
+    padding: 0.75rem 0 0.75rem 1rem;
+    border-left: 2px solid var(--red);
+    background: var(--red-sunk);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+  .research-figure__limits p { font-size: 13px; line-height: 1.6; color: var(--ink); }
+  .research-figure__trace {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-top: 0.25rem;
+  }
+
+  /* --- the chart that is not drawn --- */
+  .research-absent-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 72ch;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-card);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--graphite);
+  }
+  .research-absent-chart__head { font-size: 15px; color: var(--ink); }
+  .research-pair {
+    padding-top: 1rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-pair__label { font-size: 14px; color: var(--ink); }
+  .research-pair__readings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin: 0.75rem 0;
+  }
+  .research-pair__readings li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .research-pair__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .research-pair__src { font-size: 12px; color: var(--pencil); }
+  .research-pair__why { font-size: 13px; line-height: 1.6; }
+  .research-pair__why .label { display: block; margin-bottom: 0.25rem; }
+
+  /* --- sources --- */
+  .research-sources { margin-top: 1.75rem; }
+  .research-sources__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.4rem 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .research-sources__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 11px;
+    color: var(--pencil);
+  }
+  .research-sources__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    font-size: 12.5px;
+    color: var(--graphite);
+  }
+  .research-sources__rights {
+    max-width: 70ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule-strong);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .research-sources__rights .label { display: block; margin-bottom: 0.2rem; }
+  .research-citation__restricted { color: var(--red); }
+
+  /* --- limits --- */
+  .research-limits {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 78ch;
+    margin-top: 1.5rem;
+  }
+  .research-limits li {
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--graphite);
+  }
+  .research-limits strong { color: var(--ink); font-weight: 500; }
+
   /* --- skeletons --- */
   .research-skeleton {
     display: block;
@@ -735,6 +975,17 @@ body {
     .research-evidence__meta { grid-template-columns: 1fr; }
     .research-chart__svg { min-width: 520px; }
     .research-chart { overflow-x: auto; }
+
+    /* The figure rows stack. The value column un-sticks as well — a sticky
+       number on a phone would sit on top of the text it belongs to. */
+    .research-figure {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 1.75rem 0;
+    }
+    .research-figure__value { position: static; flex-direction: row; align-items: baseline; gap: 0.75rem; }
+    .research-lede__facts { gap: 1rem 1.5rem; }
+    .research-sources__head { flex-direction: column; gap: 0.2rem; }
   }
 
   .quiet-scroll { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }

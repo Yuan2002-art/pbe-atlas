@@ -17,9 +17,16 @@ import type { SourceVM } from "@/research/view/types";
 export function SourceCitation({
   source,
   compact = false,
+  restricted = false,
 }: {
   source: SourceVM | null;
   compact?: boolean;
+  /** The document forbids redistribution. The citation is printed in full and
+   *  the url is not made clickable — traceability does not require handing
+   *  the reader the file, and one of the documents behind this research is
+   *  stamped "do not distribute" on every page. The reason is shown, so the
+   *  missing link never reads as a missing record. */
+  restricted?: boolean;
 }) {
   if (!source || !source.title.trim()) {
     return (
@@ -34,11 +41,12 @@ export function SourceCitation({
 
   const hasUrl = Boolean(source.url.trim());
   const publisher = source.publisher.trim();
+  const linked = hasUrl && !restricted;
 
   return (
     <p className={`research-citation${compact ? " research-citation--compact" : ""}`}>
       <span className="research-citation__title">
-        {hasUrl ? (
+        {linked ? (
           <a href={source.url} target="_blank" rel="noreferrer noopener">
             {source.title}
           </a>
@@ -72,6 +80,12 @@ export function SourceCitation({
         )}
 
         {!hasUrl && <span className="research-citation__gap">· No url</span>}
+
+        {restricted && hasUrl && (
+          <span className="research-citation__restricted">
+            · Not linked: the document restricts redistribution
+          </span>
+        )}
       </span>
     </p>
   );

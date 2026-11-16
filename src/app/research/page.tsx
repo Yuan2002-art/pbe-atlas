@@ -66,6 +66,16 @@ export default function ResearchOverviewPage() {
     { market: furthestStatus(snap.market) ?? undefined },
   );
   const evidenceTotal = domains.reduce((a, d) => a + d.evidenceCount, 0);
+  /* The sentence under this heading used to name two counts in prose. It went
+     stale the moment a new snapshot landed — it was still saying 217 and 11
+     when the domains held 246 and 25 — which is the footer-banner mistake
+     again: a standing claim about the data has to come from the data. So the
+     example it gives is the real widest gap in the snapshot it is describing. */
+  const counted = domains
+    .filter((d) => d.evidenceCount > 0)
+    .sort((a, b) => b.evidenceCount - a.evidenceCount);
+  const biggest = counted[0] ?? null;
+  const smallest = counted.length > 1 ? counted[counted.length - 1] : null;
 
   return (
     <div>
@@ -122,10 +132,19 @@ export default function ResearchOverviewPage() {
             Where the evidence is
           </SectionHeading>
           <StructureOnlyNote>
-            Counts, never a score. A domain with 217 records and a domain with
-            11 are shown as 217 and 11; what that says about coverage is the
-            reader&apos;s to judge, and no weighting is applied to say it for
-            them. A domain with no page yet says so.
+            Counts, never a score.{" "}
+            {biggest && smallest ? (
+              <>
+                {biggest.label} carries {biggest.evidenceCount} records and{" "}
+                {smallest.label} carries {smallest.evidenceCount}; they are
+                shown as {biggest.evidenceCount} and {smallest.evidenceCount}
+              </>
+            ) : (
+              <>Each domain is shown at the size the snapshot makes it</>
+            )}
+            , and what that says about coverage is the reader&apos;s to judge
+            &mdash; no weighting is applied to say it for them. A domain with no
+            page yet says so.
           </StructureOnlyNote>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-5">
             {domains.map((d) => {

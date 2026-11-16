@@ -144,13 +144,24 @@ export const CoreMarketEvidenceSchema = CoreEvidenceBase.extend({
   domain: z.literal("market"),
   /** Nullable, and the OTC-01 snapshot is why: MKT-000080 records a published
    *  statement about a change whose level the source never printed. A record
-   *  with no figure is still evidence; it is simply not plottable. */
-  value: z.number().nullable(),
+   *  with no figure is still evidence; it is simply not plottable.
+   *
+   *  Nullable AND optional, because the two exports disagree about how to say
+   *  "no figure": OTC-01 wrote `value: null`, and the Market-complete export
+   *  leaves the key off its eighteen statement records entirely. Accepting
+   *  only one of those spellings rejected 18 of 142 records, which failed the
+   *  manifest count check and blanked the page. */
+  value: z.number().nullable().optional(),
   /** `exact`, `greater_than`, … — how precisely the record claims to
    *  reproduce the printed figure. Absent where the source stated no figure. */
   value_qualifier: z.string().optional(),
-  /** `reported` (the source printed it) vs a derived or modelled value. */
-  value_status: z.string(),
+  /** `reported` (the source printed it) vs a derived or modelled value.
+   *
+   *  Optional since the Market-complete export: eighteen of its records are
+   *  `claim_type: statement` — a published sentence with no quantity in it,
+   *  such as "aspirational luxury spend is shifting to activewear". There is
+   *  no figure, so there is nothing for a value status to describe. */
+  value_status: z.string().optional(),
   /** The figure as it appears in the document, as a string, verbatim.
    *
    *  **It is a transcription, not a data structure.** Several OTC-01 records
@@ -160,6 +171,21 @@ export const CoreMarketEvidenceSchema = CoreEvidenceBase.extend({
    *  reconstruction in `transform.ts`: this layer prints it and does not
    *  parse it. */
   value_as_printed: z.string().optional(),
+  /** The top of a stated range: MKT-000177 prints "4-8 percent decline y/y",
+   *  which is `value: 4` and `value_high: 8`. A range is not a point, and a
+   *  record carrying one must never be drawn as a point. */
+  value_high: z.number().optional(),
+  /** **New in the Market-complete export, and it changes what can be drawn.**
+   *
+   *  Research Core now groups records that are successive readings of one
+   *  measure: ten records share `us_census_ecommerce_share_q4_sa`, one per
+   *  year, each with its own period and value. That is a series expressed as
+   *  data — which is exactly the field the previous export lacked, and whose
+   *  absence forced `view/series.ts` to read years out of a transcription.
+   *
+   *  A shared key is the research's own statement that these readings belong
+   *  on one axis. This layer still never invents one. */
+  series_key: z.string().optional(),
   /** Absent on a record whose source stated no quantity. */
   unit: z.string().optional(),
   currency: z.string().optional(),

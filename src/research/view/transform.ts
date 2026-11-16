@@ -119,8 +119,10 @@ const QUALIFIER_PREFIX: Record<string, string> = {
   approximate: "about ",
 };
 
-function valueLabel(e: CoreMarketEvidence): string {
-  if (e.value === null) {
+export function valueLabel(e: CoreMarketEvidence): string {
+  /* Both spellings of "no figure": OTC-01 wrote `value: null`, the
+     Market-complete export omits the key. They mean the same thing here. */
+  if (e.value === null || e.value === undefined) {
     /* No figure at all. The source's own wording, where it printed words
        instead of a number, and otherwise an explicit absence. */
     return e.value_as_printed && e.value_as_printed.length <= 40
@@ -287,7 +289,7 @@ function sourceTypeLabel(t: string): string {
    annotations: 12 of the 25 market records contain a market-shift role
    assignment ("Role for MSC-01: counter."), a staging tag
    ("[PROPOSED/NEW - not in research-staging; MSC-01 strengthening …]") and an
-   integration note ("[G5 … integrated by captain (t35u); ID confirmed.]").
+   integration note ("[G5 … integrated by captain; ID confirmed.]").
    Two mention OTC.
 
    Those are statements about the synthesis, not about the measurement, and
@@ -368,7 +370,7 @@ export function toMetric(e: CoreMarketEvidence): MetricVM {
   return {
     id: e.evidence_id,
     label: e.label,
-    value: e.value,
+    value: e.value ?? null,
     unit: e.unit ?? "",
     valueLabel: valueLabel(e),
     /* Carried on every metric, so no view can show a normalised figure
@@ -465,7 +467,7 @@ export function toTrends(records: CoreMarketEvidence[]): TrendVM[] {
         .filter((e) => Boolean(e.period_start))
         .map((e) => ({
           t: e.period_start as string,
-          v: e.value,
+          v: e.value ?? null,
           estimated: certaintyOf(e) === "estimated",
         })),
       geography: g.geography,

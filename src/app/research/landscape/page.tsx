@@ -3,43 +3,53 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/Primitives";
 import { knownEvidenceIds } from "@/research/core/snapshot";
 import { allCitedIds, getHandoff, resolveIds } from "@/research/reading/handoff";
-import { ReadingBanner, ReadingAbsent } from "@/research/components/ReadingBanner";
+import {
+  BRAND_GROUP_NOTE,
+  EXPERIENCE_GLOSS,
+  HERO_READINGS,
+} from "@/research/reading/public-copy";
+import { redactIds } from "@/research/view/public-visibility";
+import { ReadingAbsent } from "@/research/components/ReadingBanner";
+import { ProvenanceDrawer, ReadingMark } from "@/research/components/ProvenanceDrawer";
+import { HeroReadings } from "@/research/components/HeroReadings";
 import { ClusterTable } from "@/research/components/ClusterTable";
 import { BrandMatrix } from "@/research/components/BrandMatrix";
 import { WhiteSpaces } from "@/research/components/WhiteSpaces";
 import { StepLadder } from "@/research/components/StepLadder";
 
 /* ===========================================================================
-   INDUSTRY LANDSCAPE — the Reading layer's first public surface.
+   INDUSTRY LANDSCAPE.
 
-   Everything on this page comes from the approved handoff package. The Atlas
-   does not reconstruct any of it from raw records, and where the package and
-   a local record count disagree, the package wins: it was written against a
-   later Core snapshot, and reading brand standing out of the snapshot
-   installed here is exactly the mistake that once produced "Salomon, adidas
-   and Nike ACG have no usable evidence". They have 4, 6 and 7 experience
-   units. The banner reports the mismatch as a data-shape issue instead.
+   THE ORDER, AND WHY IT CHANGED
 
-   THE ORDER OF THE PAGE
+   Insight, then reading, then evidence, then provenance. The page used to run
+   the other way: a package version, a snapshot name and a red note about
+   fifty unresolved record ids, then six lens definitions, then a summary of
+   what the dataset holds, and only then anything a reader could act on. All
+   of it true, and arranged as a supply chain rather than as an argument.
 
-   Lenses, then what the dataset holds, then the configurations, then the
-   brands, then the readings, then where measurement stops, then the white
-   spaces. Facts first, interpretation after, each time — and the three
-   strategic readings sit in a band of their own, tagged, rather than being
-   folded into the tables they are read from.
+   Now the standfirst carries the finding, three readings carry what it means,
+   and the apparatus — lens definitions, the counting noun, the brand-grouping
+   rule, the package version, the traceability note — is either folded into
+   the provenance drawer at the foot or placed next to the thing it explains.
 
-   WHAT IT IS CAREFUL NOT TO BECOME
+   Nothing was deleted to achieve that. Every qualification the research makes
+   is still on the page; it is below the claim it qualifies rather than above
+   it.
 
-   Not a framework. The six lenses are working analytical lenses and the page
-   says so twice; the seven clusters are dataset-derived configurations and
-   every row carries that label; the white spaces are dataset white spaces and
-   the caveat is rendered above them, not under them.
+   WHAT THE PAGE STILL REFUSES TO DO
+
+   Everything from the first build. The configurations are dataset-derived and
+   say so on every row; the lenses are working lenses and not a framework; the
+   white spaces carry their caveat above them; the brand comparison has no
+   scores; and where the local evidence snapshot cannot resolve a record the
+   page says so rather than dropping the reference.
    =========================================================================== */
 
 export const metadata: Metadata = {
   title: "Industry Landscape",
   description:
-    "How performance brands configure physical experience, read through six working analytical lenses — an approved Reading of the evidence, not a market taxonomy.",
+    "Performance-brand experiences cluster around recurring participation, technical proof and cultural programming — but brands configure these layers very differently.",
 };
 
 export default function LandscapePage() {
@@ -51,7 +61,7 @@ export default function LandscapePage() {
     return (
       <>
         <PageHeader
-          eyebrow="Research · Reading layer"
+          eyebrow="Research"
           title="Industry Landscape"
           lede="How performance brands configure physical experience."
           back={{ href: "/research", label: "Research" }}
@@ -68,84 +78,55 @@ export default function LandscapePage() {
     );
   }
 
-  const ids = resolveIds(allCitedIds(handoff), knownEvidenceIds());
+  const ids = resolveIds(redactIds(allCitedIds(handoff)), knownEvidenceIds());
   const unresolved = new Set(ids.unresolved);
-  /* Only the arithmetic the package itself does: units summed across its own
-     clusters. Nothing else is derived here.
-
-     An earlier version of this page also totalled "units carrying proof" by
-     matching cluster names against /proof/, which swept in K5 and produced 24.
-     The package's own sentence is 19 (K2, K3, K4) "with a further 5 carrying
-     informational proof only" — K5 is a different claim, and a regex over a
-     name is not a reading. The breakdown now comes from the package's summary
-     and this layer does not compose one. */
   const totalUnits = L.clusters.reduce((n, c) => n + c.units, 0);
+  const brandCount = L.brands.length;
+
+  /* The three opening readings are paired to the package's own claims by
+     matching their opening words, so a short headline can never end up over a
+     claim the research did not make. A claim with no pairing simply does not
+     appear up here; it is still in the readings section below. */
+  const hero = HERO_READINGS.map((h, i) => {
+    const claim = L.claims.find((c) => h.matches.test(c.text));
+    return claim ? { headline: h.headline, line: h.line, href: `#reading-${i + 1}` } : null;
+  }).filter((h): h is NonNullable<typeof h> => h !== null);
 
   return (
     <>
       <PageHeader
-        eyebrow="Research · Reading layer"
+        eyebrow="Research"
         title="Industry Landscape"
-        lede="How performance brands configure physical experience — and which configurations the evidence actually distinguishes."
+        lede="Performance-brand experiences cluster around recurring participation, technical proof and cultural programming — but brands configure these layers very differently."
         back={{ href: "/research", label: "Research" }}
       />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-8 sm:px-6 sm:py-10">
-        <ReadingBanner manifest={handoff.manifest} ids={ids} problems={problems} />
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-6 sm:px-6 sm:py-8">
+        <ReadingMark />
 
-        {/* ---- the working lenses ------------------------------------ */}
-        <section className="rsection">
-          <p className="rsection__eyebrow label">The lenses</p>
+        {/* ---- INSIGHT ------------------------------------------------ */}
+        <HeroReadings readings={hero} />
+
+        {/* ---- EVIDENCE: the configurations --------------------------- */}
+        <section id="configurations" className="rsection scroll-mt-28">
+          <p className="rsection__eyebrow label">The configurations</p>
           <h2 className="rsection__head">
-            Six ways of reading a space, and none of them is a category yet.
+            {L.clusters.length} shapes across {totalUnits} documented
+            experiences.
           </h2>
           <p className="rsection__intro">
-            Proof, Participation and Culture are independent and combinable:
-            the research does not assume they occur together and does not
-            assume one causes another. They are working analytical lenses for
-            reading this evidence, <strong>not the final Framework</strong>,
-            and nothing on this page should be read as a finished taxonomy.
+            {EXPERIENCE_GLOSS} Brands are counted by source family, so two
+            publications from one parent company are not read as two
+            independent sources.
           </p>
-          <ul className="lenslist">
-            {L.lenses.map((l) => (
-              <li key={l.name} className="lenslist__item">
-                <p className="lenslist__name">
-                  {l.name}
-                  {l.observationalOnly && (
-                    <span className="lenslist__flag label">observational only</span>
-                  )}
-                </p>
-                <p className="lenslist__desc">{l.description}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ---- what the dataset holds -------------------------------- */}
-        <section className="rsection">
-          <p className="rsection__eyebrow label">What the dataset holds</p>
-          <ul className="factlist">
-            {L.summary.map((s) => (
-              <li key={s.slice(0, 40)}>{s}</li>
-            ))}
-          </ul>
-        </section>
-
-        {/* ---- configurations ---------------------------------------- */}
-        <section id="clusters" className="rsection scroll-mt-28">
-          <p className="rsection__eyebrow label">Configurations</p>
-          <h2 className="rsection__head">
-            {L.clusters.length} configurations across {totalUnits} experience
-            units.
-          </h2>
           <ClusterTable clusters={L.clusters} />
         </section>
 
-        {/* ---- brands ------------------------------------------------- */}
+        {/* ---- EVIDENCE: the brands ----------------------------------- */}
         <section id="brands" className="rsection scroll-mt-28">
-          <p className="rsection__eyebrow label">Brands</p>
+          <p className="rsection__eyebrow label">The brands</p>
           <h2 className="rsection__head">
-            {L.brands.length} brands, five lenses, no scores.
+            {brandCount} brands, five lenses, no scores.
           </h2>
           <p className="rsection__intro">
             Every cell is the research&rsquo;s own assessment in its own words.
@@ -158,23 +139,25 @@ export default function LandscapePage() {
           />
         </section>
 
-        {/* ---- crowded vs differentiated ------------------------------ */}
+        {/* ---- STRATEGIC READING, in full ----------------------------- */}
         <section id="readings" className="rsection rsection--reading scroll-mt-28">
           <p className="rsection__eyebrow label">
-            Crowded and differentiated
+            What it may mean
             <span className="rsection__tag">Interpretation</span>
           </p>
-          <h2 className="rsection__head">
-            What the configurations appear to mean.
-          </h2>
+          <h2 className="rsection__head">The readings, in full.</h2>
           <p className="rsection__intro">
-            These are strategic readings, not market facts. Each one is bounded
-            by this dataset, carries the research&rsquo;s own confidence, and is
-            reversible on the evidence named beside it.
+            The approved wording, each with the research&rsquo;s own confidence
+            and the records it rests on. These are strategic readings, not
+            market facts.
           </p>
           <ol className="claims">
             {L.claims.map((c, i) => (
-              <li key={c.text.slice(0, 40)} className="claims__item">
+              <li
+                key={c.text.slice(0, 40)}
+                id={`reading-${i + 1}`}
+                className="claims__item scroll-mt-28"
+              >
                 <p className="claims__n data">{String(i + 1).padStart(2, "0")}</p>
                 <div className="claims__body">
                   <p className="claims__text">{c.text}</p>
@@ -186,7 +169,7 @@ export default function LandscapePage() {
                     )}
                     {c.evidenceIds.length > 0 && (
                       <span className="claims__ids">
-                        {c.evidenceIds.map((id) => (
+                        {redactIds(c.evidenceIds).map((id) => (
                           <span
                             key={id}
                             className={`data claims__id${
@@ -205,19 +188,18 @@ export default function LandscapePage() {
           </ol>
         </section>
 
-        {/* ---- measurement maturity ----------------------------------- */}
+        {/* ---- EVIDENCE: measurement ---------------------------------- */}
         <section id="measurement" className="rsection scroll-mt-28">
-          <p className="rsection__eyebrow label">Measurement maturity</p>
-          <h2 className="rsection__head">
-            Where the evidence stops.
-          </h2>
+          <p className="rsection__eyebrow label">Measurement</p>
+          <h2 className="rsection__head">Evidence thins sharply after attendance.</h2>
           <StepLadder
             steps={L.measurement}
-            caption="The furthest step any record reaches, across all 55 experience units. Counts are the research's own; where it states none, the step says so rather than carrying a number worked out here. A later step is never inferred from an earlier one."
+            takeaway="Of 55 documented experiences, ten report that anyone attended and none shows the experience being valued or linked to commercial outcome."
+            caption="The furthest step any record reaches. Counts are the research's own; where it states none, the step says so rather than carrying a number worked out here. Steps are separate, not a funnel: nothing measures anyone moving from one to the next."
           />
         </section>
 
-        {/* ---- white spaces ------------------------------------------- */}
+        {/* ---- EVIDENCE: white spaces --------------------------------- */}
         <section id="white-spaces" className="rsection scroll-mt-28">
           <p className="rsection__eyebrow label">Dataset white spaces</p>
           <h2 className="rsection__head">
@@ -230,29 +212,63 @@ export default function LandscapePage() {
           />
         </section>
 
-        {/* ---- coverage limits ---------------------------------------- */}
-        {L.coverageLimits.length > 0 && (
-          <section className="rsection">
-            <p className="rsection__eyebrow label">Coverage limits</p>
-            <ul className="factlist factlist--quiet">
-              {L.coverageLimits.map((c) => (
-                <li key={c.slice(0, 40)}>{c}</li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {/* ---- METHODOLOGY / PROVENANCE ------------------------------- */}
+        <ProvenanceDrawer manifest={handoff.manifest} ids={ids} problems={problems}>
+          <p className="label prov__head">How these findings were derived</p>
+          <p>
+            {EXPERIENCE_GLOSS} {BRAND_GROUP_NOTE}
+          </p>
+          <p className="prov__sub">
+            Six working analytical lenses were used to read each experience.
+            They are independent and combinable: the research does not assume
+            they occur together and does not assume one causes another.{" "}
+            <strong>They are not a finished framework.</strong>
+          </p>
+          <ul className="prov__lenses">
+            {L.lenses.map((l) => (
+              <li key={l.name}>
+                <span className="prov__lens-name">{l.name}</span>
+                {l.observationalOnly && (
+                  <span className="label prov__lens-flag">observational only</span>
+                )}
+                <span className="prov__lens-desc">{l.description}</span>
+              </li>
+            ))}
+          </ul>
+          {L.summary.length > 0 && (
+            <>
+              <p className="prov__sub">What the dataset holds:</p>
+              <ul className="prov__list">
+                {L.summary.map((s) => (
+                  <li key={s.slice(0, 40)}>{s}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {L.coverageLimits.length > 0 && (
+            <>
+              <p className="prov__sub">Coverage limits:</p>
+              <ul className="prov__list">
+                {L.coverageLimits.map((c) => (
+                  <li key={c.slice(0, 40)}>{c}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </ProvenanceDrawer>
 
         {/* ---- doors --------------------------------------------------- */}
         <section className="handoff">
           <p className="label handoff__head">Read on</p>
           <p className="handoff__link">
             <a href="/research/gaps">
-              Gap Synthesis &mdash; the four thesis-level gaps &rarr;
+              Where the evidence runs out &mdash; four thesis-level gaps &rarr;
             </a>
           </p>
           <p className="handoff__link">
             <a href="/research/proof-in-experience">
-              Proof-in-Experience &mdash; the working construct &rarr;
+              Proof-in-Experience &mdash; the construct behind the differentiation
+              reading &rarr;
             </a>
           </p>
         </section>

@@ -3,39 +3,55 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/Primitives";
 import { knownEvidenceIds } from "@/research/core/snapshot";
 import { allCitedIds, getHandoff, resolveIds } from "@/research/reading/handoff";
-import { ReadingBanner, ReadingAbsent } from "@/research/components/ReadingBanner";
+import { EXPERIENCE_GLOSS, GAP_COPY } from "@/research/reading/public-copy";
+import { redactIds } from "@/research/view/public-visibility";
+import { ReadingAbsent } from "@/research/components/ReadingBanner";
+import { ProvenanceDrawer, ReadingMark } from "@/research/components/ProvenanceDrawer";
+import { KeyFigures } from "@/research/components/KeyFigures";
 import { StrategicReading } from "@/research/components/StrategicReading";
 
 /* ===========================================================================
-   GAP SYNTHESIS — four gaps, in the research's own priority order.
+   GAP SYNTHESIS.
 
-   Each gap is rendered through the strategic-reading pattern, which is the
-   whole reason the pattern exists: a gap is four different kinds of sentence
-   — what the records state, what that may mean, why it matters, what would
-   overturn it — and running them together is how a dataset limitation turns
-   into a market claim.
+   THE ORDER, AND WHY IT CHANGED
 
-   TWO THINGS THIS PAGE HOLDS THE LINE ON
+   The page used to open each gap with its approved Strategic Gap statement —
+   sixty words, precise, hedged — then three paragraphs of fact base. A reader
+   had to assemble the finding out of sentences before they could decide
+   whether to care.
+
+   Now each gap opens with a headline in a dozen words and the figures it
+   rests on, set out so the shape is visible before a word is read. The
+   approved statement follows immediately underneath, unchanged, and the
+   four-slot reading follows that.
+
+   THE HEADLINES ARE SHORTER, NOT STRONGER
+
+   Every one restates a claim the package already makes, at the same strength,
+   keeping the hedges where the research keeps them. They live in
+   `reading/public-copy.ts` with the fact-base sentence each figure came from,
+   so the editorial voice can be reviewed in one place rather than hunted
+   through JSX. The approved wording is never replaced — it is directly below,
+   labelled as the approved statement.
+
+   TWO THINGS THIS PAGE STILL HOLDS THE LINE ON
 
    1. **Framework Implication is a capability need, not a framework.** The
-      package labels every one of them that way and the page keeps the label,
-      sets them apart from the reading, and says in the section intro that
-      none of this is a Framework design. The Framework has not been started
-      and the Atlas must not appear to have started it.
-
+      label travels with it and the section sits apart from the reading. The
+      framework has not been started and the Atlas must not appear to have
+      started it.
    2. **The gap statement is not the inference.** "Strategic Gap" is a claim
-      about the public record — what is and is not visible in it — and it is
-      drawn as the finding. The hedged reading of what that implies sits
-      underneath, tagged.
+      about what is and is not visible in the public record. The hedged
+      reading of what that implies sits underneath it, tagged.
 
    Order comes from the package's own priority table, never from document
    order, so a reprioritised package reorders the page without an edit here.
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: "Gap Synthesis",
+  title: "Where the evidence runs out",
   description:
-    "Four thesis-level gaps between what performance brands visibly do and what they would need to know, decide or measure — with the counter-evidence to each.",
+    "Four gaps between what performance brands visibly do and what they would need to know, decide or measure — each with the counter-evidence to it.",
 };
 
 export default function GapsPage() {
@@ -47,14 +63,14 @@ export default function GapsPage() {
     return (
       <>
         <PageHeader
-          eyebrow="Research · Reading layer"
-          title="Gap Synthesis"
+          eyebrow="Research"
+          title="Where the evidence runs out"
           lede="What performance brands cannot yet show about their own experiences."
           back={{ href: "/research", label: "Research" }}
         />
         <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-6 sm:py-10">
           <ReadingAbsent
-            what="The Gap Synthesis"
+            what="The gap synthesis"
             problems={
               handoff.state.kind === "unreadable" ? handoff.state.problems : problems
             }
@@ -64,73 +80,95 @@ export default function GapsPage() {
     );
   }
 
-  const ids = resolveIds(allCitedIds(handoff), knownEvidenceIds());
+  const ids = resolveIds(redactIds(allCitedIds(handoff)), knownEvidenceIds());
   const unresolved = new Set(ids.unresolved);
 
   return (
     <>
       <PageHeader
-        eyebrow="Research · Reading layer"
-        title="Gap Synthesis"
-        lede="What performance brands cannot yet show about their own experiences — four gaps, in priority order."
+        eyebrow="Research"
+        title="Where the evidence runs out"
+        lede="Performance brands schedule, describe and justify physical experiences — and then the public record stops. Four gaps, in priority order."
         back={{ href: "/research", label: "Research" }}
       />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-8 sm:px-6 sm:py-10">
-        <ReadingBanner manifest={handoff.manifest} ids={ids} problems={problems} />
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-6 sm:px-6 sm:py-8">
+        <ReadingMark />
 
-        <section className="rsection">
-          <p className="rsection__intro rsection__intro--lead">
+        {/* ---- INSIGHT: the four, at a glance ------------------------- */}
+        <section className="gapindex-wrap">
+          <ol className="gapindex">
+            {gaps.map((g) => {
+              const copy = GAP_COPY[g.id];
+              return (
+                <li key={g.id} className="gapindex__item">
+                  <a className="gapindex__link" href={`#${g.id.toLowerCase()}`}>
+                    <span className="data gapindex__rank">
+                      {String(g.rank).padStart(2, "0")}
+                    </span>
+                    <span className="gapindex__text">
+                      <span className="gapindex__headline">
+                        {copy?.headline ?? g.name}
+                      </span>
+                      <span className="gapindex__name">{g.name}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="gapindex__foot">
             A gap is a distance between what performance brands visibly do and
             what they would need to know, decide, deliver or measure. All four
-            describe <strong>the reviewed public records</strong>, not what
-            brands know internally &mdash; and the strongest counter to every
-            one of them is the boundary of the public record itself.
+            describe <strong>the public record</strong>, not what brands know
+            internally &mdash; and the strongest counter to every one of them
+            is the boundary of that record.
           </p>
-
-          <ol className="gapindex">
-            {gaps.map((g) => (
-              <li key={g.id} className="gapindex__item">
-                <a className="gapindex__link" href={`#${g.id.toLowerCase()}`}>
-                  <span className="data gapindex__rank">
-                    {String(g.rank).padStart(2, "0")}
-                  </span>
-                  <span className="data gapindex__id">{g.id}</span>
-                  <span className="gapindex__name">{g.name}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
         </section>
 
-        {gaps.map((g) => (
-          <section key={g.id} id={g.id.toLowerCase()} className="gap scroll-mt-28">
-            <header className="gap__head">
-              <p className="gap__eyebrow">
-                <span className="data gap__rank">
-                  Priority {String(g.rank).padStart(2, "0")}
-                </span>
-                <span className="data gap__id">{g.id}</span>
-                <span className="label gap__name">{g.name}</span>
-              </p>
-              <p className="gap__statement">{g.strategicGap}</p>
-            </header>
-
-            <StrategicReading reading={g.reading} unresolvedIds={unresolved} />
-
-            {g.frameworkImplication && (
-              <div className="gap__fw">
-                <p className="label gap__fw-label">
-                  Framework implication
-                  <span className="gap__fw-tag">
-                    capability need, not a Framework design
+        {gaps.map((g) => {
+          const copy = GAP_COPY[g.id];
+          return (
+            <section key={g.id} id={g.id.toLowerCase()} className="gap scroll-mt-28">
+              <header className="gap__head">
+                <p className="gap__eyebrow">
+                  <span className="data gap__rank">
+                    Priority {String(g.rank).padStart(2, "0")}
                   </span>
+                  <span className="label gap__name">{g.name}</span>
                 </p>
-                <p className="gap__fw-body">{g.frameworkImplication}</p>
+
+                {/* INSIGHT — the headline, then the figures under it. */}
+                <p className="gap__headline">{copy?.headline ?? g.strategicGap}</p>
+
+                {copy && (
+                  <KeyFigures figures={copy.figures} from={copy.figuresFrom} />
+                )}
+              </header>
+
+              {/* The approved statement, unchanged, directly under the short
+                  form so the two can be read against each other. */}
+              <div className="gap__approved">
+                <p className="label gap__approved-label">The gap, as stated</p>
+                <p className="gap__approved-body">{g.strategicGap}</p>
               </div>
-            )}
-          </section>
-        ))}
+
+              <StrategicReading reading={g.reading} unresolvedIds={unresolved} />
+
+              {g.frameworkImplication && (
+                <div className="gap__fw">
+                  <p className="label gap__fw-label">
+                    What a future capability would need
+                    <span className="gap__fw-tag">
+                      a requirement, not a framework design
+                    </span>
+                  </p>
+                  <p className="gap__fw-body">{g.frameworkImplication}</p>
+                </div>
+              )}
+            </section>
+          );
+        })}
 
         <section className="rsection rsection--quiet">
           <p className="rsection__eyebrow label">Not promoted to gaps</p>
@@ -139,21 +177,41 @@ export default function GapsPage() {
             gaps: low counts cannot be separated from how the dataset was
             assembled, and no record shows brands needing these combinations
             and failing to deliver them. They are listed as{" "}
-            <a href="/research/landscape#white-spaces">dataset white spaces</a>{" "}
-            on the Industry Landscape, where the caveat sits with them.
+            <a href="/research/landscape#white-spaces">dataset white spaces</a>,
+            where the caveat sits with them.
           </p>
         </section>
+
+        {/* ---- METHODOLOGY / PROVENANCE ------------------------------- */}
+        <ProvenanceDrawer manifest={handoff.manifest} ids={ids} problems={problems}>
+          <p className="label prov__head">How these gaps were derived</p>
+          <p>
+            {EXPERIENCE_GLOSS} Each gap was read across the whole dataset and
+            ranked on evidence breadth, strategic importance, decision
+            relevance and distinctiveness. <strong>No numeric scores are
+            used</strong>, and the ranking is the research&rsquo;s own.
+          </p>
+          <p className="prov__sub">
+            The headline above each gap is a shorter statement of the approved
+            wording directly beneath it, at the same strength and with the same
+            hedges. Where the research says &ldquo;appears to&rdquo;, so does
+            the headline. Every figure shown with a headline appears in that
+            gap&rsquo;s own fact base; the sentence it came from is in the
+            drawer beside it.
+          </p>
+        </ProvenanceDrawer>
 
         <section className="handoff">
           <p className="label handoff__head">Read on</p>
           <p className="handoff__link">
             <a href="/research/landscape">
-              Industry Landscape &mdash; configurations, brands, measurement &rarr;
+              Industry Landscape &mdash; the configurations these gaps run across
+              &rarr;
             </a>
           </p>
           <p className="handoff__link">
             <a href="/research/proof-in-experience">
-              Proof-in-Experience &mdash; the working construct &rarr;
+              Proof-in-Experience &mdash; the construct behind the second gap &rarr;
             </a>
           </p>
         </section>

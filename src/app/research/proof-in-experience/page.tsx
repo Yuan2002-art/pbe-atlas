@@ -3,39 +3,53 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/Primitives";
 import { knownEvidenceIds } from "@/research/core/snapshot";
 import { allCitedIds, getHandoff, resolveIds } from "@/research/reading/handoff";
-import { ReadingBanner, ReadingAbsent } from "@/research/components/ReadingBanner";
+import {
+  PROOF_MECHANISMS,
+  PROOF_STANDFIRST,
+  PROOF_TAKEAWAY,
+} from "@/research/reading/public-copy";
+import { redactIds } from "@/research/view/public-visibility";
+import { ReadingAbsent } from "@/research/components/ReadingBanner";
+import { ProvenanceDrawer, ReadingMark } from "@/research/components/ProvenanceDrawer";
 import { StepLadder } from "@/research/components/StepLadder";
 
 /* ===========================================================================
-   PROOF-IN-EXPERIENCE — a working construct, and the hypothesis it replaced.
+   PROOF-IN-EXPERIENCE.
 
-   Two things on one page, in this order, because the second explains the
-   first: the construct the research is currently working with, and the closure
-   of the hypothesis it came out of.
+   THE ORDER, AND WHY IT CHANGED
+
+   The page used to open with a provenance panel, then a heading reading
+   "Working definition", then the definition itself. A reader met the
+   construct's filing status before the construct.
+
+   Now: what it is in one line, what the mechanisms are, the definition, where
+   the evidence stops. The definition is still verbatim and still labelled;
+   it has simply stopped being the first thing on the page.
 
    WHAT THE PAGE HAS TO SAY OUT LOUD, EVERY TIME
 
-   - It is a **Reading-layer construct**, not canonical Core vocabulary. The
-     Atlas's controlled vocabularies live in `data/vocab/`; this is not one of
-     them and must never be added to one.
-   - It is **not a market category**.
-   - It is **not Technical Luxury renamed**. Technical Luxury is the original
-     tested hypothesis, closed, and historical documents keep that name.
-   - It is **brand-side**. The evidence is strongest at Presented and the
-     consumer side is untested, which the chain draws rather than asserts.
+   - It is a working construct, not finished vocabulary and not a market
+     category.
+   - It is not Technical Luxury renamed. That hypothesis is closed and
+     historical documents keep the name.
+   - It is brand-side. The evidence is strongest at Presented and the consumer
+     side is untested, which the chain draws rather than asserts.
 
-   WHY TECHNICAL LUXURY IS HERE AND NOT IN THE NAVIGATION
+   TECHNICAL LUXURY IS HISTORY AND IS DRAWN AS HISTORY
 
-   Because it is history. Giving it a nav entry would make a closed hypothesis
+   It sits below, in a quieter register, as a four-step lineage rather than as
+   a second essay: hypothesis, tested, partially survived, surviving
+   construct. The removed conditions are still listed, now behind a
+   disclosure, because they are the detail of a closure rather than a finding
+   anyone needs today. Giving it equal weight would make a closed hypothesis
    look like a current analytical model, which is the one thing the closure
-   document asks the Atlas not to do. It appears once, below the construct
-   that survived it, as the account of how that construct was arrived at.
+   document asks the Atlas not to do.
    =========================================================================== */
 
 export const metadata: Metadata = {
   title: "Proof-in-Experience",
   description:
-    "A working strategic construct: technical substance made operable in brand spaces. Brand-side evidence only — the consumer side is untested.",
+    "Technical substance becomes something people can see, touch, test or operate. A working construct, evidenced on the brand side only.",
 };
 
 export default function ProofInExperiencePage() {
@@ -48,9 +62,9 @@ export default function ProofInExperiencePage() {
     return (
       <>
         <PageHeader
-          eyebrow="Research · Reading layer"
+          eyebrow="Research"
           title="Proof-in-Experience"
-          lede="A working strategic construct."
+          lede={PROOF_STANDFIRST}
           back={{ href: "/research", label: "Research" }}
         />
         <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-6 sm:py-10">
@@ -65,97 +79,115 @@ export default function ProofInExperiencePage() {
     );
   }
 
-  const ids = resolveIds(allCitedIds(handoff), knownEvidenceIds());
+  const ids = resolveIds(redactIds(allCitedIds(handoff)), knownEvidenceIds());
+  const notList = P.currentRole.filter((r) => /^not\b/i.test(r));
+  const isList = P.currentRole.filter((r) => !/^not\b/i.test(r));
 
   return (
     <>
       <PageHeader
-        eyebrow="Research · Reading layer"
+        eyebrow="Research"
         title="Proof-in-Experience"
-        lede="Technical substance made visible, tangible or operable in a brand space — a working construct, evidenced on the brand side only."
+        lede={PROOF_STANDFIRST}
         back={{ href: "/research", label: "Research" }}
       />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-8 sm:px-6 sm:py-10">
-        <ReadingBanner manifest={handoff.manifest} ids={ids} problems={problems} />
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-16 px-4 py-6 sm:px-6 sm:py-8">
+        <ReadingMark>
+          A working strategic construct for reading the evidence &mdash; not
+          finished vocabulary, not a market category, and evidenced on the
+          brand side only.
+        </ReadingMark>
 
-        {/* ---- the definition ---------------------------------------- */}
-        <section className="rsection">
-          <p className="rsection__eyebrow label">Working definition</p>
-          <blockquote className="construct__def">{P.definition}</blockquote>
-          <p className="construct__status">
-            <span className="label construct__status-label">Status</span>
-            Working strategic construct, Reading layer. Owner-accepted as a
-            working definition &mdash; not a finished Framework category.
-          </p>
-        </section>
-
-        {/* ---- what it is not ----------------------------------------- */}
-        <section className="rsection">
-          <p className="rsection__eyebrow label">What it is, and is not</p>
-          <ul className="rolelist">
-            {P.currentRole.map((r) => (
-              <li
-                key={r.slice(0, 40)}
-                className={`rolelist__item${/^not\b/i.test(r) ? " rolelist__item--not" : ""}`}
-              >
-                {r}
+        {/* ---- INSIGHT: the mechanisms -------------------------------- */}
+        <section className="rsection rsection--open">
+          <p className="rsection__eyebrow label">What it looks like in a space</p>
+          <ul className="mechs">
+            {PROOF_MECHANISMS.map((m) => (
+              <li key={m} className="mechs__item">
+                {m}
               </li>
             ))}
           </ul>
+          <p className="mechs__note">
+            Any of these, made available to a visitor rather than described to
+            them. It may sit alongside social or cultural programming, and does
+            not require it.
+          </p>
         </section>
 
-        {/* ---- the lenses --------------------------------------------- */}
-        {P.lenses.length > 0 && (
-          <section className="rsection">
-            <p className="rsection__eyebrow label">The three working lenses</p>
-            <ul className="lenslist lenslist--three">
-              {P.lenses.map((l) => (
-                <li key={l.name} className="lenslist__item">
-                  <p className="lenslist__name">{l.name}</p>
-                  <p className="lenslist__desc">{l.description}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="rsection__note">
-              Independent and combinable; not assumed to co-occur, not assumed
-              causal, and <strong>not yet the final Framework</strong>.
-            </p>
-          </section>
-        )}
+        {/* ---- the definition, verbatim ------------------------------- */}
+        <section className="rsection">
+          <p className="rsection__eyebrow label">The definition, as approved</p>
+          <blockquote className="construct__def">{P.definition}</blockquote>
+          <div className="construct__isnot">
+            <div>
+              <p className="label construct__isnot-head">It is</p>
+              <ul className="rolelist">
+                {isList.map((r) => (
+                  <li key={r.slice(0, 40)} className="rolelist__item">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="label construct__isnot-head">It is not</p>
+              <ul className="rolelist">
+                {notList.map((r) => (
+                  <li
+                    key={r.slice(0, 40)}
+                    className="rolelist__item rolelist__item--not"
+                  >
+                    {r.replace(/^not\s+/i, "")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
-        {/* ---- the consumer chain ------------------------------------- */}
+        {/* ---- INSIGHT: the chain ------------------------------------- */}
         <section id="chain" className="rsection scroll-mt-28">
-          <p className="rsection__eyebrow label">The consumer chain</p>
-          <h2 className="rsection__head">
-            The evidence is strongest at the first step, and empty after it.
-          </h2>
+          <p className="rsection__eyebrow label">From presented to valued</p>
+          <h2 className="rsection__head">{PROOF_TAKEAWAY}</h2>
           <p className="rsection__intro">
             Proof-in-Experience is a <strong>brand-side condition</strong>: it
-            describes what brands present in physical spaces. Whether anyone
-            uses, understands, believes or values that proof is a separate
-            question for each step, and the records answer none of them.
+            describes what brands put in physical spaces. Whether anyone uses,
+            understands, believes or values that proof is a separate question
+            at each step, and the records answer none of them.
           </p>
           <StepLadder
             steps={P.chain}
             showEvidence
-            caption="Each step is a separate evidence step for every proof element. Later steps are not inferred from earlier ones: presenting proof is not evidence that anyone used it."
+            caption="Each step is a separate evidence step for every proof element. Later steps are not inferred from earlier ones: presenting proof is not evidence that anyone used it, and nothing here measures anyone moving between steps."
           />
         </section>
 
-        {/* ---- where it appears --------------------------------------- */}
+        {/* ---- EVIDENCE ----------------------------------------------- */}
+        {/* Evidence detail, behind a disclosure. These bullets carry record
+            references and the research's own cluster codes, which belong in
+            the detail layer rather than in the primary flow — the reader who
+            wants them opens this, and the reader who does not is not asked to
+            step over them. */}
         {P.whereItAppears.length > 0 && (
           <section className="rsection">
-            <p className="rsection__eyebrow label">Where it appears in the evidence</p>
-            <ul className="factlist">
-              {P.whereItAppears.map((w) => (
-                <li key={w.slice(0, 40)}>{w}</li>
-              ))}
-            </ul>
+            <details className="whereap">
+              <summary className="whereap__summary">
+                <span className="label">Where it appears in the evidence</span>
+                <span className="whereap__hint">
+                  the spaces and records behind this construct
+                </span>
+              </summary>
+              <ul className="factlist whereap__list">
+                {P.whereItAppears.map((w) => (
+                  <li key={w.slice(0, 40)}>{w}</li>
+                ))}
+              </ul>
+            </details>
           </section>
         )}
 
-        {/* ---- falsifiers --------------------------------------------- */}
         {P.whatCouldChange.length > 0 && (
           <section className="rsection rsection--falsifier">
             <p className="rsection__eyebrow label">What could change this reading</p>
@@ -167,80 +199,45 @@ export default function ProofInExperiencePage() {
           </section>
         )}
 
-        {/* ---- Technical Luxury, as history --------------------------- */}
+        {/* ---- HISTORY: Technical Luxury ------------------------------ */}
         {T && (
           <section id="technical-luxury" className="tlux scroll-mt-28">
             <p className="rsection__eyebrow label">
-              Technical Luxury
-              <span className="tlux__flag">historical tested hypothesis</span>
+              Lineage
+              <span className="tlux__flag">historical</span>
             </p>
-            <h2 className="rsection__head">Where this construct came from.</h2>
-            <p className="rsection__intro">{T.preamble}</p>
+            <h2 className="tlux__head">
+              This construct is what survived an earlier hypothesis.
+            </h2>
 
             <ol className="tlux__arc">
               <li className="tlux__step">
-                <p className="label tlux__step-label">Original hypothesis</p>
-                <p>{T.hypothesis}</p>
+                <p className="label tlux__step-label">Technical Luxury</p>
+                <p>
+                  Proposed that performance brands combine technical
+                  legitimacy, visible proof, cultural meaning and premium
+                  positioning.
+                </p>
               </li>
               <li className="tlux__step">
                 <p className="label tlux__step-label">Tested</p>
                 <p>
-                  Six propositions: one brand-side, five consumer-side
-                  (credibility and trust, premium value and willingness to pay,
-                  cultural meaning, design and craft cues, brand experience as a
-                  proof mechanism).
+                  Six propositions: one brand-side, five consumer-side.
                 </p>
               </li>
               <li className="tlux__step tlux__step--verdict">
-                <p className="label tlux__step-label">Verdict</p>
+                <p className="label tlux__step-label">Partially survived</p>
                 <p className="tlux__verdict">{T.verdict}</p>
-                <ul className="tlux__detail">
-                  {T.verdictDetail.map((d) => (
-                    <li key={d.slice(0, 40)}>{d}</li>
-                  ))}
-                </ul>
               </li>
               <li className="tlux__step tlux__step--survived">
                 <p className="label tlux__step-label">Surviving construct</p>
                 <p>
                   <strong>Proof-in-Experience</strong> &mdash; the part that
-                  recurred across brands and formats. Everything above on this
-                  page is that construct.
+                  recurred across brands and formats, and the subject of this
+                  page.
                 </p>
               </li>
             </ol>
-
-            <div className="tlux__cols">
-              <div>
-                <p className="label tlux__col-head">What survived</p>
-                <ul className="factlist factlist--quiet">
-                  {T.survived.map((s) => (
-                    <li key={s.slice(0, 40)}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="label tlux__col-head">
-                  Removed as required conditions
-                </p>
-                <ul className="factlist factlist--quiet factlist--struck">
-                  {T.removed.map((s) => (
-                    <li key={s.slice(0, 40)}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {T.reframed.length > 0 && (
-              <div className="tlux__reframed">
-                <p className="label tlux__col-head">Reframed</p>
-                <ul className="factlist factlist--quiet">
-                  {T.reframed.map((s) => (
-                    <li key={s.slice(0, 40)}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
 
             <p className="tlux__close">
               Technical Luxury remains the name of the original tested
@@ -248,18 +245,92 @@ export default function ProofInExperiencePage() {
               closed, it is not the current analytical model, and it is not
               carried forward as the surviving construct&rsquo;s name.
             </p>
+
+            <details className="tlux__detail-drawer">
+              <summary className="tlux__detail-summary">
+                <span className="label">What the closure decided</span>
+                <span className="tlux__detail-hint">
+                  the verdict in full, what survived, and what was dropped as a
+                  requirement
+                </span>
+              </summary>
+              <div className="tlux__detail-body">
+                {T.verdictDetail.length > 0 && (
+                  <>
+                    <p className="label tlux__col-head">The verdict</p>
+                    <ul className="factlist factlist--quiet">
+                      {T.verdictDetail.map((d) => (
+                        <li key={d.slice(0, 40)}>{d}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <div className="tlux__cols">
+                  <div>
+                    <p className="label tlux__col-head">What survived</p>
+                    <ul className="factlist factlist--quiet">
+                      {T.survived.map((s) => (
+                        <li key={s.slice(0, 40)}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="label tlux__col-head">
+                      Dropped as required conditions
+                    </p>
+                    <ul className="factlist factlist--quiet factlist--struck">
+                      {T.removed.map((s) => (
+                        <li key={s.slice(0, 40)}>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                {T.reframed.length > 0 && (
+                  <>
+                    <p className="label tlux__col-head">Reframed</p>
+                    <ul className="factlist factlist--quiet">
+                      {T.reframed.map((s) => (
+                        <li key={s.slice(0, 40)}>{s}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </details>
           </section>
         )}
+
+        {/* ---- METHODOLOGY / PROVENANCE ------------------------------- */}
+        <ProvenanceDrawer manifest={handoff.manifest} ids={ids} problems={problems}>
+          <p className="label prov__head">How this construct is used</p>
+          <p>
+            Proof, Participation and Culture are working analytical lenses for
+            reading the evidence. They are independent and combinable: the
+            research does not assume they occur together and does not assume
+            one causes another. <strong>They are not a finished framework.</strong>
+          </p>
+          {P.lenses.length > 0 && (
+            <ul className="prov__lenses">
+              {P.lenses.map((l) => (
+                <li key={l.name}>
+                  <span className="prov__lens-name">{l.name}</span>
+                  <span className="prov__lens-desc">{l.description}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </ProvenanceDrawer>
 
         <section className="handoff">
           <p className="label handoff__head">Read on</p>
           <p className="handoff__link">
             <a href="/research/gaps#g2">
-              G2, the Proof-to-Consumer Gap &mdash; the gap this chain describes &rarr;
+              The gap this chain describes &mdash; brands present the proof,
+              nobody has shown it used &rarr;
             </a>
           </p>
           <p className="handoff__link">
-            <a href="/research/landscape#clusters">
+            <a href="/research/landscape#configurations">
               Industry Landscape &mdash; where proof concentrates &rarr;
             </a>
           </p>

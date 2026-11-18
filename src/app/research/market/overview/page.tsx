@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/ui/Primitives";
 import { getSnapshot } from "@/research/core/snapshot";
+import { publicOnly } from "@/research/view/public-visibility";
 import { SnapshotBanner } from "@/research/components/ResearchEmpty";
 import { LensStrip } from "@/research/components/LensStrip";
 import { LensPanel } from "@/research/components/LensPanel";
@@ -97,7 +98,14 @@ function periodOf(e: CoreMarketEvidence | undefined): string | null {
 
 export default function MarketOverviewPage() {
   const snap = getSnapshot();
-  const records = snap.market;
+  /* Owner decision, applied here as a rendering filter: four records are not
+     public-facing. They stay in canonical Core and in the snapshot on disk;
+     they simply do not reach a public page — not their content, not their
+     excerpts, not their source links, and not the Confidential marking one of
+     them describes. The count is published rather than hidden, because a page
+     that quietly renders 138 of 142 has silently edited the dataset. */
+  const visible = publicOnly(snap.market);
+  const records = visible.records;
   const lenses = toLenses(records);
   const context = marketContext(records);
   const outside = unlensed(records);
@@ -165,6 +173,11 @@ export default function MarketOverviewPage() {
   ];
 
   /* ---- 02 ------------------------------------------------------------- */
+
+  /* Withheld records drop out here rather than rendering as a blank row: the
+     list is what remains after the public-visibility filter, and the heading
+     counts what is actually shown. */
+  const shownUnjoined = unjoined.filter((u) => byId.has(u.id));
 
   const circana = ["MKT-000121", "MKT-000120", "MKT-000122", "MKT-000123"]
     .map(get)
@@ -301,6 +314,17 @@ export default function MarketOverviewPage() {
                 because reconciling them would be a research decision and none
                 has been made.
               </p>
+              {visible.withheld > 0 && (
+                <p>
+                  <strong>Records withheld.</strong> {visible.withheld} market
+                  records are not shown anywhere in the public Atlas by owner
+                  decision &mdash; each is excluded from the thesis, and in
+                  some cases its only source is a restricted-distribution
+                  publication. They remain in the research data and nothing on
+                  this page is built on them. Every count here is a count of
+                  what is shown.
+                </p>
+              )}
               <p>
                 <strong>What this page leaves out</strong> is every
                 figure&rsquo;s exact wording, the population each one counts,
@@ -399,15 +423,17 @@ export default function MarketOverviewPage() {
 
             <div className="unjoined">
               <p className="label unjoined__head">
-                Three readings that do not extend these lines
+                {shownUnjoined.length === 1
+                  ? "One reading that does not extend these lines"
+                  : `${shownUnjoined.length} readings that do not extend these lines`}
               </p>
               <p className="unjoined__intro">
-                All three are about the same thing in 2024 or 2025. None is
-                plotted above, and none is joined to the series, because each
-                fails a different condition for being the next point in it.
+                Each is about the same thing in 2024 or 2025. None is plotted
+                above, and none is joined to the series, because each fails a
+                different condition for being the next point in it.
               </p>
               <ul className="unjoined__list">
-                {unjoined.map((u) => {
+                {shownUnjoined.map((u) => {
                   const e = get(u.id);
                   if (!e) return null;
                   const hasNumber = e.value !== null && e.value !== undefined;

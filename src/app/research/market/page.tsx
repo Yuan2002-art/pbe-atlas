@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHeader, MetaItem, SectionHeading } from "@/components/ui/Primitives";
 import { getSnapshot } from "@/research/core/snapshot";
+import { publicOnly } from "@/research/view/public-visibility";
 import {
   SnapshotBanner,
   ResearchSectionEmpty,
@@ -104,7 +105,14 @@ const FAMILY_NOTE: Record<MetricFamily, string> = {
 
 export default function MarketDataPage() {
   const snap = getSnapshot();
-  const records = snap.market;
+  /* Owner decision, applied here as a rendering filter: four records are not
+     public-facing. They stay in canonical Core and in the snapshot on disk;
+     they simply do not reach a public page — not their content, not their
+     excerpts, not their source links, and not the Confidential marking one of
+     them describes. The count is published rather than hidden, because a page
+     that quietly renders 138 of 142 has silently edited the dataset. */
+  const visible = publicOnly(snap.market);
+  const records = visible.records;
 
   /* Sources, in the order they are first cited, each knowing how many of the
      figures on this page rest on it. */
@@ -187,6 +195,14 @@ export default function MarketDataPage() {
                 {periodRange} and {places.length === 1 ? "one geography" : `${places.length} geographies`}.
                 They are not a market picture. They were gathered one at a time
                 and they count different populations over different periods.
+                {visible.withheld > 0 && (
+                  <>
+                    {" "}
+                    A further {visible.withheld} records are withheld from the
+                    public Atlas by owner decision and are not counted above;
+                    they remain in the research data.
+                  </>
+                )}
                 {/* The series claim used to end this paragraph and now belongs
                     to the findings below, which state it with the number
                     attached. Saying it twice weakened both. */}

@@ -38,6 +38,10 @@ import type {
   TrendVM,
 } from "@/research/view/types";
 import { RESEARCH_DOMAIN_DISPLAY } from "@/research/view/types";
+import {
+  redactIds,
+  redactWithheldSentences,
+} from "@/research/view/public-visibility";
 
 /* ---------------------------------------------------------------------------
    Dates and numbers
@@ -373,7 +377,11 @@ export interface FilteredNote {
 }
 
 function stripSynthesis(raw: string): FilteredNote {
-  let out = raw;
+  /* Withheld records first. A sentence pointing at one reproduces that
+     record's figure and names its source, and one of the four is withheld
+     precisely because its only source is a restricted-distribution report.
+     See `public-visibility.ts` for why the unit of removal is the sentence. */
+  let out = redactWithheldSentences(raw);
   for (const p of SYNTHESIS_PATTERNS) out = out.replace(p, " ");
   for (const p of INTERNAL_TOKENS) out = out.replace(p, "");
   out = out
@@ -872,7 +880,10 @@ export function toReadingRows(
               g.records[g.records.length - 1].notes_limitations ?? "",
             ).text || null)
           : null,
-      relatedIds: [...related],
+      /* Cross-references are collected from the records' own fields rather
+         than from prose, so they bypass the note filter entirely and were the
+         last route by which a withheld record's id reached a page. */
+      relatedIds: redactIds([...related]),
     };
   })
   /* A group whose every record is undated or forward-looking has nothing to

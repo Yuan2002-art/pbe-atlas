@@ -2717,6 +2717,515 @@ body {
     .construct__def { font-size: 1.1rem; }
   }
 
+
+  /* ========================================================================
+     THE EDITORIAL PASS.
+
+     Same rules as the Reading layer below it — solid for fact, dashed for
+     interpretation, dotted for what would overturn it — applied to a page
+     that now opens with the finding instead of the filing.
+
+     What this block adds is hierarchy. One large statement per page, three
+     readings under it at a size that can be scanned, figures pulled out of
+     the prose they came from, and everything that explains how the work was
+     done folded into one disclosure at the foot.
+     ===================================================================== */
+
+  /* ---- the contract line, above the fold -------------------------------- */
+
+  .readingmark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.9rem;
+    max-width: 76ch;
+    padding-left: 0.95rem;
+    border-left: 3px dashed var(--rule-strong);
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--graphite);
+  }
+  .readingmark__label { flex: none; color: var(--ink); letter-spacing: 0.08em; }
+
+  /* ---- the three readings ------------------------------------------------ */
+
+  .hero3 { }
+  .hero3__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.7rem;
+    color: var(--ink);
+    letter-spacing: 0.08em;
+  }
+  .hero3__tag {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.45rem;
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-pill);
+    color: var(--graphite);
+  }
+  .hero3__list { margin-top: 1.4rem; display: grid; gap: 0; }
+  @media (min-width: 950px) {
+    .hero3__list { grid-template-columns: repeat(3, 1fr); }
+  }
+  /* Dashed dividers, because the whole band is interpretation. At a glance
+     the reader should see three readings, not three facts. */
+  .hero3__item { border-top: 2px dashed var(--rule-strong); }
+  @media (min-width: 950px) {
+    .hero3__item + .hero3__item { border-left: var(--hairline) dashed var(--rule); }
+  }
+  .hero3__link {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 1.1rem 1.4rem 1.3rem 0;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+  }
+  @media (min-width: 950px) {
+    .hero3__item + .hero3__item .hero3__link { padding-left: 1.4rem; }
+  }
+  .hero3__n { color: var(--pencil); }
+  .hero3__head {
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+    line-height: 1.26;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .hero3__line {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .hero3__more { color: var(--blue); margin-top: 0.2rem; }
+  .hero3__link:hover .hero3__head { text-decoration: underline; text-underline-offset: 3px; }
+  .hero3__foot {
+    max-width: 72ch;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+  }
+
+  /* ---- pulled-out figures ------------------------------------------------ */
+
+  .kfig { margin-top: 1.5rem; }
+  .kfig__list {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  @media (min-width: 760px) {
+    .kfig__list { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  }
+  .kfig__item {
+    display: grid;
+    gap: 0.3rem;
+    align-content: start;
+    padding: 0.9rem 1.1rem 1rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 760px) {
+    .kfig__item { border-bottom: none; }
+    .kfig__item + .kfig__item { border-left: var(--hairline) solid var(--rule); padding-left: 1.1rem; }
+  }
+  .kfig__value {
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kfig__label {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+  /* A stated zero is an absence, not a small quantity, so it is drawn as one:
+     struck, in the Atlas's absence colour, with a dashed rule under it. */
+  .kfig__item--zero { border-bottom-style: dashed; }
+  @media (min-width: 760px) {
+    .kfig__item--zero + .kfig__item { border-left-style: dashed; }
+    .kfig__item--zero { border-bottom: none; }
+  }
+  .kfig__item--zero .kfig__value {
+    color: var(--pencil);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  .kfig__item--zero .kfig__label { color: var(--pencil); }
+  .kfig__from { margin-top: 0.9rem; }
+  .kfig__from-summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--pencil);
+  }
+  .kfig__from-summary::-webkit-details-marker { display: none; }
+  .kfig__from-summary::after { content: "+"; font-family: var(--font-mono), monospace; }
+  .kfig__from[open] .kfig__from-summary::after { content: "\2212"; }
+  .kfig__from-body {
+    max-width: 74ch;
+    margin-top: 0.5rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  /* ---- provenance, folded away ------------------------------------------- */
+
+  .prov {
+    border-top: var(--hairline) solid var(--rule-strong);
+    border-bottom: var(--hairline) solid var(--rule-strong);
+  }
+  .prov__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    padding: 0.95rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .prov__summary::-webkit-details-marker { display: none; }
+  .prov__summary::after {
+    content: "+";
+    margin-left: auto;
+    font-family: var(--font-mono), monospace;
+    color: var(--pencil);
+  }
+  .prov[open] .prov__summary::after { content: "\2212"; }
+  .prov__summary-label { color: var(--ink); }
+  .prov__summary-hint { font-size: 12.5px; color: var(--pencil); }
+  .prov__body {
+    max-width: 76ch;
+    padding-bottom: 1.6rem;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .prov__section > * + * { margin-top: 0.6rem; }
+  .prov__head { display: block; color: var(--ink); }
+  .prov__body p { font-size: 13px; line-height: 1.66; color: var(--graphite); }
+  .prov__body strong { color: var(--ink); font-weight: 600; }
+  .prov__sub { margin-top: 0.8rem !important; }
+  .prov__meta { display: grid; gap: 0.5rem 2rem; }
+  @media (min-width: 760px) { .prov__meta { grid-template-columns: repeat(3, auto); justify-content: start; } }
+  .prov__meta dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .prov__meta dd { margin-top: 0.15rem; font-size: 11.5px; color: var(--graphite); }
+  .prov__list, .prov__problems {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    padding-left: 0.9rem;
+    border-left: var(--hairline) solid var(--rule);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .prov__problems { border-left-color: var(--red); color: var(--red); }
+  .prov__lenses { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+  .prov__lenses > li { font-size: 12.5px; line-height: 1.55; color: var(--graphite); }
+  .prov__lens-name { color: var(--ink); margin-right: 0.45rem; }
+  .prov__lens-flag {
+    margin-right: 0.45rem;
+    padding: 0.1rem 0.35rem;
+    border: var(--hairline) dashed var(--rule-strong);
+    border-radius: var(--radius-pill);
+    color: var(--pencil);
+  }
+  .prov__lens-desc { color: var(--graphite); }
+
+  /* ---- gap index + headline ---------------------------------------------- */
+
+  .gapindex-wrap { }
+  .gapindex { border-top: var(--hairline) solid var(--rule-strong); max-width: 74rem; }
+  .gapindex__link {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+    padding: 1rem 0;
+  }
+  .gapindex__text { display: grid; gap: 0.25rem; }
+  .gapindex__headline {
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.34;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .gapindex__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .gapindex__link:hover .gapindex__headline { text-decoration: underline; text-underline-offset: 3px; }
+  .gapindex__foot {
+    max-width: 72ch;
+    margin-top: 1.2rem;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--graphite);
+  }
+  .gapindex__foot strong { color: var(--ink); font-weight: 600; }
+
+  .gap__headline {
+    max-width: 44ch;
+    margin-top: 0.8rem;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    line-height: 1.26;
+    letter-spacing: -0.016em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  /* The approved wording, set quieter than the headline above it and solid-
+     ruled, because it is the statement of record. */
+  .gap__approved {
+    max-width: 74ch;
+    margin-top: 1.8rem;
+    padding-left: 0.95rem;
+    border-left: 3px solid var(--ink);
+  }
+  .gap__approved-label { display: block; margin-bottom: 0.3rem; color: var(--pencil); }
+  .gap__approved-body { font-size: 14.5px; line-height: 1.66; color: var(--ink); }
+
+  /* ---- proof mechanisms --------------------------------------------------- */
+
+  .rsection--open { border-top: none; padding-top: 0; }
+  .mechs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.6rem;
+    margin-top: 1rem;
+  }
+  .mechs__item {
+    padding: 0.4rem 0.8rem;
+    border: var(--hairline) solid var(--rule-strong);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .mechs__note {
+    max-width: 62ch;
+    margin-top: 1rem;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .construct__isnot { display: grid; gap: 1.4rem; margin-top: 1.6rem; }
+  @media (min-width: 820px) { .construct__isnot { grid-template-columns: 1fr 1fr; gap: 2.4rem; } }
+  .construct__isnot-head { display: block; margin-bottom: 0.6rem; color: var(--ink); }
+
+  /* ---- the ladder gauge ---------------------------------------------------- */
+
+  .ladder__takeaway {
+    max-width: 58ch;
+    margin-bottom: 1.3rem;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .ladder__step { position: relative; }
+  /* The count, drawn as well as printed. A thin column at the foot of each
+     box: 10, then 3, then nothing. The fall is the finding. */
+  .ladder__gauge {
+    display: block;
+    height: 26px;
+    margin-top: 0.35rem;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    display: flex;
+    align-items: flex-end;
+  }
+  .ladder__gauge-fill { display: block; width: 100%; background: var(--ink); }
+  .ladder__step--empty .ladder__gauge { border-bottom-style: dashed; border-bottom-color: var(--rule); }
+  /* A rule down the left of the first empty step: the cliff edge. */
+  .ladder__step--cliff { border-left: 2px solid var(--red); }
+  .ladder__step--cliff .ladder__name { color: var(--graphite); }
+
+  /* ---- white spaces, simplified -------------------------------------------- */
+
+  .wspace__caveat {
+    max-width: 74ch;
+    padding-left: 0.95rem;
+    border-left: 3px solid var(--red);
+    background: transparent;
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--ink);
+  }
+  .wspace__list {
+    margin-top: 1.4rem;
+    display: grid;
+    gap: 0;
+    max-width: 62rem;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .wspace__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1.4rem;
+    padding: 0.75rem 0;
+    border-top: none;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  /* The Reading block above set this list to two columns when the rows were
+     boxes. They are now single lines in one column, and a media-query rule
+     outranks a plain one whatever the source order, so the override has to
+     live in the same query rather than merely later in the file. */
+  @media (min-width: 900px) {
+    .wspace__list { grid-template-columns: 1fr; gap: 0; }
+  }
+  .wspace__item--empty { border-bottom-style: dashed; }
+  .wspace__what { font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .wspace__item--empty .wspace__what { color: var(--graphite); }
+  .wspace__units { white-space: nowrap; color: var(--graphite); }
+  .wspace__units-unit { font-size: 11px; color: var(--pencil); }
+  .wspace__none {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .wspace__records { margin-top: 1.1rem; }
+  .wspace__records-summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--pencil);
+  }
+  .wspace__records-summary::-webkit-details-marker { display: none; }
+  .wspace__records-summary::after { content: "+"; font-family: var(--font-mono), monospace; }
+  .wspace__records[open] .wspace__records-summary::after { content: "\2212"; }
+  .wspace__records-list { margin-top: 0.7rem; display: grid; gap: 0.6rem; }
+  .wspace__records-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.8rem;
+    font-size: 12px;
+  }
+  .wspace__records-what { color: var(--graphite); }
+  .wspace__records-ids { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+
+  /* ---- cluster coding reference -------------------------------------------- */
+
+  .clusters__n { display: block; margin-top: 0.1rem; }
+  .clusters__codes { margin-top: 1rem; }
+  .clusters__codes-summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--pencil);
+  }
+  .clusters__codes-summary::-webkit-details-marker { display: none; }
+  .clusters__codes-summary::after { content: "+"; font-family: var(--font-mono), monospace; }
+  .clusters__codes[open] .clusters__codes-summary::after { content: "\2212"; }
+  .clusters__codes-list {
+    margin-top: 0.6rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 12px;
+    color: var(--graphite);
+  }
+  .clusters__codes-orig { color: var(--pencil); }
+
+  /* ---- technical luxury, demoted -------------------------------------------- */
+
+  .tlux__head {
+    max-width: 40ch;
+    margin-top: 0.7rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.34;
+    color: var(--graphite);
+  }
+  .tlux__detail-drawer { margin-top: 1.6rem; border-top: var(--hairline) solid var(--rule); }
+  .tlux__detail-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    padding: 0.8rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .tlux__detail-summary::-webkit-details-marker { display: none; }
+  .tlux__detail-summary::after {
+    content: "+";
+    margin-left: auto;
+    font-family: var(--font-mono), monospace;
+    color: var(--pencil);
+  }
+  .tlux__detail-drawer[open] .tlux__detail-summary::after { content: "\2212"; }
+  .tlux__detail-summary .label { color: var(--ink); }
+  .tlux__detail-hint { font-size: 12px; color: var(--pencil); }
+  .tlux__detail-body { padding-bottom: 1.4rem; display: grid; gap: 1.2rem; }
+
+  /* ---- evidence detail, behind a disclosure ---------------------------------- */
+
+  .whereap { border-top: var(--hairline) solid var(--rule); }
+  .whereap__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    padding: 0.8rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .whereap__summary::-webkit-details-marker { display: none; }
+  .whereap__summary::after {
+    content: "+";
+    margin-left: auto;
+    font-family: var(--font-mono), monospace;
+    color: var(--pencil);
+  }
+  .whereap[open] .whereap__summary::after { content: "2"; }
+  .whereap__summary .label { color: var(--ink); }
+  .whereap__hint { font-size: 12px; color: var(--pencil); }
+  .whereap__list { padding-bottom: 1.2rem; }
+
+  /* ---- phone ----------------------------------------------------------------- */
+
+  @media (max-width: 640px) {
+    /* headline → key finding → strongest evidence → detail. The research
+       paragraph never comes before the figures. */
+    .hero3__link { padding: 0.95rem 0 1.1rem; }
+    .hero3__head { font-size: 1.15rem; }
+    .gap__headline { font-size: 1.3rem; max-width: none; }
+    .kfig__item { padding: 0.75rem 0 0.85rem; }
+    .kfig__value { font-size: 1.75rem; }
+    .gap__approved { margin-top: 1.4rem; }
+    .readingmark { font-size: 12.5px; }
+    .prov__summary-hint { display: none; }
+    .mechs__item { font-size: 13px; padding: 0.32rem 0.6rem; }
+    .wspace__item { padding: 0.65rem 0; }
+    .ladder__takeaway { font-size: 14.5px; }
+    .ladder__gauge { height: 18px; }
+    .tlux__detail-hint { display: none; }
+  }
+
   .quiet-scroll { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
   .quiet-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .quiet-scroll::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }

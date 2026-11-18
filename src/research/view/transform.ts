@@ -248,7 +248,7 @@ export function claimOriginOf(e: CoreMarketEvidence): string | null {
 
 /** A recorded origin, as words. Research Core writes these as keys. */
 export function originLabel(key: string): string {
-  return key.replace(/_/g, " ").replace(/\w/g, (c) => c.toUpperCase());
+  return key.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 /** Research Core's own source vocabulary, shown as words. Unknown values pass
@@ -296,6 +296,12 @@ function sourceTypeLabel(t: string): string {
    this page is the factual layer. Printing them verbatim would put market
    shift roles on a page whose whole premise is that no shift has been drawn.
 
+   It also carries two things that are not synthesis and must not be public at
+   all: owner/task run identifiers ("[Owner t71u item 3 …]") and paths into the
+   research workstream's own tree ("observations/mp01-gapfill-t71u-….md").
+   Those are stripped by the same mechanism, for a different reason — not
+   because they are interpretation, but because they are internal.
+
    So they are removed before display, and three rules keep that from becoming
    quiet editing of the record:
 
@@ -326,6 +332,38 @@ function sourceTypeLabel(t: string): string {
 const SYNTHESIS_PATTERNS: RegExp[] = [
   /\[[^\]]*(?:MSC-\d|MP-\d|OTC-\d|PROPOSED\/NEW|research-staging|integrated into|by captain)[^\]]*\]/gi,
   /Role for (MSC|MP|OTC)-\d+\s*:\s*[^.]*\.?/gi,
+  /* Owner and task run identifiers inside a bracketed aside. "[Owner t69u
+     items 2/3: …]" carries no marker from the list above and went straight to
+     the page, printing internal run ids in visible text. They name people's
+     working sessions and nothing public needs them. */
+  /\[[^\]]*\bt\d{2}u\b[^\]]*\]/gi,
+  /\((?:owner\s+)?t\d{2}u[^)]*\)/gi,
+  /* Paths into the research workstream's own tree. One note cited
+     "observations/mp01-gapfill-t71u-2026-11-15.md": the file is not in the
+     bundle, is not public, and a reader cannot open it. The sentence around
+     it survives; the path does not. */
+  /\b(?:observations|research-staging|archive|retired)\/[^\s,;)\]]+/gi,
+];
+
+/**
+ * The mop-up, and why a second pass is needed at all.
+ *
+ * The patterns above remove a whole bracketed aside, which reads best: the
+ * sentence closes up cleanly around the hole. But many notes open a bracket
+ * and never close it, and `[^\]]*\]` cannot match that. Fourteen records
+ * carried "[Owner t69u items 2/3: …" past the filter that way, and four
+ * distinct run ids reached the rendered page.
+ *
+ * So this runs afterwards on whatever is left and removes the tokens
+ * themselves, wherever they sit. The prose it leaves is slightly worse —
+ * "[Owner items 2/3: …" — and that is the right trade. A public page may read
+ * a little awkwardly; it may not print the name of someone's working session.
+ * Guarantee beats elegance for a rule about what must never be published.
+ */
+const INTERNAL_TOKENS: RegExp[] = [
+  /\bOwner\s+t\d{2}u\b/gi,
+  /\bby\s+t\d{2}u\b/gi,
+  /\bt\d{2}u\b/gi,
 ];
 
 export interface FilteredNote {
@@ -337,7 +375,15 @@ export interface FilteredNote {
 function stripSynthesis(raw: string): FilteredNote {
   let out = raw;
   for (const p of SYNTHESIS_PATTERNS) out = out.replace(p, " ");
-  out = out.replace(/\s{2,}/g, " ").trim();
+  for (const p of INTERNAL_TOKENS) out = out.replace(p, "");
+  out = out
+    /* An aside emptied of its id can leave "[: …" or "[ ]" standing; tidy the
+       punctuation rather than leaving a hole where a token used to be. */
+    .replace(/\[\s*[:;,]\s*/g, "[")
+    .replace(/\[\s*\]/g, "")
+    .replace(/\s+([.,;:])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
   return { text: out, filtered: out !== raw.trim() };
 }
 
@@ -816,9 +862,15 @@ export function toReadingRows(
           valueLabel: valueLabel(e),
           sourceLabel: e.vintage_label ?? `${e.period_start ?? "undated"} data`,
         })),
+      /* Through the filter, like every other printed note. Three call sites
+         printed `notes_limitations` raw and that is how four owner task ids
+         and a private observation path reached the page: the filter was
+         correct and simply was not reached. */
       breakNote:
         g.records.length > 1
-          ? (g.records[g.records.length - 1].notes_limitations ?? null)
+          ? (stripSynthesis(
+              g.records[g.records.length - 1].notes_limitations ?? "",
+            ).text || null)
           : null,
       relatedIds: [...related],
     };
@@ -955,13 +1007,13 @@ export interface CounterPairVM {
 
 export function toCounterPairs(records: CoreMarketEvidence[]): CounterPairVM[] {
   return records
-    .filter((e) => (e.notes_limitations ?? "").trim().length > 0)
+    .filter((e) => stripSynthesis(e.notes_limitations ?? "").text.length > 0)
     .map((e) => ({
       evidenceId: e.evidence_id,
       label: e.metric_label,
       valueLabel: valueLabel(e),
       headline: e.statement,
-      counter: e.notes_limitations as string,
+      counter: stripSynthesis(e.notes_limitations as string).text,
       periodLabel: periodLabel(e),
     }));
 }

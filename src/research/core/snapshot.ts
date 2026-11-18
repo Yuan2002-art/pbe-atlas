@@ -269,6 +269,37 @@ function loadSnapshot(): Snapshot {
 const CACHE_ENABLED = process.env.NODE_ENV === "production";
 let cached: Snapshot | null = null;
 
+/* ---------------------------------------------------------------------------
+   Evidence ids, across every domain
+
+   The Reading layer cites records from all five domains, not only market, and
+   needs to know which of them this snapshot actually holds. Parsing all five
+   through Zod would mean modelling four domains the Atlas does not render, so
+   this reads ids only: one field, no schema, no view model. It is a lookup,
+   not a second loader, and nothing downstream may treat its output as a
+   record.
+   ------------------------------------------------------------------------ */
+
+let idCache: Set<string> | null = null;
+
+export function knownEvidenceIds(): Set<string> {
+  if (CACHE_ENABLED && idCache) return idCache;
+  const out = new Set<string>();
+  for (const rel of Object.values(DOMAIN_FILES)) {
+    for (const line of readLines(rel)) {
+      try {
+        const id = (JSON.parse(line) as { evidence_id?: string }).evidence_id;
+        if (id) out.add(id);
+      } catch {
+        /* A malformed line is the market loader's problem to report, not
+           this one's; an id that cannot be read simply is not known. */
+      }
+    }
+  }
+  if (CACHE_ENABLED) idCache = out;
+  return out;
+}
+
 export function getSnapshot(): Snapshot {
   if (CACHE_ENABLED && cached) return cached;
   const snap = loadSnapshot();

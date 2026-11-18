@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { PageHeader, MetaItem, SectionHeading } from "@/components/ui/Primitives";
 import { getSnapshot } from "@/research/core/snapshot";
+import { getHandoff } from "@/research/reading/handoff";
 import {
   SnapshotBanner,
   ResearchSectionEmpty,
@@ -39,16 +40,55 @@ export const metadata: Metadata = {
 
 /** The method chain, in order. Labels only — state comes from the snapshot,
  *  and with no snapshot every stage is empty. */
+/* The method chain, each stage paired with the key the approved Reading
+   package reports its state under. A stage with no key has no reported state
+   and stays empty; a stage whose key is absent from the package is reported
+   as not included, which is a different thing from empty. */
 const STAGES = [
-  "Data",
-  "Market Shift",
-  "Opportunity / Tension",
-  "Pattern Synthesis",
-  "Concept Test",
-  "Landscape",
-  "Gap",
-  "Foresight",
-  "Framework",
+  { label: "Data", key: null },
+  { label: "Market Shift", key: "market_shift" },
+  { label: "Opportunity / Tension", key: "opportunity" },
+  { label: "Pattern Synthesis", key: "pattern_synthesis" },
+  { label: "Concept Test", key: null },
+  { label: "Landscape", key: "industry_landscape" },
+  { label: "Gap", key: "gap_synthesis" },
+  { label: "Foresight", key: "foresight" },
+  { label: "Framework", key: "framework" },
+] as const;
+
+/** The package writes snake_case states; this is the only place they are
+ *  turned into words, and an unknown state is printed as it was written
+ *  rather than guessed at. */
+function stageState(raw: string | undefined): string {
+  if (!raw) return "Not reported";
+  const words: Record<string, string> = {
+    complete: "Complete",
+    closed: "Closed",
+    working_construct: "Working construct",
+    not_included: "Not in this package",
+    not_started: "Not started",
+  };
+  return words[raw] ?? raw.replace(/_/g, " ");
+}
+
+/* The Reading layer's public routes. One list, so adding a page is one line
+   here and not a hunt through the navigation. */
+const READING_ROUTES = [
+  {
+    href: "/research/landscape",
+    label: "Industry Landscape",
+    note: "How performance brands configure physical experience, read through six working analytical lenses: configurations, a brand comparison, where measurement stops, and the combinations this dataset does not contain.",
+  },
+  {
+    href: "/research/gaps",
+    label: "Gap Synthesis",
+    note: "Four thesis-level gaps between what brands visibly do and what they would need to know, decide or measure — each with its factual base, its hedged reading and the counter-evidence to it.",
+  },
+  {
+    href: "/research/proof-in-experience",
+    label: "Proof-in-Experience",
+    note: "The working strategic construct that survived the Technical Luxury hypothesis, with the consumer chain it is evidenced on — and the closure of the hypothesis it came out of.",
+  },
 ] as const;
 
 export default function ResearchOverviewPage() {
@@ -60,6 +100,7 @@ export default function ResearchOverviewPage() {
      snapshot existed; leaving them that way once one did would be the footer
      banner's mistake again — a standing claim about the data that the data
      had stopped supporting. */
+  const handoff = getHandoff();
   const domains = toDomainSupport(
     snap.domainCounts,
     { market: "/research/market" },
@@ -106,29 +147,81 @@ export default function ResearchOverviewPage() {
             The method
           </SectionHeading>
           <StructureOnlyNote>
-            Each stage below is an outline, and every one is empty — including
-            now that evidence is connected. The snapshot is evidence and
-            sources only; readings, market shifts and the rest of the synthesis
-            are produced in the research workstream and are not part of it. So
-            no stage has been reported on, and evidence existing in a domain
-            does not make a stage complete.
+            The snapshot is evidence and sources only; the synthesis is
+            produced in the research workstream and is not part of it, so
+            evidence existing in a domain never makes a stage complete. Where
+            a stage shows a state below, that state is{" "}
+            {handoff.manifest ? (
+              <>
+                read from the approved Reading package, not inferred from the
+                records
+              </>
+            ) : (
+              <>absent, because no approved Reading package is installed</>
+            )}
+            .
           </StructureOnlyNote>
           <ol className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-3">
-            {STAGES.map((label, i) => (
-              <li key={label} className="flex flex-col gap-1 bg-paper-raised p-4">
-                <span className="data text-[10px] text-pencil">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-[14px] leading-snug text-ink">{label}</span>
-                <span className="label mt-1 text-pencil">Empty</span>
+            {STAGES.map((stage, i) => {
+              const state = stage.key
+                ? stageState(handoff.manifest?.thesisState[stage.key])
+                : "Empty";
+              const done = /^(Complete|Closed|Working construct)$/.test(state);
+              return (
+                <li
+                  key={stage.label}
+                  className="flex flex-col gap-1 bg-paper-raised p-4"
+                >
+                  <span className="data text-[10px] text-pencil">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-[14px] leading-snug text-ink">
+                    {stage.label}
+                  </span>
+                  <span
+                    className={`label mt-1 ${done ? "text-ink" : "text-pencil"}`}
+                  >
+                    {state}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* ---- the Reading layer ---- */}
+        <section>
+          <SectionHeading index="§2" note="approved synthesis, not Research Core">
+            The Reading layer
+          </SectionHeading>
+          <StructureOnlyNote>
+            Research Core is Evidence &mdash; what a source states. These three
+            pages are Reading &mdash; what the research concluded from it, in an
+            owner-approved package. The two are never merged: a Reading carries
+            evidence ids so a claim can be checked, and the link runs in that
+            direction only. Nothing on these pages is written back into Core or
+            given an evidence status.
+          </StructureOnlyNote>
+          <ul className="mt-5 border-t border-rule">
+            {READING_ROUTES.map((r) => (
+              <li key={r.href} className="border-b border-rule">
+                <Link
+                  href={r.href}
+                  className="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
+                >
+                  <span className="text-[15px] text-ink">{r.label}</span>
+                  <span className="max-w-[72ch] text-[13.5px] leading-snug text-graphite">
+                    {r.note}
+                  </span>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
 
         {/* ---- domains ---- */}
         <section>
-          <SectionHeading index="§2" note="counted from the snapshot">
+          <SectionHeading index="§3" note="counted from the snapshot">
             Where the evidence is
           </SectionHeading>
           <StructureOnlyNote>
@@ -181,7 +274,7 @@ export default function ResearchOverviewPage() {
 
         {/* ---- readings ---- */}
         <section>
-          <SectionHeading index="§3">What has been read</SectionHeading>
+          <SectionHeading index="§4">What has been read</SectionHeading>
           <div className="mt-4">
             <ResearchSectionEmpty
               title="Readings"
@@ -192,7 +285,7 @@ export default function ResearchOverviewPage() {
 
         {/* ---- how to read this ---- */}
         <section>
-          <SectionHeading index="§4">How to read this</SectionHeading>
+          <SectionHeading index="§5">How to read this</SectionHeading>
           <div className="prose-atlas mt-4 flex flex-col gap-4 text-[14.5px] leading-relaxed text-graphite">
             <p>
               The research layer keeps two things apart that are easy to blur.{" "}

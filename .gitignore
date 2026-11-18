@@ -13,3 +13,9 @@ tsconfig.tsbuildinfo
 # read-only export from a separate workstream, not Atlas production data, and
 # it is not committed unless that is decided explicitly.
 research-snapshot/
+
+# Owner-approved Reading / Synthesis handoff package. Like research-snapshot/
+# it is a read-only import from a separate workstream: the Reading layer, kept
+# apart from canonical Evidence and never merged into it. Not committed unless
+# that is decided explicitly.
+research-handoff/

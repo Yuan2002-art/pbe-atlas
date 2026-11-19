@@ -3182,6 +3182,95 @@ body {
   .tlux__detail-hint { font-size: 12px; color: var(--pencil); }
   .tlux__detail-body { padding-bottom: 1.4rem; display: grid; gap: 1.2rem; }
 
+
+  /* ---- the research index: findings first ----------------------------------- */
+
+  .routes { margin-top: 1.4rem; border-top: var(--hairline) solid var(--rule-strong); }
+  .routes__item { border-bottom: var(--hairline) solid var(--rule); }
+  .routes__link {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.4rem 0.9rem;
+    padding: 1.1rem 0 1.2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (min-width: 1000px) {
+    .routes__link {
+      grid-template-columns: 2.6rem minmax(0, 1fr) 15rem;
+      align-items: start;
+    }
+  }
+  .routes__n { color: var(--pencil); padding-top: 0.2rem; }
+  .routes__body { display: grid; gap: 0.35rem; min-width: 0; }
+  .routes__finding {
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .routes__line {
+    max-width: 68ch;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .routes__title {
+    grid-column: 2;
+    color: var(--blue);
+    letter-spacing: 0.06em;
+  }
+  @media (min-width: 1000px) {
+    .routes__title { grid-column: 3; grid-row: 1; padding-top: 0.35rem; }
+  }
+  .routes__link:hover .routes__finding {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .routes__intro {
+    max-width: 74ch;
+    margin-top: 0.9rem;
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--graphite);
+  }
+
+  /* The method chain, inside the provenance drawer: a list, not a dashboard.
+     Nothing fills, nothing glows, and a stage reads complete only because the
+     approved reading says so. */
+  .stages { display: grid; gap: 0; margin-top: 0.8rem; }
+  .stages__item {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.45rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  .stages__n { color: var(--pencil); }
+  .stages__label { font-size: 13px; color: var(--graphite); }
+  .stages__state { color: var(--pencil); }
+  .stages__item--done .stages__label { color: var(--ink); }
+  .stages__item--done .stages__state { color: var(--ink); }
+
+  .statuslist { margin-top: 0.9rem; border-top: var(--hairline) solid var(--rule); }
+  .statuslist__row {
+    display: grid;
+    gap: 0.25rem 1.4rem;
+    padding: 0.55rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 760px) {
+    .statuslist__row { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  }
+  .statuslist__row dd { font-size: 12.5px; line-height: 1.55; color: var(--graphite); }
+
+  @media (max-width: 640px) {
+    .routes__finding { font-size: 1.1rem; }
+    .routes__link { grid-template-columns: 2rem minmax(0, 1fr); }
+  }
+
   /* ---- evidence detail, behind a disclosure ---------------------------------- */
 
   .whereap { border-top: var(--hairline) solid var(--rule); }

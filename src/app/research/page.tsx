@@ -5,11 +5,8 @@ import Link from "next/link";
 import { PageHeader, MetaItem, SectionHeading } from "@/components/ui/Primitives";
 import { getSnapshot } from "@/research/core/snapshot";
 import { getHandoff } from "@/research/reading/handoff";
-import {
-  SnapshotBanner,
-  ResearchSectionEmpty,
-  StructureOnlyNote,
-} from "@/research/components/ResearchEmpty";
+import { RESEARCH_ROUTES } from "@/research/reading/public-copy";
+import { ReadingMark } from "@/research/components/ProvenanceDrawer";
 import {
   RESEARCH_DOMAINS,
   RESEARCH_STATUSES,
@@ -19,17 +16,27 @@ import { furthestStatus, toDomainSupport } from "@/research/view/transform";
 import { ResearchStatusBadge } from "@/research/components/ResearchStatusBadge";
 
 /* ===========================================================================
-   Research Overview — the method chain and where it actually is.
+   Research — what the work found, and the evidence under it.
 
-   Nothing on this page reads a value, because there is no snapshot. What it
-   shows is the structure the research will occupy, said plainly: the nine
-   stages as outlines with no counts, the five domains as empty slots, and a
-   banner stating that research data is not connected.
+   THE ORDER, AND WHY IT CHANGED
 
-   The thing this page must never do is imply momentum. A progress bar, a
-   greyed-but-glowing stage, or a stage marked complete because records exist
-   in a domain would each suggest a conclusion that has not been reached. Stage
-   state comes from the snapshot or it is `empty`.
+   This page used to open with a snapshot banner, then the nine-stage method
+   chain, then the domains, then a note saying no reading had been written —
+   which had quietly become false. A reader met the structure of the research
+   before anything the research had concluded, and then was told there were no
+   conclusions while three pages of them sat below.
+
+   Now: the three findings first, the evidence under them, and the method
+   chain, the two status vocabularies and the snapshot version folded into one
+   "About this research" disclosure at the foot. Same contents, same
+   separation of evidence from reading; the order is the argument rather than
+   the filing system.
+
+   THE RULE THE STAGE CHAIN STILL KEEPS
+
+   Stage state comes from the approved reading or it is empty. A progress bar,
+   a greyed-but-glowing stage, or a stage marked complete because records
+   exist in a domain would each suggest a conclusion nobody has reached.
    =========================================================================== */
 
 export const metadata: Metadata = {
@@ -70,26 +77,6 @@ function stageState(raw: string | undefined): string {
   };
   return words[raw] ?? raw.replace(/_/g, " ");
 }
-
-/* The Reading layer's public routes. One list, so adding a page is one line
-   here and not a hunt through the navigation. */
-const READING_ROUTES = [
-  {
-    href: "/research/landscape",
-    label: "Industry Landscape",
-    note: "How performance brands configure physical experience, read through six working analytical lenses: configurations, a brand comparison, where measurement stops, and the combinations this dataset does not contain.",
-  },
-  {
-    href: "/research/gaps",
-    label: "Gap Synthesis",
-    note: "Four thesis-level gaps between what brands visibly do and what they would need to know, decide or measure — each with its factual base, its hedged reading and the counter-evidence to it.",
-  },
-  {
-    href: "/research/proof-in-experience",
-    label: "Proof-in-Experience",
-    note: "The working strategic construct that survived the Technical Luxury hypothesis, with the consumer chain it is evidenced on — and the closure of the hypothesis it came out of.",
-  },
-] as const;
 
 export default function ResearchOverviewPage() {
   const snap = getSnapshot();
@@ -138,107 +125,56 @@ export default function ResearchOverviewPage() {
         }
       />
 
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-12 px-4 py-10 sm:px-6 sm:py-14">
-        <SnapshotBanner state={snapshot} />
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-14 px-4 py-6 sm:px-6 sm:py-8">
+        <ReadingMark>
+          Three of the pages below are readings of the evidence rather than the
+          evidence itself. Each is labelled, each carries its own confidence,
+          and each can be overturned by the counter-evidence named with it.
+        </ReadingMark>
 
-        {/* ---- method chain ---- */}
+        {/* ---- INSIGHT: what the research found ---- */}
         <section>
-          <SectionHeading index="§1" note="state comes from the snapshot, never inferred">
-            The method
+          <SectionHeading index="§1" note="interpretation, labelled as such on every page">
+            What the research found
           </SectionHeading>
-          <StructureOnlyNote>
-            The snapshot is evidence and sources only; the synthesis is
-            produced in the research workstream and is not part of it, so
-            evidence existing in a domain never makes a stage complete. Where
-            a stage shows a state below, that state is{" "}
-            {handoff.manifest ? (
-              <>
-                read from the approved Reading package, not inferred from the
-                records
-              </>
-            ) : (
-              <>absent, because no approved Reading package is installed</>
-            )}
-            .
-          </StructureOnlyNote>
-          <ol className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-3">
-            {STAGES.map((stage, i) => {
-              const state = stage.key
-                ? stageState(handoff.manifest?.thesisState[stage.key])
-                : "Empty";
-              const done = /^(Complete|Closed|Working construct)$/.test(state);
-              return (
-                <li
-                  key={stage.label}
-                  className="flex flex-col gap-1 bg-paper-raised p-4"
-                >
-                  <span className="data text-[10px] text-pencil">
+          <ol className="routes">
+            {RESEARCH_ROUTES.map((r, i) => (
+              <li key={r.href} className="routes__item">
+                <Link href={r.href} className="routes__link">
+                  <span className="data routes__n">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[14px] leading-snug text-ink">
-                    {stage.label}
+                  <span className="routes__body">
+                    <span className="routes__finding">{r.finding}</span>
+                    <span className="routes__line">{r.line}</span>
                   </span>
-                  <span
-                    className={`label mt-1 ${done ? "text-ink" : "text-pencil"}`}
-                  >
-                    {state}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        {/* ---- the Reading layer ---- */}
-        <section>
-          <SectionHeading index="§2" note="approved synthesis, not Research Core">
-            The Reading layer
-          </SectionHeading>
-          <StructureOnlyNote>
-            Research Core is Evidence &mdash; what a source states. These three
-            pages are Reading &mdash; what the research concluded from it, in an
-            owner-approved package. The two are never merged: a Reading carries
-            evidence ids so a claim can be checked, and the link runs in that
-            direction only. Nothing on these pages is written back into Core or
-            given an evidence status.
-          </StructureOnlyNote>
-          <ul className="mt-5 border-t border-rule">
-            {READING_ROUTES.map((r) => (
-              <li key={r.href} className="border-b border-rule">
-                <Link
-                  href={r.href}
-                  className="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
-                >
-                  <span className="text-[15px] text-ink">{r.label}</span>
-                  <span className="max-w-[72ch] text-[13.5px] leading-snug text-graphite">
-                    {r.note}
-                  </span>
+                  <span className="label routes__title">{r.title} &rarr;</span>
                 </Link>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
 
-        {/* ---- domains ---- */}
+        {/* ---- EVIDENCE: the records behind them ---- */}
         <section>
-          <SectionHeading index="§3" note="counted from the snapshot">
-            Where the evidence is
+          <SectionHeading index="§2" note="counted from the snapshot">
+            The evidence behind them
           </SectionHeading>
-          <StructureOnlyNote>
-            Counts, never a score.{" "}
+          <p className="routes__intro">
+            {evidenceTotal} records from {snap.sources.length} sources, by
+            domain. Counts, never a score:{" "}
             {biggest && smallest ? (
               <>
-                {biggest.label} carries {biggest.evidenceCount} records and{" "}
-                {smallest.label} carries {smallest.evidenceCount}; they are
-                shown as {biggest.evidenceCount} and {smallest.evidenceCount}
+                {biggest.label} carries {biggest.evidenceCount} and{" "}
+                {smallest.label} carries {smallest.evidenceCount}
               </>
             ) : (
-              <>Each domain is shown at the size the snapshot makes it</>
+              <>each domain is shown at the size the snapshot makes it</>
             )}
             , and what that says about coverage is the reader&apos;s to judge
             &mdash; no weighting is applied to say it for them. A domain with no
             page yet says so.
-          </StructureOnlyNote>
+          </p>
           <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-rule bg-rule sm:grid-cols-5">
             {domains.map((d) => {
               const body = (
@@ -272,54 +208,108 @@ export default function ResearchOverviewPage() {
           </ul>
         </section>
 
-        {/* ---- readings ---- */}
-        <section>
-          <SectionHeading index="§4">What has been read</SectionHeading>
-          <div className="mt-4">
-            <ResearchSectionEmpty
-              title="Readings"
-              reason="No reading has been written for any stage. When one exists it will appear here, labelled as interpretation and separate from the evidence it rests on."
-            />
-          </div>
-        </section>
+        {/* ---- METHODOLOGY / PROVENANCE ---- */}
+        <details className="prov">
+          <summary className="prov__summary">
+            <span className="label prov__summary-label">About this research</span>
+            <span className="prov__summary-hint">
+              how the work is structured, what the two status vocabularies mean,
+              and where it has got to
+            </span>
+          </summary>
 
-        {/* ---- how to read this ---- */}
-        <section>
-          <SectionHeading index="§5">How to read this</SectionHeading>
-          <div className="prose-atlas mt-4 flex flex-col gap-4 text-[14.5px] leading-relaxed text-graphite">
-            <p>
-              The research layer keeps two things apart that are easy to blur.{" "}
-              <strong className="text-ink">Evidence</strong> is what a source
-              states, with the source attached.{" "}
-              <strong className="text-ink">Reading</strong> is an interpretation
-              of several pieces of evidence, and it is labelled as such wherever
-              it appears. A page will never present the second as the first.
-            </p>
-            <p>
-              It also keeps its own status vocabulary separate from the Atlas
-              register&apos;s. Research status describes how far a claim has
-              travelled through the process; the Atlas&apos;s publication status
-              describes whether a published record&apos;s facts trace to its
-              sources. The word <em>verified</em> belongs to the second only.
-            </p>
-          </div>
+          <div className="prov__body">
+            <section className="prov__section">
+              <p className="label prov__head">Evidence and reading are separate</p>
+              <p>
+                <strong>Evidence</strong> is what a source states, with the
+                source attached. <strong>Reading</strong> is an interpretation
+                of several pieces of evidence, and it is labelled as such
+                wherever it appears. A page will never present the second as the
+                first.
+              </p>
+              <p>
+                The research layer also keeps its own status vocabulary separate
+                from the Atlas register&apos;s. Research status describes how far
+                a claim has travelled through the process; the Atlas&apos;s
+                publication status describes whether a published record&apos;s
+                facts trace to its sources. The word <em>verified</em> belongs to
+                the second only.
+              </p>
+              <dl className="statuslist">
+                {RESEARCH_STATUSES.map((s) => (
+                  <div key={s} className="statuslist__row">
+                    <dt>
+                      <ResearchStatusBadge status={s} size="sm" />
+                    </dt>
+                    <dd>{RESEARCH_STATUS_DISPLAY[s].note}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
 
-          <dl className="mt-6 border-t border-rule">
-            {RESEARCH_STATUSES.map((s) => (
-              <div
-                key={s}
-                className="grid gap-x-8 gap-y-1 border-b border-rule py-3 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"
-              >
-                <dt>
-                  <ResearchStatusBadge status={s} />
-                </dt>
-                <dd className="max-w-[70ch] text-[13.5px] leading-snug text-graphite">
-                  {RESEARCH_STATUS_DISPLAY[s].note}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+            <section className="prov__section">
+              <p className="label prov__head">Where the work has got to</p>
+              <p>
+                The snapshot is evidence and sources only; the synthesis is
+                produced separately, so evidence existing in a domain never makes
+                a stage complete. Where a stage shows a state below, that state
+                is{" "}
+                {handoff.manifest ? (
+                  <>read from the approved reading, not inferred from the records</>
+                ) : (
+                  <>absent, because no approved reading is installed</>
+                )}
+                .
+              </p>
+              <ol className="stages">
+                {STAGES.map((stage, i) => {
+                  const state = stage.key
+                    ? stageState(handoff.manifest?.thesisState[stage.key])
+                    : "Empty";
+                  const done = /^(Complete|Closed|Working construct)$/.test(state);
+                  return (
+                    <li
+                      key={stage.label}
+                      className={`stages__item${done ? " stages__item--done" : ""}`}
+                    >
+                      <span className="data stages__n">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="stages__label">{stage.label}</span>
+                      <span className="label stages__state">{state}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            <section className="prov__section">
+              <p className="label prov__head">Source and version</p>
+              <p>
+                {connected ? (
+                  <>
+                    Evidence snapshot {snapshot.kind === "ok" && snapshot.version}
+                    , taken{" "}
+                    {snapshot.kind === "ok" && snapshot.takenAt}: {evidenceTotal}{" "}
+                    records from {snap.sources.length} sources. It contains
+                    evidence and sources only &mdash; no readings and no market
+                    shifts, so none are shown as evidence anywhere.
+                  </>
+                ) : (
+                  <>No evidence snapshot is connected to this build.</>
+                )}
+                {handoff.manifest && (
+                  <>
+                    {" "}
+                    The readings come from {handoff.manifest.packageVersion},
+                    read against {handoff.manifest.coreSnapshotVersion}.
+                  </>
+                )}
+              </p>
+            </section>
+          </div>
+        </details>
       </div>
     </div>
   );

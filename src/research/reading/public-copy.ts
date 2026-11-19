@@ -203,3 +203,47 @@ export const EXPERIENCE_GLOSS =
  */
 export const BRAND_GROUP_NOTE =
   "Brands are counted by source family, so Arc'teryx and Salomon count once under Amer Sports and HOKA counts under Deckers. The grouping is there so two publications from one company are not read as two independent sources.";
+
+/* ---------------------------------------------------------------------------
+   The research index: what each route found
+   ------------------------------------------------------------------------ */
+
+/**
+ * The index used to describe each route by what it contains — "configurations,
+ * a brand comparison, where measurement stops". That is a table of contents,
+ * and a reader deciding whether to open a page needs the finding, not the
+ * furniture.
+ *
+ * So each route leads with what it found. Same rule as every other entry in
+ * this file: the short form restates a claim the approved package already
+ * makes, at the same strength, and the page behind it carries the full
+ * wording with its hedges and its counter-evidence.
+ */
+export interface RouteCard {
+  href: string;
+  /** The page's own name, kept quiet underneath the finding. */
+  title: string;
+  finding: string;
+  line: string;
+}
+
+export const RESEARCH_ROUTES: RouteCard[] = [
+  {
+    href: "/research/landscape",
+    title: "Industry Landscape",
+    finding: "Everyone runs a run club. Far fewer make anything testable.",
+    line: "Recurring community programming appears to be the shared baseline; operable technical proof is concentrated in a handful of brands, and culture runs independently of both.",
+  },
+  {
+    href: "/research/gaps",
+    title: "Where the evidence runs out",
+    finding: "Brands can describe these experiences. They cannot yet show what they are worth.",
+    line: "Four gaps between what performance brands visibly do and what they would need to know, decide or measure — each with the counter-evidence to it.",
+  },
+  {
+    href: "/research/proof-in-experience",
+    title: "Proof-in-Experience",
+    finding: "Technical substance made operable — and evidenced only on the brand's side of the counter.",
+    line: "The working construct that survived the Technical Luxury hypothesis. The evidence is strongest at what brands present, and empty after it.",
+  },
+];

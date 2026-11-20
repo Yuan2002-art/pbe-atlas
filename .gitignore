@@ -19,3 +19,9 @@ research-snapshot/
 # apart from canonical Evidence and never merged into it. Not committed unless
 # that is decided explicitly.
 research-handoff/
+
+# Owner-approved Framework handoff package (Decision Framework, KPI /
+# Measurement Architecture, Experience Brief System). Same rule as the other
+# two imports: a read-only package from a separate workstream, the authority
+# for decision logic, never merged into canonical Evidence. Not committed.
+framework-handoff/

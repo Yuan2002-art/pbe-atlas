@@ -21,6 +21,14 @@ const NAV = [
   { href: "/about", label: "Method", tier: "secondary" },
 ] as const;
 
+/* Strategy is not a fourth primary and not a research page — it is the other
+   half of the Atlas. The map, the register and the research layer are
+   evidence you explore; Strategy is a method you use. So it sits on its own,
+   after a divider, labelled as a system rather than a section, and the
+   research pages keep their name. Making it another nav pill would say the
+   two are the same kind of thing. */
+const SYSTEM = { href: "/strategy", label: "Strategy" } as const;
+
 const PRIMARY = NAV.filter((item) => item.tier === "primary");
 const SECONDARY = NAV.filter((item) => item.tier === "secondary");
 
@@ -156,6 +164,26 @@ export function SiteHeader() {
               </div>
             )}
           </div>
+
+          <span aria-hidden className="mx-2 h-4 w-px shrink-0 bg-rule" />
+
+          <Link
+            href={SYSTEM.href}
+            aria-current={isActive(SYSTEM.href) ? "page" : undefined}
+            className={`label-xl rounded-[var(--radius-pill)] border px-3.5 py-2 transition-colors ${
+              isActive(SYSTEM.href)
+                ? "border-ink bg-ink"
+                : "border-ink hover:bg-paper-sunk"
+            }`}
+            style={
+              isActive(SYSTEM.href)
+                ? { color: "var(--paper-raised)" }
+                : { color: "var(--ink)" }
+            }
+            title="Use the decision system"
+          >
+            {SYSTEM.label}
+          </Link>
         </nav>
 
         {/* Mobile toggle. The hiding lives on the wrapper, not the button:
@@ -214,6 +242,23 @@ export function SiteHeader() {
               </div>
             );
           })}
+          <hr aria-hidden className="my-2 border-rule" />
+          <p className="label px-4 pb-1 pt-1">Decision system</p>
+          <Link
+            href={SYSTEM.href}
+            onClick={() => setMobileOpen(false)}
+            aria-current={isActive(SYSTEM.href) ? "page" : undefined}
+            className={`label-xl my-1 block rounded-[var(--radius-pill)] border border-ink px-4 py-2.5 ${
+              isActive(SYSTEM.href) ? "bg-ink" : ""
+            }`}
+            style={
+              isActive(SYSTEM.href)
+                ? { color: "var(--paper-raised)" }
+                : { color: "var(--ink)" }
+            }
+          >
+            {SYSTEM.label}
+          </Link>
           <hr aria-hidden className="my-2 border-rule" />
           <p className="px-4 pb-3 pt-1 text-[12.5px] leading-snug text-graphite">
             {STANDING_LINE}

@@ -3228,7 +3228,7 @@ body {
 
   /* Plain editorial headings, not numbered sections. The numbered furniture
      stays on the deeper pages where a reader is working through an argument;
-     on a two-heading way-in page a " a71" reads as an unfinished list. */
+     on a two-heading way-in page a "§1" reads as an unfinished list. */
   .indexhead {
     font-size: clamp(1.15rem, 1.8vw, 1.5rem);
     line-height: 1.3;
@@ -3371,6 +3371,842 @@ body {
   .quiet-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .quiet-scroll::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
   .quiet-scroll::-webkit-scrollbar-track { background: transparent; }
+
+  /* ==========================================================================
+     STRATEGY — the decision-support system.
+
+     A different register from the research pages without being a different
+     site. The research pages are something you read; this is something you
+     use, so it is squarer, tighter and more sequential: hairline frames
+     instead of soft cards, a visible step rail, and a rule quoted under
+     every derived value.
+
+     FOUR THINGS IT DELIBERATELY IS NOT
+
+     Not a dashboard: no KPI tiles, no number big enough to be mistaken for a
+     result. Not a quiz: no progress ring, no score, no celebration. Not
+     glass: `.glass` belongs over the map, where there is something behind it
+     to refract; here it would be decoration. And not colour-coded: every
+     state — a layer's role, a programme element's status, a chain stage —
+     is carried by stroke and shape first, so the whole system survives
+     greyscale printing in a thesis and colour-vision deficiency.
+     ========================================================================== */
+
+  /* --- the step rail ------------------------------------------------------
+     Sequence, not progress. It says where you are in a seven-step method,
+     and never how much is "left" — the flow is not a funnel and a completion
+     bar would imply the Brief is a prize. */
+  .sflow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.1rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    padding-bottom: 0.75rem;
+  }
+  .sflow__step {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .sflow__step--done { color: var(--graphite); }
+  .sflow__step--done:hover { color: var(--ink); background: var(--paper-sunk); }
+  .sflow__step--now {
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 0 var(--ink);
+    border-radius: 0;
+  }
+  .sflow__sep { color: var(--rule-strong); font-size: 9px; padding: 0 0.1rem; }
+
+  /* --- landing ------------------------------------------------------------ */
+  .shero {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .shero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; }
+  }
+  .shero__title {
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    max-width: 18ch;
+  }
+  .shero__lede {
+    margin-top: 1.25rem;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 52ch;
+  }
+
+  /* The four-word shape. Plain chevrons, equal weight — not a funnel and not
+     a pipeline with a wide end. */
+  .sshape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 2rem;
+  }
+  .sshape__node {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.7rem;
+    background: var(--paper-raised);
+  }
+  .sshape__arrow { color: var(--pencil); font-size: 11px; }
+
+  /* --- a numbered block --------------------------------------------------- */
+  .sblock { scroll-margin-top: 6rem; }
+  .sblock__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .sblock__num {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--pencil);
+    font-variant-numeric: tabular-nums;
+    flex: 0 0 auto;
+  }
+  .sblock__title {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .sblock__note {
+    margin-left: auto;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  @media (max-width: 640px) { .sblock__note { display: none; } }
+
+  /* --- a derived value, with the rule under it ---------------------------
+     The pattern this whole system is built on. The value is the editorial
+     line; the rule is set smaller, in a hanging indent behind a vertical
+     mark, so it reads as a citation rather than as more argument. */
+  .sderived { margin-bottom: 1.5rem; }
+  .sderived__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .sderived__value {
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+  /* No text-transform. The framework's own vocabulary mixes cases on
+     purpose — the general chain's stages are lower case ("used / attended")
+     and the Proof chain's are capitalised ("Believed") — and flattening
+     them lost the distinction the package draws between the two chains. */
+  .sderived__value--mono {
+    font-family: var(--font-mono), monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .srule {
+    margin-top: 0.6rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--rule-strong);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+  .srule__from {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* --- layer configuration -------------------------------------------------
+     Three independent decisions shown as three independent frames. Role is
+     carried by the frame's stroke before any colour: solid for primary,
+     dashed for supporting, dotted and struck for not needed. */
+  .slayers {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 780px) {
+    .slayers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  }
+  .slayer {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--paper-raised);
+  }
+  .slayer--primary {
+    border: 2px solid var(--ink);
+    background: var(--paper-raised);
+  }
+  .slayer--supporting {
+    border: 1.5px dashed var(--rule-strong);
+  }
+  .slayer--off {
+    border: 1px dotted var(--rule-strong);
+    background: transparent;
+  }
+  .slayer__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .slayer--off .slayer__name { color: var(--pencil); }
+  .slayer__role {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .slayer--off .slayer__role { color: var(--pencil); text-decoration: line-through; }
+  .slayer__mark {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
+    border: 1.5px solid var(--ink);
+  }
+  .slayer--primary .slayer__mark { background: var(--ink); }
+  .slayer--supporting .slayer__mark {
+    background: linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+    border-color: var(--rule-strong);
+  }
+  .slayer--off .slayer__mark { border-color: var(--pencil); border-style: dotted; }
+  .slayer__because {
+    margin-top: 0.75rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+  .slayer__cond {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--red);
+    background: var(--red-sunk);
+  }
+  .slayer__perm {
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  /* --- chains ------------------------------------------------------------
+     A rail of equal segments, never a funnel. Equal width is the point: a
+     narrowing shape says each stage loses people, which is a claim about
+     outcomes nobody has measured. The target is marked by a heavy rule under
+     the stage, and stages needing consumer validation are hatched. */
+  .schain {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    background: var(--paper-sunk);
+  }
+  .schain__stage {
+    flex: 1 1 7rem;
+    min-width: 0;
+    background: var(--paper-raised);
+    padding: 0.6rem 0.55rem 0.7rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    text-align: center;
+    line-height: 1.35;
+    border-bottom: 3px solid transparent;
+  }
+  .schain__stage--before { color: var(--graphite); }
+  .schain__stage--target {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    background: var(--paper-raised);
+  }
+  .schain__stage--after { color: var(--pencil); }
+  .schain__stage--cv {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent, transparent 4px,
+      var(--paper-sunk) 4px, var(--paper-sunk) 5px
+    );
+  }
+  .schain__tag {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    color: var(--pencil);
+    text-transform: none;
+  }
+  .schain__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.6rem;
+  }
+  .schain__key span {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* --- KPI plan ------------------------------------------------------------
+     A list, not tiles. Each KPI carries its slot in the gutter; the slot is
+     the rule's own vocabulary and the ceiling is printed beside it. */
+  .skpi {
+    border-top: var(--hairline) solid var(--rule);
+  }
+  .skpi__row {
+    display: grid;
+    gap: 0.15rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 720px) {
+    .skpi__row { grid-template-columns: 9rem minmax(0, 1fr); }
+  }
+  .skpi__slot {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    padding-top: 0.2rem;
+  }
+  .skpi__text { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+  .skpi__planned {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px dashed var(--red);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* --- metric quality axes ------------------------------------------------
+     Four independent scales. Never summed, never averaged, never a grade —
+     the selected option is boxed, the others stay legible beside it so the
+     reader sees the alternative that was not chosen. */
+  .saxes { display: grid; gap: 0.75rem; }
+  @media (min-width: 720px) { .saxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+  .saxis {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.9rem 0.9rem;
+    background: var(--paper-raised);
+  }
+  .saxis__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .saxis__scale { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+  .saxis__opt {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--pencil);
+    border: 1px dotted var(--rule-strong);
+    border-radius: 5px;
+    padding: 0.25rem 0.5rem;
+  }
+  .saxis__opt--on {
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    border-style: solid;
+  }
+  .saxis__from {
+    margin-top: 0.6rem;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  /* --- commercial ladder --------------------------------------------------- */
+  .sladder { border-top: var(--hairline) solid var(--rule); }
+  .sladder__row {
+    display: grid;
+    gap: 0.1rem 1rem;
+    padding: 0.7rem 0 0.7rem 1rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    border-left: 3px solid transparent;
+  }
+  @media (min-width: 820px) {
+    .sladder__row { grid-template-columns: 15rem minmax(0, 1fr) 11rem; align-items: baseline; }
+  }
+  .sladder__row--on { border-left-color: var(--ink); background: var(--paper-sunk); }
+  .sladder__row--advanced { opacity: 0.62; }
+  .sladder__level {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .sladder__shows { font-size: 13.5px; line-height: 1.5; color: var(--graphite); }
+  .sladder__report {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* --- journey ------------------------------------------------------------
+     A sequence read downward, not a funnel across. Conditional moments carry
+     a dashed rule so a reader can see which ones this configuration brought
+     in and which are always there. */
+  .sjourney { border-left: var(--hairline) solid var(--rule-strong); }
+  .sjourney__moment {
+    position: relative;
+    padding: 0 0 1.4rem 1.5rem;
+  }
+  .sjourney__moment::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.4rem;
+    width: 8px;
+    height: 8px;
+    background: var(--ink);
+  }
+  .sjourney__moment--cond::before {
+    background: var(--paper);
+    border: 1.5px dashed var(--rule-strong);
+    left: -6px;
+    width: 10px;
+    height: 10px;
+  }
+  .sjourney__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .sjourney__purpose {
+    margin-top: 0.35rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 62ch;
+  }
+
+  /* --- programme requirements ---------------------------------------------- */
+  .sprog { border-top: var(--hairline) solid var(--rule); }
+  .sprog__row {
+    display: grid;
+    gap: 0.2rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 760px) {
+    .sprog__row { grid-template-columns: 1.5rem 14rem minmax(0, 1fr); align-items: baseline; }
+  }
+  .sprog__mark {
+    width: 11px;
+    height: 11px;
+    border: 1.5px solid var(--ink);
+    align-self: center;
+  }
+  .sprog__mark--required { background: var(--ink); }
+  .sprog__mark--optional { background: transparent; }
+  .sprog__mark--off { border-style: dotted; border-color: var(--pencil); }
+  .sprog__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+  .sprog__row--off .sprog__name { color: var(--pencil); text-decoration: line-through; }
+  .sprog__why { font-size: 12.5px; line-height: 1.55; color: var(--graphite); }
+  .sprog__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-top: 0.8rem;
+  }
+
+  /* --- why this, not that ---------------------------------------------------
+     A table on a desktop, stacked blocks on a phone. A five-column decision
+     table scrolled sideways on a 375px screen is unreadable, and this is the
+     part of the Brief a client is most likely to read on one. */
+  .swhy { width: 100%; }
+  .swhy__block {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    background: var(--paper-raised);
+  }
+  .swhy__decision {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .swhy__pair { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
+  @media (min-width: 560px) { .swhy__pair { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+  .swhy__chosen { font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+  .swhy__rejected {
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--pencil);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .swhy__mini {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .swhy__why {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  /* --- rejected formats ---------------------------------------------------- */
+  .sreject { display: grid; gap: 0.6rem; }
+  .sreject__item {
+    border: var(--hairline) solid var(--rule);
+    border-left: 3px solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    background: var(--paper-raised);
+  }
+  .sreject__item--kept { border-left-color: var(--ink); }
+  .sreject__q {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .sreject__a { margin-top: 0.4rem; font-size: 13.5px; line-height: 1.6; color: var(--graphite); }
+
+  /* --- unknowns ------------------------------------------------------------
+     Hatched, like the Atlas's placeholder mark, because an unknown is the
+     same kind of warning: something is not there. Never collapsed to zero
+     and never hidden behind a drawer. */
+  .sunknown {
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.6rem;
+    background: var(--paper-sunk);
+  }
+  .sunknown__what {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .sunknown__why { margin-top: 0.35rem; font-size: 12.5px; line-height: 1.6; color: var(--graphite); }
+  .sunknown__resolve {
+    margin-top: 0.4rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* --- the form ------------------------------------------------------------
+     Capped at a form measure. A text input stretched across a 1400px column
+     looks like a search bar and reads as one; these are considered answers,
+     not queries. */
+  .sform { display: grid; gap: 2.25rem; max-width: 46rem; }
+  .sfieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sfieldset__legend {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 0;
+    margin-bottom: 0.4rem;
+  }
+  .sfieldset__hint {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 62ch;
+    margin-bottom: 1rem;
+  }
+  .sfield { margin-bottom: 1rem; }
+  .sfield__label {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.35rem;
+  }
+  .sinput,
+  .sselect {
+    width: 100%;
+    background: var(--paper-raised);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.7rem;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .sinput:focus-visible,
+  .sselect:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+  .sinput::placeholder { color: var(--pencil); }
+  .schoices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .schoice {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--graphite);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-pill);
+    padding: 0.42rem 0.8rem;
+    background: var(--paper-raised);
+    cursor: pointer;
+  }
+  .schoice:hover { color: var(--ink); }
+  .schoice--on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper-raised);
+  }
+  .schoice input { position: absolute; opacity: 0; pointer-events: none; }
+  .schoice:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* Context conditions: switches, with the package's own meaning under each.
+     Never presented as findings — the wording above them says they are
+     assumptions you can turn off, and the page proves it by changing. */
+  .scond {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .scond__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.1rem 0.75rem;
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    background: var(--paper-raised);
+    cursor: pointer;
+  }
+  .scond__item--off { background: transparent; border-style: dashed; }
+  .scond__item--weak { cursor: default; border-style: dotted; }
+  .scond__box {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--ink);
+    margin-top: 0.15rem;
+    align-self: start;
+  }
+  .scond__item--on .scond__box { background: var(--ink); }
+  .scond__item--off .scond__box { background: transparent; border-color: var(--pencil); }
+  .scond__item--weak .scond__box { border-style: dotted; border-color: var(--pencil); }
+  .scond__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .scond__item--off .scond__name,
+  .scond__item--weak .scond__name { color: var(--graphite); }
+  .scond__meaning {
+    grid-column: 2;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 0.25rem;
+  }
+  .scond__status {
+    grid-column: 2;
+    margin-top: 0.3rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .scond input { position: absolute; opacity: 0; pointer-events: none; }
+  .scond__item:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* --- banners -------------------------------------------------------------
+     Two warnings that must never be mistaken for each other. A system test is
+     an approved worked example with no brand on it; a Scenario Input is an
+     owner's decision about a demonstration that has not started. Both are
+     hatched, because both say "this is not a finished case". */
+  .sbanner {
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    background: var(--paper-sunk);
+  }
+  .sbanner__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .sbanner__text { font-size: 13px; line-height: 1.6; color: var(--graphite); max-width: 76ch; }
+  .sbanner--scenario { border-color: var(--red); background: var(--red-sunk); }
+  .sbanner--scenario .sbanner__label { color: var(--red); }
+
+  /* --- the brief ----------------------------------------------------------- */
+  .sbrief { display: grid; gap: 3rem; }
+  .sbrief__screen {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.25rem;
+  }
+  .sbrief__screenname {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 1.5rem;
+  }
+  .sbrief__statement {
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    color: var(--ink);
+    max-width: 34ch;
+  }
+  .sbrief__principle {
+    font-family: var(--font-sans), sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+    color: var(--ink);
+    max-width: 24ch;
+  }
+
+  /* Two columns of short lists — enable / avoid, core / excluded. */
+  .spair { display: grid; gap: 1.5rem; }
+  @media (min-width: 760px) { .spair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; } }
+  .slist { display: grid; gap: 0.5rem; }
+  .slist li {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .slist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--rule-strong);
+  }
+  .slist--avoid li { color: var(--graphite); }
+  .slist--avoid li::before { background: var(--red); height: 1.5px; }
+
+  /* --- evidence context ----------------------------------------------------
+     Shown beside a diagnosis when the brand is one the Atlas holds records
+     for. Set apart deliberately: it is context for the reader, and the
+     engine never sees it. */
+  .sevidence {
+    border: var(--hairline) solid var(--rule);
+    border-left: 3px dotted var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    background: var(--paper-sunk);
+  }
+
+  /* --- quiet link rows ----------------------------------------------------- */
+  .srow {
+    display: block;
+    border-bottom: var(--hairline) solid var(--rule);
+    padding: 1rem 0;
+  }
+  .srow:hover .srow__title { color: var(--blue); }
+  .srow__title {
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .srow__sub { margin-top: 0.3rem; font-size: 13px; line-height: 1.55; color: var(--graphite); }
+
 }
 
 /* --------------------------------------------------------------------------

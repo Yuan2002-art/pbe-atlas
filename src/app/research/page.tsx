@@ -213,6 +213,31 @@ export default function ResearchOverviewPage() {
           </ul>
         </section>
 
+        {/* ---- WHAT THE RESEARCH BECAME ----
+            One link out, and only one. The decision system is built on these
+            findings, so a reader who has just read them should be able to
+            reach it — but the research pages are not a funnel into a product
+            and nothing about them changes because the product exists. */}
+        <section className="sevidence">
+          <p className="label mb-2">What the research became</p>
+          <p className="max-w-[76ch] text-[13.5px] leading-relaxed text-graphite">
+            These findings were turned into a decision framework, a measurement
+            architecture and a Brief system, approved separately from the research
+            itself. That method is a different kind of thing from the pages above —
+            evidence and reading are what the work found; the framework is what it is
+            for — so it lives on its own route and nothing here depends on it.
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/strategy"
+              className="label-lg underline"
+              style={{ color: "var(--blue)" }}
+            >
+              Use the decision system &rarr;
+            </Link>
+          </p>
+        </section>
+
         {/* ---- METHODOLOGY / PROVENANCE ---- */}
         <details className="prov">
           <summary className="prov__summary">

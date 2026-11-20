@@ -3637,9 +3637,14 @@ body {
      narrowing shape says each stage loses people, which is a claim about
      outcomes nobody has measured. The target is marked by a heavy rule under
      the stage, and stages needing consumer validation are hatched. */
+  /* Grid, not flex. A wrapped flex row grows its last item to fill the
+     line, so a seven-stage chain on a narrow column put six stages at one
+     width and "commercially linked" alone across the whole second row —
+     which reads as emphasis on the last stage. auto-fit keeps every cell the
+     same width on every row. */
   .schain {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
     gap: 2px;
     border: var(--hairline) solid var(--rule);
     border-radius: var(--radius-sm);
@@ -3647,7 +3652,6 @@ body {
     background: var(--paper-sunk);
   }
   .schain__stage {
-    flex: 1 1 7rem;
     min-width: 0;
     background: var(--paper-raised);
     padding: 0.6rem 0.55rem 0.7rem;

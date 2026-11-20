@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import Link from "next/link";
 
-import { PageHeader, MetaItem, SectionHeading } from "@/components/ui/Primitives";
+import { PageHeader, MetaItem } from "@/components/ui/Primitives";
 import { getSnapshot } from "@/research/core/snapshot";
 import { getHandoff } from "@/research/reading/handoff";
 import { RESEARCH_ROUTES } from "@/research/reading/public-copy";
@@ -134,9 +134,15 @@ export default function ResearchOverviewPage() {
 
         {/* ---- INSIGHT: what the research found ---- */}
         <section>
-          <SectionHeading index="§1" note="interpretation, labelled as such on every page">
-            What the research found
-          </SectionHeading>
+          {/* No section number here. The numbered §-sections are Atlas
+              research furniture and they stay on the deeper pages, where a
+              reader is working through an argument and a number is a
+              handhold. This page is a way in: two headings, and a number on
+              the first of two reads as the start of a list nobody finished. */}
+          <h2 className="indexhead">What the research found</h2>
+          <p className="indexhead__note label">
+            interpretation, labelled as such on every page
+          </p>
           <ol className="routes">
             {RESEARCH_ROUTES.map((r, i) => (
               <li key={r.href} className="routes__item">
@@ -157,9 +163,8 @@ export default function ResearchOverviewPage() {
 
         {/* ---- EVIDENCE: the records behind them ---- */}
         <section>
-          <SectionHeading index="§2" note="counted from the snapshot">
-            The evidence behind them
-          </SectionHeading>
+          <h2 className="indexhead">The evidence behind them</h2>
+          <p className="indexhead__note label">counted from the snapshot</p>
           <p className="routes__intro">
             {evidenceTotal} records from {snap.sources.length} sources, by
             domain. Counts, never a score:{" "}

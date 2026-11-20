@@ -209,6 +209,14 @@ export const BRAND_GROUP_NOTE =
    ------------------------------------------------------------------------ */
 
 /**
+ * NOTE ON STRENGTH. These three were rewritten once because the first draft
+ * stated them more absolutely than the research does: "Everyone runs a run
+ * club" is a claim about the market, where the package says a configuration
+ * is the most widely shared *in this dataset*. The rule in this file is that
+ * a shorter sentence may not be a stronger one, and the first draft broke it.
+ * Anything added here should be read against the approved wording before it
+ * ships.
+ *
  * The index used to describe each route by what it contains — "configurations,
  * a brand comparison, where measurement stops". That is a table of contents,
  * and a reader deciding whether to open a page needs the finding, not the
@@ -231,19 +239,22 @@ export const RESEARCH_ROUTES: RouteCard[] = [
   {
     href: "/research/landscape",
     title: "Industry Landscape",
-    finding: "Everyone runs a run club. Far fewer make anything testable.",
+    finding:
+      "Community programming is crowded. Far fewer brands make the experience testable.",
     line: "Recurring community programming appears to be the shared baseline; operable technical proof is concentrated in a handful of brands, and culture runs independently of both.",
   },
   {
     href: "/research/gaps",
     title: "Where the evidence runs out",
-    finding: "Brands can describe these experiences. They cannot yet show what they are worth.",
+    finding:
+      "Brands can describe these experiences. Public evidence rarely shows what they are worth.",
     line: "Four gaps between what performance brands visibly do and what they would need to know, decide or measure — each with the counter-evidence to it.",
   },
   {
     href: "/research/proof-in-experience",
     title: "Proof-in-Experience",
-    finding: "Technical substance made operable — and evidenced only on the brand's side of the counter.",
+    finding:
+      "Technical substance is becoming operable. Consumer-side value remains largely unmeasured.",
     line: "The working construct that survived the Technical Luxury hypothesis. The evidence is strongest at what brands present, and empty after it.",
   },
 ];

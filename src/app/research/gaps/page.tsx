@@ -153,7 +153,16 @@ export default function GapsPage() {
                 <p className="gap__approved-body">{g.strategicGap}</p>
               </div>
 
-              <StrategicReading reading={g.reading} unresolvedIds={unresolved} />
+              {/* Summarised: the figures above already carry the strongest
+                  evidence, so the factual base moves into the expansion. The
+                  first falsifier stays visible and the expansion counts the
+                  rest — counter-evidence is never entirely behind a closed
+                  drawer. */}
+              <StrategicReading
+                reading={g.reading}
+                unresolvedIds={unresolved}
+                summarise
+              />
 
               {g.frameworkImplication && (
                 <div className="gap__fw">

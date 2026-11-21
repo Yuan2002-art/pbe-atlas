@@ -3973,6 +3973,19 @@ body {
     text-transform: uppercase;
     color: var(--pencil);
   }
+  /* Same slot, but holding a sentence rather than a label. The uppercase
+     that reads as a tag on "RESOLVED BY: A LOCAL SCAN" turns a named missing
+     decision rule into shouting. */
+  .sunknown__rule {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: var(--graphite);
+  }
 
   /* --- the form ------------------------------------------------------------
      Capped at a form measure. A text input stretched across a 1400px column

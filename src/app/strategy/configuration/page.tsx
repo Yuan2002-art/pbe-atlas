@@ -17,6 +17,7 @@ import {
   FormatPanel,
   LayerGrid,
   LayerRules,
+  NeedsExperienceObjective,
   WhyNotFormats,
 } from "@/strategy/components/Configuration";
 import { JourneyList } from "@/strategy/components/Brief";
@@ -53,6 +54,39 @@ export default async function ConfigurationPage({
   const input = decodeInput(await searchParams);
   const pkg = getFramework();
   const out = derive(pkg, input);
+
+  /* The guard replaces the configuration rather than sitting above one. A
+     reader skims the shape of a configuration and remembers it, so showing
+     a provisional one would plant a recommendation the system did not
+     make. */
+  if (out.needsExperienceObjective) {
+    return (
+      <>
+        <PageHeader
+          eyebrow="Decision system"
+          title={STRATEGY_INTRO.configuration.title}
+          lede={STRATEGY_INTRO.configuration.lede}
+          ledeMax="62ch"
+          back={{ href: "/strategy", label: "Strategy" }}
+        />
+        <div className={SHELL}>
+          <StepRail current="/strategy/configuration" input={input} />
+          <Block num="04" title="Experience configuration" note="not yet derivable">
+            <NeedsExperienceObjective
+              state={out.needsExperienceObjective}
+              hrefFor={(key) =>
+                stepHref("/strategy/configuration", {
+                  ...input,
+                  objectiveSecondary: input.objective,
+                  objective: key,
+                })
+              }
+            />
+          </Block>
+        </div>
+      </>
+    );
+  }
 
   if (!out.ok || !out.configuration || !out.format) {
     return (

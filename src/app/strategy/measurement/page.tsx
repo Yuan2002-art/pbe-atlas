@@ -25,6 +25,7 @@ import {
   ProofChainRail,
 } from "@/strategy/components/Measurement";
 import { ProgrammeList } from "@/strategy/components/Brief";
+import { NeedsExperienceObjective } from "@/strategy/components/Configuration";
 import { STRATEGY_INTRO } from "@/strategy/public-copy";
 
 /* ===========================================================================
@@ -51,6 +52,41 @@ export default async function MeasurementPage({
   const input = decodeInput(await searchParams);
   const pkg = getFramework();
   const out = derive(pkg, input);
+
+  /* The guard withholds everything downstream of the configuration, this
+     screen included. A measurement plan is keyed on the objective rather
+     than the configuration, so one could technically be derived here -- but
+     a plan shown beneath a configuration that does not exist reads as part
+     of a recommendation, and there is no recommendation. One rule, applied
+     to the whole flow: no configuration, nothing after it. */
+  if (out.needsExperienceObjective) {
+    return (
+      <>
+        <PageHeader
+          eyebrow="Decision system"
+          title={STRATEGY_INTRO.measurement.title}
+          lede={STRATEGY_INTRO.measurement.lede}
+          ledeMax="62ch"
+          back={{ href: "/strategy", label: "Strategy" }}
+        />
+        <div className={SHELL}>
+          <StepRail current="/strategy/measurement" input={input} />
+          <Block num="" title="No measurement plan yet" note="not yet derivable">
+            <NeedsExperienceObjective
+              state={out.needsExperienceObjective}
+              hrefFor={(key) =>
+                stepHref("/strategy/configuration", {
+                  ...input,
+                  objectiveSecondary: input.objective,
+                  objective: key,
+                })
+              }
+            />
+          </Block>
+        </div>
+      </>
+    );
+  }
 
   if (!out.ok || !out.measurement) {
     return (

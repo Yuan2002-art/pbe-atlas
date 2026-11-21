@@ -16,6 +16,7 @@ import {
   SHELL,
   StepRail,
 } from "@/strategy/components/Parts";
+import { NeedsExperienceObjective } from "@/strategy/components/Configuration";
 import { EvidenceContext, ScenarioSummary } from "@/strategy/components/Scenario";
 import { STRATEGY_INTRO } from "@/strategy/public-copy";
 
@@ -238,11 +239,30 @@ export default async function DiagnosisPage({
           </div>
         </Block>
 
-        <p>
-          <Link href={stepHref("/strategy/configuration", input)} className="btn-primary">
-            Configure the experience
-          </Link>
-        </p>
+        {/* The owner's guard is a diagnosis state, so it is returned here as
+            well as on the screens downstream -- this is where a reader is
+            asking what the inputs imply, and "they do not imply a
+            configuration yet" is the answer. */}
+        {out.needsExperienceObjective ? (
+          <Block num="" title="No experience configuration yet" note="not yet derivable">
+            <NeedsExperienceObjective
+              state={out.needsExperienceObjective}
+              hrefFor={(key) =>
+                stepHref("/strategy/configuration", {
+                  ...input,
+                  objectiveSecondary: input.objective,
+                  objective: key,
+                })
+              }
+            />
+          </Block>
+        ) : (
+          <p>
+            <Link href={stepHref("/strategy/configuration", input)} className="btn-primary">
+              Configure the experience
+            </Link>
+          </p>
+        )}
 
         <FrameworkProvenance manifest={pkg.manifest} invariants={pkg.invariants}>
           <div>

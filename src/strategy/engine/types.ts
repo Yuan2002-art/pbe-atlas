@@ -180,6 +180,21 @@ export interface FormatChoice {
    *  "the framework covers this combination one step away" is useful; a
    *  format invented to fill the hole is not. */
   nearest: { rule: string; ifChanged: string; candidates: string[] }[];
+  /** Set where an owner addendum produced this result rather than a rule in
+   *  the approved package. The interface says which, every time: the Atlas
+   *  must never report an owner decision as something the Framework says. */
+  ownerRule: {
+    id: string;
+    approved: string;
+    statedAs: string;
+    gap: string;
+    branches: { condition: string; format: string }[];
+  } | null;
+  /** Set where neither the package nor an addendum covers this combination.
+   *  Carries the standing sentence and, always with it, the decision that is
+   *  missing — "no rule" on its own is a dead end, and naming the missing
+   *  rule is what gets the framework extended. */
+  notSpecified: { statement: string; missingRule: string } | null;
   /** The standing guard, printed with every format decision. */
   guard: string;
 }
@@ -292,6 +307,21 @@ export interface Derivation {
    *  the baseline or proxy it rejects. All four come from the steps above,
    *  so the sentence cannot drift away from the diagnosis it summarises. */
   experienceStrategy: string | null;
+
+  /** Set when the objectives supplied cannot select a layer at all, and an
+   *  experience objective is required before anything can be configured.
+   *
+   *  While it is set, the configuration, the format, the journey, the
+   *  programme, the rationale, the design handoff and the whole Brief are
+   *  withheld — not emptied and drawn, withheld. The guard exists because
+   *  the alternative is the system quietly picking an experience mechanism
+   *  nobody asked for, and a recommendation nobody asked for is the one
+   *  output a decision-support system must never produce. */
+  needsExperienceObjective: {
+    message: string;
+    explanation: string;
+    offer: { key: string; name: string }[];
+  } | null;
 
   diagnosis: Diagnosis | null;
   configuration: Configuration | null;

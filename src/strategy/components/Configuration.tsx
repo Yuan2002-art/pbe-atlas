@@ -1,5 +1,11 @@
+import Link from "next/link";
+
 import { Rule } from "@/strategy/components/Parts";
-import type { Configuration, FormatChoice } from "@/strategy/engine/types";
+import type {
+  Configuration,
+  Derivation,
+  FormatChoice,
+} from "@/strategy/engine/types";
 import { NO_RULE_NOTE } from "@/strategy/public-copy";
 
 /* ===========================================================================
@@ -79,12 +85,17 @@ export function LayerRules({ configuration }: { configuration: Configuration }) 
    ------------------------------------------------------------------------ */
 
 export function FormatPanel({ format }: { format: FormatChoice }) {
-  if (!format.candidates.length) {
+  if (format.notSpecified) {
     return (
       <div>
         <div className="sunknown">
-          <p className="sunknown__what">No approved format rule matches this configuration.</p>
+          <p className="sunknown__what">{format.notSpecified.statement}</p>
           <p className="sunknown__why">{NO_RULE_NOTE}</p>
+          <p className="sunknown__rule">
+            <span className="label">Missing decision rule</span>
+            <br />
+            {format.notSpecified.missingRule}
+          </p>
         </div>
         {format.nearest.length > 0 && (
           <div className="mt-5">
@@ -110,6 +121,39 @@ export function FormatPanel({ format }: { format: FormatChoice }) {
     );
   }
 
+  /* An owner addendum selects by a stated condition rather than by listing
+     interchangeable candidates, so its branches are drawn as the conditions
+     they are — and the panel says, in the heading, that this is the owner's
+     decision and not something the Framework says. */
+  if (format.ownerRule) {
+    return (
+      <div>
+        <p className="sderived__label">
+          Format — owner-approved rule, {format.ownerRule.approved}
+        </p>
+        <p className="sbrief__statement">By siting condition</p>
+        <p className="mt-3 max-w-[62ch] text-[13.5px] leading-relaxed text-graphite">
+          {format.ownerRule.statedAs}
+        </p>
+        <div className="sreject mt-5">
+          {format.ownerRule.branches.map((b) => (
+            <div key={b.condition} className="sreject__item sreject__item--kept">
+              <p className="sreject__q">{b.condition}</p>
+              <p className="sreject__a">
+                &rarr; <strong style={{ color: "var(--ink)" }}>{b.format}</strong>
+              </p>
+            </div>
+          ))}
+        </div>
+        <Rule from={`Owner addendum · approved ${format.ownerRule.approved}`}>
+          This is an owner decision, not a rule in the approved Framework package.{" "}
+          {format.ownerRule.gap} The condition that selects a branch is a client
+          input; the system does not infer it.
+        </Rule>
+      </div>
+    );
+  }
+
   return (
     <div>
       <p className="sderived__label">Chosen format</p>
@@ -122,6 +166,51 @@ export function FormatPanel({ format }: { format: FormatChoice }) {
         </p>
       )}
       <Rule from={format.matchedRule ?? undefined}>{format.why}</Rule>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   The guard: an objective that cannot configure anything on its own
+   ------------------------------------------------------------------------ */
+
+/**
+ * Drawn instead of a configuration, never alongside one.
+ *
+ * The temptation here is to show a configuration anyway and mark it
+ * provisional. That would be worse than useless: a reader skims the shape
+ * and remembers it, and the shape would be one the system made up. So this
+ * replaces the configuration, the format, the journey, the programme and the
+ * Brief until an experience objective is supplied.
+ */
+export function NeedsExperienceObjective({
+  state,
+  hrefFor,
+}: {
+  state: NonNullable<Derivation["needsExperienceObjective"]>;
+  /** Builds a link that adds the chosen objective to the current scenario. */
+  hrefFor: (key: string) => string;
+}) {
+  return (
+    <div>
+      <div className="sunknown">
+        <p className="sunknown__what">{state.message}</p>
+        <p className="sunknown__why">{state.explanation}</p>
+      </div>
+
+      <p className="label mb-3 mt-6">Add one experience objective</p>
+      <div className="flex flex-wrap gap-2">
+        {state.offer.map((o) => (
+          <Link key={o.key} href={hrefFor(o.key)} className="schoice">
+            {o.name}
+          </Link>
+        ))}
+      </div>
+      <p className="srule mt-5">
+        The system will not pick one. Choosing an experience mechanism on the
+        reader&rsquo;s behalf is inventing the recommendation rather than deriving it,
+        and it is the one output this flow exists to refuse.
+      </p>
     </div>
   );
 }

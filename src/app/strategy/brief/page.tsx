@@ -15,7 +15,12 @@ import {
   SHELL,
   StepRail,
 } from "@/strategy/components/Parts";
-import { LayerGrid, FormatPanel, WhyNotFormats } from "@/strategy/components/Configuration";
+import {
+  FormatPanel,
+  LayerGrid,
+  NeedsExperienceObjective,
+  WhyNotFormats,
+} from "@/strategy/components/Configuration";
 import {
   DesignHandoffView,
   JourneyList,
@@ -61,6 +66,37 @@ export default async function BriefPage({
   const input = decodeInput(await searchParams);
   const pkg = getFramework();
   const out = derive(pkg, input);
+
+  /* No configuration, no Brief. The guard is the whole page here, because a
+     Brief is the one artefact a reader will take away and act on. */
+  if (out.needsExperienceObjective) {
+    return (
+      <>
+        <PageHeader
+          eyebrow="Decision system"
+          title={STRATEGY_INTRO.brief.title}
+          lede={STRATEGY_INTRO.brief.lede}
+          ledeMax="62ch"
+          back={{ href: "/strategy", label: "Strategy" }}
+        />
+        <div className={SHELL}>
+          <StepRail current="/strategy/brief" input={input} />
+          <Block num="" title="No Brief can be generated yet">
+            <NeedsExperienceObjective
+              state={out.needsExperienceObjective}
+              hrefFor={(key) =>
+                stepHref("/strategy/configuration", {
+                  ...input,
+                  objectiveSecondary: input.objective,
+                  objective: key,
+                })
+              }
+            />
+          </Block>
+        </div>
+      </>
+    );
+  }
 
   if (!out.ok || !out.configuration || !out.format || !out.diagnosis) {
     return (

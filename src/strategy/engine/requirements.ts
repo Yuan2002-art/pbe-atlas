@@ -44,6 +44,14 @@ import {
    one archetype would make it wrong for every other input. The archetype
    pages render the approved Brief itself, never engine output, so the two
    never contradict each other on screen.
+
+   **The owner confirmed this on 2026-11-20, and it is now a standing rule:**
+   repair-as-proof and the culture case's product-trial handling are case and
+   scenario assumptions, not readings to be generalised. The engine stays
+   faithful to the approved Framework rather than overfitting the test cases,
+   and a future divergence is reported by `npm run validate` for the same
+   reason — a divergence is information about the framework, and a reading
+   quietly adjusted to hide one destroys that information.
    =========================================================================== */
 
 export interface RequirementFacts {

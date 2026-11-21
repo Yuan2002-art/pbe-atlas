@@ -245,6 +245,15 @@ for (const r of results) {
     failures.push(`${r.name}: the engine produced nothing (${r.out.blocked ?? "no reason given"}).`);
     continue;
   }
+  /* A guarded path is not a failure: it is the engine declining to configure
+     an experience from a business objective alone, which is the behaviour
+     the owner asked for. It is reported and then checked on its own terms. */
+  if (r.out.needsExperienceObjective) {
+    console.log(`  ${r.name}`);
+    console.log("      guarded   no configuration; an experience objective is required");
+    console.log("");
+    continue;
+  }
   const cfg = r.out.configuration!;
   const primaries = cfg.primaryLayers;
   const roles = cfg.layers.map((l) => `${l.layer}=${l.role}`).join(" ");
@@ -284,7 +293,10 @@ for (const r of results) {
 
 /* --- no system path always does the same thing ------------------------- */
 
-const ok = results.filter((r) => r.out.ok);
+/* Everything that actually produced a configuration. The guarded path is
+   excluded from the "does the system vary" assertions, because its whole
+   point is that it produces nothing. */
+const ok = results.filter((r) => r.out.ok && r.out.configuration && r.out.format);
 
 const everyFlagship = ok.every((r) =>
   r.out.format!.candidates.some((c) => /flagship/i.test(c)),
@@ -422,6 +434,150 @@ for (const r of ok) {
     /\b(?:MKT|EXP|SGE|BRD|AGY|SRC)-\d{6}\b/,
   ]) {
     check(!pattern.test(blob), `${r.name}: an internal identifier reached the derivation (${pattern}).`);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   4b. The two owner-patched paths, named
+   ------------------------------------------------------------------------ */
+
+/* Both were gaps the engine found by running, and both were closed by an
+   owner decision on 2026-11-20 rather than by the engine guessing. These
+   check that each still behaves the way the owner specified -- and, just as
+   important, that neither patch leaked into a path it does not cover. */
+
+const trial = results.find((r) => r.name.startsWith("E "))!;
+if (trial.out.ok) {
+  const f = trial.out.format!;
+  console.log("  Trial at basic proof -- owner addendum");
+  console.log(`      owner rule   ${f.ownerRule?.id ?? "none"}`);
+  console.log(`      branches     ${f.candidates.join(" / ")}`);
+  console.log(
+    `      flagship     ${f.rejected.find((x) => /flagship/i.test(x.question))?.why.slice(0, 72)}...`,
+  );
+  console.log("");
+
+  check(f.ownerRule?.id === "trial-basic-proof", "Trial at basic proof does not use the owner addendum.");
+  check(
+    !f.candidates.some((c) => /flagship/i.test(c)),
+    "Trial at basic proof offers a flagship.",
+  );
+  check(
+    f.candidates.includes("standard retail") &&
+      f.candidates.includes("pop-up / temporary activation") &&
+      f.candidates.includes("hybrid retail / event"),
+    "Trial at basic proof does not offer the three branches the owner specified.",
+  );
+  check(
+    /not chosen simply because Proof is Primary/i.test(
+      f.rejected.find((x) => /flagship/i.test(x.question))?.why ?? "",
+    ),
+    "The flagship rejection does not carry the owner's reason.",
+  );
+  check(f.notSpecified === null, "Trial at basic proof still reports itself unspecified.");
+}
+
+/* The addendum must not fire anywhere else. */
+for (const r of ok) {
+  if (r.name.startsWith("E ")) continue;
+  check(
+    r.out.format!.ownerRule === null,
+    `${r.name}: the Trial addendum fired on a path it does not cover.`,
+  );
+}
+
+const commercialOnly = results.find((r) => r.name.startsWith("J "))!;
+console.log("  Commercial Support alone -- owner guard");
+console.log(`      guard        ${commercialOnly.out.needsExperienceObjective ? "set" : "NOT SET"}`);
+console.log(`      offered      ${commercialOnly.out.needsExperienceObjective?.offer.length ?? 0} experience objectives`);
+console.log(`      configuration ${commercialOnly.out.configuration ? "GENERATED" : "withheld"}`);
+console.log(`      format        ${commercialOnly.out.format ? "GENERATED" : "withheld"}`);
+console.log("");
+
+check(
+  !!commercialOnly.out.needsExperienceObjective,
+  "Commercial Support alone does not return the experience-objective guard.",
+);
+check(
+  commercialOnly.out.configuration === null,
+  "Commercial Support alone still generates a configuration.",
+);
+check(commercialOnly.out.format === null, "Commercial Support alone still generates a format.");
+check(
+  commercialOnly.out.journey.length === 0 && commercialOnly.out.programme.length === 0,
+  "Commercial Support alone still generates a journey or programme.",
+);
+check(
+  commercialOnly.out.designHandoff === null && commercialOnly.out.rationale.length === 0,
+  "Commercial Support alone still generates a design handoff or rationale.",
+);
+check(
+  (commercialOnly.out.needsExperienceObjective?.offer.length ?? 0) === 9,
+  "The guard does not offer the nine experience objectives the owner listed.",
+);
+
+/* The guard must not catch Service / Utility, which the package covers. */
+const service = results.find((r) => r.name.startsWith("D "))!;
+check(
+  !service.out.needsExperienceObjective,
+  "The guard caught Service / Utility, which the package has a format rule for.",
+);
+check(
+  service.out.format!.candidates.length > 0,
+  "Service / Utility lost its format.",
+);
+
+/* Commercial Support WITH an experience objective must still configure. */
+const paired = derive(
+  pkg,
+  input({
+    brand: "S",
+    activity: "running",
+    market: "a city",
+    proofCapability: "yes",
+    objective: "OBJ-TRIAL",
+    objectiveSecondary: "OBJ-COMMERCIAL-SUPPORT",
+  }),
+);
+check(
+  !paired.needsExperienceObjective && !!paired.configuration,
+  "Commercial Support beside an experience objective is blocked when it should not be.",
+);
+
+/* ---------------------------------------------------------------------------
+   4c. Fail closed everywhere else
+   ------------------------------------------------------------------------ */
+
+const uncovered = ok.filter((r) => r.out.format!.notSpecified);
+console.log(`  Uncovered Framework paths: ${uncovered.length}`);
+for (const r of uncovered) {
+  console.log(`      ${r.name}`);
+  console.log(`          ${r.out.format!.notSpecified!.missingRule}`);
+}
+console.log("");
+
+for (const r of ok) {
+  const f = r.out.format!;
+  /* Exactly one of the three states, never two and never none. */
+  const states = [f.matchedRule !== null, f.ownerRule !== null, f.notSpecified !== null];
+  check(
+    states.filter(Boolean).length === 1,
+    `${r.name}: the format is in ${states.filter(Boolean).length} states at once.`,
+  );
+  if (f.notSpecified) {
+    check(
+      f.candidates.length === 0,
+      `${r.name}: a format was offered for a combination reported as unspecified.`,
+    );
+    check(
+      f.notSpecified.statement ===
+        "The current Framework does not specify a recommendation for this combination.",
+      `${r.name}: the fail-closed sentence has drifted.`,
+    );
+    check(
+      f.notSpecified.missingRule.length > 20,
+      `${r.name}: the missing decision rule is not identified.`,
+    );
   }
 }
 

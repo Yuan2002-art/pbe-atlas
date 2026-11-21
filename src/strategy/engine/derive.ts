@@ -24,6 +24,12 @@ import {
   type FormatFacts,
 } from "@/strategy/engine/bindings";
 import { conditionOn, type StrategyInput } from "@/strategy/engine/input";
+import {
+  COMMERCIAL_SUPPORT_GUARD,
+  EXPERIENCE_OBJECTIVE_KEYS,
+  NOT_SPECIFIED,
+  ownerFormatRuleFor,
+} from "@/strategy/engine/owner-rules";
 import { REQUIREMENT_PREDICATES } from "@/strategy/engine/requirements";
 import {
   PARTICIPATION_STRUCTURES,
@@ -439,6 +445,22 @@ function deriveConfiguration(
    Format
    ------------------------------------------------------------------------ */
 
+/** The configuration in one line, for naming a missing rule. Written in the
+ *  package's own vocabulary so the sentence can be pasted straight into a
+ *  request for the next framework version. */
+function describeConfiguration(f: FormatFacts): string {
+  const parts = [
+    f.primaryLayers.length
+      ? `${f.primaryLayers.map(titleLayer).join(" + ")} primary`
+      : "no layer primary",
+    `proof ${f.proofLevel}`,
+    `participation ${f.participationRole.toLowerCase()}`,
+    `culture ${f.cultureRole.toLowerCase()}`,
+    f.permanent ? "permanently sited" : "not permanently sited",
+  ];
+  return parts.join("; ");
+}
+
 function deriveFormat(
   pkg: FrameworkPackage,
   configuration: Configuration,
@@ -469,13 +491,20 @@ function deriveFormat(
     return p ? p(facts) : false;
   });
 
-  const candidates = Array.from(new Set(matched.flatMap((r) => r.candidateFormats)));
+  /* An owner addendum is consulted only where the package has nothing. It
+     can never override an approved rule, and anything it produces is
+     labelled as the owner's decision rather than the Framework's. */
+  const owner = matched.length ? null : ownerFormatRuleFor(facts);
+
+  const candidates = owner
+    ? owner.branches.map((b) => b.format)
+    : Array.from(new Set(matched.flatMap((r) => r.candidateFormats)));
 
   /* Where nothing matched, say how far away a rule is rather than inventing
      one. Only the two facts the approved rules actually hinge on are tried:
      the proof level and whether the layer is permanently sited. */
   const nearest: FormatChoice["nearest"] = [];
-  if (!matched.length) {
+  if (!matched.length && !owner) {
     const variants: { facts: FormatFacts; ifChanged: string }[] = [
       {
         facts: { ...facts, permanent: !facts.permanent },
@@ -516,13 +545,21 @@ function deriveFormat(
   for (const { question, format } of MANDATORY_REJECTIONS) {
     const chosen = candidates.some((c) => c.toLowerCase().includes(format.split(" /")[0]));
     if (chosen) {
+      /* An owner addendum selects by a stated condition, so "not rejected"
+         has to name that condition rather than describe a list of
+         interchangeable candidates the owner did not write. */
+      const branch = owner?.branches.find((b) =>
+        b.format.toLowerCase().includes(format.split(" /")[0]),
+      );
       rejected.push({
         question,
         format,
-        why: `Not rejected. The rule that matches this configuration offers it${
-          candidates.length > 1 ? " alongside the other candidate" : ""
-        }, and the framework does not choose between the candidates it lists — that choice is a site decision.`,
-        rule: matched[0]?.configuration ?? null,
+        why: branch
+          ? `Not rejected. The owner-approved rule selects “${branch.format}” under one stated condition — ${branch.condition} — and that condition is a client input the system does not infer.`
+          : `Not rejected. The rule that matches this configuration offers it${
+              candidates.length > 1 ? " alongside the other candidate" : ""
+            }, and the framework does not choose between the candidates it lists — that choice is a site decision.`,
+        rule: owner ? `Owner addendum · ${owner.id}` : (matched[0]?.configuration ?? null),
       });
       continue;
     }
@@ -533,7 +570,13 @@ function deriveFormat(
 
     const reasons: string[] = [];
 
-    if (format === "flagship / destination") {
+    /* An owner addendum that rules a format out says so in its own words,
+       and that reason comes first — it is the owner's decision, not a
+       deduction from the package. */
+    const ruledOut = owner?.rulesOut.find((x) => x.format === format);
+    if (ruledOut) reasons.push(ruledOut.why);
+
+    if (format === "flagship / destination" && !ruledOut) {
       reasons.push(
         `The rule that yields a flagship requires Proof primary at operable or specialized level, permanently sited. Proof here is ${roleOf(
           "PROOF",
@@ -576,15 +619,40 @@ function deriveFormat(
     translationRule(pkg, "Layer → permanence") ??
     "Each selected layer states its need.";
 
+  /* --- fail closed -------------------------------------------------------
+     Nothing in the package, nothing in the addenda. The system says so in
+     one fixed sentence and then names the decision that is missing, because
+     a gap somebody can act on is worth more than a gap somebody has to
+     diagnose. It does not guess, and it does not borrow the nearest rule. */
+  const notSpecified =
+    matched.length || owner
+      ? null
+      : {
+          statement: NOT_SPECIFIED,
+          missingRule: `A format rule for: ${describeConfiguration(facts)}.`,
+        };
+
   return {
     candidates,
     nearest,
+    ownerRule: owner
+      ? {
+          id: owner.id,
+          approved: owner.approved,
+          statedAs: owner.statedAs,
+          gap: owner.gap,
+          branches: owner.branches,
+        }
+      : null,
+    notSpecified,
     matchedRule: matched.length ? matched.map((r) => r.configuration).join(" + ") : null,
     why: matched.length
       ? `The configuration above matches ${
           matched.length === 1 ? "the approved format rule" : "these approved format rules"
         }: ${matched.map((r) => `“${r.configuration}”`).join("; ")}.`
-      : "",
+      : owner
+        ? owner.statedAs
+        : "",
     permanence: derived(
       permanent ? "Permanent or semi-permanent" : "Temporary or in-session",
       permanenceRule,
@@ -1239,6 +1307,7 @@ const BLOCKED: Derivation = {
   exploratory: false,
   thinEvidence: null,
   experienceStrategy: null,
+  needsExperienceObjective: null,
   diagnosis: null,
   configuration: null,
   format: null,
@@ -1263,6 +1332,48 @@ export function derive(pkg: FrameworkPackage, input: StrategyInput): Derivation 
   const objectives = secondary && secondary.key !== primary.key ? [primary, secondary] : [primary];
 
   const diagnosis = deriveDiagnosis(pkg, input, objectives);
+
+  /* --- the guard: nothing here can select a layer ------------------------
+     Commercial Support's own record says it "never selects a layer by
+     itself". Where every objective supplied is of that kind, there is no
+     configuration to derive, and the system stops rather than choosing an
+     experience mechanism nobody asked for.
+
+     Service / Utility is deliberately not caught by this. Its typical layer
+     is also "none" — but the package carries a format rule for exactly that
+     state ("Service / Utility objective; no layer primary"), so it is a
+     configuration the framework covers, not a gap. */
+  const cannotSelect = objectives.every(
+    (o) => primaryLayerFromTypical(o.typicalPrimaryLayer).kind === "none",
+  );
+  const hasServiceObjective = objectives.some((o) => o.key === "OBJ-SERVICE-UTILITY");
+  if (cannotSelect && !hasServiceObjective) {
+    return {
+      ...BLOCKED,
+      ok: true,
+      objectiveName: primary.name,
+      secondaryName: secondary?.name ?? null,
+      exploratory: !primary.isDefault,
+      thinEvidence: objectives.find((o) => o.thinEvidence)?.evidenceStatus ?? null,
+      diagnosis,
+      needsExperienceObjective: {
+        message: COMMERCIAL_SUPPORT_GUARD.message,
+        explanation: COMMERCIAL_SUPPORT_GUARD.explanation,
+        offer: EXPERIENCE_OBJECTIVE_KEYS.map((key) => objectiveByKey(pkg, key))
+          .filter((o): o is ObjectiveFamily => !!o)
+          .map((o) => ({ key: o.key, name: o.name })),
+      },
+      unknowns: [
+        {
+          what: "Which experience mechanism this business objective runs on",
+          why: COMMERCIAL_SUPPORT_GUARD.explanation,
+          resolve: "An experience objective supplied alongside it.",
+        },
+      ],
+      whatCouldChange: deriveWhatCouldChange(pkg, input, diagnosis),
+    };
+  }
+
   const configuration = deriveConfiguration(pkg, input, objectives, diagnosis);
   const measurement = deriveMeasurement(pkg, input, objectives, configuration, diagnosis);
   const stage = measurement?.stage.value ?? null;
@@ -1312,6 +1423,7 @@ export function derive(pkg: FrameworkPackage, input: StrategyInput): Derivation 
     secondaryName: secondary?.name ?? null,
     exploratory: !primary.isDefault,
     thinEvidence: objectives.find((o) => o.thinEvidence)?.evidenceStatus ?? null,
+    needsExperienceObjective: null,
     experienceStrategy: deriveStrategyStatement(
       input,
       objectives,

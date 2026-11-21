@@ -154,7 +154,83 @@ component library.
 - `src/styles/tokens.css` — every colour and measurement in the design.
 
 Pages under `src/app/`: `/` global map · `/cases` register · `/cases/[slug]` ·
-`/brands` + `/brands/[slug]` · `/events` + `/events/[slug]` · `/about` method.
+`/brands` + `/brands/[slug]` · `/events` + `/events/[slug]` · `/about` method ·
+`/research` the research layer · `/strategy` the decision-support system.
+
+### The five layers, and the rule that keeps them apart
+
+The Atlas is now two things: evidence you read, and a method you use. Five
+layers, never merged, and the link between them runs one way only.
+
+| Layer | What it holds | Where |
+|---|---|---|
+| **Evidence** | what a source states | `src/research/core` |
+| **Reading** | what the research concluded | `src/research/reading` |
+| **Framework** | how a decision is made | `src/strategy/framework` |
+| **Scenario Input** | what a user typed | the query string |
+| **Generated Brief** | the framework applied to that input | derived per request, stored nowhere |
+
+A Brief may cite evidence for context. Evidence never changes because of a
+Brief, and **Strategy work must never modify canonical Research Core.** Record
+counts say what brands have done; they never say what a brand should do.
+
+Each imported layer has exactly one file that touches the filesystem —
+`lib/content.ts`, `research/core/snapshot.ts`, `research/reading/handoff.ts`,
+`strategy/framework/package.ts` — and none of them throws. A missing or
+malformed import is a state the page renders.
+
+### `/strategy` — the decision-support system
+
+```
+/strategy                 landing
+/strategy/new             context input (the one client component)
+/strategy/diagnosis       profile · baseline · differentiation · needs
+/strategy/configuration   Proof / Participation / Culture, then format
+/strategy/measurement     success stage · KPI plan · chains · quality axes
+/strategy/brief           the ten-block Brief, five screens
+/strategy/archetypes[/id] the three approved system tests
+/strategy/scenarios       owner-selected future demonstration scenarios
+```
+
+The whole scenario travels in the URL, so every step after the form is a
+server component and a diagnosis is a shareable link. No store, no database.
+
+`strategy/engine/` applies the framework. Every value it returns carries the
+approved sentence that produced it, and the pages print those sentences —
+that visibility is the product, not decoration. `engine/bindings.ts` turns the
+package's prose rules into lookups and names the exact text fragment each one
+depends on; `npm run validate` fails if a fragment goes missing, so a reworded
+rule upstream cannot be silently executed under its old reading.
+
+**Fail closed.** Where neither the package nor an owner addendum covers a
+combination, the system prints *"The current Framework does not specify a
+recommendation for this combination"* and names the missing decision rule. It
+never guesses, and it never borrows the nearest rule.
+
+`strategy/engine/owner-rules.ts` holds decisions the owner made *after* the
+package — each with its date, the owner's wording and the gap it closes. The
+interface labels anything derived from it "owner-approved rule", never a
+Framework rule. When a later package absorbs one, delete the entry rather than
+keeping a second copy.
+
+Two guards worth knowing before changing the engine. Commercial Support cannot
+configure an experience alone: the system withholds the configuration, the
+format, the journey, the programme and the Brief, and asks for an experience
+objective rather than choosing one. And the three archetype Briefs are the
+engine's control — `npm run validate` diffs engine output against them and
+**reports divergences instead of correcting them**, because a reading bent to
+match one archetype is wrong for every other input.
+
+### What has not been built
+
+- **The Research UI is on HOLD.** Add linking only; do not redesign those
+  pages.
+- **Final Demonstration has not started.** The three archetypes are system
+  tests with no brand attached; the demonstration brands, markets and
+  objectives are Scenario Inputs on `/strategy/scenarios` and no Brief is
+  generated for any of them. No spatial design, no aesthetic direction.
+- **Core snapshot alignment** between the Reading package and the installed
+  Evidence snapshot is known technical debt, documented in provenance.
 
 ### `research/` — leads, and deliberately not data
 

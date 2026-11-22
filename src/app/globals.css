@@ -4224,6 +4224,509 @@ body {
   }
   .srow__sub { margin-top: 0.3rem; font-size: 13px; line-height: 1.55; color: var(--graphite); }
 
+
+  /* ==========================================================================
+     THE FINAL DEMONSTRATION.
+
+     One approved worked example of the decision system, presented. It sits
+     inside Strategy and borrows its register — hairline frames, mono labels,
+     a rule under every claim — but it is a presentation rather than an
+     instrument, so it runs wider and leads with argument instead of input.
+
+     THE ONE THING THIS BLOCK EXISTS TO DO
+
+     Keep four kinds of statement visually apart: FACT, SIGNAL, STRATEGIC
+     INFERENCE and SCENARIO INPUT / ASSUMPTION. A demonstration is
+     persuasive by construction — it reads as finished work — so a scenario
+     assumption drawn like a research fact is the most damaging thing this
+     layer could do. Each label gets its own mark, and the marks differ by
+     shape and stroke before colour, like everything else in the Atlas.
+     ========================================================================== */
+
+  /* --- evidence labels ---------------------------------------------------- */
+  .dlabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-radius: 3px;
+    padding: 0.18rem 0.4rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--graphite);
+  }
+  .dlabel::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border: 1px solid currentColor;
+  }
+  /* FACT — filled square: a record states it. */
+  .dlabel--fact { color: var(--ink); border-color: var(--ink); }
+  .dlabel--fact::before { background: currentColor; }
+  /* SIGNAL — half-filled: stated intent or a survey, not an outcome. */
+  .dlabel--signal { color: var(--graphite); }
+  .dlabel--signal::before {
+    background: linear-gradient(135deg, currentColor 50%, transparent 50%);
+  }
+  /* STRATEGIC INFERENCE — hollow with a dashed edge: the demonstration's
+     own interpretation. */
+  .dlabel--inference { color: var(--blue); border-color: var(--blue); border-style: dashed; }
+  .dlabel--inference::before { border-style: dashed; background: transparent; }
+  /* SCENARIO INPUT — red, hatched: supplied, never a finding. The only one
+     that gets a signal colour, because it is the one a reader is most likely
+     to mistake for research. */
+  .dlabel--scenario { color: var(--red); border-color: var(--red); border-style: dashed; }
+  .dlabel--scenario::before {
+    background-image: repeating-linear-gradient(
+      -45deg, currentColor, currentColor 1px, transparent 1px, transparent 3px
+    );
+  }
+
+  /* --- source legend ------------------------------------------------------ */
+  .dsource {
+    display: inline-block;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    border-bottom: 1px dotted var(--rule-strong);
+    white-space: nowrap;
+  }
+  .dsource--scenario { color: var(--red); border-bottom-style: dashed; border-bottom-color: var(--red); }
+  .dsource--family { border-bottom-style: double; }
+  .dsource-key { display: grid; gap: 0.6rem; }
+  .dsource-key__row {
+    display: grid;
+    gap: 0.1rem 0.9rem;
+    padding: 0.6rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 760px) {
+    .dsource-key__row { grid-template-columns: 14rem minmax(0, 1fr); }
+  }
+
+  /* --- scenario input band ------------------------------------------------
+     Every demonstration case opens with one. Hatched and red-edged, the same
+     language the Atlas uses for a record that must not be cited. */
+  .dscenario {
+    border: 1px dashed var(--red);
+    border-radius: var(--radius-sm);
+    background: var(--red-sunk);
+    padding: 1rem 1.1rem;
+  }
+  .dscenario__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  .dscenario__grid { display: grid; gap: 0.75rem 1.5rem; }
+  @media (min-width: 680px) { .dscenario__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  /* --- the recommendation -------------------------------------------------
+     The one place in the system that leads with an answer, because this is a
+     presentation of a finished decision rather than a flow toward one. */
+  .drec { border-top: 3px solid var(--ink); padding-top: 1.5rem; }
+  .drec__format {
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.028em;
+    line-height: 1.02;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    color: var(--ink);
+    max-width: 16ch;
+  }
+  .drec__layers { display: grid; gap: 0.5rem; margin-top: 2rem; }
+  @media (min-width: 680px) { .drec__layers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; } }
+
+  /* --- decision trace -----------------------------------------------------
+     Step, chosen, why, and what would have changed it. The fourth column is
+     the one that matters: a trace without it is a story, not a method. */
+  .dtrace { border-top: var(--hairline) solid var(--rule-strong); }
+  .dtrace__row {
+    display: grid;
+    gap: 0.35rem 1.5rem;
+    padding: 1.1rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+  @media (min-width: 900px) {
+    .dtrace__row { grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .dtrace__step {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    padding-top: 0.15rem;
+  }
+  .dtrace__decision { font-size: 15px; line-height: 1.45; color: var(--ink); }
+  .dtrace__why { font-size: 13px; line-height: 1.55; color: var(--graphite); }
+  .dtrace__change {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    padding-left: 0.85rem;
+    border-left: 2px dotted var(--rule-strong);
+  }
+  .dtrace__minilabel {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.2rem;
+  }
+  @media (min-width: 900px) { .dtrace__minilabel { display: none; } }
+  .dtrace__head {
+    display: none;
+    gap: 1.5rem;
+    padding-bottom: 0.4rem;
+  }
+  @media (min-width: 900px) {
+    .dtrace__head {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* --- journey swimlane ---------------------------------------------------
+     Three parallel lanes — what the participant does, what the space has to
+     provide, what gets measured — because the thesis argument is that those
+     three are decided together. Not a funnel: the moments are equal blocks
+     in sequence, and nothing narrows. */
+  .dswim {
+    display: grid;
+    gap: 2px;
+    background: var(--rule);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  @media (min-width: 1100px) {
+    .dswim { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  }
+  .dswim__moment { display: grid; background: var(--rule); gap: 2px; }
+  @media (min-width: 1100px) { .dswim__moment { grid-template-rows: auto 1fr auto auto; } }
+  .dswim__name {
+    background: var(--ink);
+    color: var(--paper-raised);
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.6rem;
+    line-height: 1.3;
+  }
+  .dswim__moment--hypothesis .dswim__name {
+    background: var(--paper-raised);
+    color: var(--red);
+    box-shadow: inset 0 0 0 1px var(--red);
+  }
+  .dswim__cell {
+    background: var(--paper-raised);
+    padding: 0.6rem;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .dswim__cell--space { color: var(--graphite); }
+  .dswim__cell--measure {
+    color: var(--graphite);
+    background: var(--paper-sunk);
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+  .dswim__lane {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.25rem;
+  }
+  .dswim__key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 0.7rem; }
+
+  /* --- zoning / adjacency diagram -----------------------------------------
+     Five relationship types, five line styles, no plan geometry. It says
+     which capabilities touch, see, avoid, share or open outdoors — and
+     deliberately nothing about where they are or how big they are, because
+     that is the designer's work and it has not started. */
+  /* Capped and centred. Stretched to a 1400px column the ring spreads until
+     the lines stop reading as connections between things and start reading
+     as decoration. */
+  .dzone { width: 100%; max-width: 54rem; margin: 0 auto; height: auto; display: block; }
+  .dzone text {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+    fill: var(--ink);
+  }
+  .dzone .dzone__node { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 1.2; }
+  .dzone .dzone__node--optional { stroke-dasharray: 3 2; stroke: var(--rule-strong); }
+  .dzone .dzone__node--hypothesis { stroke: var(--red); stroke-dasharray: 3 2; }
+  .dzone .dzone__node--off { stroke: var(--pencil); stroke-dasharray: 1 3; fill: transparent; }
+  .dzone .dzone__edge { fill: none; stroke: var(--graphite); stroke-width: 1.1; }
+  .dzone-key { display: grid; gap: 0.4rem; margin-top: 0.9rem; }
+  @media (min-width: 680px) { .dzone-key { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 2rem; } }
+  .dzone-key__row { display: flex; align-items: center; gap: 0.6rem; }
+  .dzone-key__line { width: 34px; height: 0; border-top-width: 1.5px; flex: 0 0 auto; }
+
+  /* --- configuration comparison -------------------------------------------
+     Three cases, three layer stacks. The whole thesis claim in one picture:
+     the same system, different inputs, different layer leading. */
+  .dconfig { display: grid; gap: 1rem; }
+  @media (min-width: 820px) { .dconfig { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dconfig__case {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper-raised);
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .dconfig__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .dconfig__brand { margin-top: 0.3rem; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
+  .dconfig__objective { margin-top: 0.2rem; font-size: 12.5px; color: var(--graphite); }
+  .dconfig__stack { display: grid; gap: 3px; margin-top: 1rem; }
+  .dconfig__layer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--rule);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .dconfig__layer--primary { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .dconfig__layer--supporting { border-style: dashed; border-color: var(--rule-strong); color: var(--ink); }
+  .dconfig__layer--off { border-style: dotted; color: var(--pencil); text-decoration: line-through; }
+  .dconfig__format {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: var(--hairline) solid var(--rule);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* --- programme hierarchy ------------------------------------------------- */
+  .dpriority { display: grid; gap: 2px; }
+  .dpriority__row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    background: var(--paper-raised);
+    border: var(--hairline) solid var(--rule);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .dpriority__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    color: var(--pencil);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The bar behind each row shortens down the list: priority order, drawn.
+     It is an ordinal, never a score, so it carries no number. */
+  .dpriority__row { position: relative; overflow: hidden; }
+  .dpriority__row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--w, 100%);
+    background: var(--paper-sunk);
+    z-index: 0;
+  }
+  .dpriority__n,
+  .dpriority__text { position: relative; z-index: 1; }
+
+  /* --- sensitivity --------------------------------------------------------
+     The strongest single argument in the thesis, so it gets the most
+     deliberate drawing: two columns, one changed input at the top, and the
+     dimensions that moved marked down the middle. */
+  .dsens { display: grid; gap: 0; }
+  .dsens__head {
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    overflow: hidden;
+  }
+  @media (min-width: 760px) { .dsens__head { grid-template-columns: 11rem 1fr 1fr; } }
+  .dsens__col {
+    background: var(--paper-raised);
+    padding: 0.9rem 1rem;
+  }
+  .dsens__col--changed { background: var(--blue-sunk); }
+  .dsens__coltitle {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .dsens__colvalue { margin-top: 0.3rem; font-size: 16px; line-height: 1.3; color: var(--ink); }
+  .dsens__row {
+    display: grid;
+    gap: 0.3rem 1px;
+    background: var(--rule);
+    border: var(--hairline) solid var(--rule);
+    border-top: 0;
+  }
+  @media (min-width: 760px) { .dsens__row { grid-template-columns: 11rem 1fr 1fr; gap: 1px; } }
+  .dsens__cell {
+    background: var(--paper-raised);
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .dsens__cell--dim {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .dsens__cell--variant { background: var(--blue-sunk); }
+  .dsens__note {
+    grid-column: 1 / -1;
+    background: var(--paper-sunk);
+    padding: 0.55rem 1rem;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  /* --- cross-case comparison ----------------------------------------------- */
+  .dcompare-wrap { overflow-x: auto; }
+  .dcompare {
+    width: 100%;
+    min-width: 56rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .dcompare th,
+  .dcompare td {
+    border-bottom: var(--hairline) solid var(--rule);
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .dcompare thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    border-bottom: 1.5px solid var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    z-index: 2;
+  }
+  /* The dimension column is pinned. A sixteen-row comparison loses its row
+     label within two columns of scrolling otherwise. */
+  .dcompare__dim {
+    position: sticky;
+    left: 0;
+    background: var(--paper);
+    border-right: var(--hairline) solid var(--rule);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    min-width: 11rem;
+    z-index: 1;
+  }
+  .dcompare tbody tr:hover td { background: var(--paper-sunk); }
+  .dcompare tbody tr:hover .dcompare__dim { background: var(--paper-sunk); }
+  .dcompare__key { color: var(--ink); font-weight: 500; }
+
+  /* --- hypothesis mark -----------------------------------------------------
+     Visible repair is a hypothesis to test, never a credibility mechanism.
+     It appears in five places on the Hero, so the mark is one class and the
+     wording is one constant. */
+  .dhypothesis {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px dashed var(--red);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* --- contrast cards ------------------------------------------------------ */
+  .dcontrast {
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-card);
+    background: var(--paper-raised);
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+  .dcontrast__block { margin-top: 1.1rem; }
+  .dcontrast__heading {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.3rem;
+  }
+  .dcontrast__body { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  .dcontrast__body ul { margin: 0.4rem 0 0; display: grid; gap: 0.35rem; }
+  .dcontrast__body li { padding-left: 0.9rem; position: relative; color: var(--graphite); }
+  .dcontrast__body li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 1.5px;
+    background: var(--rule-strong);
+  }
+
+  /* --- the demonstration's standing caveat --------------------------------- */
+  .dcaveat {
+    border-left: 3px solid var(--ink);
+    padding-left: 1rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
 }
 
 /* --------------------------------------------------------------------------

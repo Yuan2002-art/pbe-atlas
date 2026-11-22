@@ -26,8 +26,19 @@ const NAV = [
    evidence you explore; Strategy is a method you use. So it sits on its own,
    after a divider, labelled as a system rather than a section, and the
    research pages keep their name. Making it another nav pill would say the
-   two are the same kind of thing. */
+   two are the same kind of thing.
+
+   It now carries two destinations, because the system and the finished
+   demonstration of it are different things to want: one is an instrument you
+   run, the other is a worked case you read. Hovering or focusing the pill
+   reveals both; clicking it still goes to the landing, so the control never
+   becomes a menu you have to open to get anywhere. */
 const SYSTEM = { href: "/strategy", label: "Strategy" } as const;
+
+const SYSTEM_LINKS = [
+  { href: "/strategy/new", label: "Build a strategy" },
+  { href: "/strategy/demonstration", label: "See the demonstration" },
+] as const;
 
 const PRIMARY = NAV.filter((item) => item.tier === "primary");
 const SECONDARY = NAV.filter((item) => item.tier === "secondary");
@@ -167,23 +178,44 @@ export function SiteHeader() {
 
           <span aria-hidden className="mx-2 h-4 w-px shrink-0 bg-rule" />
 
-          <Link
-            href={SYSTEM.href}
-            aria-current={isActive(SYSTEM.href) ? "page" : undefined}
-            className={`label-xl rounded-[var(--radius-pill)] border px-3.5 py-2 transition-colors ${
-              isActive(SYSTEM.href)
-                ? "border-ink bg-ink"
-                : "border-ink hover:bg-paper-sunk"
-            }`}
-            style={
-              isActive(SYSTEM.href)
-                ? { color: "var(--paper-raised)" }
-                : { color: "var(--ink)" }
-            }
-            title="Use the decision system"
-          >
-            {SYSTEM.label}
-          </Link>
+          <div className="group relative">
+            <Link
+              href={SYSTEM.href}
+              aria-current={isActive(SYSTEM.href) ? "page" : undefined}
+              className={`label-xl block rounded-[var(--radius-pill)] border px-3.5 py-2 transition-colors ${
+                isActive(SYSTEM.href)
+                  ? "border-ink bg-ink"
+                  : "border-ink hover:bg-paper-sunk"
+              }`}
+              style={
+                isActive(SYSTEM.href)
+                  ? { color: "var(--paper-raised)" }
+                  : { color: "var(--ink)" }
+              }
+              title="Use the decision system"
+            >
+              {SYSTEM.label}
+            </Link>
+
+            <div className="invisible absolute right-0 top-[calc(100%+8px)] min-w-[13rem] rounded-[var(--radius-sm)] border border-rule bg-paper-raised p-1.5 opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              {SYSTEM_LINKS.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`label block rounded-[var(--radius-sm)] px-3 py-2.5 ${
+                      active ? "bg-ink" : "hover:bg-paper-sunk hover:text-ink"
+                    }`}
+                    style={active ? { color: "var(--paper-raised)" } : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </nav>
 
         {/* Mobile toggle. The hiding lives on the wrapper, not the button:
@@ -247,18 +279,32 @@ export function SiteHeader() {
           <Link
             href={SYSTEM.href}
             onClick={() => setMobileOpen(false)}
-            aria-current={isActive(SYSTEM.href) ? "page" : undefined}
+            aria-current={pathname === SYSTEM.href ? "page" : undefined}
             className={`label-xl my-1 block rounded-[var(--radius-pill)] border border-ink px-4 py-2.5 ${
-              isActive(SYSTEM.href) ? "bg-ink" : ""
+              pathname === SYSTEM.href ? "bg-ink" : ""
             }`}
             style={
-              isActive(SYSTEM.href)
+              pathname === SYSTEM.href
                 ? { color: "var(--paper-raised)" }
                 : { color: "var(--ink)" }
             }
           >
             {SYSTEM.label}
           </Link>
+          {SYSTEM_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`label my-1 block rounded-[var(--radius-pill)] px-4 py-2.5 ${
+                isActive(item.href) ? "bg-ink" : ""
+              }`}
+              style={isActive(item.href) ? { color: "var(--paper-raised)" } : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
           <hr aria-hidden className="my-2 border-rule" />
           <p className="px-4 pb-3 pt-1 text-[12.5px] leading-snug text-graphite">
             {STANDING_LINE}

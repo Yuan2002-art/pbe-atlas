@@ -169,6 +169,7 @@ layers, never merged, and the link between them runs one way only.
 | **Framework** | how a decision is made | `src/strategy/framework` |
 | **Scenario Input** | what a user typed | the query string |
 | **Generated Brief** | the framework applied to that input | derived per request, stored nowhere |
+| **Final Demonstration** | one approved worked example of the method | `src/strategy/demonstration` |
 
 A Brief may cite evidence for context. Evidence never changes because of a
 Brief, and **Strategy work must never modify canonical Research Core.** Record
@@ -176,8 +177,9 @@ counts say what brands have done; they never say what a brand should do.
 
 Each imported layer has exactly one file that touches the filesystem —
 `lib/content.ts`, `research/core/snapshot.ts`, `research/reading/handoff.ts`,
-`strategy/framework/package.ts` — and none of them throws. A missing or
-malformed import is a state the page renders.
+`strategy/framework/package.ts`, `strategy/demonstration/package.ts` — and
+none of them throws. A missing or malformed import is a state the page
+renders.
 
 ### `/strategy` — the decision-support system
 
@@ -189,8 +191,14 @@ malformed import is a state the page renders.
 /strategy/measurement     success stage · KPI plan · chains · quality axes
 /strategy/brief           the ten-block Brief, five screens
 /strategy/archetypes[/id] the three approved system tests
-/strategy/scenarios       owner-selected future demonstration scenarios
+/strategy/demonstration   the approved Final Demonstration v0.1
+  …/hero                  Arc'teryx x Vancouver, traced end to end
+  …/sensitivity           one input changed, the answer changes
+  …/compare               three cases, 16 dimensions, two condensed contrasts
 ```
+
+`/strategy/scenarios` redirects to the demonstration. That route was the
+"future demonstration" and the label is obsolete.
 
 The whole scenario travels in the URL, so every step after the form is a
 server component and a diagnosis is a shareable link. No store, no database.
@@ -221,14 +229,41 @@ engine's control — `npm run validate` diffs engine output against them and
 **reports divergences instead of correcting them**, because a reading bent to
 match one archetype is wrong for every other input.
 
-### What has not been built
+### The demonstration layer
 
+`demonstration/package.ts` reads an approved package and renders it. It
+derives nothing: the recommendations, configurations, formats and KPIs are
+the approved ones, and `npm run validate` asserts they are reproduced rather
+than recomputed. The three archetypes under `/strategy/archetypes` are
+system tests for the engine; the demonstration is the finished worked case.
+
+Four distinctions in it must never collapse, and the components draw them
+differently on purpose:
+
+- **FACT · SIGNAL · STRATEGIC INFERENCE · SCENARIO INPUT.** A demonstration
+  is persuasive by construction, so a scenario assumption drawn like a
+  research fact is the most damaging thing this layer could do.
+- **Four source classes**, and one note inside one of them: SFIA / OIA / PAC
+  may be a single family and are not independent corroboration of each
+  other, while **ATRA is Industry-affiliated and a separate family**, so it
+  must not carry that note. The flag is read from the package's internal
+  provenance records, never matched from a claim's prose.
+- **Visible repair is a hypothesis to test**, in all five places it appears.
+- **Planned — not yet measurable** stays on the primary KPIs that carry it;
+  attendance, test counts, satisfaction, NPS and sales never replace them.
+
+No renderings, floor plans or material choices are in the package, and the
+zoning diagram is an adjacency diagram with no plan geometry.
+
+### Project state
+
+- Research = complete · Framework = approved · KPI / Measurement = approved ·
+  Experience Brief System = approved · Decision-Support System = built ·
+  **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **Final Presentation = not started. Final Renderings = not started.**
+  No spatial design and no aesthetic direction.
 - **The Research UI is on HOLD.** Add linking only; do not redesign those
-  pages.
-- **Final Demonstration has not started.** The three archetypes are system
-  tests with no brand attached; the demonstration brands, markets and
-  objectives are Scenario Inputs on `/strategy/scenarios` and no Brief is
-  generated for any of them. No spatial design, no aesthetic direction.
+  pages, and do not move demonstration content into Research.
 - **Core snapshot alignment** between the Reading package and the installed
   Evidence snapshot is known technical debt, documented in provenance.
 

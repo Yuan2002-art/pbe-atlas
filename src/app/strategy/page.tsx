@@ -11,6 +11,7 @@ import {
   SYSTEM_SHAPE,
   SYSTEM_TITLE,
 } from "@/strategy/public-copy";
+import { STRATEGY_PATHS } from "@/strategy/demonstration/public-copy";
 
 /* ===========================================================================
    The decision system's way in.
@@ -66,15 +67,20 @@ export default function StrategyLanding() {
               ))}
             </div>
 
-            <p className="mt-9">
+            <p className="mt-9 flex flex-wrap items-center gap-4">
               {absent ? (
                 <span className="label-lg" style={{ color: "var(--red)" }}>
                   The approved framework package is not installed here.
                 </span>
               ) : (
-                <Link href="/strategy/new" className="btn-primary">
-                  Start with a context
-                </Link>
+                <>
+                  <Link href="/strategy/new" className="btn-primary">
+                    {STRATEGY_PATHS.build.title}
+                  </Link>
+                  <Link href="/strategy/demonstration" className="btn-quiet">
+                    {STRATEGY_PATHS.demonstration.title}
+                  </Link>
+                </>
               )}
             </p>
           </div>
@@ -106,23 +112,24 @@ export default function StrategyLanding() {
           </div>
         </section>
 
-        {/* ---- the two other ways in -------------------------------------- */}
+        {/* ---- the two other ways in --------------------------------------
+            The demonstration is no longer "future": it is approved at v0.1
+            and finished, so it sits beside the system as a second way in
+            rather than as something still to come. */}
         <section>
           <p className="label-lg mb-4 border-b border-rule pb-2" style={{ color: "var(--ink)" }}>
-            Or start from something already written
+            Or read a finished one
           </p>
           <div className="grid gap-0 sm:grid-cols-2 sm:gap-x-12">
+            <Link href="/strategy/demonstration" className="srow">
+              <p className="srow__title">{STRATEGY_PATHS.demonstration.title}</p>
+              <p className="srow__sub">{STRATEGY_PATHS.demonstration.line}</p>
+            </Link>
             <Link href="/strategy/archetypes" className="srow">
               <p className="srow__title">{STRATEGY_INTRO.archetypes.title}</p>
               <p className="srow__sub">
                 {STRATEGY_INTRO.archetypes.lede} Three worked Briefs you can read end to
                 end, and load into the system to see it reproduce them.
-              </p>
-            </Link>
-            <Link href="/strategy/scenarios" className="srow">
-              <p className="srow__title">{STRATEGY_INTRO.scenarios.title}</p>
-              <p className="srow__sub">
-                {STRATEGY_INTRO.scenarios.lede}
               </p>
             </Link>
           </div>

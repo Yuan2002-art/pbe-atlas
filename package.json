@@ -7,11 +7,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "validate": "tsx scripts/validate-data.ts && tsx scripts/check-fixture-isolation.ts && tsx scripts/check-strategy-engine.ts",
+    "validate": "tsx scripts/validate-data.ts && tsx scripts/check-fixture-isolation.ts && tsx scripts/check-strategy-engine.ts && tsx scripts/check-demonstration.ts",
     "new-case": "tsx scripts/new-case.ts",
     "map-style": "node scripts/build-map-style.mjs",
     "check-fixtures": "tsx scripts/check-fixture-isolation.ts",
-    "check-strategy": "tsx scripts/check-strategy-engine.ts"
+    "check-strategy": "tsx scripts/check-strategy-engine.ts",
+    "check-demonstration": "tsx scripts/check-demonstration.ts"
   },
   "dependencies": {
     "d3-scale": "^4.0.3",

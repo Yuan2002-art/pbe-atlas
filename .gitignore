@@ -25,3 +25,8 @@ research-handoff/
 # two imports: a read-only package from a separate workstream, the authority
 # for decision logic, never merged into canonical Evidence. Not committed.
 framework-handoff/
+
+# Owner-approved Final Demonstration handoff package. Same rule as the other
+# three imports: a read-only package from a separate workstream, the authority
+# for the demonstration, never merged into canonical Evidence. Not committed.
+demonstration-handoff/

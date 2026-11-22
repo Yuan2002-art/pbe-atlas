@@ -93,6 +93,63 @@ export function table(body: string): MdTable | null {
   return null;
 }
 
+/**
+ * Every pipe table in a block, in order.
+ *
+ * `table()` reads the first one, which is right for a section that carries a
+ * single table. Several sections of the Final Demonstration carry two or
+ * three — the Hero's format test and its participant journey sit under one
+ * heading — and reading only the first silently dropped the journey.
+ */
+export function tables(body: string): MdTable[] {
+  const out: MdTable[] = [];
+  const lines = body.split("\n");
+  let i = 0;
+  while (i < lines.length - 1) {
+    if (!lines[i].trim().startsWith("|") || !SEPARATOR.test(lines[i + 1])) {
+      i += 1;
+      continue;
+    }
+    const headers = cells(lines[i]);
+    const rows: string[][] = [];
+    let j = i + 2;
+    for (; j < lines.length; j += 1) {
+      if (!lines[j].trim().startsWith("|")) break;
+      const r = cells(lines[j]);
+      if (r.length === headers.length) rows.push(r);
+    }
+    out.push({ headers, rows });
+    i = j;
+  }
+  return out;
+}
+
+/**
+ * Claim references of the form `[C-H01 · First-party / Interested]`, returned
+ * as the ref and the legend it was cited under.
+ *
+ * The demonstration cites its evidence this way in running prose. The refs
+ * are a traceability layer, not reading matter, so pages strip them with
+ * `withoutClaimRefs()` and show the legends as their own mark.
+ */
+export function claimRefs(text: string): { ref: string; legend: string }[] {
+  const out: { ref: string; legend: string }[] = [];
+  const re = /\[([A-Z]+-[A-Z0-9]+)\s*·\s*([^\]]+)\]/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    out.push({ ref: m[1], legend: m[2].trim() });
+  }
+  return out;
+}
+
+/** The same prose with those bracketed references removed. */
+export function withoutClaimRefs(text: string): string {
+  return text
+    .replace(/\s*\[[A-Z]+-[A-Z0-9]+\s*·\s*[^\]]+\]/g, "")
+    .replace(/\s+([.,;])/g, "$1")
+    .trim();
+}
+
 function cells(line: string): string[] {
   const t = line.trim();
   const inner = t.startsWith("|") ? t.slice(1) : t;

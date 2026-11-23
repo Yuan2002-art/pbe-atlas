@@ -181,6 +181,19 @@ Each imported layer has exactly one file that touches the filesystem —
 none of them throws. A missing or malformed import is a state the page
 renders.
 
+**None of the four packages is committed, so a deployed build reads
+`src/data/public-runtime/` instead.** Those four JSON files are what the
+adapters returned when the packages were last installed — the same objects,
+serialised by `npm run export-public-runtime`, scrubbed of what is carried
+but never rendered, and scanned against a forbidden-identifier list before
+anything is written. The package wins wherever it is present, so development
+is unchanged: edit the package, reload, see it. The export is read only when
+there is nothing to read. It is **imported, not read from disk**, because the
+Strategy routes that take a scenario from the query string render per request
+and a `process.cwd()` read does not survive into a serverless bundle. See
+`src/data/public-runtime/README.md`; `npm run validate` fails if a package is
+newer than the export.
+
 ### `/strategy` — the decision-support system
 
 ```

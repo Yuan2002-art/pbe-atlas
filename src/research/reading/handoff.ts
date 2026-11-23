@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import PUBLIC_RUNTIME from "@/data/public-runtime/research-reading.json";
+
 import {
   bullets,
   boldBlocks,
@@ -590,9 +592,33 @@ function loadHandoff(): Handoff {
 const CACHE_ENABLED = process.env.NODE_ENV === "production";
 let cached: Handoff | null = null;
 
+/* The approved package is not committed, so a deployed build reads the
+   committed export under `src/data/public-runtime/`. The package wins
+   wherever it is installed; see the long note in
+   `strategy/framework/package.ts`.
+
+   One value in this layer does not survive JSON: `landscape.unitsByBrand` is
+   a Map, written out as entries and rebuilt here. */
+
+function fromExport(): Handoff | null {
+  const h = PUBLIC_RUNTIME as unknown as Handoff & {
+    landscape: (LandscapeVM & { unitsByBrand: unknown }) | null;
+  };
+  if (h?.state?.kind !== "ok") return null;
+  if (!h.landscape) return h;
+  const units = h.landscape.unitsByBrand;
+  return {
+    ...h,
+    landscape: {
+      ...h.landscape,
+      unitsByBrand: units instanceof Map ? units : new Map(units as [string, BrandUnitVM[]][]),
+    },
+  };
+}
+
 export function getHandoff(): Handoff {
   if (CACHE_ENABLED && cached) return cached;
-  const h = loadHandoff();
+  const h = fs.existsSync(DIR) ? loadHandoff() : (fromExport() ?? loadHandoff());
   if (CACHE_ENABLED) cached = h;
   return h;
 }

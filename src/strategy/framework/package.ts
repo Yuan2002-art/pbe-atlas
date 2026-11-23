@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import PUBLIC_RUNTIME from "@/data/public-runtime/strategy.json";
+
 import type {
   ArchetypeBrief,
   BrandExperienceModule,
@@ -873,12 +875,38 @@ function build(): FrameworkPackage {
   return pkg;
 }
 
+/* ---------------------------------------------------------------------------
+   Two sources, one object
+
+   The approved package is a read-only import from another workstream and is
+   not committed, so a deployed build never has it. `src/data/public-runtime/`
+   holds what this function returned when it last ran with the package
+   installed — the same object, written out by `npm run export-public-runtime`
+   and committed.
+
+   The package wins wherever it is present, which keeps development exactly as
+   it was: edit the package, reload, see it. The export is read only when
+   there is no package to read, which is every deployed build.
+
+   It is imported rather than read from disk on purpose. Several Strategy
+   routes take their scenario from the query string and are therefore rendered
+   per request, so the data has to survive into the serverless bundle; a
+   `path.join(process.cwd(), …)` read is not something a bundler can follow.
+   ------------------------------------------------------------------------ */
+
+function fromExport(): FrameworkPackage | null {
+  const e = PUBLIC_RUNTIME as unknown as FrameworkPackage;
+  return e?.state?.kind === "ok" ? e : null;
+}
+
 /** The framework, memoised in production only — the same rule the rest of
  *  the Atlas follows, so editing the package in development and reloading is
  *  enough. */
 export function getFramework(): FrameworkPackage {
   if (process.env.NODE_ENV === "production" && cached) return cached;
-  const built = build();
+  /* `build()` is also the fallback for a missing export: it returns the
+     absent state rather than throwing, which is what every page expects. */
+  const built = fs.existsSync(DIR) ? build() : (fromExport() ?? build());
   if (process.env.NODE_ENV === "production") cached = built;
   return built;
 }

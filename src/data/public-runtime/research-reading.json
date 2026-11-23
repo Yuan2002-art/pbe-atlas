@@ -1,0 +1,1636 @@
+{
+ "generated": "2026-11-23T00:12:41.419Z",
+ "state": {
+  "kind": "ok",
+  "manifest": {
+   "packageVersion": "research-handoff-2026-11-17 (v1.0)",
+   "createdAt": "2026-11-17T21:18:00-05:00",
+   "coreSnapshotVersion": "Research Core v1.2 (final-pattern-synthesis-input snapshot v2)",
+   "publicSafe": true,
+   "coreModified": false,
+   "readingVersions": {
+    "pattern_synthesis": "Final Pattern Synthesis v1.1 (final) with PC-02 revision",
+    "industry_landscape": "Industry Landscape v0.1",
+    "gap_synthesis": "Gap Synthesis v0.1",
+    "technical_luxury_closure": "Technical Luxury Strategic Reading v0.1 with closure decision",
+    "proof_in_experience": "Proof-in-Experience working construct (Reading layer)",
+    "source_notes": "Source notes for this package"
+   },
+   "approvals": {
+    "pattern_synthesis": "owner-approved (PC-02 revised reading accepted)",
+    "industry_landscape": "owner-accepted",
+    "gap_synthesis": "owner-accepted (G1, G4, G2, G3; G4 accepted wording)",
+    "technical_luxury_closure": "owner-accepted verdict on the original hypothesis",
+    "proof_in_experience": "owner-accepted working definition; working construct, not final Framework"
+   },
+   "thesisState": {
+    "market_shift": "complete",
+    "opportunity": "complete",
+    "pattern_synthesis": "complete",
+    "technical_luxury_hypothesis": "closed",
+    "proof_in_experience": "working_construct",
+    "industry_landscape": "complete",
+    "gap_synthesis": "complete",
+    "foresight": "not_included",
+    "framework": "not_started"
+   }
+  },
+  "problems": []
+ },
+ "manifest": {
+  "packageVersion": "research-handoff-2026-11-17 (v1.0)",
+  "createdAt": "2026-11-17T21:18:00-05:00",
+  "coreSnapshotVersion": "Research Core v1.2 (final-pattern-synthesis-input snapshot v2)",
+  "publicSafe": true,
+  "coreModified": false,
+  "readingVersions": {
+   "pattern_synthesis": "Final Pattern Synthesis v1.1 (final) with PC-02 revision",
+   "industry_landscape": "Industry Landscape v0.1",
+   "gap_synthesis": "Gap Synthesis v0.1",
+   "technical_luxury_closure": "Technical Luxury Strategic Reading v0.1 with closure decision",
+   "proof_in_experience": "Proof-in-Experience working construct (Reading layer)",
+   "source_notes": "Source notes for this package"
+  },
+  "approvals": {
+   "pattern_synthesis": "owner-approved (PC-02 revised reading accepted)",
+   "industry_landscape": "owner-accepted",
+   "gap_synthesis": "owner-accepted (G1, G4, G2, G3; G4 accepted wording)",
+   "technical_luxury_closure": "owner-accepted verdict on the original hypothesis",
+   "proof_in_experience": "owner-accepted working definition; working construct, not final Framework"
+  },
+  "thesisState": {
+   "market_shift": "complete",
+   "opportunity": "complete",
+   "pattern_synthesis": "complete",
+   "technical_luxury_hypothesis": "closed",
+   "proof_in_experience": "working_construct",
+   "industry_landscape": "complete",
+   "gap_synthesis": "complete",
+   "foresight": "not_included",
+   "framework": "not_started"
+  }
+ },
+ "landscape": {
+  "intro": "Industry Landscape v0.1. A Reading-layer comparison of how performance brands and retailers configure physical experiences, built from the experience-unit coding of the dataset (not from raw record counts).",
+  "lenses": [
+   {
+    "name": "Proof",
+    "description": "how technical substance becomes visible, tangible or operable (none stated → product information → technical education → fitting/scanning → trial/testing → repair → R&D/innovation demonstration).",
+    "observationalOnly": false
+   },
+   {
+    "name": "Participation",
+    "description": "how people actively take part, return or join (passive visit → one-time activation → workshop/class → recurring event → club/community programming → repeat-participation infrastructure).",
+    "observationalOnly": false
+   },
+   {
+    "name": "Culture",
+    "description": "identity, storytelling, belonging, style, archive/heritage, art/music, local culture, athlete or community identity.",
+    "observationalOnly": false
+   },
+   {
+    "name": "Experience Format",
+    "description": "flagship, destination store, standard retail, pop-up, temporary activation, event, community hub.",
+    "observationalOnly": false
+   },
+   {
+    "name": "Measurement Maturity",
+    "description": "the furthest step a record reaches: described → scheduled → occurred → used / attended → repeated → valued / trusted → commercially linked.",
+    "observationalOnly": false
+   },
+   {
+    "name": "Premium Positioning",
+    "description": "observational only: where premium wording appears in records (mostly company documents and a few flagship descriptions). It is not scored, not treated as a requirement, and has no readable correspondence with the clusters.",
+    "observationalOnly": true
+   }
+  ],
+  "summary": [
+   "62 coded units: **55 experience units** (spaces, programmes, temporary activations) and **7 company-level units** (filing or corporate wording; not experiences).",
+   "Experience units by brand: On 14; Nike 7; adidas 6; New Balance 6; Arc'teryx 5; Salomon 4; HOKA 4; Tracksmith 1; Fleet Feet 1; lululemon 1; Bandit 1; Under Armour 1; Rapha 1; Oiselle 1; ASICS 1; Decathlon 1.",
+   "19 experience units sit in the proof clusters (K2, K3, K4); a further 5 carry informational proof only (K5).",
+   "Measurement maturity across all units: 20 units scheduled without any record that the event occurred; 10 units with used/attended figures, none with a stated counting method (ON-06, ON-08, ON-14, NIKE-01, ADI-03, HOKA-03, TS-01, FF-01, LULU-01, BAN-01); 3 units with repeated listings (ARC-03, NB-02, HOKA-01); **valued / trusted: 0; commercially linked with data: 0**.",
+   "Seven clusters (K1–K7) group the units by configuration; counts are also shown with On excluded because On's evidence density is unusually high."
+  ],
+  "clusters": [
+   {
+    "id": "K1",
+    "name": "Recurring Run / Community Programming",
+    "definition": "Recurring group runs or community programmes, mostly starting from a store or brand location; no technical proof stated.",
+    "units": 18,
+    "brandGroups": 12,
+    "exclTopBrand": "13 / 11",
+    "reading": "The most widely shared configuration in the dataset, across large brands, specialty running brands and retailers; consistent with a baseline rather than a differentiator.",
+    "members": [
+     "ON-06",
+     "ON-10",
+     "ON-11",
+     "ON-12",
+     "ON-14",
+     "ARC-04",
+     "SAL-04",
+     "NIKE-02",
+     "NIKE-07",
+     "ADI-03",
+     "NB-02",
+     "HOKA-03",
+     "TS-01",
+     "FF-01",
+     "LULU-01",
+     "BAN-01",
+     "RAPHA-01",
+     "OIS-01"
+    ]
+   },
+   {
+    "id": "K2",
+    "name": "Proof-Operable Space with Recurring Participation",
+    "definition": "Permanent space where technical proof is operable (scanning, fitting/trial, repair, R&D or making demonstrations), with recurring participation described in the same unit.",
+    "units": 12,
+    "brandGroups": 6,
+    "exclTopBrand": "8 / 5",
+    "reading": "Where Proof-in-Experience appears strongest; concentrated in running and outdoor flagship or destination spaces of six brand groups; use and value never shown.",
+    "members": [
+     "ON-01",
+     "ON-02",
+     "ON-07",
+     "ON-09",
+     "ARC-07",
+     "SAL-03",
+     "NIKE-01",
+     "ADI-01",
+     "ADI-02",
+     "NB-01",
+     "HOKA-01",
+     "HOKA-04"
+    ]
+   },
+   {
+    "id": "K3",
+    "name": "Proof Space without Programming",
+    "definition": "Permanent space with operable or displayed technical proof, but no recurring participation recorded.",
+    "units": 1,
+    "brandGroups": 1,
+    "exclTopBrand": "1 / 1",
+    "reading": "Rare in the dataset (one unit); a dataset white space, not a market finding.",
+    "members": [
+     "SAL-01"
+    ]
+   },
+   {
+    "id": "K4",
+    "name": "Temporary Activation with Proof",
+    "definition": "Time-limited activation (marathon week, pop-up, Labs, opening or series event) combining product trial or demonstration with athlete or music elements.",
+    "units": 6,
+    "brandGroups": 3,
+    "exclTopBrand": "3 / 2",
+    "reading": "Proof appears in time-limited formats from three brand groups; all six units also carry a culture layer.",
+    "members": [
+     "ON-04",
+     "ON-08",
+     "ON-13",
+     "ARC-05",
+     "SAL-02",
+     "NIKE-05"
+    ]
+   },
+   {
+    "id": "K5",
+    "name": "Proof-Light Education Space",
+    "definition": "Informational proof only (product education, clinics, expert talks); no operable facilities.",
+    "units": 5,
+    "brandGroups": 4,
+    "exclTopBrand": "4 / 3",
+    "reading": "Education-led proof without operable features; partly Amer Sports-family records.",
+    "members": [
+     "ON-03",
+     "ARC-01",
+     "ARC-03",
+     "HOKA-02",
+     "ASICS-01"
+    ]
+   },
+   {
+    "id": "K6",
+    "name": "Culture-Led Space or Activation",
+    "definition": "Culture or identity (style, local creative communities, football culture, self-expression, collaboration) is the main content; no technical proof stated.",
+    "units": 10,
+    "brandGroups": 5,
+    "exclTopBrand": "9 / 4",
+    "reading": "Culture operates as a separable layer: the same brands stage proof elsewhere; no recurring participation recorded in these units.",
+    "members": [
+     "ON-05",
+     "NIKE-06",
+     "ADI-05",
+     "ADI-06",
+     "ADI-07",
+     "NB-03",
+     "NB-04",
+     "NB-05",
+     "NB-06",
+     "UA-01"
+    ]
+   },
+   {
+    "id": "K7",
+    "name": "Service / Visit Space",
+    "definition": "Space described through service, assortment or immersive visiting; none of the three layers stated.",
+    "units": 3,
+    "brandGroups": 2,
+    "exclTopBrand": "3 / 2",
+    "reading": "A small residual group; describes space without proof, participation or culture.",
+    "members": [
+     "NIKE-03",
+     "NIKE-04",
+     "DEC-01"
+    ]
+   }
+  ],
+  "brands": [
+   {
+    "brand": "On",
+    "proof": "Operable proof in permanent spaces (foot scanning / gait analysis, interactive stations, product-technology installations) plus trial and demonstration in time-limited activations; most run-club units state no proof.",
+    "participation": "The most 'community space' and 'run club' descriptions; fewer scheduled units; attendance only as staff or executive statements.",
+    "culture": "Origin and local storytelling, athlete identity, art and music at event level.",
+    "format": "Mainly flagships, plus time-limited activations (Labs, marathon week).",
+    "measurement": "Mostly described; used/attended only as self-stated counts; valued/trusted and commercially linked: no evidence in dataset. 'Try On' and store community runs appear in annual reports only for FY2022–FY2023.",
+    "experienceUnits": 14,
+    "companyUnits": 1,
+    "unitCodes": [
+     "ON-01",
+     "ON-02",
+     "ON-03",
+     "ON-04",
+     "ON-05",
+     "ON-06",
+     "ON-07",
+     "ON-08",
+     "ON-09",
+     "ON-10",
+     "ON-11",
+     "ON-12",
+     "ON-13",
+     "ON-14",
+     "ON-15"
+    ]
+   },
+   {
+    "brand": "Arc'teryx",
+    "proof": "Informational (clinics, academy, product knowledge) and repair (ReBird); no scanning or fitting in the records.",
+    "participation": "Multi-location event hub, seasonal weekly or monthly run clubs, paid clinics; 2021 guest count is self-reported and includes online.",
+    "culture": "Music performances, mountain-store storytelling (agency).",
+    "format": "Flagship / brand store; community events hub.",
+    "measurement": "Described, scheduled, repeated listings; attended only as a self-reported total including online.",
+    "experienceUnits": 5,
+    "companyUnits": 2,
+    "unitCodes": [
+     "ARC-01",
+     "ARC-02",
+     "ARC-03",
+     "ARC-04",
+     "ARC-05",
+     "ARC-06",
+     "ARC-07"
+    ]
+   },
+   {
+    "brand": "Salomon",
+    "proof": "Paris: R&D innovation wall and 2D foot scanning; Seoul: professional fitting and direct product experience; 2023 pop-up: trial runs, masterclasses, meet-the-developers.",
+    "participation": "Paris store page lists no programming; Seoul has a club and member classes; Paris Strava club membership.",
+    "culture": "Athlete identity in the pop-up; otherwise no evidence in dataset.",
+    "format": "Brand store, trail destination store, pop-up.",
+    "measurement": "Described and scheduled; no occurred or attended records.",
+    "experienceUnits": 4,
+    "companyUnits": 1,
+    "unitCodes": [
+     "SAL-01",
+     "SAL-02",
+     "SAL-03",
+     "SAL-04",
+     "SAL-05"
+    ]
+   },
+   {
+    "brand": "Nike / ACG",
+    "proof": "ACG Base Camp: trial zone with simulated gravel and slope, field tests, expert talks; Pegasus 40 athlete trial zone (agency).",
+    "participation": "ACG: community area and trail runs reported as held (brand-stated); weekly Nike Run Club (agency); weekly talks at Rise (described).",
+    "culture": "'ACG spirit'; lifestyle and local creative community at Style Hongdae.",
+    "format": "Destination store, House of Innovation, Rise, Style, Live.",
+    "measurement": "ACG reaches occurred and attended (brand-stated); 10-K store sentences do not mention community; 2 of 12 store concepts mention community.",
+    "experienceUnits": 7,
+    "companyUnits": 1,
+    "unitCodes": [
+     "NIKE-01",
+     "NIKE-02",
+     "NIKE-03",
+     "NIKE-04",
+     "NIKE-05",
+     "NIKE-06",
+     "NIKE-07",
+     "NIKE-08"
+    ]
+   },
+   {
+    "brand": "adidas",
+    "proof": "RUNBASE 'test and try' (2018; open classes stopped in 2020); Sports Base shoe trial appears only in a 2026 third-party report, not on the brand page.",
+    "participation": "App-booked classes, membership access, weekly timetable; adidas Runners city crews.",
+    "culture": "Football culture (Three Stripe Social Club, World Cup house), youth and sneaker culture (agency).",
+    "format": "Training base / community hub, time-limited activations, flagship.",
+    "measurement": "adidas Runners 180,000 active runners (2018 annual report, definition not stated); otherwise described or scheduled.",
+    "experienceUnits": 6,
+    "companyUnits": 1,
+    "unitCodes": [
+     "ADI-01",
+     "ADI-02",
+     "ADI-03",
+     "ADI-04",
+     "ADI-05",
+     "ADI-06",
+     "ADI-07"
+    ]
+   },
+   {
+    "brand": "New Balance",
+    "proof": "Boston Landing: shoe-making demonstration (2016 report) and 3D foot scanner (current store page).",
+    "participation": "NB Run Club (2016, three times weekly); HQ club sessions on Strava (2022, 2024 captures); marathon-week events at Oxford Street.",
+    "culture": "Creativity, self-expression, personal style, collaboration (Oxford Street, Edinburgh, The Grove, marathon week).",
+    "format": "Global flagship, retail concept stores, marathon-week pop-up.",
+    "measurement": "Scheduled and repeated listings; platform membership; no attended records. Current Boston store page does not mention the run club.",
+    "experienceUnits": 6,
+    "companyUnits": 0,
+    "unitCodes": [
+     "NB-01",
+     "NB-02",
+     "NB-03",
+     "NB-04",
+     "NB-05",
+     "NB-06"
+    ]
+   },
+   {
+    "brand": "HOKA",
+    "proof": "London: shoe trial on the weekly run club, 3D scanning, expert advice, repair; Milan: product testing (announced); NYC: product education.",
+    "participation": "Weekly run club (London service text in 2023–2026 captures); monthly ambassador run; coached programme in Milan (registration required).",
+    "culture": "Local events and opening DJ; otherwise little.",
+    "format": "Flagships (London, NYC), Milan store.",
+    "measurement": "Scheduled and repeated listings; 'hundreds of participants' at a Flatiron run (student newspaper).",
+    "experienceUnits": 4,
+    "companyUnits": 1,
+    "unitCodes": [
+     "HOKA-01",
+     "HOKA-02",
+     "HOKA-03",
+     "HOKA-04",
+     "HOKA-05"
+    ]
+   },
+   {
+    "brand": "Tracksmith",
+    "proof": "No evidence in dataset.",
+    "participation": "Fixed weekly sessions and year-round Sunday long run; schedules in 2019, 2020 and 2022 captures and the current page.",
+    "culture": "No evidence in dataset.",
+    "format": "Community hub (retail store with lounge).",
+    "measurement": "Scheduled and attended (CEO statement, participant blog); the CEO states there is no control group (commercial link untested).",
+    "experienceUnits": 1,
+    "companyUnits": 0,
+    "unitCodes": [
+     "TS-01"
+    ]
+   },
+   {
+    "brand": "Fleet Feet",
+    "proof": "No evidence in dataset at brand level; a 2022 capture mentions run-test shoes (EXP-000086, not attributed to a brand unit).",
+    "participation": "Weekly run clubs at each store; hosts brand events (On, New Balance).",
+    "culture": "No evidence in dataset.",
+    "format": "Standard specialty running retail.",
+    "measurement": "Scheduled; attended (store page average 50–60; trade press 100).",
+    "experienceUnits": 1,
+    "companyUnits": 0,
+    "unitCodes": [
+     "FF-01"
+    ]
+   }
+  ],
+  "unitsByBrand": [
+   [
+    "On",
+    [
+     {
+      "code": "ON-01",
+      "label": "On NYC, 363 Lafayette (2020 press release)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000029"
+      ]
+     },
+     {
+      "code": "ON-02",
+      "label": "On London Regent Street flagship (2023)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000030"
+      ]
+     },
+     {
+      "code": "ON-03",
+      "label": "On Paris Champs-Élysées flagship (2024)",
+      "cluster": "K5",
+      "proof": "informational",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000031",
+       "EXP-000065"
+      ]
+     },
+     {
+      "code": "ON-04",
+      "label": "On Labs Tokyo (2025, nine days) + Ginza flagship opening",
+      "cluster": "K4",
+      "proof": "operable",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "EXP-000032"
+      ]
+     },
+     {
+      "code": "ON-05",
+      "label": "On Zurich Limmatquai flagship (2025)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "none stated",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000033"
+      ]
+     },
+     {
+      "code": "ON-06",
+      "label": "On Zurich flagship run club (employee blog)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "used / attended",
+      "evidenceIds": [
+       "EXP-000066",
+       "EXP-000067"
+      ]
+     },
+     {
+      "code": "ON-07",
+      "label": "On Shenzhen MixC World flagship (2026)",
+      "cluster": "K2",
+      "proof": "demonstrative",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, occurred",
+      "evidenceIds": [
+       "EXP-000034"
+      ]
+     },
+     {
+      "code": "ON-08",
+      "label": "On 'Thanks for Playing' Shenzhen (2026 event)",
+      "cluster": "K4",
+      "proof": "informational",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "occurred, used / attended",
+      "evidenceIds": [
+       "EXP-000039"
+      ]
+     },
+     {
+      "code": "ON-09",
+      "label": "On Seoul Hannam (2026)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "EXP-000035",
+       "EXP-000036",
+       "EXP-000064"
+      ]
+     },
+     {
+      "code": "ON-10",
+      "label": "On Santiago Parque Arauco (2026)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "EXP-000037",
+       "BRD-ON-000205"
+      ]
+     },
+     {
+      "code": "ON-11",
+      "label": "On Milan flagship",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-ON-000220"
+      ]
+     },
+     {
+      "code": "ON-12",
+      "label": "On Flatiron NYC",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "EXP-000021",
+       "EXP-000020",
+       "EXP-000023"
+      ]
+     },
+     {
+      "code": "ON-13",
+      "label": "On NYC Marathon week 2026 (co-hosted with retailers and run crews)",
+      "cluster": "K4",
+      "proof": "operable",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "EXP-000016",
+       "EXP-000017",
+       "EXP-000018",
+       "EXP-000019",
+       "EXP-000022",
+       "EXP-000024",
+       "EXP-000027",
+       "EXP-000028"
+      ]
+     },
+     {
+      "code": "ON-14",
+      "label": "On Dubai run clubs (Kite Beach)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, used / attended",
+      "evidenceIds": [
+       "EXP-000068"
+      ]
+     },
+     {
+      "code": "ON-15",
+      "label": "On annual-report (20-F) wording, FY2021–FY2025",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-ON-000221",
+       "BRD-ON-000222",
+       "BRD-ON-000223",
+       "BRD-ON-000224",
+       "BRD-ON-000225"
+      ]
+     }
+    ]
+   ],
+   [
+    "Arc'teryx",
+    [
+     {
+      "code": "ARC-01",
+      "label": "Arc'teryx Hong Kong IFC flagship (2026)",
+      "cluster": "K5",
+      "proof": "informational",
+      "participation": "class",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000001",
+       "EXP-000002",
+       "EXP-000003",
+       "EXP-000004",
+       "EXP-000005",
+       "EXP-000006",
+       "EXP-000007",
+       "EXP-000008",
+       "EXP-000010",
+       "EXP-000011",
+       "EXP-000012",
+       "EXP-000013"
+      ]
+     },
+     {
+      "code": "ARC-02",
+      "label": "Amer Sports 20-F wording on Arc'teryx stores",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described, commercial objective stated (no data)",
+      "evidenceIds": [
+       "BRD-ARC-000003",
+       "BRD-ARC-000004",
+       "BRD-ARC-000005",
+       "BRD-ARC-000006",
+       "BRD-ARC-000009",
+       "BRD-ARC-000010",
+       "BRD-ARC-000014",
+       "BRD-ARC-000015"
+      ]
+     },
+     {
+      "code": "ARC-03",
+      "label": "Arc'teryx Community Events hub + Harajuku store page",
+      "cluster": "K5",
+      "proof": "informational",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, repeated",
+      "evidenceIds": [
+       "BRD-ARC-000011",
+       "BRD-ARC-000012",
+       "BRD-ARC-000016"
+      ]
+     },
+     {
+      "code": "ARC-04",
+      "label": "Arc'teryx store run clubs (Rush Street, Portland, Battersea)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "EXP-000049",
+       "EXP-000050",
+       "BRD-ARC-000013"
+      ]
+     },
+     {
+      "code": "ARC-05",
+      "label": "Arc'teryx Run Boulder weekend",
+      "cluster": "K4",
+      "proof": "informational",
+      "participation": "class",
+      "culture": "culture",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "EXP-000051"
+      ]
+     },
+     {
+      "code": "ARC-06",
+      "label": "Arc'teryx 2021 store community-event guest count",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "used / attended",
+      "evidenceIds": [
+       "EXP-000069"
+      ]
+     },
+     {
+      "code": "ARC-07",
+      "label": "Arc'teryx stores as described by agencies (BDP, Hovercraft SoHo)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "AGY-BDP-000001",
+       "AGY-HOV-000001"
+      ]
+     }
+    ]
+   ],
+   [
+    "Salomon",
+    [
+     {
+      "code": "SAL-01",
+      "label": "Salomon Paris Champs-Élysées brand store",
+      "cluster": "K3",
+      "proof": "operable",
+      "participation": "one-time",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "BRD-SAL-000003",
+       "EXP-000099",
+       "BRD-SAL-000004",
+       "EXP-000098"
+      ]
+     },
+     {
+      "code": "SAL-02",
+      "label": "Salomon × i-Run 'Running District' pop-up (Paris, 2023)",
+      "cluster": "K4",
+      "proof": "operable",
+      "participation": "class",
+      "culture": "culture",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "BRD-SAL-000005"
+      ]
+     },
+     {
+      "code": "SAL-03",
+      "label": "Salomon Trail Run Seoul (Seochon) + Salomon Korea Run Club",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "EXP-000101",
+       "EXP-000102",
+       "BRD-SAL-000006"
+      ]
+     },
+     {
+      "code": "SAL-04",
+      "label": "SALOMON RUNNING CLUB PARIS (Strava)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000100"
+      ]
+     },
+     {
+      "code": "SAL-05",
+      "label": "Amer Sports filing wording on Salomon DTC",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-SAL-000001",
+       "BRD-SAL-000002"
+      ]
+     }
+    ]
+   ],
+   [
+    "Nike / ACG",
+    [
+     {
+      "code": "NIKE-01",
+      "label": "Nike ACG Base Camp Beijing (Sanlitun)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, occurred, used / attended",
+      "evidenceIds": [
+       "BRD-NIKE-000001",
+       "BRD-NIKE-000002",
+       "BRD-NIKE-000003",
+       "BRD-NIKE-000004",
+       "BRD-NIKE-000019",
+       "EXP-000103"
+      ]
+     },
+     {
+      "code": "NIKE-02",
+      "label": "Nike Rise (Guangzhou, 2020)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NIKE-000005"
+      ]
+     },
+     {
+      "code": "NIKE-03",
+      "label": "Nike Live (Nike by Melrose, 2018)",
+      "cluster": "K7",
+      "proof": "none stated",
+      "participation": "passive",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NIKE-000006"
+      ]
+     },
+     {
+      "code": "NIKE-04",
+      "label": "Nike NYC House of Innovation (2018)",
+      "cluster": "K7",
+      "proof": "none stated",
+      "participation": "passive",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NIKE-000007"
+      ]
+     },
+     {
+      "code": "NIKE-05",
+      "label": "Nike Pegasus 40 at House of Innovation Paris (agency case)",
+      "cluster": "K4",
+      "proof": "operable",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "AGY-YS-000003",
+       "AGY-YS-000004",
+       "AGY-YS-000013"
+      ]
+     },
+     {
+      "code": "NIKE-06",
+      "label": "Nike Style Hongdae (agency case)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "class",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "AGY-YS-000005",
+       "AGY-YS-000014"
+      ]
+     },
+     {
+      "code": "NIKE-07",
+      "label": "Nike Run Club × North America brand retail",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "EXP-000057"
+      ]
+     },
+     {
+      "code": "NIKE-08",
+      "label": "NIKE, Inc. 10-K / earnings-call / store-page wording",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NIKE-000008",
+       "BRD-NIKE-000012",
+       "BRD-NIKE-000013",
+       "BRD-NIKE-000014"
+      ]
+     }
+    ]
+   ],
+   [
+    "adidas",
+    [
+     {
+      "code": "ADI-01",
+      "label": "adidas RUNBASE Berlin (2015–2020)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-ADI-000001",
+       "BRD-ADI-000002"
+      ]
+     },
+     {
+      "code": "ADI-02",
+      "label": "adidas Sports Base Berlin (2021–)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "BRD-ADI-000003",
+       "BRD-ADI-000004",
+       "EXP-000087",
+       "EXP-000088",
+       "EXP-000089",
+       "EXP-000090"
+      ]
+     },
+     {
+      "code": "ADI-03",
+      "label": "adidas Runners (city run crews)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, used / attended",
+      "evidenceIds": [
+       "BRD-ADI-000005",
+       "BRD-ADI-000006"
+      ]
+     },
+     {
+      "code": "ADI-04",
+      "label": "adidas annual-report store wording",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-ADI-000007"
+      ]
+     },
+     {
+      "code": "ADI-05",
+      "label": "adidas Three Stripe Social Club (Zurich)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-ADI-000010"
+      ]
+     },
+     {
+      "code": "ADI-06",
+      "label": "adidas London flagship / Hanbury Street (agency case)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "passive",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "AGY-BRK-000002",
+       "AGY-CK-000001"
+      ]
+     },
+     {
+      "code": "ADI-07",
+      "label": "adidas World Cup house (agency case)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "described, commercial objective stated (no data)",
+      "evidenceIds": [
+       "AGY-JM-000001"
+      ]
+     }
+    ]
+   ],
+   [
+    "New Balance",
+    [
+     {
+      "code": "NB-01",
+      "label": "New Balance Boston Landing global flagship",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "BRD-NB-000005",
+       "BRD-NB-000006",
+       "EXP-000052",
+       "EXP-000053"
+      ]
+     },
+     {
+      "code": "NB-02",
+      "label": "NB Run Club Boston (NB HQ, Strava)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "scheduled, repeated",
+      "evidenceIds": [
+       "EXP-000091",
+       "EXP-000092",
+       "EXP-000093",
+       "EXP-000094"
+      ]
+     },
+     {
+      "code": "NB-03",
+      "label": "New Balance London Oxford Street (2025)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "described, scheduled",
+      "evidenceIds": [
+       "BRD-NB-000001",
+       "BRD-NB-000002"
+      ]
+     },
+     {
+      "code": "NB-04",
+      "label": "New Balance 'UCC' Edinburgh (2024)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "passive",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NB-000003"
+      ]
+     },
+     {
+      "code": "NB-05",
+      "label": "New Balance The Grove flagship (LA, 2026)",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "passive",
+      "culture": "culture",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-NB-000004"
+      ]
+     },
+     {
+      "code": "NB-06",
+      "label": "New Balance NYC Marathon week 2026",
+      "cluster": "K6",
+      "proof": "none stated",
+      "participation": "one-time",
+      "culture": "culture",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "EXP-000041",
+       "EXP-000026"
+      ]
+     }
+    ]
+   ],
+   [
+    "HOKA",
+    [
+     {
+      "code": "HOKA-01",
+      "label": "HOKA London Covent Garden flagship",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, scheduled, repeated",
+      "evidenceIds": [
+       "BRD-HOKA-000003",
+       "EXP-000095",
+       "EXP-000096",
+       "EXP-000097"
+      ]
+     },
+     {
+      "code": "HOKA-02",
+      "label": "HOKA NYC 579 Fifth Avenue flagship (2024)",
+      "cluster": "K5",
+      "proof": "informational",
+      "participation": "recurring",
+      "culture": "culture",
+      "steps": "described, occurred",
+      "evidenceIds": [
+       "EXP-000054",
+       "EXP-000055",
+       "EXP-000056",
+       "BRD-HOKA-000004"
+      ]
+     },
+     {
+      "code": "HOKA-03",
+      "label": "HOKA Flatiron monthly run (ambassador)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "occurred, used / attended",
+      "evidenceIds": [
+       "EXP-000075"
+      ]
+     },
+     {
+      "code": "HOKA-04",
+      "label": "HOKA Milano Garibaldi (2026)",
+      "cluster": "K2",
+      "proof": "operable",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "scheduled",
+      "evidenceIds": [
+       "EXP-000104",
+       "EXP-000105"
+      ]
+     },
+     {
+      "code": "HOKA-05",
+      "label": "Deckers 10-K wording on HOKA stores",
+      "cluster": "company-level (not an experience unit)",
+      "proof": "–",
+      "participation": "–",
+      "culture": "–",
+      "steps": "described",
+      "evidenceIds": [
+       "BRD-HOKA-000001",
+       "BRD-HOKA-000002"
+      ]
+     }
+    ]
+   ],
+   [
+    "Tracksmith",
+    [
+     {
+      "code": "TS-01",
+      "label": "Tracksmith Trackhouse Boston",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "described, scheduled, used / attended, commercial link discussed, explicitly untested (no data)",
+      "evidenceIds": [
+       "EXP-000042",
+       "EXP-000043",
+       "EXP-000044",
+       "EXP-000045",
+       "EXP-000070",
+       "EXP-000071",
+       "EXP-000072"
+      ]
+     }
+    ]
+   ],
+   [
+    "Fleet Feet",
+    [
+     {
+      "code": "FF-01",
+      "label": "Fleet Feet store run clubs (NYC, Pleasanton, Nashville)",
+      "cluster": "K1",
+      "proof": "none stated",
+      "participation": "recurring",
+      "culture": "none stated",
+      "steps": "scheduled, used / attended",
+      "evidenceIds": [
+       "EXP-000046",
+       "EXP-000047",
+       "EXP-000076",
+       "EXP-000077"
+      ]
+     }
+    ]
+   ]
+  ],
+  "correction": "An earlier misconception held that Salomon, adidas and Nike ACG had zero usable evidence. That reading came from raw brand-record counts. The experience-unit structure shows otherwise:\n- **Salomon** — 4 experience units plus 1 company-level unit: SAL-01 Champs-Élysées brand store (K3; BRD-SAL-000003, EXP-000099, BRD-SAL-000004, EXP-000098); SAL-02 'Running District' pop-up (K4; BRD-SAL-000005); SAL-03 Trail Run Seoul + Korea Run Club (K2; EXP-000101, EXP-000102, BRD-SAL-000006); SAL-04 Running Club Paris (K1; EXP-000100); SAL-05 company-level (BRD-SAL-000001, BRD-SAL-000002).\n- **adidas** — 6 experience units plus 1 company-level unit: ADI-01 RUNBASE Berlin (K2; BRD-ADI-000001, BRD-ADI-000002); ADI-02 Sports Base Berlin (K2; BRD-ADI-000003, BRD-ADI-000004, EXP-000087, EXP-000088, EXP-000089, EXP-000090); ADI-03 adidas Runners (K1; BRD-ADI-000005, BRD-ADI-000006); ADI-05 Three Stripe Social Club (K6; BRD-ADI-000010); ADI-06 London flagship / Hanbury Street (K6; AGY-BRK-000002, AGY-CK-000001); ADI-07 World Cup house (K6; AGY-JM-000001); ADI-04 company-level (BRD-ADI-000007).\n- **Nike ACG** — NIKE-01 ACG Base Camp Beijing (K2; BRD-NIKE-000001, BRD-NIKE-000002, BRD-NIKE-000003, BRD-NIKE-000004, BRD-NIKE-000019, EXP-000103): operable trial zone, technical education, community area, and trail runs reported as held — one of the few units reaching occurred and attended (brand-stated). ACG sits within 7 Nike experience units plus 1 company-level unit (NIKE-01 to NIKE-08).\n\n",
+  "readings": [],
+  "claims": [
+   {
+    "text": "Crowded — K1 is the baseline. Recurring runs and community programmes, mostly store-anchored, appear to be the most widely shared configuration in the dataset, across brands of different size and across retailers (18 units, 12 brand groups; 13 units, 11 groups without On). This is consistent with the run club functioning as a common baseline rather than a differentiator. What is crowded is description and scheduling, not confirmed participation volume.",
+    "confidence": "medium",
+    "evidenceIds": [
+     "EXP-000043",
+     "EXP-000047",
+     "EXP-000048",
+     "EXP-000049",
+     "EXP-000073",
+     "EXP-000040"
+    ]
+   },
+   {
+    "text": "More differentiating — Proof-in-Experience. Differentiation appears to sit less in whether a brand runs community programming and more in whether it makes technical substance operable in a permanent space (K2/K3), concentrated in running and outdoor flagship or destination spaces of six brand groups and largely absent from retailer and specialty-brand records. Brand-side presentation only; no record shows whether visitors use or value these features.",
+    "confidence": "low",
+    "evidenceIds": [
+     "EXP-000029",
+     "BRD-NIKE-000002",
+     "EXP-000103",
+     "BRD-SAL-000003",
+     "BRD-NB-000006",
+     "EXP-000095"
+    ]
+   },
+   {
+    "text": "Culture as an independent layer. The same brands that stage proof in some spaces stage culture without proof in others (adidas, New Balance, Nike, On), consistent with treating Proof and Culture as independent, combinable layers.",
+    "confidence": "medium",
+    "evidenceIds": [
+     "BRD-ADI-000010",
+     "AGY-BRK-000002",
+     "AGY-JM-000001",
+     "BRD-NB-000001",
+     "BRD-NB-000003",
+     "BRD-NB-000004",
+     "AGY-YS-000014",
+     "EXP-000033",
+     "EXP-000020"
+    ]
+   },
+   {
+    "text": "Standardized vs experimental. Weekly store runs and run-centred opening events appear to function as a shared template; permanent R&D display, destination base camps and membership-booked training bases appear to remain experimental (few cases, single brand each, several discontinued or reworded).",
+    "confidence": "low to medium",
+    "evidenceIds": []
+   },
+   {
+    "text": "Participation depth. What the records document about recurring participation is deepest for specialty running brands and retailers rather than the largest brands; documentation depth is not participation depth.",
+    "confidence": "low",
+    "evidenceIds": []
+   },
+   {
+    "text": "Measurement. Gaps are largest at the later steps (used, repeated, valued, commercially linked) across every cluster, and most visible in K2, where operable proof is described but never shown as used.",
+    "confidence": "medium",
+    "evidenceIds": []
+   }
+  ],
+  "whiteSpaces": [
+   {
+    "id": "W-1",
+    "description": "Operable proof with no participation (visit only)",
+    "units": "1 (Salomon Champs-Élysées)",
+    "nearestRecords": [
+     "BRD-SAL-000003",
+     "EXP-000099"
+    ]
+   },
+   {
+    "id": "W-2",
+    "description": "Repair as an activity or class (repair appears only as a facility or service)",
+    "units": "0",
+    "nearestRecords": [
+     "BRD-ARC-000009",
+     "AGY-BDP-000001",
+     "BRD-HOKA-000003"
+    ]
+   },
+   {
+    "id": "W-3",
+    "description": "Technical proof embedded in recurring participation",
+    "units": "2 (HOKA London scheduled; HOKA Milan announced)",
+    "nearestRecords": [
+     "EXP-000096",
+     "EXP-000097",
+     "EXP-000104"
+    ]
+   },
+   {
+    "id": "W-4",
+    "description": "Retailer-led operable proof (seen only in records not attributed to a brand unit)",
+    "units": "0",
+    "nearestRecords": [
+     "EXP-000038",
+     "EXP-000086"
+    ]
+   },
+   {
+    "id": "W-5",
+    "description": "Culture-led space with recurring participation",
+    "units": "0",
+    "nearestRecords": [
+     "BRD-NB-000001",
+     "AGY-BRK-000002"
+    ]
+   },
+   {
+    "id": "W-6",
+    "description": "Any unit reaching valued / trusted",
+    "units": "0",
+    "nearestRecords": [
+     "EXP-000071"
+    ]
+   },
+   {
+    "id": "W-7",
+    "description": "Any unit commercially linked with data (only intent wording or explicitly untested)",
+    "units": "0",
+    "nearestRecords": [
+     "BRD-ARC-000009",
+     "AGY-JM-000001",
+     "EXP-000071"
+    ]
+   },
+   {
+    "id": "W-8",
+    "description": "Attendance or repeat records with a stated method",
+    "units": "0",
+    "nearestRecords": [
+     "EXP-000066",
+     "EXP-000070",
+     "EXP-000076"
+    ]
+   }
+  ],
+  "whiteSpaceCaveat": "Absence in dataset != absence in market. The dataset was assembled case by case (case candidates, marathon weeks, flagship openings); it is not a market census. No market white space is established here. Promoting any of these to a market white space would need a predefined market scope and sample, an active search for counter-examples, separate counts for brand, retailer and third-party sources, and a fixed time point.",
+  "measurement": [
+   {
+    "name": "described",
+    "evidence": "",
+    "reached": true,
+    "count": null
+   },
+   {
+    "name": "scheduled",
+    "evidence": "",
+    "reached": true,
+    "count": null
+   },
+   {
+    "name": "occurred",
+    "evidence": "",
+    "reached": true,
+    "count": null
+   },
+   {
+    "name": "used / attended",
+    "evidence": "",
+    "reached": true,
+    "count": 10
+   },
+   {
+    "name": "repeated",
+    "evidence": "",
+    "reached": true,
+    "count": 3
+   },
+   {
+    "name": "valued / trusted",
+    "evidence": "",
+    "reached": false,
+    "count": 0
+   },
+   {
+    "name": "commercially linked",
+    "evidence": "",
+    "reached": false,
+    "count": 0
+   }
+  ],
+  "coverageLimits": [
+   "Under Armour, Rapha, Oiselle, ASICS and Decathlon appear only through agency case pages (one unit each); Brooks and Saucony appear only in event listings.",
+   "Geography leans to the U.S. (19 units), with the UK, Europe, China, Korea and Japan also represented.",
+   "Most sources are first-party or agency (interested parties)."
+  ]
+ },
+ "gaps": [
+  {
+   "id": "G1",
+   "name": "Experience Measurement Gap",
+   "rank": 1,
+   "strategicGap": "Performance brands schedule, describe and justify physical experiences with commercial and community objectives, but the evaluation visible in the reviewed public records stops at store-level economics or self-reported head counts. Whether an experience is used, repeated, valued or contributes commercially is not shown, so on the public record experiences cannot be compared, defended or improved on evidence.",
+   "reading": {
+    "whatWeKnow": [
+     "Brands schedule, describe and justify physical experiences with commercial and community objectives (filings and brand pages for On, Amer Sports, Nike, adidas).",
+     "Across 55 experience units, 0 reach valued / trusted and 0 are commercially linked with data; 10 have used/attended figures, none with a counting method; 20 are scheduled with no record that they occurred.",
+     "Store value is disclosed as store-level economics. Tracksmith's CEO states store-run participants \"may or may not be shopping\" and there is no control group."
+    ],
+    "whatItMayMean": "The absence appears systematic rather than incidental — it repeats across all seven configurations and all brand types.",
+    "whyItMatters": "Experience investment is decided at store and flagship scale (Nike's Q4 FY2026 earnings call: \"we've elevated more than 150 stores with sport-led experiences\"; Salomon own stores 124 at 2023-12-31 and 329 at 2025-12-31, while \"store count does not establish store function, experiential growth, or community-retail growth\"). Without experience-level outcomes, brands cannot tell which experiences contribute and which exist only in description. G2, G3 and G4 all rest on this gap.",
+    "whatCouldChange": [
+     "Counting and booking data exist but are not published with methods; internal measurement is outside the public record.",
+     "Public attendance or repeat data for brand experiences with a counting method, from at least two different brand groups.",
+     "A brand, agency or independent study publicly linking a specific experience to an outcome (repeat, valued, sales) with a comparison baseline.",
+     "If such records prove common in a predefined sample, G1 narrows to a dataset-coverage issue."
+    ],
+    "confidence": null,
+    "evidenceIds": [
+     "BRD-ARC-000007",
+     "BRD-ARC-000008",
+     "BRD-ARC-000010",
+     "EXP-000071",
+     "BRD-ADI-000004",
+     "BRD-NIKE-000006",
+     "SGE-000050",
+     "BRD-ADI-000005",
+     "EXP-000069",
+     "EXP-000092"
+    ]
+   },
+   "frameworkImplication": "Record measurement steps separately (described → scheduled → occurred → used / attended → repeated → valued / trusted → commercially linked), noting which step each claim reaches and by what method; keep experience-level outcomes separate from store-level economics; define before an experience runs which step counts as success."
+  },
+  {
+   "id": "G4",
+   "name": "Experience Configuration / Decision Gap",
+   "rank": 2,
+   "strategicGap": "No explicit method is visible in the reviewed public records for matching experience configuration to Brand × Activity × Market × Strategic Objective.",
+   "reading": {
+    "whatWeKnow": [
+     "Brands combine Proof, Participation and Culture in visibly different ways, across brands and within the same brand (seven clusters; within-brand proof/culture splits at On, Nike, adidas, New Balance).",
+     "Formats are discontinued or reworded without a published evaluation (adidas RUNBASE 2020, BRD-ADI-000002, EXP-000087; On annual-report wording, BRD-ON-000224; New Balance Boston current page, BRD-NB-000006).",
+     "Participation profiles differ by activity (Pattern Synthesis, PC-02).",
+     "The decision criteria that are visible concern store economics, store-format typologies and single-project briefs."
+    ],
+    "whatItMayMean": "The evidence is consistent with configuration being decided project by project, with the choice of layers left implicit. This does not establish that brands or the industry have no method; internal and agency methods are outside the public record.",
+    "whyItMatters": "If configuration is not explicitly chosen by activity profile and objective, brands may default to the baseline template (K1) or follow peers — the most crowded area in the landscape. An audience assumption that holds in trail running or off-road cycling may not transfer to day hiking or surfing (forward-looking).",
+    "whatCouldChange": [
+     "A general experience-scoring method and a format-level store system exist; neither matches configuration to Brand × Activity × Market × Strategic Objective.",
+     "Public documents (filings, agency cases, practitioner interviews) stating criteria that link proof, participation or culture choices to activity, market or objective, found for at least two brand groups.",
+     "A public method applied to performance experiences, with stated inputs and outcomes.",
+     "Either would narrow G4 to \"the method is not shared or standardised\", or withdraw it."
+    ],
+    "confidence": null,
+    "evidenceIds": [
+     "BRD-ADI-000002",
+     "EXP-000087",
+     "BRD-ON-000224",
+     "BRD-NB-000006",
+     "AGY-GEN-000010",
+     "BRD-NIKE-000012"
+    ]
+   },
+   "frameworkImplication": "Make the configuration choice explicit: inputs are Brand × Activity × Market × Strategic Objective; Proof, Participation and Culture are independent, combinable options with no co-occurrence assumed; premium is an open variable; link the choice to the success step defined under G1."
+  },
+  {
+   "id": "G2",
+   "name": "Proof-to-Consumer Gap",
+   "rank": 3,
+   "strategicGap": "Performance brands present technical substance as operable proof in permanent and temporary spaces, but the reviewed records stop at Presented. No record shows proof facilities being Used, Understood, Believed or Valued by consumers, so the value attributed to Proof-in-Experience rests on the part of the chain that is untested.",
+   "reading": {
+    "whatWeKnow": [
+     "Brands present technical substance as operable proof in permanent and temporary spaces (K2, K3, K4; e.g. EXP-000029, BRD-NIKE-000002, BRD-SAL-000003, BRD-NB-000006, BRD-HOKA-000003).",
+     "At least one brand stated in a filing that trial shows the \"truth in our performance claims\"; the wording later disappears from its filings.",
+     "No record shows proof facilities being used, understood, believed or valued by consumers."
+    ],
+    "whatItMayMean": "So far the difference is in what is offered, not in what consumers are shown to do, understand or believe.",
+    "whyItMatters": "The Industry Landscape places brand differentiation in Proof-in-Experience (low confidence). If the later steps do not happen, the difference exists only on the supply side.",
+    "whatCouldChange": [
+     "Adjacent consumer research suggests technical information is read differently by consumers with different knowledge levels; these records are provisional analysis-layer material and adjacent in topic, not direct evidence about proof spaces.",
+     "Records with a stated method, from at least two independent research families, showing consumers using, understanding or believing proof in spaces (G2 closes or becomes a measurement-design question).",
+     "Independent evidence that consumers do not distinguish physical proof from brand communication (proof value would not run through belief).",
+     "Systematic sampling showing proof facilities are common in general retail (G2 remains but loses its differentiating significance)."
+    ],
+    "confidence": null,
+    "evidenceIds": [
+     "EXP-000029",
+     "BRD-NIKE-000002",
+     "BRD-SAL-000003",
+     "BRD-NB-000006",
+     "BRD-HOKA-000003"
+    ]
+   },
+   "frameworkImplication": "Treat Presented → Used → Understood → Believed → Valued as separate evidence steps for each proof element; state which step an experience design aims to reach; keep brand claims separate from consumer evidence."
+  },
+  {
+   "id": "G3",
+   "name": "Participation Differentiation Gap",
+   "rank": 4,
+   "strategicGap": "Recurring run and community programming appears to function as the shared baseline of performance-brand experience, while brands still describe it in their filings as community strategy; the reviewed records show neither what makes one brand's programme different from another's nor whether participants progress beyond attendance. In the public record, programming alone therefore appears to be neither a visible differentiator nor a measured one. This does not mean run clubs are ineffective.",
+   "reading": {
+    "whatWeKnow": [
+     "K1 recurring run/community programming covers 18 units and 12 brand groups (13 units, 11 groups without On), across large brands, specialty running brands and retailers.",
+     "Brands describe such programming in filings as community strategy.",
+     "No record shows participants progressing beyond attendance (repeat, membership, purchase) with a method; run-club joining rates are roughly flat and most runners mainly run alone."
+    ],
+    "whatItMayMean": "",
+    "whyItMatters": "If programming is the baseline, having a run club signals parity rather than position; the real decision is what to add on top (proof, culture, activity fit, a progression path), which links to G4. Participant mix differs by activity (PC-02), so the same run template may face different audiences.",
+    "whatCouldChange": [
+     "A few cases add differentiating elements to the baseline — proof inside the run (HOKA London, EXP-000096, EXP-000097), membership booking (adidas Sports Base, BRD-ADI-000004) — and specialty brands document recurring participation in depth (Tracksmith, EXP-000070, EXP-000072).",
+     "Records with a stated method showing that attendance converts to repeat, membership or purchase at different rates across brands' programmes.",
+     "Systematic sampling showing store run clubs are rare, concentrated in a few brands, or mostly discontinued.",
+     "Evidence that participants choose between brands' programmes for brand-specific reasons."
+    ],
+    "confidence": null,
+    "evidenceIds": [
+     "BRD-ON-000222",
+     "BRD-ON-000223",
+     "BRD-ADI-000005",
+     "SGE-000021",
+     "SGE-000023",
+     "EXP-000096",
+     "EXP-000097",
+     "BRD-ADI-000004",
+     "EXP-000070",
+     "EXP-000072"
+    ]
+   },
+   "frameworkImplication": "Treat participation programming as a baseline element; state which differentiating elements are added (proof, culture, activity fit, progression path) and how progression will be evidenced using the G1 steps."
+  }
+ ],
+ "proof": {
+  "definition": "Proof-in-Experience is a performance-brand experience model in which technical substance is made visible, tangible, or operable through physical interactions such as testing, scanning, fitting, trial, demonstration, repair, or R&D display. It may coexist with social or cultural programming, but those layers are not required.",
+  "currentRole": [
+   "A Reading-layer construct — a working strategic construct for reading the evidence.",
+   "Not canonical Core vocabulary.",
+   "Not a market category.",
+   "Not equivalent to Technical Luxury (the closed, original tested hypothesis).",
+   "A brand-side condition: it describes what brands present in physical spaces.",
+   "Consumer-side value is still untested."
+  ],
+  "lenses": [
+   {
+    "name": "Proof",
+    "description": "how technical substance becomes visible, tangible or operable.",
+    "observationalOnly": false
+   },
+   {
+    "name": "Participation",
+    "description": "how people actively participate, return, join or engage.",
+    "observationalOnly": false
+   },
+   {
+    "name": "Culture",
+    "description": "how identity, storytelling, belonging, style, archive, art, music or cultural programming are expressed.",
+    "observationalOnly": false
+   }
+  ],
+  "whereItAppears": [
+   "Strongest in running and outdoor flagship or destination spaces where operable proof is a permanent feature (Industry Landscape K2: 12 units, 6 brand groups), e.g. On NYC foot scanning and gait analysis, Nike ACG Base Camp Beijing trial zone, Salomon Paris R&D wall and foot scanning, New Balance Boston 3D foot scanner.",
+   "Also in time-limited activations (K4) and, in a few cases, folded into a scheduled run club (HOKA London: BRD-HOKA-000003, EXP-000095, EXP-000097).",
+   "Largely absent from retailer and specialty-brand records in the dataset; retailer-led proof appears only in records not attributed to a brand unit."
+  ],
+  "chain": [
+   {
+    "name": "Presented",
+    "evidence": "Strongest: multi-brand records of proof presented in spaces (brand-side; few independent source families).",
+    "reached": true,
+    "count": null
+   },
+   {
+    "name": "Used",
+    "evidence": "No record shows proof facilities being used.",
+    "reached": false,
+    "count": null
+   },
+   {
+    "name": "Understood",
+    "evidence": "No direct record.",
+    "reached": false,
+    "count": null
+   },
+   {
+    "name": "Believed",
+    "evidence": "No direct record; the one brand statement about belief is the brand's own and later disappears from its filings.",
+    "reached": false,
+    "count": null
+   },
+   {
+    "name": "Valued",
+    "evidence": "No direct record.",
+    "reached": false,
+    "count": null
+   }
+  ],
+  "whatCouldChange": [
+   "Records with a stated method showing consumers use, understand, believe or value proof in spaces.",
+   "Evidence that consumers do not distinguish physical proof from brand communication.",
+   "Systematic sampling showing operable proof is common across general retail (it would then be less differentiating)."
+  ]
+ },
+ "technicalLuxury": {
+  "preamble": "Technical Luxury is presented here as a historical tested hypothesis only. It is not the current core construct. The surviving construct is Proof-in-Experience (see proof-in-experience.md).",
+  "hypothesis": "Technical Luxury proposed that performance brands combine four elements:",
+  "verdict": "Plausible but partial strategic condition",
+  "verdictDetail": [
+   "The core part recurs across several brands and formats: technical content is made operable as proof in brand spaces, and in some spaces it is co-located with social participation.",
+   "It is partial: brand-side only, few independent source families, many records from one brand; the consumer side is untested.",
+   "Evidence statuses are unchanged by the verdict: TL-P1 weakly supported (limited to brand-side presentation; it must never be shortened to \"technical capability is supported\"); TL-P2 to TL-P6 unsupported. Consumer-side records were adjacent or provisional only."
+  ],
+  "survived": [
+   "Proof-in-Experience: technical substance made visible, tangible or operable through physical interactions in brand spaces (brand-side; consumer value untested).",
+   "Experience spaces as the place where proof is presented.",
+   "Proof and social participation can be co-located (Pattern Synthesis, PC-03) but do not have to be.",
+   "Cultural / identity meaning exists as a separate layer, not bound to technical legitimacy.",
+   "\"Is the proof believed?\" remains a central open question (Gap Synthesis, G2)."
+  ],
+  "removed": [
+   "luxury convergence as a market shift;",
+   "premium as a necessary condition;",
+   "consumer willingness to pay tied to technical credibility;",
+   "consumer trust as an established outcome;",
+   "necessary binding between cultural meaning and technical legitimacy;",
+   "design / craft cues as a core condition."
+  ],
+  "reframed": [
+   "Premium → an open positioning variable, not a requirement.",
+   "Cultural meaning → a layer that can sit with proof or stand alone.",
+   "\"Credible proof\" → split into \"proof presented\" (TL-P1, weakly supported) and \"proof believed\" (TL-P2, unsupported)."
+  ],
+  "status": [
+   "Technical Luxury remains the name of the original tested hypothesis; historical research documents keep that name.",
+   "It is closed and is not carried forward as the surviving construct's name.",
+   "Key counter-evidence that shaped the closure: the consumer side is empty for TL-P2 to TL-P6; the same brands also run culture-only spaces; market records point to value orientation and price pressure rather than performance–luxury convergence."
+  ]
+ }
+}

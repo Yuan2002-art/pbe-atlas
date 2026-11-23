@@ -1,0 +1,1550 @@
+{
+ "generated": "2026-11-23T00:12:41.419Z",
+ "state": {
+  "kind": "ok",
+  "problems": []
+ },
+ "manifest": {
+  "packageVersion": "1.1",
+  "createdAt": "2026-11-22T16:52:38-05:00",
+  "sourceVersion": "Final Demonstration v0.1 (2026-11-20)",
+  "publicSafe": true,
+  "coreModified": false,
+  "frameworkModified": false,
+  "kpiModified": false,
+  "briefSystemModified": false,
+  "newResearch": false,
+  "productState": {
+   "research_synthesis": "complete",
+   "decision_framework": "approved",
+   "kpi_measurement": "approved",
+   "experience_brief_system": "approved",
+   "decision_support_system": "built",
+   "final_demonstration": "approved_v0.1",
+   "final_presentation": "not_started",
+   "final_renderings": "not_started"
+  },
+  "layers": [
+   "Evidence",
+   "Reading",
+   "Framework",
+   "Scenario Input",
+   "Generated Brief",
+   "Final Demonstration"
+  ],
+  "sourceLegend": [
+   "First-party / Interested",
+   "Industry-affiliated",
+   "Independent / Third-party",
+   "Scenario Validation"
+  ],
+  "renderingsIncluded": false,
+  "floorPlansIncluded": false
+ },
+ "flow": [
+  "Scenario",
+  "Decision Trace",
+  "Recommendation",
+  "Experience Brief",
+  "Measurement",
+  "Design Handoff",
+  "Compare Cases"
+ ],
+ "whatThisIsNot": [
+  "a new research domain",
+  "a new Framework",
+  "proof that the proposed experiences work",
+  "a completed spatial design"
+ ],
+ "scenarioInputs": [
+  {
+   "case": "Hero",
+   "brand": "Arc'teryx",
+   "activity": "Trail / Outdoor",
+   "market": "Vancouver",
+   "objective": "Technical Credibility (no secondary)",
+   "valuePosition": "premium technical positioning; sessions free, booked, limited capacity; investment concentrated in proof capability rather than luxury cues"
+  },
+  {
+   "case": "Contrast A",
+   "brand": "New Balance",
+   "activity": "Road Running",
+   "market": "Boston",
+   "objective": "Community / Gathering (primary); Retention / Loyalty (secondary)",
+   "valuePosition": "low-barrier participation; free participation; no premium-space requirement"
+  },
+  {
+   "case": "Contrast C",
+   "brand": "adidas",
+   "activity": "Football / Sport Culture",
+   "market": "London",
+   "objective": "Cultural Relevance / Identity",
+   "valuePosition": "open-access cultural programming; retail space as host platform; no premium outcome assumed"
+  }
+ ],
+ "ownerAssumptions": [
+  {
+   "case": "Hero",
+   "assumption": "Claims to test: (1) grip / traction under real terrain; (2) weather protection / comfort under changing conditions; optional (3) stability / carrying comfort for the hiking profile. Durability is not used as a one-session validation claim."
+  },
+  {
+   "case": "Hero",
+   "assumption": "Programme cycle: 12-week seasonal cycle. Measurement follow-up: programme cycle + 30 days = 114 days."
+  },
+  {
+   "case": "Hero",
+   "assumption": "Session access: free, booked, limited-capacity sessions, so that price does not become the central variable in the technical-credibility demonstration. No-show mitigation: confirmation, waitlist, reminder. This does not imply that free is universally better."
+  },
+  {
+   "case": "Contrast A",
+   "assumption": "Existing Boston Landing hub as candidate host; low-barrier; free participation; no premium-space requirement; 12-week progression cycle; follow-up window = 114 days."
+  },
+  {
+   "case": "Contrast C",
+   "assumption": "Open-access cultural programming; existing retail as host platform; no premium outcome assumed; quarterly core editions, smaller monthly moments only where capacity allows; partner pitch = optional Scenario Assumption."
+  }
+ ],
+ "decisions": {
+  "Hero": {
+   "key": "Hero",
+   "inputs": "Arc'teryx × Trail/Outdoor × Vancouver × Technical Credibility (SCENARIO INPUT)",
+   "inputsLabel": "SCENARIO INPUT — not a research finding",
+   "primaryLayer": "Proof",
+   "supporting": "Participation",
+   "culture": "Not needed",
+   "proofLevel": "operable (specialized optional)",
+   "participationStructure": "small booked guided sessions per profile",
+   "format": "trail-adjacent training base; travelling activation fallback only",
+   "permanence": "semi-permanent base; seasonal programme",
+   "successStage": "Believed (Proof chain)",
+   "primaryKpi": "claim credibility vs waiting-list / pre-post comparison",
+   "primaryKpiStatus": "planned — not yet measurable",
+   "processKpis": [
+    "Presented: proof element operational per session",
+    "Used: share completing field test of stated claim"
+   ],
+   "diagnostic": "Understood",
+   "commercial": "not used; Level 0 context only; Level D excluded",
+   "window": "exit + 114 days (12-week cycle + 30 days; demonstration assumption)",
+   "repair": "hypothesis to test (analysis cut)",
+   "host": "",
+   "participationNote": "",
+   "cultureCadence": ""
+  },
+  "Sensitivity": {
+   "key": "Sensitivity",
+   "inputs": "same as Hero, objective = Community / Participation",
+   "inputsLabel": "SCENARIO INPUT — not a research finding",
+   "primaryLayer": "Participation",
+   "supporting": "—",
+   "culture": "Not needed",
+   "proofLevel": "Proof not needed (store try-on remains a service)",
+   "participationStructure": "recurring open + progression",
+   "format": "recurring programme at existing Vancouver stores",
+   "permanence": "",
+   "successStage": "repeated",
+   "primaryKpi": "first-timer return within 90 days / cycle + 30",
+   "primaryKpiStatus": "",
+   "processKpis": [],
+   "diagnostic": "",
+   "commercial": "",
+   "window": "90 days, or programme cycle + 30 days where longer",
+   "repair": "",
+   "host": "",
+   "participationNote": "",
+   "cultureCadence": ""
+  },
+  "A": {
+   "key": "A",
+   "inputs": "New Balance × Road Running × Boston × Community + Retention (SCENARIO INPUT)",
+   "inputsLabel": "SCENARIO INPUT — not a research finding",
+   "primaryLayer": "Participation",
+   "supporting": "—",
+   "culture": "Not needed",
+   "proofLevel": "none",
+   "participationStructure": "recurring + progression, open entry",
+   "format": "recurring programme at existing hub",
+   "permanence": "permanent host; recurring",
+   "successStage": "repeated",
+   "primaryKpi": "first-time participant return within 114 days (12-week cycle + 30 days)",
+   "primaryKpiStatus": "measurable with opt-in identity",
+   "processKpis": [
+    "attendance per session",
+    "first-timers per session"
+   ],
+   "diagnostic": "progression-cycle completion",
+   "commercial": "not used; Level 0 context only; Level D excluded",
+   "window": "114 days (demonstration assumption)",
+   "repair": "",
+   "host": "existing Boston Landing hub as candidate host (scenario assumption)",
+   "participationNote": "",
+   "cultureCadence": ""
+  },
+  "C": {
+   "key": "C",
+   "inputs": "adidas × Football/Sport Culture × London × Cultural Relevance (SCENARIO INPUT)",
+   "inputsLabel": "SCENARIO INPUT — not a research finding",
+   "primaryLayer": "Culture",
+   "supporting": "Participation",
+   "culture": "",
+   "proofLevel": "none",
+   "participationStructure": "open-access moments within a series",
+   "format": "culture programme in existing standard retail + quarterly series (monthly moments only if capacity allows)",
+   "permanence": "permanent host; periodic",
+   "successStage": "valued / trusted (Culture Valuation Module)",
+   "primaryKpi": "cultural relevance (local facet)",
+   "primaryKpiStatus": "planned — not yet measurable",
+   "processKpis": [
+    "editions delivered as scheduled",
+    "attendance per edition (process only)"
+   ],
+   "diagnostic": "identity fit",
+   "commercial": "not used; Level 0 context only; Level D excluded",
+   "window": "",
+   "repair": "",
+   "host": "",
+   "participationNote": "partner pitch = optional Scenario Assumption",
+   "cultureCadence": "quarterly core editions; smaller monthly moments only where capacity allows"
+  }
+ },
+ "claims": [
+  {
+   "ref": "C-H01",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Amer Sports filings (IPO prospectus, FY2023-FY2025 20-F) describe Arc'teryx elevated brand stores as a space to engage consumers, showcase products and build community (stated purpose).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H02",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Store-driven events (design discussions, music, speaker series; in-store and online) are listed as an Arc'teryx marketing approach; the community-events page lists outdoor clinics and 26 location labels.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H03",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Arc'teryx stores in other cities host run clubs and clinics: weekly social runs (Battersea, Chicago; $10), a monthly run club (Portland) and paid run clinics capped at 8 people ($15, Boulder).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H04",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "ReBird Care and Repair centres sit in several Arc'teryx stores opened since 2022; the filing states they are meant to support circularity and to 'drive traffic and consumer engagement' (stated aim, not outcome). An agency project page lists ReBird services in an Arc'teryx store.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H05",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Arc'teryx brand stores averaged about $1,800 sales per sq ft in 2025 (about $1,928 in 2024) with a 24-month target payback - store context (Level 0) only.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H06",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Arc'teryx's blog quotes its CCO: stores hosted over 37,000 guests at community events in 2021, virtual and in-person (organizer-stated; includes online).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H07",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "A 2019 archived capture of the Arc'teryx community-events hub lists Vancouver among nine location filters (historic; partial access).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H08",
+   "case": "Hero",
+   "rawLabel": "FACT (DVS, not Core)",
+   "label": "FACT",
+   "text": "The official Arc'teryx store directory for British Columbia lists three stores in the City of Vancouver (Robson St, Oakridge Park, Kitsilano) and further stores in West Vancouver, North Vancouver, Burnaby, Coquitlam, Richmond, Whistler, Kelowna and Victoria.",
+   "legends": [
+    "First-party / Interested",
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H09",
+   "case": "Hero",
+   "rawLabel": "FACT (DVS, not Core) + FACT",
+   "label": "FACT",
+   "text": "The Arc'teryx Kitsilano (Vancouver) store page lists ReBIRD in-house repair, wash, trade-in and product support, and uses the generic 'clinics, guest talks, and run clubs' wording that also appears on the Harajuku store page (so it does not describe local programming).",
+   "legends": [
+    "First-party / Interested",
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H10",
+   "case": "Hero",
+   "rawLabel": "FACT (DVS, not Core)",
+   "label": "FACT",
+   "text": "Metro Vancouver Regional Parks reports 33 regional parks and reserves, greenways and conservancy areas, and more than 300 km of trails and greenways.",
+   "legends": [
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H11",
+   "case": "Hero",
+   "rawLabel": "FACT (DVS, not Core)",
+   "label": "FACT",
+   "text": "Grouse Mountain Regional Park lists three steep trails (e.g. 2.5 km with 800 m gain) including a section of a 50-km trail across the North Shore, and states the park is accessible by transit.",
+   "legends": [
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H12",
+   "case": "Hero",
+   "rawLabel": "FACT (DVS, not Core)",
+   "label": "FACT",
+   "text": "Metro Vancouver park alerts list a seasonal backcountry closure (Lynn Headwaters) and seasonal weather warnings with possible short-notice trail closures.",
+   "legends": [
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H13",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "U.S. trail running participants rose every year 2018-2023, with most participants casual rather than core (SFIA / PAC attribution; not reproduced in detail); OIA reports further growth in 2025 (same PAC family; not independent). U.S. only; does not describe Vancouver.",
+   "legends": [
+    "Industry-affiliated"
+   ],
+   "pacFamily": true
+  },
+  {
+   "ref": "C-H14",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "ATRA's 2025 trail-runner survey: 69% feel part of a trail running community, lower than in 2022-2024.",
+   "legends": [
+    "Industry-affiliated"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H15",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Competitor proof precedents are described as present only: Nike ACG Base Camp Beijing includes a zone for field tests and a bused trail run; a store-visit post describes a simulated gravel / slope test area (low confidence); Salomon Trail Run Seoul is reported to let key trail products be experienced directly with professional fitting.",
+   "legends": [
+    "First-party / Interested",
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H16",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "The only stated credibility aim in Core (On's 'Try On' / truth-in-claims grassroots bullet, FY2022) is absent from the FY2024 filing: Technical Credibility is a thin objective family.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H17",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "An official EU survey asks whether environmental claims are reliable: claim belief can be asked as a survey item (form only; not product proof, not a PBE result).",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H18",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "adidas annual reports describe own retail as letting consumers touch and try products: basic trial is a standard retail description (trial baseline).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H19",
+   "case": "Hero",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "At one US parkrun about 400 of about 1,200 annual registrants never attend: free sign-ups carry a no-show gap (supports booked vs attended as process context).",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-H20",
+   "case": "Hero",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "A running-retail CEO says store-run crowds 'may or may not be shopping' and that there is no control group: no commercial causality can be read from experience attendance.",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-X01",
+   "case": "All",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Proof elements in Core records are described as Presented (gait / scan walls, innovation walls, foot scanners); no public record shows Used, Understood, Believed or Valued.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-S01",
+   "case": "Sensitivity",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Arc'teryx store pages describe stores as hubs with regularly hosted clinics, guest talks and run clubs (Harajuku; same wording on a Vancouver store page, Scenario Validation).",
+   "legends": [
+    "First-party / Interested",
+    "Scenario Validation"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-S02",
+   "case": "Sensitivity",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Free recurring store runs are common (Tracksmith Boston weekly free social run; Fleet Feet weekly free run club), and a free coached progression programme exists (HOKA Run Club Milano 'Road to 21K').",
+   "legends": [
+    "First-party / Interested",
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A01",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "New Balance's current Boston Landing Global Flagship store page lists a 3D foot scanner, trade-ins, pick-up and web returns, and calls the store a destination for running and lifestyle products.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A02",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "SGB Media (2016) reported that the Boston Landing flagship opened with NB Run Club group runs three times a week and a Made.Boston demonstration area (historic; not current programming).",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A03",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "The NBRC Boston Strava club tied to the Boston Landing HQ shows 790 members (2022), 1,032 (2024) and 1,671 (2026-11-15; event details hidden when logged out); a 2024 Strava post says the chapter hosts runs from NB HQ. Member counts are platform stock, not retention.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A04",
+   "case": "A",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Trade press reporting New Balance statements says its store concepts in London, Edinburgh and Los Angeles put people, not products, at the centre and include gathering areas (stated intent; outside Boston).",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A05",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Boston baseline: Tracksmith's Trackhouse offers a free weekly Friday social run and an all-year Sunday long run (also in 2019-2022 captures); On opened a Boston store (138 Newbury St) in 2026.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A06",
+   "case": "A",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Running USA's 2025 Global Runner Survey (reported by SGB Media): 74.7% primarily run alone; 10.1% run with an organized group or club.",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A07",
+   "case": "A",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Return is where participation drops: about 12% of one parkrun's registrants become regulars; 17.2% of runners repeated the same race and distance in 2024 and 2025.",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A08",
+   "case": "A",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "U.S. running: SFIA reports CORE running/jogging participants lower in 2023 than 2020 while casual stayed near 2019 levels (SFIA / PAC attribution; not reproduced in detail); OIA 2026 reports casual road running growing and core slipping (same PAC family; not independent).",
+   "legends": [
+    "Industry-affiliated"
+   ],
+   "pacFamily": true
+  },
+  {
+   "ref": "C-A09",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "Progression precedents: HOKA Run Club Milano's free coached 'Road to 21K' cycle (Sept-Nov 2026) and Bandit's 16-week marathon programme with a weekly hangout.",
+   "legends": [
+    "First-party / Interested",
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-A10",
+   "case": "A",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "A running-retail CEO says store-run crowds may or may not be shopping and there is no control group.",
+   "legends": [
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-C01",
+   "case": "C",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "adidas' 2025 annual report names the Three Stripe Social Club in Zurich as a curated retail space and meeting point for fans and consumers to experience football culture (Zurich; stated description).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-C02",
+   "case": "C",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Agencies describe adidas London stores: Oxford Street flagship as a home for youth culture with community at its heart (Brinkworth); Hanbury Street as a social destination with product drops, DJ sets and panels (Checkland Kindleysides). Agencies describing own work; currentness not established.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-C03",
+   "case": "C",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "adidas' 2024 and 2025 annual reports: own retail lets consumers interact with the brand, product, teams and communities and touch and try products.",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-C04",
+   "case": "C",
+   "rawLabel": "FACT",
+   "label": "FACT",
+   "text": "adidas Sports Base Berlin: free sessions booked via the app include football; shoes can be borrowed for a test run (Berlin).",
+   "legends": [
+    "First-party / Interested",
+    "Independent / Third-party"
+   ],
+   "pacFamily": false
+  },
+  {
+   "ref": "C-C05",
+   "case": "C",
+   "rawLabel": "SIGNAL",
+   "label": "SIGNAL",
+   "text": "Other London sport-culture spaces described by their agencies: SOOO, a dedicated women's sports space (YourStudio), and NBA Store London with community and event space (Gensler).",
+   "legends": [
+    "First-party / Interested"
+   ],
+   "pacFamily": false
+  }
+ ],
+ "validationSources": [
+  {
+   "id": "DVS-01",
+   "label": "Demonstration Validation Source — not Research Core",
+   "url": "https://stores.arcteryx.com/region/CA/BC",
+   "title": "Arc'teryx Stores In British Columbia, Canada (store directory)",
+   "publisherType": "brand official",
+   "official": "official",
+   "interested": "interested (Amer Sports / Arc'teryx first-party)",
+   "usedFor": "local Arc'teryx presence",
+   "summary": "Lists 12 BC stores incl. Robson St, Oakridge Park and Kitsilano (Vancouver), Park Royal (West Vancouver), North Vancouver Outlet, Metrotown (Burnaby), Coquitlam Centre, Richmond (2), Whistler, Kelowna, Victoria.",
+   "accessed": "2026-11-20 (about 8:00 PM ET)",
+   "presentationUse": "Scenario validation / geographic plausibility only",
+   "coreStatus": "not Research Core; not merged; not joined to any Core record"
+  },
+  {
+   "id": "DVS-02",
+   "label": "Demonstration Validation Source — not Research Core",
+   "url": "https://stores.arcteryx.com/store/38384/arcteryx-kitsilano",
+   "title": "Arc'teryx Kitsilano (store page)",
+   "publisherType": "brand official",
+   "official": "official",
+   "interested": "interested (Amer Sports / Arc'teryx first-party)",
+   "usedFor": "local repair / service baseline; generic events wording",
+   "summary": "Generic 'more than just a store ... clinics, guest talks, and run clubs' wording; ReBIRD services listed: repair (in-house, in-store where possible, else warranty process), wash, trade-in, product support.",
+   "accessed": "2026-11-20 (about 8:00 PM ET)",
+   "presentationUse": "Scenario validation / geographic plausibility only",
+   "coreStatus": "not Research Core; not merged; not joined to any Core record"
+  },
+  {
+   "id": "DVS-03",
+   "label": "Demonstration Validation Source — not Research Core",
+   "url": "https://metrovancouver.org/services/regional-parks",
+   "title": "Regional Parks | Metro Vancouver",
+   "publisherType": "regional government",
+   "official": "official",
+   "interested": "not interested",
+   "usedFor": "trail access scale",
+   "summary": "33 regional parks and reserves, greenways and conservancy areas; 14,000 ha protected; 15 million estimated annual visits; 300+ km of trails and greenways.",
+   "accessed": "2026-11-20 (about 8:00 PM ET)",
+   "presentationUse": "Scenario validation / geographic plausibility only",
+   "coreStatus": "not Research Core; not merged; not joined to any Core record"
+  },
+  {
+   "id": "DVS-04",
+   "label": "Demonstration Validation Source — not Research Core",
+   "url": "https://metrovancouver.org/services/regional-parks/park/grouse-mountain-regional-park",
+   "title": "Grouse Mountain Regional Park | Metro Vancouver",
+   "publisherType": "regional government",
+   "official": "official",
+   "interested": "not interested",
+   "usedFor": "terrain type, transit access",
+   "summary": "Three trails: Grouse Grind 2.5 km / 800 m gain; BCMC Route 2.9 km / 750 m; Baden-Powell 1.1 km section of a 50-km North Shore trail; accessible by transit; cycling not allowed on park trails; winter hours.",
+   "accessed": "2026-11-20 (about 8:00 PM ET)",
+   "presentationUse": "Scenario validation / geographic plausibility only",
+   "coreStatus": "not Research Core; not merged; not joined to any Core record"
+  },
+  {
+   "id": "DVS-05",
+   "label": "Demonstration Validation Source — not Research Core",
+   "url": "https://metrovancouver.org/services/regional-parks/park-alerts-and-notices",
+   "title": "Park Alerts and Notices | Metro Vancouver",
+   "publisherType": "regional government",
+   "official": "official",
+   "interested": "not interested",
+   "usedFor": "seasonal closures and weather",
+   "summary": "Lynn Headwaters backcountry closed for the season; seasonal weather warning (Lower Seymour Conservation Reserve) with possible short-notice trail closures.",
+   "accessed": "2026-11-20 (about 8:00 PM ET)",
+   "presentationUse": "Scenario validation / geographic plausibility only",
+   "coreStatus": "not Research Core; not merged; not joined to any Core record"
+  }
+ ],
+ "hero": {
+  "executiveRecommendation": "Arc'teryx should demonstrate technical credibility in Vancouver through a trail-adjacent training base: a semi-permanent training base where small, booked, free, limited-capacity sessions let experienced trail runners and mountain hikers test a small number of stated product claims on real terrain (for this demonstration: grip / traction and weather protection / comfort; optionally stability / carrying comfort for hikers), after the claim has been stated clearly at a briefing. The base is linked to the existing Vancouver store network for retail and full repair service, so the base can put its space and budget into proof capability rather than retail floor or luxury cues. A visible field-repair and gear-inspection moment is included as a hypothesis to test, not as a known credibility mechanism.\n\nSuccess is defined as Believed: whether participants rate the tested claim as more credible than a comparable group that has not yet taken part. This is planned — not yet measurable until the consumer measures are validated. Attendance, number of tests and satisfaction are tracked only as process information and are never reported as credibility. If no stable trail-adjacent site can host the proof mechanism, a travelling trailhead activation is the fallback, with the same claim protocol and lower repeatability.",
+  "experienceStrategy": "For experienced trail runners and mountain hikers in Metro Vancouver, create a trail-adjacent proof programme that helps build technical credibility by letting participants test a small number of clearly stated product claims on real terrain, rather than relying on in-store displays, try-on or community runs that are already part of the baseline.",
+  "context": [
+   {
+    "topic": "Current experience baseline",
+    "shows": "Filings describe elevated brand stores as a space to engage consumers, showcase products and build community; the same sentence recurs from the IPO prospectus to the FY2025 20-F. Store-driven events (design discussions, music, speaker series; in-store and online) are listed as a marketing approach.",
+    "label": "SIGNAL (stated purpose, interested source)",
+    "refs": [
+     "C-H01",
+     "C-H02"
+    ]
+   },
+   {
+    "topic": "Proof capabilities",
+    "shows": "No Arc'teryx record in Core describes an operable or specialized proof environment (terrain test, test surface, field-test programme). Paid in-store run clinics with small caps exist in another market (Boulder, max 8). Store pages describe Product Guides and product support.",
+    "label": "FACT (absence in Core is unknown ≠ zero)",
+    "refs": [
+     "C-H03",
+     "C-H09"
+    ]
+   },
+   {
+    "topic": "Participation / community baseline",
+    "shows": "Run clubs and clinics are hosted from stores in several cities (weekly or monthly; some paid at a small fee). The brand reported 37,000 guests at community events in 2021, virtual and in-person (organizer-stated; includes online; not repeat participation).",
+    "label": "FACT; organizer-stated count",
+    "refs": [
+     "C-H03",
+     "C-H06"
+    ]
+   },
+   {
+    "topic": "Service / repair role",
+    "shows": "ReBird Care and Repair centres sit in several stores opened since 2022; the filing states they are meant to support circularity and to \"drive traffic and consumer engagement\" (a stated aim, not an outcome). A current Vancouver store page lists in-house repair, wash, trade-in and product support.",
+    "label": "SIGNAL (aim); FACT (service listed, DVS)",
+    "refs": [
+     "C-H04",
+     "C-H09"
+    ]
+   },
+   {
+    "topic": "Culture role",
+    "shows": "Store events include music and speaker series; no record ties culture to technical credibility.",
+    "label": "SIGNAL",
+    "refs": [
+     "C-H02"
+    ]
+   },
+   {
+    "topic": "Store economics",
+    "shows": "Brand stores averaged about $1,800 sales per sq ft in 2025 with a 24-month target payback. This is store context (Level 0) only and never experience success.",
+    "label": "FACT (Level 0 context)",
+    "refs": [
+     "C-H05"
+    ]
+   },
+   {
+    "topic": "Evidence limitations",
+    "shows": "All brand evidence is first-party and interested (Amer Sports / Arc'teryx). No record shows consumer use, comprehension, belief or value of any Arc'teryx experience element. Vancouver programming details (schedules, attendance) are not in Core.",
+    "label": "—",
+    "refs": [
+     "C-H01",
+     "C-H09"
+    ]
+   }
+  ],
+  "diagnosis": [
+   "Audience: experienced trail runners and mountain hikers who can judge a technical claim from use (Repeat and Core). Onboarding participants may join introductory slots but are not the main audience. STRATEGIC INFERENCE; no Vancouver audience data.",
+   "Baseline: product information, Product Guides, try-on, in-store repair / service, store run clubs and clinics — present in the brand's own records and common across brands.",
+   "Differentiation opportunity: claims tested in real terrain under stated, repeatable conditions, with the claim made explicit before the test. No Arc'teryx record in Core shows this; competitor precedents describe field tests and simulated-terrain test areas only as present, never as used or believed. (STRATEGIC INFERENCE; rarity is a hypothesis, not proof of opportunity.)",
+   "Proof need: operable (real-terrain test), with specialized elements only where they add repeatability. Why: the objective is belief in a technical claim; reading or trying on in a shop does not let a participant judge it.",
+   "Culture need: none. The brand runs music and speaker events, but no objective here requires culture, and culture would not make a technical claim more testable.",
+   "Participation structure: small booked sessions by activity profile (capacity, guiding and safety on terrain); not an open run club."
+  ],
+  "configuration": [
+   {
+    "layer": "PROOF",
+    "role": "Primary",
+    "details": "Level: operable (real-terrain test); specialized elements optional (weather-independent test surface). Claims tested (demonstration assumption): grip / traction under real terrain; weather protection / comfort under changing conditions; optional third: stability / carrying comfort for the hiking profile; durability is not used as a one-session claim. Mechanism: stated claim → issue of test product → guided test on a repeatable field route → structured self-assessment of the claim. Visible field repair / gear inspection after the route: hypothesis to test. Location: briefing and product issue at the base; test on the route; repair / inspection back at the base. Stage: Believed (Proof chain); Presented, Used and Understood recorded separately."
+   },
+   {
+    "layer": "PARTICIPATION",
+    "role": "Supporting",
+    "details": "Structure: small booked sessions per profile (trail running / mountain hiking); guided; free, booked, limited capacity (SCENARIO INPUT). Frequency: regular sessions within the season; programme cycle = 12-week seasonal cycle (owner demonstration assumption). Progression: not required. Return: invitation to test another claim next cycle. Participation exists to make proof safe and repeatable, not as an outcome."
+   },
+   {
+    "layer": "CULTURE",
+    "role": "Not needed",
+    "details": "No objective requires it; music / speaker programming stays with the store network."
+   }
+  ],
+  "formats": [
+   {
+    "format": "Training base (semi-permanent, trail-adjacent)",
+    "verdict": "Recommended",
+    "reason": "Real terrain within reach; repeatable route and protocol across a season; fixed booking, storage and changing; supports delayed follow-up."
+   },
+   {
+    "format": "Destination / specialized proof environment",
+    "verdict": "Not recommended as primary",
+    "reason": "A destination-scale environment implies building specialized proof and visitor attraction at scale; with real terrain nearby, the extra specialized proof is not needed for the claim test, and the SCENARIO INPUT puts investment in proof capability, not a destination. It becomes the right answer only if the claims to be tested cannot be judged on natural terrain (see \"what would change\")."
+   },
+   {
+    "format": "Travelling activation (trailhead)",
+    "verdict": "Fallback only",
+    "reason": "Accepted only where no stable site can host the proof mechanism (no site, no permit, or seasonal loss of access). Same claim protocol; lower repeatability; weaker comparison design."
+   },
+   {
+    "format": "Flagship / standard retail",
+    "verdict": "Rejected",
+    "reason": "A city store has no terrain; size or visibility does not make a claim testable. The existing stores keep retail and full repair."
+   },
+   {
+    "format": "Event-only / pop-up",
+    "verdict": "Rejected",
+    "reason": "Cannot support repeatable tests or delayed follow-up."
+   },
+   {
+    "format": "Community hub / recurring open programme",
+    "verdict": "Rejected (for this objective)",
+    "reason": "Measures attendance and repeat, not belief; already part of the baseline. It is the answer under the sensitivity objective (section C)."
+   }
+  ],
+  "journey": [
+   {
+    "moment": "BEFORE",
+    "action": "Booking by profile (trail running / mountain hiking) and claim category; what to bring; conditions and safety note; free; confirmation and reminder before the session, waitlist for freed places. Booked participants waiting for a later session form the comparison group.",
+    "spatialNeed": "online booking",
+    "measurement": "consent; optional pre-exposure claim-belief item (pre / post design); booking log"
+   },
+   {
+    "moment": "ARRIVAL",
+    "action": "Check-in, gear storage, changing; orientation states which claim is tested, how, and what the participant should notice.",
+    "spatialNeed": "check-in, storage, changing, briefing",
+    "measurement": "attendance vs booking; Presented log"
+   },
+   {
+    "moment": "PROOF MOMENT",
+    "action": "Test product issued and fitted; the claim restated at the point of use; first operable check on a short controlled section (or the optional weather-independent surface).",
+    "spatialNeed": "product issue / fitting next to route start",
+    "measurement": "Used (per claim)"
+   },
+   {
+    "moment": "CORE ACTIVITY",
+    "action": "Guided field route on real terrain, chosen for repeatable conditions; guide prompts the specific claim at defined points.",
+    "spatialNeed": "immediate route access",
+    "measurement": "Used (route completed with test product)"
+   },
+   {
+    "moment": "SUPPORTING PARTICIPATION",
+    "action": "Small-group guided format; short peer comparison at a route point or on return.",
+    "spatialNeed": "small-group debrief space",
+    "measurement": "—"
+   },
+   {
+    "moment": "REPAIR / SERVICE MOMENT (hypothesis)",
+    "action": "Gear inspection and a visible field-repair demonstration on returned or participants' own gear; referral to in-store repair for full service.",
+    "spatialNeed": "visible repair / inspection point on the return path",
+    "measurement": "exposure to repair moment recorded (for comparison)"
+   },
+   {
+    "moment": "EXIT",
+    "action": "Short opt-in items: comprehension of the tested benefit (Understood) and credibility of the claim (Believed); no gating of exit; gear return.",
+    "spatialNeed": "feedback point before exit",
+    "measurement": "Understood, Believed (immediate)"
+   },
+   {
+    "moment": "FOLLOW-UP",
+    "action": "Opt-in delayed check of claim credibility and next use; invitation to test another claim next cycle.",
+    "spatialNeed": "—",
+    "measurement": "Believed (delayed); return to a later session"
+   }
+  ],
+  "requirements": [
+   {
+    "requirement": "Briefing / technical education",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "The claim must be stated before the test (needed for Understood and Believed)."
+   },
+   {
+    "requirement": "Product issue / fitting",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "The test-product pool is the proof mechanism; fit affects the test. Foot-scan or biometric-like data only with explicit consent."
+   },
+   {
+    "requirement": "Test zone",
+    "status": "Optional",
+    "hypothesis": false,
+    "why": "A short controlled section or surface for repeatable checks; required only if the field route cannot provide repeatable conditions."
+   },
+   {
+    "requirement": "Immediate outdoor / trail access",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "The core test runs on real terrain."
+   },
+   {
+    "requirement": "Simulated terrain",
+    "status": "Optional",
+    "hypothesis": false,
+    "why": "Weather-independent repeatability and off-season continuity; not the core mechanism."
+   },
+   {
+    "requirement": "Visible repair / service",
+    "status": "Optional",
+    "hypothesis": true,
+    "why": "Field repair and gear inspection on the return path, kept only if the repair hypothesis is tested; full repair stays at existing stores."
+   },
+   {
+    "requirement": "Small-group debrief",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "Short guided comparison of what was noticed (supporting participation)."
+   },
+   {
+    "requirement": "Booking / check-in",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "Capacity, guiding ratio, safety; comparison group drawn from the booking list."
+   },
+   {
+    "requirement": "Feedback point",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "Opt-in exit items (Understood, Believed); never a gate."
+   },
+   {
+    "requirement": "Storage / gear handling",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "Test products issued and returned; participants' own gear stored."
+   },
+   {
+    "requirement": "Changing / preparation",
+    "status": "Required",
+    "hypothesis": false,
+    "why": "Weather and terrain; participants arrive from the city."
+   },
+   {
+    "requirement": "Retail adjacency",
+    "status": "Not needed",
+    "hypothesis": false,
+    "why": "Retail and full service sit in existing stores; the base is not a store."
+   }
+  ],
+  "derivedOrder": "Entry → check-in / booking → storage + changing → briefing (claim stated) → product issue / fitting → [optional test zone] → field route → return → gear return + visible repair / inspection (hypothesis) → small-group debrief → feedback point → exit.",
+  "relationships": [
+   {
+    "a": "Check-in",
+    "b": "storage / changing",
+    "type": "must be adjacent",
+    "reason": "One arrival sequence; gear and weather preparation"
+   },
+   {
+    "a": "Briefing",
+    "b": "product issue / fitting",
+    "type": "must be adjacent",
+    "reason": "The claim is stated, then the product is issued for that claim"
+   },
+   {
+    "a": "Product issue",
+    "b": "route start",
+    "type": "must connect outdoors",
+    "reason": "No delay between fitting and test"
+   },
+   {
+    "a": "Field route",
+    "b": "return / gear handling",
+    "type": "must connect outdoors",
+    "reason": "Returned gear goes straight to inspection and storage"
+   },
+   {
+    "a": "Repair / inspection point",
+    "b": "return path",
+    "type": "should be visible",
+    "reason": "The hypothesis concerns seeing repair, so it cannot be back-of-house"
+   },
+   {
+    "a": "Repair / inspection",
+    "b": "debrief",
+    "type": "can be shared",
+    "reason": "Small groups; the same space can host both in sequence"
+   },
+   {
+    "a": "Feedback point",
+    "b": "exit",
+    "type": "must be adjacent",
+    "reason": "Opt-in items at the natural end; never blocking"
+   },
+   {
+    "a": "Briefing / debrief",
+    "b": "changing",
+    "type": "should be separated",
+    "reason": "Wet or muddy gear and focused explanation do not mix"
+   },
+   {
+    "a": "Booking / check-in",
+    "b": "informational content",
+    "type": "can be shared",
+    "reason": "Non-booked visitors can read about the programme without entering a session"
+   },
+   {
+    "a": "Test zone (optional)",
+    "b": "product issue",
+    "type": "must be adjacent",
+    "reason": "Repeatable check right after fitting"
+   }
+  ],
+  "measurement": [
+   {
+    "field": "Strategic objective",
+    "content": "Technical Credibility"
+   },
+   {
+    "field": "Intended success stage",
+    "content": "Believed (Proof chain: Presented → Used → Understood → Believed → Valued; not merged with the general chain)"
+   },
+   {
+    "field": "Primary KPI",
+    "content": "Perceived credibility of the specific tested claim among participants vs a non-exposed comparison group — proposed measurement constructs requiring consumer-side validation. Status: planned — not yet measurable."
+   },
+   {
+    "field": "Process KPI 1 — Presented",
+    "content": "Proof element operational per scheduled session (route open, test-product pool available, briefing delivered); sessions run vs scheduled. Operating data; not a consumer outcome."
+   },
+   {
+    "field": "Process KPI 2 — Used",
+    "content": "Share of attending participants who complete the field test with the issued product for the stated claim (test log). Attendance and booked-vs-attended kept as context in the same log. Used ≠ Believed."
+   },
+   {
+    "field": "Optional diagnostic — Understood",
+    "content": "Correct identification of the tested benefit at exit — proposed measurement constructs requiring consumer-side validation."
+   },
+   {
+    "field": "Optional commercial linkage",
+    "content": "Not used (no Commercial Support objective). Level 0 store context may be shown as secondary context only. Level D excluded."
+   },
+   {
+    "field": "KPI count",
+    "content": "1 primary + 2 process + 1 diagnostic = 4 (within the ceiling of 5)."
+   },
+   {
+    "field": "Comparison design",
+    "content": "(a) Waiting-list comparison: participants booked for later sessions answer the claim-credibility item before their session; (b) pre / post within participants (pre-exposure item at booking, post at exit). Neither design is causal; (a) reduces self-selection relative to non-bookers."
+   },
+   {
+    "field": "Repair hypothesis",
+    "content": "Analysis cut, not a KPI: Believed among participants exposed vs not exposed to the repair moment (exposure alternated by session where feasible). Without alternation the comparison is descriptive only. Visible repair is not stated to raise credibility."
+   },
+   {
+    "field": "Time windows",
+    "content": "Immediate (exit) and delayed follow-up at 114 days (12-week cycle + 30 days; owner demonstration assumption under the rule 90 days, or programme cycle + 30 days where longer). Return to a later session is recorded as context, not success."
+   },
+   {
+    "field": "Quality labels",
+    "content": "Directness: Direct (belief; Used). Source: Self-reported (belief, comprehension); Observed (test log). Linkage: Unmatched aggregate; Matched only for opt-in follow-up. Design: Comparative (waiting list; pre / post). No combined score."
+   },
+   {
+    "field": "Wrong proxies (not used)",
+    "content": "Attendance; number of tests; satisfaction; NPS; social reach; store sales during the season."
+   },
+   {
+    "field": "Interpretation limits",
+    "content": "Believed ≠ Valued; satisfaction ≠ belief; Used ≠ Understood; belief right after a test may fade; existing owners of the product may rate it higher; the objective family is thin. No commercial causality."
+   },
+   {
+    "field": "Privacy / consent",
+    "content": "Opt-in identity match with minimum identifier; foot-scan / biometric-like data only with explicit consent; follow-up contact opt-in; defined retention period."
+   },
+   {
+    "field": "Consumer validation",
+    "content": "Required; planned only (not executed)."
+   },
+   {
+    "field": "What would count as failure",
+    "content": "No credibility difference vs the comparison; tests completed but the benefit not understood; belief reported only through satisfaction or counts."
+   }
+  ],
+  "rationale": [
+   {
+    "decision": "Primary layer",
+    "chosen": "Proof",
+    "rejected": "Participation or Culture",
+    "why": "The objective is belief in a technical claim; participation is already part of the brand's baseline."
+   },
+   {
+    "decision": "Format",
+    "chosen": "Trail-adjacent training base",
+    "rejected": "Flagship; destination proof environment; event; travelling activation as default",
+    "why": "Real terrain is within reach; repeatable tests and follow-up need a stable base; travelling only as fallback."
+   },
+   {
+    "decision": "Participation structure",
+    "chosen": "Small booked sessions per profile (supporting)",
+    "rejected": "Open run club",
+    "why": "Guiding and safety on terrain; attendance is not the outcome."
+   },
+   {
+    "decision": "Proof level",
+    "chosen": "Operable, specialized optional",
+    "rejected": "Informational / basic try-on; full specialized environment",
+    "why": "Try-on is baseline; real terrain makes most specialized build unnecessary."
+   },
+   {
+    "decision": "Repair",
+    "chosen": "Field-repair / inspection moment as hypothesis; full repair at stores",
+    "rejected": "Full repair centre at the base; repair as a credibility fact",
+    "why": "Repair already exists locally; its relation to credibility is unknown."
+   },
+   {
+    "decision": "Measurement target",
+    "chosen": "Believed (Proof chain), planned — not yet measurable",
+    "rejected": "Satisfaction; number of tests; attendance",
+    "why": "Satisfaction ≠ belief; Used ≠ Believed; attendance ≠ credibility."
+   },
+   {
+    "decision": "Culture",
+    "chosen": "Not needed",
+    "rejected": "Culture supporting",
+    "why": "No objective requires it."
+   }
+  ],
+  "uncertainty": [
+   "Unknown: whether testing changes belief at all; whether belief persists to the delayed follow-up; whether the repair moment (a hypothesis to test) adds anything; how Vancouver trail runners and hikers differ; whether a suitable site and permissions exist.",
+   "What could change the recommendation: (1) if the claims to be tested cannot be judged on natural terrain (e.g. lab-type claims), the destination / specialized environment rises; (2) if no stable site is available, travelling activation applies as fallback; (3) if the client's objective is community or participation, the configuration flips (section C); (4) if the client wants Trial or Product Understanding instead of credibility, the target moves to Used / Understood."
+  ],
+  "handoff": {
+   "principle": "Let experienced users test a stated claim on real terrain, and keep the claim, the test and the judgement in one clear sequence.",
+   "primaryLayer": "Proof (operable; specialized optional).",
+   "supportingLayer": "Participation (small booked, guided sessions by profile).",
+   "mustEnable": [
+    "claim stated before the test",
+    "fast move from product issue to the route",
+    "repeatable route conditions",
+    "gear return and inspection on the way back",
+    "small-group debrief",
+    "opt-in feedback at the exit",
+    "a weather-independent option"
+   ],
+   "mustAvoid": [
+    "display-only proof",
+    "retail floor competing with proof space",
+    "showpiece or luxury cues that absorb proof budget",
+    "turning the base into an open run club",
+    "satisfaction surveys used as credibility",
+    "a feedback point that blocks exit"
+   ],
+   "programmePriorities": [
+    "immediate route access",
+    "briefing + product issue / fitting",
+    "storage, changing, check-in",
+    "debrief + feedback point",
+    "optional test zone / simulated terrain",
+    "optional visible repair / inspection (hypothesis)"
+   ],
+   "spatialRelationships": "as in section D (must be adjacent / should be visible / should be separated / can be shared / must connect outdoors).",
+   "atmosphere": [
+    "technical clarity",
+    "working-base honesty",
+    "focus on the test",
+    "welcoming to small groups. No materials, colour palette, furniture selection, architectural style or rendering"
+   ]
+  },
+  "trace": [
+   {
+    "step": "Context",
+    "decision": "Objective = Technical Credibility; value position = free, booked, limited-capacity sessions, proof-led investment (SCENARIO INPUT); market = Metro Vancouver with trail access (DVS)",
+    "why": "Supplied inputs; market plausibility checked with five narrow public pages",
+    "whatWouldChange": "A different objective (sensitivity, section C); no terrain within reach"
+   },
+   {
+    "step": "Diagnosis — audience",
+    "decision": "Experienced trail runners and mountain hikers, separate session types; technical alpine excluded",
+    "why": "Credibility needs people who can judge a claim in use; outdoor profiles are kept distinct; backcountry access is seasonal",
+    "whatWouldChange": "An onboarding objective would shift the audience to new participants"
+   },
+   {
+    "step": "Diagnosis — baseline",
+    "decision": "Try-on, Product Guides, store run clubs, in-store repair are baseline",
+    "why": "Brand records and the local store page show them",
+    "whatWouldChange": "If the baseline lacked repair, a full visible repair point could earn a place at the base (still as a hypothesis to test)"
+   },
+   {
+    "step": "Diagnosis — proof need",
+    "decision": "Operable real-terrain test",
+    "why": "Belief in a claim needs use under realistic conditions; try-on is standard",
+    "whatWouldChange": "If operable tests became standard locally, differentiation would move to specialized proof"
+   },
+   {
+    "step": "Layer selection",
+    "decision": "Proof primary; Participation supporting; Culture not needed",
+    "why": "One objective; participation only to make proof safe and repeatable",
+    "whatWouldChange": "Two objectives (e.g. credibility + community) could justify co-primary Proof + Participation"
+   },
+   {
+    "step": "Format",
+    "decision": "Trail-adjacent training base; travelling activation as fallback",
+    "why": "Terrain plus repeatable protocol plus follow-up",
+    "whatWouldChange": "Claims not testable on terrain → destination / specialized environment; no stable site → travelling activation"
+   },
+   {
+    "step": "Measurement",
+    "decision": "Believed vs a waiting-list comparison; planned — not yet measurable",
+    "why": "KPI architecture maps credibility to Believed; satisfaction and counts are wrong proxies",
+    "whatWouldChange": "A Trial objective would target Used; a Community objective would target Repeated"
+   },
+   {
+    "step": "Brief",
+    "decision": "Training-base Brief with field-repair hypothesis",
+    "why": "Follows from the steps above",
+    "whatWouldChange": "Any changed step above changes the Brief"
+   }
+  ]
+ },
+ "sensitivity": [
+  {
+   "dimension": "Layer configuration",
+   "hero": "Proof primary; Participation supporting; Culture not needed",
+   "variant": "Participation primary; Proof not needed (basic try-on stays a store service); Culture not needed",
+   "whatChanged": "The objective moves from belief in a claim to people gathering and coming back."
+  },
+  {
+   "dimension": "Format",
+   "hero": "Trail-adjacent training base (semi-permanent)",
+   "variant": "Recurring programme hosted at existing Vancouver brand stores, meeting at the store and running or hiking nearby routes; no new base",
+   "whatChanged": "Gathering needs a low-barrier, familiar meeting point, not a test site; stores already host community events."
+  },
+  {
+   "dimension": "Participation structure",
+   "hero": "Small booked guided sessions",
+   "variant": "Recurring open sessions plus a progression track (e.g. a cycle that builds toward a longer trail or a steeper route)",
+   "whatChanged": "Open weekly runs are already a baseline; progression gives first-timers a reason to return."
+  },
+  {
+   "dimension": "Journey",
+   "hero": "Book → claim briefing → test → field route → repair hypothesis → belief items → delayed belief check",
+   "variant": "Arrive (no booking for the open run) → welcome / pace groups → group run or hike → social close at the store → invitation to next session / progression step → return",
+   "whatChanged": "No claim, no test product, no proof measures."
+  },
+  {
+   "dimension": "Measurement target",
+   "hero": "Believed (Proof chain), planned — not yet measurable",
+   "variant": "Repeated: share of first-time participants who return at least once within the window (90 days, or programme cycle + 30 days where longer)",
+   "whatChanged": "KPI architecture maps Community / Participation to repeated; attendance becomes process only."
+  },
+  {
+   "dimension": "Process measures",
+   "hero": "Presented / Used; booked vs attended",
+   "variant": "Attendance per session (method-counted); first-timer share",
+   "whatChanged": "Attendance ≠ repeat participation."
+  },
+  {
+   "dimension": "Wrong proxies",
+   "hero": "Satisfaction; number of tests",
+   "variant": "Platform club members; total registrations",
+   "whatChanged": "Membership ≠ retention."
+  }
+ ],
+ "sensitivityResult": "changing only the objective changes the primary layer, format, participation structure, journey and measurement target. The brand, market and activity stay the same, so the difference comes from the objective input, not from the brand. STRATEGIC INFERENCE (Framework output); no consumer data.",
+ "contrasts": [
+  {
+   "key": "A",
+   "title": "Contrast A — New Balance × Road Running × Boston × Community / Retention",
+   "blocks": [
+    {
+     "heading": "01 CONTEXT",
+     "body": "- BRAND (evidence): the current Boston Landing Global Flagship store page lists a 3D foot scanner, trade-ins, pick-up and web returns, and describes the store as a destination for running and lifestyle products. At its 2016 opening, trade press reported NB Run Club group runs from the store three times a week (historic; not current programming). An NBRC Boston Strava club tied to the Boston Landing HQ shows rising member counts (2022 → 2024 → 2026); in November 2026 its event details are hidden when logged out; a 2024 Strava post says the chapter hosts runs from the HQ. New Balance store-concept statements elsewhere (London, Edinburgh, Los Angeles) say people, not products, are at the centre (stated intent; outside Boston).\n- Current Boston programming details (days, times, attendance) are **not supported** and are not assumed. Member counts are platform stock, not retention.\n- ACTIVITY: road running. U.S. PAC-family data show core runners declining while casual running held up or grew (SFIA/PAC; OIA same family; not independent; U.S.-wide). Most runners run alone; about one in ten runs with an organized club (survey reported by trade media).\n- MARKET (Boston, Core evidence only): free weekly social runs and an all-year Sunday long run are offered from another running store in Boston; another performance brand opened a Boston store in 2026. No external validation used.\n- OBJECTIVES: Community / Gathering (primary); Retention / Loyalty (secondary). Both map to the success stage **repeated**.\n- VALUE POSITION — SCENARIO INPUT: low-barrier, free participation; no premium-space requirement.\n- CONTEXT CONDITIONS: Community Baseline Pressure (free weekly runs are already local baseline); Participation Layering (casual runners and first-timers need a gentler entry); Experience Accountability (repeat, not head counts)."
+    },
+    {
+     "heading": "02 DIAGNOSIS",
+     "body": "- Audience: Onboarding and Repeat road runners; first-timers are the critical group because return is where programmes lose people.\n- Baseline: open weekly group runs from stores (local and brand-historic).\n- Differentiation: a recurring programme with a **progression structure** (cycle-based goal, pace groups, first-timer welcome) on top of an open run; precedents exist elsewhere. STRATEGIC INFERENCE.\n- Proof need: none for these objectives. The foot scanner is an existing store service (Presented), not a layer; offered only with explicit consent.\n- Culture need: none required by either objective.\n- Participation structure: recurring + progression; open entry; no membership gate."
+    },
+    {
+     "heading": "03 EXPERIENCE STRATEGY",
+     "body": "> For new and returning road runners in Boston, create a free recurring running programme with a clear progression path that helps people gather and come back, rather than relying on an open weekly run or club member counts."
+    },
+    {
+     "heading": "04 CONFIGURATION",
+     "body": "| Layer | Role | Details |\n|---|---|---|\n| PARTICIPATION | **Primary** (serves both objectives; no co-primary needed) | Recurring weekly open session + 12-week progression cycle toward a set distance (owner demonstration assumption); pace groups; first-timer welcome; free. |\n| PROOF | Not needed | Foot scan / fitting remain optional store services with explicit consent; not measured as Proof. |\n| CULTURE | Not needed | Neither objective requires it. |"
+    },
+    {
+     "heading": "05 FORMAT & JOURNEY",
+     "body": "- Format: **recurring programme hosted at the existing Boston retail / community hub** (host site = SCENARIO INPUT / ASSUMPTION; the existing Boston Landing hub is the candidate host, its current programming not assumed). Not a new flagship (no premium-space requirement; gathering does not need new space). Not an event or pop-up (retention needs recurrence).\n- Permanence: permanent host, recurring programme.\n- Journey: BEFORE (optional sign-up for the progression cycle; open run needs none) → ARRIVAL (welcome point, first-timer identification, pace groups) → CORE (group run) → SOCIAL CLOSE (short gathering at the store) → PROGRESSION STEP (weekly plan, cycle milestone) → FOLLOW-UP (opt-in reminder; next session) → RETURN.\n- Programme / spatial: Required — meeting / welcome point, bag drop, route access from the store, gathering space after runs, check-in (opt-in identifier). Optional — changing, fitting / scan (explicit consent). Not needed — test zone, repair point, culture / event zone, premium space."
+    },
+    {
+     "heading": "07 MEASUREMENT",
+     "body": "| Field | Content |\n|---|---|\n| Intended stage | repeated (general chain) |\n| **Primary KPI** | Share of first-time participants who return at least once within the window — window = **114 days** (12-week cycle + 30 days; owner demonstration assumption under the rule 90 days, or programme cycle + 30 days where longer). Needs opt-in identity match. |\n| Process KPI 1 | Attendance per session (method-counted) — process only |\n| Process KPI 2 | First-timers per session (denominator for retention) |\n| Optional diagnostic | Progression-cycle completion among cycle starters |\n| Commercial linkage | Not used. Level 0 store context secondary only; Level D excluded. |\n| Wrong proxies | Strava / platform club members; CRM size; registrations; one-time head counts |\n| Limits | attendance ≠ repeat participation; membership ≠ retention; retained participant ≠ loyal customer in purchase terms; no control group → no commercial claim |\n| Privacy | opt-in identifier, minimum data, defined retention period |"
+    }
+   ]
+  },
+  {
+   "key": "C",
+   "title": "Contrast C — adidas × Football / Sport Culture × London × Cultural Relevance",
+   "blocks": [
+    {
+     "heading": "01 CONTEXT",
+     "body": "- BRAND (evidence): adidas' 2025 annual report names the Three Stripe Social Club in Zurich, a curated retail space described as a meeting point for fans and consumers to experience football culture (Zurich, not London). Design agencies describe adidas London stores as a \"home for youth culture\" (Oxford Street flagship) and a social destination with product drops, DJ sets and panels (Hanbury Street) — agencies describing their own work; currentness not established. adidas annual reports say own retail lets consumers interact with the brand, teams and communities and touch and try products. In Berlin, free bookable sessions include football and loan shoes for a test run.\n- ACTIVITY / AUDIENCE: football and sport culture — players, fans and creative communities. Onboarding / Repeat / Core categories are **not used**: cultural affinity, not participation commitment, defines the audience.\n- MARKET (London, Core evidence only): other sport-culture spaces in London (a women's sports space; a basketball retail and event store) are described by their agencies. No external validation used.\n- OBJECTIVE: Cultural Relevance / Identity.\n- VALUE POSITION — SCENARIO INPUT: open-access cultural programming; retail as host platform; no premium outcome assumed.\n- CONTEXT CONDITIONS: Culture as a Separate Layer (culture aims are stated but culture units reach \"described\" only); Experience Accountability (relevance must be measured, not inferred from footfall)."
+    },
+    {
+     "heading": "02 DIAGNOSIS",
+     "body": "- Audience: London football players, fans and creatives who see football as culture (identity), not only as sport.\n- Baseline: product drops, DJ sets, panels and touch-and-try are already described in adidas and agency records.\n- Differentiation: a recurring, locally curated football-culture series in which London communities co-host the content; local relevance becomes the test. STRATEGIC INFERENCE.\n- Proof need: none (touch-and-try is baseline retail, not a layer).\n- Culture need: primary; local mode (London) → local relevance applies as a facet of cultural relevance.\n- Participation structure: supporting only — open-access play or skills moments attached to some editions where a partner pitch is available (partner pitch = optional Scenario Assumption); no commitment ladder."
+    },
+    {
+     "heading": "03 EXPERIENCE STRATEGY",
+     "body": "> For London football players, fans and creatives, create an open-access, locally curated football-culture series hosted in existing retail that helps build cultural relevance by giving local communities a recurring stage, rather than relying on footfall, product drops or one-off launches."
+    },
+    {
+     "heading": "04 CONFIGURATION",
+     "body": "| Layer | Role | Details |\n|---|---|---|\n| CULTURE | **Primary** | Local football-culture programme: community-curated talks, screenings, local-club and grassroots stories, maker / design sessions; quarterly core editions, smaller monthly moments only where capacity allows (owner cadence decision). |\n| PARTICIPATION | Supporting | Open-access play or skills moments at some editions (partner pitch = optional Scenario Assumption); no membership gate. |\n| PROOF | Not needed | No credibility or trial objective. |"
+    },
+    {
+     "heading": "05 FORMAT & JOURNEY",
+     "body": "- Format: **culture programme hosted in existing London standard retail + recurring series** (retail as host = SCENARIO INPUT). Not a new flagship (no premium outcome assumed); not a run club or training base (no participation or proof objective); not one-off events (relevance needs repeated measurement across editions).\n- Permanence: permanent host; periodic programme (quarterly core, optional monthly).\n- Journey: BEFORE (open announcement via community partners; free RSVP optional) → ARRIVAL (open entry; host introduction) → CORE (edition content) → PARTICIPATION MOMENT (optional play / skills where available) → EXIT (short opt-in relevance / identity items; sampled) → FOLLOW-UP (delayed item before the next edition).\n- Programme / spatial: Required — flexible programme area within the store, community co-host space, open entry. Optional — screening set-up, partner-pitch link. Not needed — test zone, repair point, training facilities, premium space."
+    },
+    {
+     "heading": "07 MEASUREMENT",
+     "body": "| Field | Content |\n|---|---|\n| Intended stage | valued / trusted via the Culture Valuation Module |\n| **Primary KPI** | Cultural relevance (with local relevance as a facet) among a sample of attendees — proposed measurement constructs requiring consumer-side validation. **Status: planned — not yet measurable.** |\n| Process KPI 1 | Editions delivered as scheduled (occurred) |\n| Process KPI 2 | Attendance per edition (method-counted or sampled) — process only |\n| Diagnostic | Identity fit — proposed measurement construct requiring consumer-side validation |\n| Not used | culture composite score; resonance; advocacy; premium inference; commercial linkage (Level 0 context only; Level D excluded) |\n| Window | per edition (exit) and delayed follow-up at 90 days, or the edition cycle + 30 days where longer |\n| Wrong proxies | footfall; social reach; press; collaboration sell-out |\n| Limits | footfall ≠ cultural relevance; relevance does not imply premium or commercial value; open-entry sampling bias |"
+    }
+   ]
+  }
+ ],
+ "compare": [
+  {
+   "dimension": "Brand (SCENARIO INPUT)",
+   "hero": "Arc'teryx",
+   "contrastA": "New Balance",
+   "contrastC": "adidas"
+  },
+  {
+   "dimension": "Activity",
+   "hero": "Trail / Outdoor (trail running + mountain hiking; technical alpine excluded)",
+   "contrastA": "Road running",
+   "contrastC": "Football / sport culture"
+  },
+  {
+   "dimension": "Market (SCENARIO INPUT)",
+   "hero": "Vancouver (Metro, incl. North Shore)",
+   "contrastA": "Boston",
+   "contrastC": "London"
+  },
+  {
+   "dimension": "Objective",
+   "hero": "Technical Credibility",
+   "contrastA": "Community / Gathering + Retention / Loyalty",
+   "contrastC": "Cultural Relevance / Identity"
+  },
+  {
+   "dimension": "Audience",
+   "hero": "Experienced trail runners and hikers (Repeat / Core)",
+   "contrastA": "First-timers and repeat road runners (Onboarding / Repeat)",
+   "contrastC": "Players, fans, creatives (commitment categories not used)"
+  },
+  {
+   "dimension": "Primary layer",
+   "hero": "Proof",
+   "contrastA": "Participation",
+   "contrastC": "Culture"
+  },
+  {
+   "dimension": "Supporting layer",
+   "hero": "Participation",
+   "contrastA": "—",
+   "contrastC": "Participation"
+  },
+  {
+   "dimension": "Proof level",
+   "hero": "Operable (specialized optional)",
+   "contrastA": "None (store services only)",
+   "contrastC": "None"
+  },
+  {
+   "dimension": "Participation structure",
+   "hero": "Small booked guided sessions",
+   "contrastA": "Recurring + progression, open entry",
+   "contrastC": "Open-access moments within a series"
+  },
+  {
+   "dimension": "Culture mode",
+   "hero": "Not needed",
+   "contrastA": "Not needed",
+   "contrastC": "Local football culture (primary)"
+  },
+  {
+   "dimension": "Format",
+   "hero": "Trail-adjacent training base (travelling activation fallback)",
+   "contrastA": "Recurring programme at existing hub",
+   "contrastC": "Culture programme in existing standard retail + quarterly series"
+  },
+  {
+   "dimension": "Permanence",
+   "hero": "Semi-permanent base; seasonal programme",
+   "contrastA": "Permanent host; recurring",
+   "contrastC": "Permanent host; periodic"
+  },
+  {
+   "dimension": "Success stage",
+   "hero": "Believed (Proof chain)",
+   "contrastA": "repeated",
+   "contrastC": "valued / trusted (Culture Valuation Module)"
+  },
+  {
+   "dimension": "Primary KPI",
+   "hero": "Claim credibility vs comparison — planned — not yet measurable",
+   "contrastA": "First-timer return within 114 days (12-week cycle + 30)",
+   "contrastC": "Cultural relevance — planned — not yet measurable"
+  },
+  {
+   "dimension": "Consumer validation",
+   "hero": "Required (belief, comprehension)",
+   "contrastA": "Not required for primary (behavioural, opt-in identity)",
+   "contrastC": "Required (relevance, identity fit)"
+  },
+  {
+   "dimension": "Key uncertainty",
+   "hero": "Whether terrain testing changes belief; site and permissions",
+   "contrastA": "Current Boston programming; whether progression changes return",
+   "contrastC": "Whether local co-hosting changes relevance; no London culture records"
+  }
+ ],
+ "compareReading": "three different inputs produce three different primary layers, formats and success stages. None of the three defaults to a flagship.",
+ "contribution": [
+  {
+   "case": "Hero",
+   "input": "Brand, activity, Vancouver, Technical Credibility, free / booked proof-led value position",
+   "evidence": "Arc'teryx baseline (community stores, events, run clubs, repair, Level 0 economics)–; proof elements described as present only; credibility aim thin; U.S. trail participation (PAC family); Vancouver stores, trails, seasonality (DVS)–",
+   "decision": "Proof primary, Participation supporting, Culture not needed; operable proof; training base; Believed",
+   "inference": "Terrain within reach makes simulated terrain optional; repair stays a hypothesis and full repair stays in stores; profiles separated",
+   "handoff": "Principle, layers, must enable / avoid, programme priorities, relationship logic, strategic qualities"
+  },
+  {
+   "case": "Sensitivity",
+   "input": "Same as Hero except objective = Community / Participation",
+   "evidence": "Arc'teryx store run clubs; open weekly runs as baseline",
+   "decision": "Participation primary; recurring programme at stores; Repeated",
+   "inference": "Progression track as differentiator",
+   "handoff": "(concise comparison only)"
+  },
+  {
+   "case": "A",
+   "input": "NB, road running, Boston, Community + Retention, free / low-barrier",
+   "evidence": "Boston Landing store page; historic run club; Strava club counts (not retention)–; Boston baseline runs; solo running, attrition, PAC trends–",
+   "decision": "Participation primary; existing hub; recurring + progression; Repeated",
+   "inference": "Progression as differentiator over baseline runs",
+   "handoff": "Condensed handoff"
+  },
+  {
+   "case": "C",
+   "input": "adidas, football culture, London, Cultural Relevance, retail host",
+   "evidence": "Zurich football-culture space (stated); London agency descriptions; own-retail baseline; Berlin free sessions–",
+   "decision": "Culture primary; Participation supporting; retail host + quarterly series; cultural relevance",
+   "inference": "Local co-hosting as the differentiator",
+   "handoff": "Condensed handoff"
+  }
+ ],
+ "assessment": [
+  {
+   "question": "Does the Hero Case show the full method working end-to-end?",
+   "answer": "Yes, as a demonstration: scenario inputs → evidence-labelled context → diagnosis → layer selection → format test → journey → programme / spatial logic → measurement plan → design handoff, with a decision trace. It shows that the method runs; it does not show that the recommended experience works, because no consumer data exist."
+  },
+  {
+   "question": "Do Contrast A and C show the system is not brand-specific?",
+   "answer": "Yes: three brands, activities, markets and objectives give three different primary layers (Proof / Participation / Culture), formats and success stages (I)."
+  },
+  {
+   "question": "Does changing only the objective change the recommendation?",
+   "answer": "Yes: with brand, market and activity fixed, the Community / Participation objective gives Participation primary, a recurring programme at existing stores and a Repeated target (C)."
+  },
+  {
+   "question": "Does the system produce a measurable outcome rather than a generic concept?",
+   "answer": "It produces a defined primary KPI per case with method, window, comparison design and wrong proxies. Two of the three primary KPIs (Hero, C) are planned — not yet measurable until consumer validation; A's primary KPI is behavioural and measurable with opt-in identity."
+  },
+  {
+   "question": "Can a spatial designer act on the Brief without the Framework designing the space?",
+   "answer": "Yes: the handoff gives requirements, priorities and relationship types, and leaves form, materials and layout to the designer."
+  },
+  {
+   "question": "Where does human judgement remain necessary?",
+   "answer": "Choosing the claims to test; site selection and permissions; programme cycle lengths; paid vs free; whether to test the repair hypothesis; interpreting interested sources; deciding culture content with London communities."
+  },
+  {
+   "question": "Where does evidence remain insufficient?",
+   "answer": "Consumer belief, comprehension, cultural relevance and identity fit (no records); Vancouver and Boston participant data; current Boston programming; London culture-unit outcomes; any experience-level commercial linkage. Brand evidence is mostly first-party and interested; activity data are U.S. PAC-family.\n\n---"
+  }
+ ],
+ "openDecisions": [
+  "Claims to test (Hero) — decided: grip / traction under real terrain; weather protection / comfort under changing conditions; optional third: stability / carrying comfort for the hiking profile. Durability is not used as a one-session claim.",
+  "Hero programme cycle — decided: 12-week seasonal cycle; follow-up at 114 days (cycle + 30 days).",
+  "Repair hypothesis test — open: whether to keep the optional repair moment and alternate exposure by session for comparison. Repair remains a hypothesis to test either way.",
+  "Hero session access — decided: free, booked, limited-capacity sessions; no-show mitigation by confirmation, waitlist and reminder. Reason: price should not become the central variable in a credibility demonstration. This does not imply that free is better in general.",
+  "Contrast A cycle and host — decided: 12-week progression cycle; follow-up at 114 days; existing Boston Landing hub as candidate host (current programming not assumed).",
+  "Contrast C partner pitch — decided: optional Scenario Assumption.",
+  "Demonstration Validation Sources — decided: may be shown only as Scenario validation / geographic plausibility; never merged into Research Core.",
+  "Industry participation figures — cited with SFIA / Physical Activity Council attribution and not reproduced in detail; looking for an official SFIA public summary is deferred with source maintenance.",
+  "Interested-source display — decided: the three-part source legend (First-party / Interested; Independent / Third-party; Scenario Validation).\n\n---"
+ ],
+ "visualInputs": [
+  {
+   "visual": "Journey diagram",
+   "purpose": "Show the Hero participant sequence and where measurement happens",
+   "information": "Eight moments (A.5), spatial need per moment, measurement touchpoints",
+   "type": "Horizontal swimlane: moments × (activity / space / measurement)"
+  },
+  {
+   "visual": "Zoning relationship diagram",
+   "purpose": "Show which Hero zones must touch, see, separate, share or open outdoors",
+   "information": "Twelve requirements (D) with status; ten relationships with type",
+   "type": "Bubble / adjacency diagram with five line styles; no plan geometry"
+  },
+  {
+   "visual": "Configuration diagram",
+   "purpose": "Show Proof / Participation / Culture roles per case",
+   "information": "Layer role per case (I)",
+   "type": "Three-column layer stack (primary / supporting / not needed) per case"
+  },
+  {
+   "visual": "Programme hierarchy",
+   "purpose": "Show Hero programme priorities",
+   "information": "Six-step priority list (F) with Required / Optional",
+   "type": "Ranked bar or nested-box hierarchy"
+  },
+  {
+   "visual": "KPI diagram",
+   "purpose": "Show the Proof chain and which stage each KPI sits on",
+   "information": "Presented → Used → Understood → Believed → Valued; KPI per stage; \"planned — not yet measurable\" flag",
+   "type": "Chain diagram with KPI markers and status badges"
+  },
+  {
+   "visual": "Why-this-not-that comparison",
+   "purpose": "Show rejected alternatives per decision",
+   "information": "Rationale tables (A.8, G, H) and format test table (A.5)",
+   "type": "Two-column decision table or decision-tree with rejected branches greyed"
+  },
+  {
+   "visual": "Sensitivity comparison",
+   "purpose": "Show that only the objective changed",
+   "information": "Table C",
+   "type": "Side-by-side split panel"
+  }
+ ]
+}

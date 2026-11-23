@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import PUBLIC_RUNTIME from "@/data/public-runtime/demonstration.json";
+
 import {
   bullets,
   boldBlocks,
@@ -697,11 +699,21 @@ function build(): Demonstration {
   };
 }
 
+/* The approved package is not committed, so a deployed build reads the
+   committed export instead. See the long note in `framework/package.ts` for
+   why the export is imported rather than read from disk, and why the package
+   still wins wherever it is installed. */
+
+function fromExport(): Demonstration | null {
+  const d = PUBLIC_RUNTIME as unknown as Demonstration;
+  return d?.state?.kind === "ok" ? d : null;
+}
+
 /** The demonstration, memoised in production only — the same rule the rest
  *  of the Atlas follows. */
 export function getDemonstration(): Demonstration {
   if (process.env.NODE_ENV === "production" && cached) return cached;
-  const built = build();
+  const built = fs.existsSync(DIR) ? build() : (fromExport() ?? build());
   if (process.env.NODE_ENV === "production") cached = built;
   return built;
 }

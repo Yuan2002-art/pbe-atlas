@@ -32,6 +32,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import PUBLIC_RUNTIME from "@/data/public-runtime/research-core.json";
+
 import {
   CoreManifestSchema,
   CoreMarketEvidenceSchema,
@@ -282,8 +284,24 @@ let cached: Snapshot | null = null;
 
 let idCache: Set<string> | null = null;
 
+/* The snapshot is a read-only import from another workstream and is not
+   committed, so a deployed build reads the committed export under
+   `src/data/public-runtime/` instead. The snapshot wins wherever it is
+   installed; see the long note in `strategy/framework/package.ts`. */
+
+function exported(): Record<string, unknown> | null {
+  const e = PUBLIC_RUNTIME as unknown as { state?: { kind?: string } };
+  return e?.state?.kind === "ok" ? (e as Record<string, unknown>) : null;
+}
+
 export function knownEvidenceIds(): Set<string> {
   if (CACHE_ENABLED && idCache) return idCache;
+  if (!fs.existsSync(SNAPSHOT_DIR)) {
+    const ids = exported()?.evidenceIds;
+    const fromExport = new Set<string>(Array.isArray(ids) ? (ids as string[]) : []);
+    if (CACHE_ENABLED) idCache = fromExport;
+    return fromExport;
+  }
   const out = new Set<string>();
   for (const rel of Object.values(DOMAIN_FILES)) {
     for (const line of readLines(rel)) {
@@ -302,7 +320,10 @@ export function knownEvidenceIds(): Set<string> {
 
 export function getSnapshot(): Snapshot {
   if (CACHE_ENABLED && cached) return cached;
-  const snap = loadSnapshot();
+  const snap =
+    fs.existsSync(SNAPSHOT_DIR)
+      ? loadSnapshot()
+      : ((exported() as unknown as Snapshot | null) ?? loadSnapshot());
   if (CACHE_ENABLED) cached = snap;
   return snap;
 }

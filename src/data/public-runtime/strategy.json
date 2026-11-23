@@ -1,0 +1,2426 @@
+{
+ "generated": "2026-11-23T00:12:41.419Z",
+ "state": {
+  "kind": "ok",
+  "problems": []
+ },
+ "manifest": {
+  "packageVersion": "1.0.0 (framework-handoff-2026-11-20)",
+  "createdAt": "2026-11-20T14:10:08-05:00",
+  "publicSafe": true,
+  "coreModified": false,
+  "newResearch": false,
+  "versions": {
+   "decision_framework": "PBE Decision Framework v0.1 (2026-11-18)",
+   "kpi_measurement": "PBE KPI & Measurement Architecture v0.1 (2026-11-20)",
+   "experience_brief_system": "PBE Experience Brief System v0.1 (2026-11-20)"
+  },
+  "approvals": {
+   "decision_framework": "approved_v0.1",
+   "kpi_measurement": "approved_v0.1",
+   "experience_brief_system": "approved_v0.1"
+  },
+  "productState": {
+   "research_synthesis": "complete",
+   "decision_framework": "approved_v0.1",
+   "kpi_measurement": "approved_v0.1",
+   "experience_brief_system": "approved_v0.1",
+   "final_demonstration": "not_started",
+   "final_brands": "selected_for_future_demo_but_not_included_as_completed_output",
+   "spatial_design": "not_started"
+  }
+ },
+ "flow": [
+  "Context Conditions",
+  "Inputs",
+  "Diagnosis",
+  "Experience Configuration",
+  "Format / Place",
+  "Measurement",
+  "Rationale"
+ ],
+ "contextConditions": [
+  {
+   "key": "community-baseline-pressure",
+   "name": "Community Baseline Pressure",
+   "status": "accepted context condition",
+   "meaning": "Open community programming (such as free weekly store runs) is becoming a common baseline; structures become more progression-based or gated.",
+   "ifOn": "Open recurring sessions are treated as parity (onboarding entry at most); differentiation is sought in structure — progression, access, activity-specific or identity-specific programmes, proof inside sessions.",
+   "ifOff": "An open recurring programme may still differentiate where few are offered locally (check the local baseline).",
+   "invariant": "Participation remains optional; structure follows objective and audience, not trend.",
+   "measurementEffect": "If open recurring runs are parity, community success must be shown by repeat and progression, not by holding sessions.",
+   "directional": true
+  },
+  {
+   "key": "proof-tiering",
+   "name": "Proof Tiering",
+   "status": "accepted context condition",
+   "meaning": "Basic proof (try-on, fitting) is becoming standard, while specialized proof remains destination-based.",
+   "ifOn": "Basic trial / fitting is parity (supporting at most); differentiation through proof needs operable or specialized proof, permanent at a destination or travelling in temporary formats.",
+   "ifOff": "Basic proof can still differentiate where retailers do not offer it.",
+   "invariant": "Proof is selected only when the objective needs it; the Proof chain is measured separately.",
+   "measurementEffect": "If basic proof becomes standard, Presented / Used counts for basic proof show parity delivery, not differentiation; Believed matters for specialized proof.",
+   "directional": true
+  },
+  {
+   "key": "participation-layering",
+   "name": "Participation Layering",
+   "status": "accepted context condition",
+   "meaning": "Participation differs by activity, commitment and identity; there is no single performance consumer.",
+   "ifOn": "Participation profile is set per activity × commitment × identity; baselines and success stages may differ by segment.",
+   "ifOff": "Even without further layering, the profile is still set per activity.",
+   "invariant": "No single performance consumer is assumed.",
+   "measurementEffect": "Repeat and frequency benchmarks are set per activity × commitment category; no pooled benchmark across activities.",
+   "directional": true
+  },
+  {
+   "key": "culture-as-a-separate-layer",
+   "name": "Culture as a Separate Layer",
+   "status": "accepted context condition",
+   "meaning": "Culture works independently of technical proof and may be localized or dedicated.",
+   "ifOn": "Culture is configured as its own layer — dedicated or layered, local or global; proof elements may repeat while culture localizes.",
+   "ifOff": "Culture may be layered onto proof or participation experiences.",
+   "invariant": "No necessary link between culture and technical legitimacy; culture never implies premium.",
+   "measurementEffect": "Culture valuation is measured with its own module, separately from proof and participation outcomes.",
+   "directional": true
+  },
+  {
+   "key": "experience-accountability",
+   "name": "Experience Accountability",
+   "status": "accepted context condition",
+   "meaning": "Growing requests to show use and repeat rather than presence or head counts.",
+   "ifOn": "Plans name the success stage and counting method; the easy-count guard prevents choosing formats only because they are countable.",
+   "ifOff": "A success stage is still required; uncountable value is recorded as unknown, never zero.",
+   "invariant": "Participation measurement ≠ causal attribution; experience level ≠ store level.",
+   "measurementEffect": "More requests to show use and repeat: method statements become mandatory; participation counting must not be read as causal attribution.",
+   "directional": true
+  },
+  {
+   "key": "value-tension",
+   "name": "Value Tension",
+   "status": "weak / open — a watch variable, not a directional condition",
+   "meaning": "Price / value positioning in the market is uncertain; treated as weak / open.",
+   "ifOn": "No directional state: a value position supplied by the brand may constrain paid / free participation and format cost.",
+   "ifOff": "Value position left open.",
+   "invariant": "Premium is never an outcome of Proof or Culture; a premium store experience ≠ a premium price; watch variable only.",
+   "measurementEffect": "Value position (price / accessibility stance, paid vs free, premium-space intent) is recorded as an input that may change who participates; no premium outcome is measured or inferred.",
+   "directional": false
+  }
+ ],
+ "inputFields": [
+  {
+   "name": "Brand",
+   "fields": [
+    "current role / position in the category",
+    "existing experience baseline (what it already offers)",
+    "proof capability (technical substance that can be made operable)",
+    "cultural role (local / global / collaboration / archive / identity, if any)",
+    "known evidence limitations"
+   ],
+   "ifUnknown": "If proof capability or cultural role is not documented, record unknown and do not select that layer as primary on assumption."
+  },
+  {
+   "name": "Activity",
+   "fields": [
+    "activity type",
+    "commitment profile (Onboarding / Casual, Repeat, Core / Expert — working categories; thresholds activity-specific)",
+    "activity-specific unknowns"
+   ],
+   "ifUnknown": "If no activity-level data exist, mark the profile unknown; do not import another activity's profile."
+  },
+  {
+   "name": "Market",
+   "fields": [
+    "geography",
+    "local retail / community context",
+    "local participation context",
+    "local cultural context",
+    "market evidence limitations"
+   ],
+   "ifUnknown": "Where participation data are missing for a market, record unknown rather than generalize from another market."
+  },
+  {
+   "name": "Strategic Objective",
+   "fields": [
+    "one primary objective family",
+    "optional secondary objective family",
+    "evidence status of the objective family"
+   ],
+   "ifUnknown": "Thin or exploratory families may be chosen, but the Brief must state that no evidence base exists for typical configurations."
+  },
+  {
+   "name": "Value Position",
+   "fields": [
+    "price / accessibility stance",
+    "paid vs free participation",
+    "premium-space intent"
+   ],
+   "ifUnknown": "Unknown where not supplied; an open input, never inferred."
+  }
+ ],
+ "objectives": [
+  {
+   "key": "OBJ-COMMUNITY",
+   "name": "Community / Gathering",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "repeated",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "Participation",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported (stated intent, ≥4 brand groups)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-PARTICIPATION",
+   "name": "Participation",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "used / attended",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "Participation",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported (stated intent + many scheduled programmes; outcome unknown)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-PRODUCT-UNDERSTANDING",
+   "name": "Product Understanding",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "Understood",
+   "chain": "Proof chain",
+   "typicalPrimaryLayer": "Proof",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported (stated intent, 3 filing families + descriptive records)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-TRIAL",
+   "name": "Trial",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "Used",
+   "chain": "Proof chain",
+   "typicalPrimaryLayer": "Proof",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported (stated intent in 2 brand groups)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-TECH-CREDIBILITY",
+   "name": "Technical Credibility",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "Believed",
+   "chain": "Proof chain",
+   "typicalPrimaryLayer": "Proof",
+   "note": null,
+   "thinEvidence": true,
+   "evidenceStatus": "thin — single brand, stated once and later removed; consumer side unsupported",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-CULTURAL-RELEVANCE",
+   "name": "Cultural Relevance / Identity",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "valued / trusted",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "Culture",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported (stated intent; several brand and agency sources)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-COMMERCIAL-SUPPORT",
+   "name": "Commercial Support",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "commercially linked",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "none by itself (added as secondary objective with a ladder level)",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported as stated intent; no outcome data (commercially linked = 0)",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-BRAND-EXPERIENCE",
+   "name": "Brand Experience / Brand Equity",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "valued / trusted",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "Culture or Proof by brand role",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported as stated intent (two brand groups); added from evidence",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-SERVICE-UTILITY",
+   "name": "Service / Utility",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "used / attended",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "none (service elements)",
+   "note": null,
+   "thinEvidence": false,
+   "evidenceStatus": "evidence-supported as stated design purpose (three source families); added from evidence",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-RETENTION",
+   "name": "Retention / Loyalty",
+   "isDefault": true,
+   "status": null,
+   "defaultSuccessStage": "repeated",
+   "chain": "general chain",
+   "typicalPrimaryLayer": "Participation",
+   "note": null,
+   "thinEvidence": true,
+   "evidenceStatus": "thin — one stated loyalty aim; membership mechanisms are descriptive, not stated aims",
+   "evidenceIds": []
+  },
+  {
+   "key": "OBJ-AWARENESS",
+   "name": "Awareness",
+   "isDefault": false,
+   "status": "Custom / Exploratory",
+   "defaultSuccessStage": null,
+   "chain": null,
+   "typicalPrimaryLayer": null,
+   "note": "exploratory only, no default",
+   "thinEvidence": false,
+   "evidenceStatus": "unknown as an experience objective",
+   "evidenceIds": []
+  }
+ ],
+ "diagnosisSteps": [
+  {
+   "name": "Objective Framing",
+   "question": "Which objective family is primary, and what is its evidence status?",
+   "output": "one primary family (+ optional secondary); evidence status",
+   "flowStage": "INPUT"
+  },
+  {
+   "name": "Participation Profile",
+   "question": "Which activity × commitment audience is the experience for (Onboarding / Casual, Repeat, Core / Expert — working categories)?",
+   "output": "target audience(s), or \"profile unknown\" if no activity data",
+   "flowStage": "DIAGNOSIS"
+  },
+  {
+   "name": "Baseline vs Differentiation",
+   "question": "What is already baseline in this category and market, and where could the experience differ?",
+   "output": "baseline elements (include as parity or skip deliberately); candidate differentiators (structure, proof tier, culture mode)",
+   "flowStage": "DIAGNOSIS"
+  },
+  {
+   "name": "Proof Need",
+   "question": "Does the objective need technical proof, and at what level?",
+   "output": "proof level (none / informational / basic trial / fitting / operable / specialized / destination); proof location",
+   "flowStage": "DIAGNOSIS"
+  },
+  {
+   "name": "Culture Need",
+   "question": "Is a culture layer needed, and in which mode?",
+   "output": "culture mode (none / local / global brand culture / collaboration / art / fashion / music / archive / identity / belonging); dedicated vs layered",
+   "flowStage": "DIAGNOSIS"
+  },
+  {
+   "name": "Participation Structure",
+   "question": "If participation is needed, which structure fits?",
+   "output": "structure(s): open / recurring / progression-based / gated / membership / activity-specific / identity-specific / one-time; countability consequence noted, never a selection reason",
+   "flowStage": "DIAGNOSIS"
+  },
+  {
+   "name": "Layer Roles",
+   "question": "For each layer independently: Primary, Supporting or Not needed?",
+   "output": "role per layer",
+   "flowStage": "EXPERIENCE CONFIGURATION"
+  },
+  {
+   "name": "Location and Permanence",
+   "question": "Where does each selected layer happen, and is it permanent or temporary?",
+   "output": "permanent infrastructure / temporary activation / in-session element / outdoor route",
+   "flowStage": "EXPERIENCE CONFIGURATION"
+  },
+  {
+   "name": "Format Selection",
+   "question": "Which format suits the configuration and objective (chosen after layer roles and permanence)?",
+   "output": "candidate format(s) from the working list",
+   "flowStage": "FORMAT / PLACE"
+  },
+  {
+   "name": "Success Stage (general chain)",
+   "question": "Which general-chain stage is the intended success criterion?",
+   "output": "one intended success stage + method requirement",
+   "flowStage": "MEASUREMENT"
+  },
+  {
+   "name": "Proof-chain Stage",
+   "question": "Where Proof is selected: which Proof-chain stage is the target, measured separately?",
+   "output": "target Proof-chain stage per proof element",
+   "flowStage": "MEASUREMENT"
+  },
+  {
+   "name": "Value Position Handling",
+   "question": "Does the supplied value position constrain format or paid / free participation?",
+   "output": "constraint noted, or open (no inference from Proof or Culture)",
+   "flowStage": "INPUT"
+  }
+ ],
+ "layerRules": [
+  {
+   "layer": "PROOF",
+   "roles": [
+    "Primary",
+    "Supporting",
+    "Not needed"
+   ],
+   "rule": "Primary if the objective is Trial, Product Understanding or Technical Credibility and the brand has substance to make operable; Supporting if basic proof aids another objective; Not needed for Community, Cultural Relevance or Service objectives unless another objective requires it."
+  },
+  {
+   "layer": "PARTICIPATION",
+   "roles": [
+    "Primary",
+    "Supporting",
+    "Not needed"
+   ],
+   "rule": "Primary if the objective is Community, Participation or Retention; Supporting where a group element serves another objective (e.g. small guided sessions for proof); Not needed otherwise."
+  },
+  {
+   "layer": "CULTURE",
+   "roles": [
+    "Primary",
+    "Supporting",
+    "Not needed"
+   ],
+   "rule": "Primary if the objective is Cultural Relevance / Identity (or Brand Experience where culture is the brand role); Supporting where layered onto another experience; Not needed otherwise."
+  }
+ ],
+ "layerSelection": {
+  "rules": [
+   "Each layer is decided independently (Primary / Supporting / Not needed).",
+   "One Primary by default.",
+   "Maximum two co-primary, only when two explicit objectives require different layers.",
+   "Never three co-primary; never all three layers by default.",
+   "Format follows configuration (chosen after layer roles and permanence).",
+   "A format is never chosen because it looks impressive or because it is easier to count."
+  ],
+  "maxCoPrimary": 2,
+  "defaultPrimary": 1,
+  "threeCoPrimaryAllowed": false
+ },
+ "formatRules": [
+  {
+   "configuration": "Participation primary; Proof none or supporting basic; Culture none or supporting",
+   "candidateFormats": [
+    "recurring programme (store- or hub-anchored)",
+    "community hub"
+   ]
+  },
+  {
+   "configuration": "Proof primary at operable / specialized level, permanent; Participation supporting",
+   "candidateFormats": [
+    "flagship / destination",
+    "training base"
+   ]
+  },
+  {
+   "configuration": "Proof primary, specialized, temporary; Culture supporting",
+   "candidateFormats": [
+    "pop-up / temporary activation",
+    "event",
+    "hybrid retail / event"
+   ]
+  },
+  {
+   "configuration": "Proof at informational level; Participation class-based",
+   "candidateFormats": [
+    "standard retail",
+    "event (clinic)"
+   ]
+  },
+  {
+   "configuration": "Culture primary; Proof none; Participation one-time or class",
+   "candidateFormats": [
+    "pop-up / temporary activation",
+    "event",
+    "standard retail (culture-led concept)"
+   ]
+  },
+  {
+   "configuration": "Service / Utility objective; no layer primary",
+   "candidateFormats": [
+    "standard retail"
+   ]
+  },
+  {
+   "configuration": "Basic proof inside recurring participation",
+   "candidateFormats": [
+    "recurring programme",
+    "hybrid retail / event"
+   ]
+  }
+ ],
+ "invariants": [
+  "Proof / Participation / Culture are independent and combinable; no co-occurrence or causality is assumed.",
+  "General chain and Proof chain are kept separate.",
+  "Participation profile is set per activity (no single performance consumer).",
+  "Value Position is an open input; premium is never an output of Proof or Culture.",
+  "Success stage is chosen per objective; not every experience must reach every stage.",
+  "Evidence rules: absence in public records ≠ absence; stated intent ≠ fact; a single brand never generalizes; unknown ≠ zero."
+ ],
+ "rationaleRows": {
+  "mandatoryRows": [
+   "Primary layer",
+   "Format",
+   "Participation structure",
+   "Proof level",
+   "Measurement target"
+  ],
+  "rowFields": [
+   "chosen",
+   "rejected alternative",
+   "why"
+  ]
+ },
+ "generalChain": {
+  "name": "General Experience Chain",
+  "stages": [
+   "described",
+   "scheduled",
+   "occurred",
+   "used / attended",
+   "repeated",
+   "valued / trusted",
+   "commercially linked"
+  ]
+ },
+ "proofChain": {
+  "name": "Proof Chain",
+  "stages": [
+   "Presented",
+   "Used",
+   "Understood",
+   "Believed",
+   "Valued"
+  ]
+ },
+ "chainRules": {
+  "notEqual": [
+   "attendance ≠ repeat participation",
+   "participation ≠ value",
+   "value ≠ commercial contribution",
+   "commercial correlation ≠ causal attribution",
+   "Presented ≠ Used",
+   "Used ≠ Understood",
+   "Understood ≠ Believed",
+   "Believed ≠ Valued",
+   "unknown ≠ zero"
+  ],
+  "guards": [
+   "attendance ≠ community",
+   "attendance ≠ value",
+   "footfall ≠ cultural relevance",
+   "satisfaction ≠ belief",
+   "Valued ≠ willingness to pay",
+   "membership database size ≠ retention",
+   "utility use ≠ brand value",
+   "store-level economics ≠ experience-level success (never automatic)",
+   "commercially associated ≠ commercially caused"
+  ],
+  "culture": "valuation module, not a third chain",
+  "mergeChains": false
+ },
+ "stageDefaults": {
+  "Community / Gathering": {
+   "stage": "repeated",
+   "chain": "general chain"
+  },
+  "Participation": {
+   "stage": "used / attended",
+   "chain": "general chain"
+  },
+  "Product Understanding": {
+   "stage": "Understood",
+   "chain": "Proof chain"
+  },
+  "Trial": {
+   "stage": "Used",
+   "chain": "Proof chain"
+  },
+  "Technical Credibility": {
+   "stage": "Believed",
+   "chain": "Proof chain"
+  },
+  "Cultural Relevance / Identity": {
+   "stage": "valued / trusted",
+   "chain": "general chain"
+  },
+  "Commercial Support": {
+   "stage": "commercially linked",
+   "chain": "general chain"
+  },
+  "Brand Experience / Brand Equity": {
+   "stage": "valued / trusted",
+   "chain": "general chain"
+  },
+  "Service / Utility": {
+   "stage": "used / attended",
+   "chain": "general chain"
+  },
+  "Retention / Loyalty": {
+   "stage": "repeated",
+   "chain": "general chain"
+  },
+  "Awareness": {
+   "stage": null,
+   "chain": null
+  }
+ },
+ "measurementCards": [
+  {
+   "objective": "Community / Gathering",
+   "recommendedSuccessStage": "repeated",
+   "whyThisStage": "Community implies that people return and keep taking part; one attendance cannot show that. Belonging is a later, consumer-side value step, not the default.",
+   "coreMetricFamily": "repeat participation of identifiable first-time participants within a defined period",
+   "supportingMetrics": "first-time → second-time conversion; participation frequency per participant; progression into a structured programme",
+   "collectionMethod": "booking / registration / opt-in check-in with repeat identity match; for open formats, repeat sampling or opt-in check-ins",
+   "minimumDataNeeded": "participant identifier (or sampled panel), session dates, defined return window (activity-specific)",
+   "interpretationLimit": "Repeat ≠ belonging ≠ value; a returning participant may not value the brand; repeat at one site does not generalize to other markets or activities.",
+   "wrongProxies": "follower count; total member count (platform or CRM); one-time attendance; self-stated weekly head counts without method",
+   "consumerSideDataRequired": "Optional (belonging as later value step)",
+   "evidenceStatusOfLogic": "partially evidence-anchored",
+   "consumerSideStatus": null
+  },
+  {
+   "objective": "Participation",
+   "recommendedSuccessStage": "used / attended",
+   "whyThisStage": "The objective is active taking part; method-counted attendance answers it. Repeat is a stretch outcome, not required.",
+   "coreMetricFamily": "method-counted attendance (per session, per period)",
+   "supportingMetrics": "registration-to-attendance rate; completion (for programmes); participation rate within a defined target group; repeat attendance (stretch)",
+   "collectionMethod": "booking, registration, check-in; sample counts or periodic observation for open sessions",
+   "minimumDataNeeded": "count method stated (who counted, how, when), sessions occurred vs scheduled",
+   "interpretationLimit": "attendance ≠ community; attendance ≠ value; counts without method are self-reported statements.",
+   "wrongProxies": "scheduled sessions counted as delivered; registrations counted as attendance; platform members counted as participants; cumulative visits including online",
+   "consumerSideDataRequired": "No",
+   "evidenceStatusOfLogic": "evidence-anchored",
+   "consumerSideStatus": null
+  },
+  {
+   "objective": "Product Understanding",
+   "recommendedSuccessStage": "Understood",
+   "whyThisStage": "Understanding is a consumer-side state; exposure or use cannot stand in for it (Used ≠ Understood).",
+   "coreMetricFamily": "comprehension of the specific technical point (correct identification of the product benefit) — proposed measurement constructs requiring consumer-side validation",
+   "supportingMetrics": "Presented exposure count; Used (trial / scan / education session completed); prompted / unprompted recall of the technical point",
+   "collectionMethod": "short comprehension question at exit or delayed follow-up; comparison with non-exposed visitors where feasible",
+   "minimumDataNeeded": "defined technical point, exposed sample, comparison group or pre / post",
+   "interpretationLimit": "Understood ≠ Believed; correct answers may reflect prior knowledge unless compared.",
+   "wrongProxies": "dwell time; number of displays; sales-staff education hours; satisfaction",
+   "consumerSideDataRequired": "Yes",
+   "evidenceStatusOfLogic": "consumer-validation required",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation"
+  },
+  {
+   "objective": "Trial",
+   "recommendedSuccessStage": "Used",
+   "whyThisStage": "Trial is the act of using the proof element; Presented ≠ Used.",
+   "coreMetricFamily": "trial / test / scan completed per proof element",
+   "supportingMetrics": "share of visitors offered trial who take it; repeat trial (where relevant)",
+   "collectionMethod": "operating records (trial log, scan completion, rental log)",
+   "minimumDataNeeded": "per-element completion log with date and unit",
+   "interpretationLimit": "Used ≠ Understood ≠ Believed; trial counts do not show product preference.",
+   "wrongProxies": "trial capacity or stock of test products; presence of trial zone; sales of the tested product as trial success",
+   "consumerSideDataRequired": "No (Optional for diagnostics)",
+   "evidenceStatusOfLogic": "partially evidence-anchored",
+   "consumerSideStatus": null
+  },
+  {
+   "objective": "Technical Credibility",
+   "recommendedSuccessStage": "Believed",
+   "whyThisStage": "Credibility is belief in a claim; earlier stages are necessary process evidence but not success.",
+   "coreMetricFamily": "perceived credibility of the demonstrated technical claim among exposed users vs a comparison — proposed measurement constructs requiring consumer-side validation",
+   "supportingMetrics": "Used (proof element); Understood (comprehension); confidence in the claim",
+   "collectionMethod": "credibility / belief questions after exposure with comparison (exposed vs non-exposed, or pre / post)",
+   "minimumDataNeeded": "claim definition, exposed and comparison samples",
+   "interpretationLimit": "Believed ≠ Valued; satisfaction ≠ belief; belief measured right after a demonstration may decay.",
+   "wrongProxies": "satisfaction score; NPS; share of visitors who used a scanner; repeat of brand claim in press",
+   "consumerSideDataRequired": "Yes",
+   "evidenceStatusOfLogic": "consumer-validation required",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation"
+  },
+  {
+   "objective": "Cultural Relevance / Identity",
+   "recommendedSuccessStage": "valued / trusted",
+   "whyThisStage": "Attendance only shows that the culture programme was delivered and used; relevance is a separate consumer-side valuation.",
+   "coreMetricFamily": "Culture Valuation Module: cultural relevance (with local relevance where the culture mode is local), identity fit, belonging (only where participation is present) — proposed measurement constructs requiring consumer-side validation",
+   "supportingMetrics": "method-counted or sampled attendance; memorability (diagnostic)",
+   "collectionMethod": "intercept or post-event short survey; delayed follow-up; sample counts for open events",
+   "minimumDataNeeded": "attendee sample, construct items, comparison or repeated measurement",
+   "interpretationLimit": "footfall ≠ cultural relevance; no composite culture score; relevance does not imply premium or commercial value.",
+   "wrongProxies": "footfall; social media reach / impressions; press coverage; sell-out of collaboration products",
+   "consumerSideDataRequired": "Yes",
+   "evidenceStatusOfLogic": "consumer-validation required",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation"
+  },
+  {
+   "objective": "Commercial Support",
+   "recommendedSuccessStage": "commercially linked",
+   "whyThisStage": "The objective is commercial; but most designs can only reach association (Levels A–C), so the level must always be reported.",
+   "coreMetricFamily": "experience-linked purchase at a declared ladder level (A temporal, B matched participant, C comparative, D causal)",
+   "supportingMetrics": "attendance (process); matched purchase rate of identified attendees (Level B)",
+   "collectionMethod": "transaction data matched to attendee identity where consent allows; comparison cohorts or holdouts for C / D",
+   "minimumDataNeeded": "consent-based identity link, defined window, comparison basis for C, experimental / quasi-experimental design for D",
+   "interpretationLimit": "Levels A–C are association, not causation (\"commercially associated\", never \"commercially caused\"); store-level economics is context, not experience contribution.",
+   "wrongProxies": "store sales per square foot; store payback; total store revenue during event week; traffic counts without linkage",
+   "consumerSideDataRequired": "No (Optional)",
+   "evidenceStatusOfLogic": "partially evidence-anchored",
+   "consumerSideStatus": null
+  },
+  {
+   "objective": "Brand Experience / Brand Equity",
+   "recommendedSuccessStage": "valued / trusted",
+   "whyThisStage": "The objective concerns perception, broader than attendance; without a comparison design it can only be reported as experience-associated brand perception.",
+   "coreMetricFamily": "minimal module: overall brand-experience rating, distinctiveness, perceived brand meaning; preference / consideration only with comparison — proposed measurement constructs requiring consumer-side validation",
+   "supportingMetrics": "attendance; intent to re-engage (leading indicator)",
+   "collectionMethod": "post-visit short survey; delayed follow-up; exposed vs non-exposed comparison for any equity claim",
+   "minimumDataNeeded": "visitor sample; comparison group for preference / consideration",
+   "interpretationLimit": "No causality from experience to equity; without comparison report \"experience-associated brand perception\".",
+   "wrongProxies": "footfall; social reach; store sales; awards / press",
+   "consumerSideDataRequired": "Yes",
+   "evidenceStatusOfLogic": "proposed",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation"
+  },
+  {
+   "objective": "Service / Utility",
+   "recommendedSuccessStage": "used / attended",
+   "whyThisStage": "Utility is satisfied by use and task completion; utility use ≠ brand value.",
+   "coreMetricFamily": "service use with task completion",
+   "supportingMetrics": "wait time; repeat service use; problem resolution; satisfaction with service (consumer-side)",
+   "collectionMethod": "service transaction logs; short exit pulse for satisfaction",
+   "minimumDataNeeded": "transaction log with completion flag",
+   "interpretationLimit": "Utility use ≠ brand value; satisfaction with service ≠ brand preference.",
+   "wrongProxies": "self-stated cumulative visitors; service availability; brand favourability from service users",
+   "consumerSideDataRequired": "Optional",
+   "evidenceStatusOfLogic": "evidence-anchored",
+   "consumerSideStatus": null
+  },
+  {
+   "objective": "Retention / Loyalty",
+   "recommendedSuccessStage": "repeated",
+   "whyThisStage": "Retention is the same identifiable participant returning within a defined period.",
+   "coreMetricFamily": "retained participants: same identifiable participant returning within a defined (activity-specific) period",
+   "supportingMetrics": "membership (stock); booking (intent); attendance; repeat attendance",
+   "collectionMethod": "membership / booking systems with identity match over time",
+   "minimumDataNeeded": "persistent participant identifier; defined window; denominator of first-time participants",
+   "interpretationLimit": "membership database size ≠ retention; booking ≠ attendance; retained participant ≠ loyal customer in purchase terms.",
+   "wrongProxies": "membership database size; app downloads; platform club members; \"low attrition\" statements without method",
+   "consumerSideDataRequired": "No",
+   "evidenceStatusOfLogic": "partially evidence-anchored",
+   "consumerSideStatus": null
+  }
+ ],
+ "kpiRule": {
+  "primary": 1,
+  "process": "1–2",
+  "diagnosticOptional": 1,
+  "businessLinkageOptional": 1,
+  "ceiling": 5,
+  "ceilingCoPrimary": 6,
+  "unmeasurablePrimary": "planned — not yet measurable",
+  "proxySubstitution": false
+ },
+ "proofStages": [
+  {
+   "stage": "Presented",
+   "metricFamily": "proof element exists and is operational; exposure count (visitors who encountered it)",
+   "method": "facility log; observation; sample count",
+   "consumerSide": false,
+   "consumerSideStatus": null,
+   "limit": "Not consumer impact. Presented ≠ Used."
+  },
+  {
+   "stage": "Used",
+   "metricFamily": "scan completed / trial taken / gait analysis used / repair service used / product test completed — per element",
+   "method": "operating records (completion logs)",
+   "consumerSide": false,
+   "consumerSideStatus": null,
+   "limit": "Used ≠ Understood. No public record of use exists."
+  },
+  {
+   "stage": "Understood",
+   "metricFamily": "correct identification of the product benefit; prompted / unprompted recall of the technical point; short comprehension question",
+   "method": "comprehension test at exit or delayed follow-up; comparison with non-exposed or pre / post",
+   "consumerSide": true,
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "limit": "Understood ≠ Believed; prior knowledge must be controlled by comparison."
+  },
+  {
+   "stage": "Believed",
+   "metricFamily": "perceived credibility; confidence in the technical claim; trust in the demonstration",
+   "method": "credibility / belief items with exposed vs non-exposed comparison",
+   "consumerSide": true,
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "limit": "Believed ≠ Valued; satisfaction ≠ belief."
+  },
+  {
+   "stage": "Valued",
+   "metricFamily": "perceived usefulness; importance in evaluation; willingness to use again; stated contribution to product choice",
+   "method": "delayed follow-up; behavioural follow-up for willingness to use again",
+   "consumerSide": true,
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "limit": "Valued ≠ willingness to pay; contribution to choice is self-reported unless matched to behaviour."
+  }
+ ],
+ "cultureModule": {
+  "dimensions": [
+   {
+    "name": "Cultural relevance",
+    "type": "core",
+    "condition": null
+   },
+   {
+    "name": "Identity fit",
+    "type": "core",
+    "condition": null
+   },
+   {
+    "name": "Local relevance",
+    "type": "conditional",
+    "condition": "only where the local culture mode applies"
+   },
+   {
+    "name": "Belonging",
+    "type": "conditional",
+    "condition": "only where group participation exists"
+   },
+   {
+    "name": "Memorability",
+    "type": "diagnostic only",
+    "condition": null
+   }
+  ],
+  "excluded": [
+   "cultural resonance",
+   "advocacy"
+  ],
+  "intentToReturn": "general repeated chain",
+  "compositeScore": false,
+  "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+  "minProcessStage": "used / attended",
+  "intendedStage": "valued / trusted"
+ },
+ "brandExperienceModule": {
+  "core": [
+   "overall brand experience",
+   "distinctiveness",
+   "perceived brand meaning"
+  ],
+  "comparisonOnly": [
+   "preference / consideration"
+  ],
+  "diagnostic": [
+   "intent to re-engage"
+  ],
+  "compositeScore": false,
+  "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation"
+ },
+ "commercialLadder": {
+  "levels": [
+   {
+    "level": "Level 0 — Store Context",
+    "shows": "context only",
+    "reporting": "store context"
+   },
+   {
+    "level": "Level A — Temporal Association",
+    "shows": "purchase during / after the experience",
+    "reporting": "commercially associated"
+   },
+   {
+    "level": "Level B — Matched Participant Link",
+    "shows": "identified participant later purchased (explicit consent / lawful basis)",
+    "reporting": "commercially associated"
+   },
+   {
+    "level": "Level C — Comparative Association",
+    "shows": "participants vs non-participants, or pre / post",
+    "reporting": "commercially associated"
+   },
+   {
+    "level": "Level D — Causal Evaluation",
+    "shows": "experimental or quasi-experimental design (advanced / optional)",
+    "reporting": "causal estimate within design limits"
+   }
+  ],
+  "storeContextCountsAsSuccess": false
+ },
+ "qualityAxes": {
+  "axes": {
+   "Directness": [
+    "Direct",
+    "Proxy"
+   ],
+   "Source": [
+    "Observed",
+    "Self-reported",
+    "Organizer-stated"
+   ],
+   "Linkage": [
+    "Matched",
+    "Unmatched"
+   ],
+   "Design": [
+    "None",
+    "Comparative",
+    "Causal"
+   ]
+  },
+  "combinedScore": false
+ },
+ "privacy": {
+  "items": [
+   "identity matching = opt-in",
+   "persistent identifier = minimum necessary",
+   "foot-scan / biometric-like data = explicit consent",
+   "purchase linkage = explicit consent / lawful basis",
+   "retention period configurable (no global default set here)",
+   "privacy-safe weaker method allowed when appropriate"
+  ],
+  "retentionPeriod": "configurable",
+  "globalDefaultRetention": null
+ },
+ "timeWindows": {
+  "defaults": {
+   "weekly recurring community programme": "30 days",
+   "structured programme": "programme cycle",
+   "seasonal activity": "same season / next relevant cycle"
+  },
+  "researchTruth": false
+ },
+ "methods": [
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "booking",
+   "stage": "scheduled → used / attended (intent, not attendance)",
+   "bias": "booked ≠ attended; excludes walk-ins",
+   "privacy": "identity + consent for repeat matching"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "registration",
+   "stage": "used / attended (registration-to-attendance)",
+   "bias": "registrations overstate attendance",
+   "privacy": "consent for contact data"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "check-in (incl. opt-in)",
+   "stage": "used / attended; repeated via identity match",
+   "bias": "opt-in check-in under-counts; who opts in is selective",
+   "privacy": "consent; minimal data"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "membership",
+   "stage": "stock of members (not retention, not attendance)",
+   "bias": "membership ≠ attendance",
+   "privacy": "data protection for member records"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "service transaction",
+   "stage": "used / attended (service); repeat service use",
+   "bias": "counts services, not value",
+   "privacy": "transaction privacy"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "scan / trial completion",
+   "stage": "Proof chain: Used",
+   "bias": "completion ≠ comprehension",
+   "privacy": "biometric / foot-scan data need explicit consent"
+  },
+  {
+   "group": "PASSIVE / OPERATING DATA",
+   "method": "repeat identity match",
+   "stage": "repeated; retention",
+   "bias": "needs persistent identifier; open formats lose people",
+   "privacy": "consent + retention policy for identifiers"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "exit pulse",
+   "stage": "satisfaction (service); quick relevance item",
+   "bias": "immediate-response bias; satisfaction ≠ belief",
+   "privacy": "voluntary, anonymous where possible"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "post-event survey",
+   "stage": "culture valuation; brand-experience module",
+   "bias": "responders differ from non-responders",
+   "privacy": "consent for follow-up contact"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "delayed follow-up",
+   "stage": "Understood / Believed / Valued persistence; valued / trusted",
+   "bias": "attrition; recall bias",
+   "privacy": "consent for re-contact"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "comprehension test",
+   "stage": "Proof chain: Understood",
+   "bias": "needs defined technical point and comparison",
+   "privacy": "—"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "credibility / belief question",
+   "stage": "Proof chain: Believed",
+   "bias": "satisfaction must not be used instead",
+   "privacy": "—"
+  },
+  {
+   "group": "SHORT CONSUMER FEEDBACK",
+   "method": "cultural relevance / belonging question",
+   "stage": "Culture Valuation Module",
+   "bias": "no composite score; belonging only with participation",
+   "privacy": "—"
+  },
+  {
+   "group": "BEHAVIORAL FOLLOW-UP",
+   "method": "repeat attendance",
+   "stage": "repeated",
+   "bias": "identity needed",
+   "privacy": "consent"
+  },
+  {
+   "group": "BEHAVIORAL FOLLOW-UP",
+   "method": "progression",
+   "stage": "repeated → programme entry",
+   "bias": "programme availability shapes result",
+   "privacy": "consent"
+  },
+  {
+   "group": "BEHAVIORAL FOLLOW-UP",
+   "method": "later booking",
+   "stage": "repeated / retention",
+   "bias": "booking ≠ attendance",
+   "privacy": "consent"
+  },
+  {
+   "group": "BEHAVIORAL FOLLOW-UP",
+   "method": "later service use",
+   "stage": "repeated (service)",
+   "bias": "—",
+   "privacy": "transaction privacy"
+  },
+  {
+   "group": "BEHAVIORAL FOLLOW-UP",
+   "method": "matched purchase where allowed",
+   "stage": "commercially linked Level B",
+   "bias": "association only",
+   "privacy": "explicit consent; legal basis for linking purchase data"
+  },
+  {
+   "group": "COMPARATIVE METHODS",
+   "method": "pre / post",
+   "stage": "Level C; Understood / Believed change",
+   "bias": "time trends confound",
+   "privacy": "—"
+  },
+  {
+   "group": "COMPARATIVE METHODS",
+   "method": "exposed / non-exposed",
+   "stage": "Level C; Believed; brand perception",
+   "bias": "self-selection of who is exposed",
+   "privacy": "—"
+  },
+  {
+   "group": "COMPARATIVE METHODS",
+   "method": "matched cohort",
+   "stage": "Level C",
+   "bias": "matching only on observed traits",
+   "privacy": "data minimization"
+  },
+  {
+   "group": "COMPARATIVE METHODS",
+   "method": "holdout",
+   "stage": "Level D (if designed)",
+   "bias": "feasibility low for flagship-scale experiences; ethics of withholding",
+   "privacy": "—"
+  },
+  {
+   "group": "COMPARATIVE METHODS",
+   "method": "repeated measurement",
+   "stage": "trend in repeat / valuation",
+   "bias": "method changes break series",
+   "privacy": "—"
+  }
+ ],
+ "consumerValidation": [
+  {
+   "construct": "Understood",
+   "ask": "identification of the specific technical benefit; recall of the technical point",
+   "when": "at exit and at a pre-defined delayed follow-up",
+   "who": "exposed users of the proof element; non-exposed visitors of the same space as comparison; split by commitment category",
+   "comparison": "exposed vs non-exposed (or pre / post)",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "executed": false
+  },
+  {
+   "construct": "Believed",
+   "ask": "perceived credibility of the claim; confidence in the claim; trust in the demonstration (not satisfaction)",
+   "when": "after exposure and at delayed follow-up",
+   "who": "exposed vs non-exposed; prior product users flagged",
+   "comparison": "exposed vs non-exposed is the minimum; pre / post optional",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "executed": false
+  },
+  {
+   "construct": "Valued",
+   "ask": "perceived usefulness; importance in evaluation; willingness to use again; stated contribution to choice (not willingness to pay)",
+   "when": "delayed follow-up after the purchase decision window",
+   "who": "exposed users",
+   "comparison": "repeated measurement; behavioural follow-up where consent allows",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "executed": false
+  },
+  {
+   "construct": "Cultural relevance",
+   "ask": "cultural relevance (local relevance where local mode); identity fit; belonging only where participation present; memorability as diagnostic",
+   "when": "post-event and delayed follow-up",
+   "who": "attendees (sampled for open events); comparison: non-attending target group where feasible",
+   "comparison": "repeated measurement across editions; exposed vs non-exposed for any relevance claim beyond attendees",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "executed": false
+  },
+  {
+   "construct": "Brand experience / equity",
+   "ask": "overall brand-experience rating; distinctiveness; perceived brand meaning; preference / consideration (comparison only); intent to re-engage",
+   "when": "post-visit and delayed follow-up",
+   "who": "visitors vs matched non-visitors",
+   "comparison": "exposed vs non-exposed is required for any preference / consideration statement; otherwise \"experience-associated brand perception\"",
+   "consumerSideStatus": "proposed measurement constructs requiring consumer-side validation",
+   "executed": false
+  }
+ ],
+ "briefBlocks": [
+  {
+   "block": "01 CONTEXT",
+   "content": "Brand / Activity / Market / Objective"
+  },
+  {
+   "block": "02 DIAGNOSIS",
+   "content": "Audience / Baseline / Differentiation / Needs"
+  },
+  {
+   "block": "03 EXPERIENCE STRATEGY",
+   "content": "Strategic statement"
+  },
+  {
+   "block": "04 CONFIGURATION",
+   "content": "Proof / Participation / Culture"
+  },
+  {
+   "block": "05 FORMAT & JOURNEY",
+   "content": "Format / access / journey / permanence"
+  },
+  {
+   "block": "06 PROGRAMME & SPATIAL REQUIREMENTS",
+   "content": "Required / Optional / Not needed"
+  },
+  {
+   "block": "07 MEASUREMENT",
+   "content": "Success stage / KPI / method / limit"
+  },
+  {
+   "block": "08 RATIONALE",
+   "content": "Why this, not that"
+  },
+  {
+   "block": "09 UNCERTAINTY",
+   "content": "Unknowns / what could change the recommendation"
+  },
+  {
+   "block": "10 DESIGN HANDOFF",
+   "content": "What design must enable"
+  }
+ ],
+ "briefScreens": "3–5",
+ "translationRules": [
+  {
+   "rule": "Objective → primary layer",
+   "text": "Community, Participation, Retention → Participation primary. Trial, Product Understanding, Technical Credibility → Proof primary. Cultural Relevance → Culture primary. Brand Experience → Culture or Proof by brand role. Service / Utility → no layer primary. Commercial Support → never selects a layer by itself; it is added as a secondary objective with a ladder level. Awareness → Custom / Exploratory only."
+  },
+  {
+   "rule": "Layer independence",
+   "text": "Each layer is decided separately (Primary / Supporting / Not needed). A layer is Supporting only if it serves the primary objective or an explicit secondary objective. Default = one primary; maximum two co-primary for two explicit objectives; never three; never all three layers by default."
+  },
+  {
+   "rule": "Proof need → proof level",
+   "text": "Technical Credibility → operable or specialized (basic trial is becoming standard under the Proof Tiering condition). Trial → basic trial / fitting or operable. Product Understanding → informational or basic. Objective without a technical claim → none."
+  },
+  {
+   "rule": "Culture need → culture mode",
+   "text": "Cultural Relevance → local, collaboration or identity mode, dedicated rather than layered. Culture as Supporting → layered onto another experience. Belonging only where a participation / group context exists."
+  },
+  {
+   "rule": "Participation profile → structure",
+   "text": "Onboarding / Casual → open entry or low-barrier booked entry; Repeat → recurring + progression; Core / Expert → activity-specific, possibly gated by capacity or skill. If activity data are unknown, no category is forced and structure follows the objective."
+  },
+  {
+   "rule": "Baseline vs differentiation",
+   "text": "What is common in the brand / category / market is parity (include deliberately or skip). Differentiation is located in structure, proof tier or culture mode. Dataset rarity (white space) is a hypothesis to test, never a recommendation by itself."
+  },
+  {
+   "rule": "Configuration → format",
+   "text": "Format is chosen after layers and permanence; each Brief states WHY THIS FORMAT and WHY NOT the obvious alternative (flagship, run club, pop-up, event-only). A format is never chosen because it looks impressive or because it is easier to count."
+  },
+  {
+   "rule": "Layer → permanence",
+   "text": "Each selected layer states its need: permanent infrastructure / temporary activation / in-session element / outdoor route (Framework location and permanence node)."
+  },
+  {
+   "rule": "Configuration → measurement",
+   "text": "The intended success stage comes from the accepted objective → stage defaults; the KPI set follows (ceiling 5, 6 with co-primary); consumer-side primaries may remain \"planned — not yet measurable\" and are never replaced by attendance."
+  },
+  {
+   "rule": "Value Position",
+   "text": "Recorded as supplied (price / accessibility stance, paid vs free, premium-space intent) or \"unknown where not supplied\". It may constrain access and format; no premium outcome is inferred from Proof or Culture."
+  },
+  {
+   "rule": "Language",
+   "text": "Primary Brief layer uses client language: Context Conditions / Watch Variables, no theme codes, no evidence IDs. Working terms are Framework-layer only. Traceability goes to the appendix layer."
+  }
+ ],
+ "journeyRules": [
+  {
+   "moment": "BEFORE",
+   "include": "always",
+   "condition": "always",
+   "purpose": "How the participant discovers, accesses (open / booked / gated) and prepares."
+  },
+  {
+   "moment": "ARRIVAL",
+   "include": "always",
+   "condition": "always",
+   "purpose": "What establishes relevance and orientation for the selected primary layer."
+  },
+  {
+   "moment": "CORE EXPERIENCE",
+   "include": "always",
+   "condition": "always",
+   "purpose": "What the participant actually does."
+  },
+  {
+   "moment": "PROOF MOMENT",
+   "include": "conditional",
+   "condition": "only if Proof is Primary or Supporting",
+   "purpose": "Where and how the claim is presented / used; which Proof-chain stage it targets."
+  },
+  {
+   "moment": "PARTICIPATION / SOCIAL MOMENT",
+   "include": "conditional",
+   "condition": "only if Participation is Primary or Supporting",
+   "purpose": "The group / social element and its structure."
+  },
+  {
+   "moment": "CULTURE MOMENT",
+   "include": "conditional",
+   "condition": "only if Culture is Primary or Supporting",
+   "purpose": "Where culture is expressed; local vs global; identity / belonging logic."
+  },
+  {
+   "moment": "EXIT",
+   "include": "always",
+   "condition": "always",
+   "purpose": "What closes the experience; where opt-in feedback may sit without gating exit."
+  },
+  {
+   "moment": "RETURN / FOLLOW-UP",
+   "include": "conditional",
+   "condition": "where the success stage or measurement needs it",
+   "purpose": "What creates repeat, progression, delayed measurement or next action."
+  }
+ ],
+ "requirementRules": [
+  {
+   "element": "test zone",
+   "requiredWhen": "Proof at operable / specialized level",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "fitting / scan area",
+   "requiredWhen": "Proof at basic trial / fitting level or above; scan data only with explicit consent",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "trial route",
+   "requiredWhen": "Proof that must be tested in real conditions, or Participation that runs outdoors",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "repair / service point",
+   "requiredWhen": "Service / Utility objective, or repair used as proof",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "briefing / education area",
+   "requiredWhen": "Proof that needs a claim explained, or progression-based participation",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "community gathering area",
+   "requiredWhen": "Participation Primary or Supporting with a social moment",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "workshop zone",
+   "requiredWhen": "Culture or Participation delivered as small-group sessions",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "event / performance zone",
+   "requiredWhen": "Culture Primary with programmed content",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "archive / storytelling zone",
+   "requiredWhen": "Culture mode = global brand culture / archive only",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "product trial",
+   "requiredWhen": "Trial or Proof objectives; otherwise optional baseline",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "check-in / booking",
+   "requiredWhen": "Where capacity / safety needs it, or as opt-in measurement; never a gate for an open format only to count it",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  },
+  {
+   "element": "post-experience feedback point",
+   "requiredWhen": "Where consumer-side measures are planned; opt-in, sampled, never blocking exit",
+   "values": [
+    "Required",
+    "Optional",
+    "Not needed"
+   ]
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "TEST-ARCHETYPE-A",
+   "archetype": "Participation-led / Community",
+   "label": "test archetype — no final brand assigned",
+   "isFinalDemonstration": false,
+   "brandAssigned": null,
+   "inputs": {
+    "brand": [
+     "Current role / position: a specialty running brand with one established retail hub in the city.",
+     "Existing experience baseline: hosts free, open weekly group runs from the store, as many stores in this market do.",
+     "Proof capability: standard fitting only; no documented technical proof capability.",
+     "Cultural role: local running identity; not a culture-led brand.",
+     "Known evidence limitations: published head counts are self-stated; no record shows repeat participation."
+    ],
+    "activity": [
+     "Activity type: road running.",
+     "Commitment profile: casual and core runners both present; local split unknown.",
+     "Context: Onboarding / Casual and Repeat runners; Core / Expert not the main target.",
+     "Activity-specific unknowns: local share of runners who join groups; local repeat behaviour."
+    ],
+    "market": [
+     "Geography: dense city with a strong running scene (not specified).",
+     "Local retail / community context: many free, open store runs already offered.",
+     "Local participation context: most runners report running alone; organized group running is a minority (survey context).",
+     "Local cultural context: not decisive for this objective.",
+     "Market evidence limitations: listings show sessions scheduled, not attended or repeated."
+    ],
+    "objective": [
+     "Primary objective: Community / Gathering.",
+     "Secondary objective: none.",
+     "Evidence status of the objective family: supported as stated intent across several brands; outcomes unmeasured."
+    ],
+    "value": [
+     "Price / accessibility stance: unknown (not supplied).",
+     "Paid vs free participation: free is the local norm; brand stance unknown.",
+     "Premium-space intent: unknown (not supplied)."
+    ],
+    "context": [
+     "Community Baseline Pressure — open recurring runs are treated as standard here; differentiation must come from structure.",
+     "Participation Layering — runners differ by commitment; one programme does not fit all.",
+     "Experience Accountability — growing requests to show use and repeat, not head counts.",
+     "Value Tension (open) — free vs paid participation is an open decision, not a trend."
+    ]
+   },
+   "diagnosis": {
+    "profile": "Onboarding / Casual and Repeat road runners. Core / Expert runners are not the main audience; they are welcome but not designed for.",
+    "baseline": "A free, open weekly group run from the store, no registration. This is what the market already commonly provides.",
+    "differentiation": "Structure, not presence: a progression from first session to regular group within a defined cycle, with continuity (the same level group and hosts) so that a first-time runner has a reason and a path to come back. Having a run club is not the differentiator.",
+    "proof": "None — the objective has no technical claim to prove; standard fitting stays as store baseline and is not part of the experience.",
+    "culture": "None as a designed layer — local running identity may grow from the programme, but it is not designed or measured as Culture.",
+    "structure": "Recurring + progression-based, with open entry at the onboarding level (no membership gate) and opt-in check-in. Why: Community success means return; open entry protects the low barrier; progression gives the reason to return."
+   },
+   "configuration": {
+    "experienceStrategy": "For casual and newly starting road runners in a city where free store runs are already common, create a recurring progression programme anchored at the existing store hub that helps build community by moving first-time participants into a second and third session within a defined cycle, rather than relying on another open weekly run counted by self-reported head counts.",
+    "layers": {
+     "PROOF": {
+      "role": "Not needed",
+      "detail": {}
+     },
+     "PARTICIPATION": {
+      "role": "Primary",
+      "detail": {
+       "structure": "recurring + progression-based (entry level → regular group → optional training block)",
+       "frequency": "weekly sessions within a repeating cycle",
+       "access": "open entry at the onboarding level; optional booking; no membership gate",
+       "progression": "named levels with a clear next step at the end of each cycle",
+       "onboarding_repeat": "first-session welcome by a host; personal invitation to the next session; same level group on return"
+      }
+     },
+     "CULTURE": {
+      "role": "Not needed",
+      "detail": {}
+     }
+    }
+   },
+   "format": {
+    "chosen": "recurring programme anchored at the existing community hub / store",
+    "why": "The objective is return; it needs repeated, predictable touchpoints and a low barrier, not a new space.",
+    "whyNot": [
+     {
+      "q": "Why not a flagship?",
+      "a": "There is no proof or culture need; a larger space does not create return visits and would add cost without serving the objective."
+     },
+     {
+      "q": "Why not another run club?",
+      "a": "An open weekly run is standard in this market; it would add a session, not a reason to return."
+     },
+     {
+      "q": "Why not a pop-up or event-only?",
+      "a": "One-time formats cannot produce repeat participation, which is the success stage."
+     }
+    ],
+    "permanence": {
+     "chosen": "recurring",
+     "why": "The programme recurs weekly in cycles on an existing permanent hub; no new permanent build is needed.",
+     "layers": {
+      "PARTICIPATION": [
+       "in-session element",
+       "outdoor route (public)"
+      ]
+     }
+    }
+   },
+   "journey": [
+    {
+     "moment": "BEFORE",
+     "text": "Runner finds the programme in store or online, chooses an entry level, and may register (optional)."
+    },
+    {
+     "moment": "ARRIVAL",
+     "text": "A host greets first-timers by name, explains the level groups and the cycle; relevance = \"there is a group at your level\"."
+    },
+    {
+     "moment": "CORE EXPERIENCE",
+     "text": "Group run at the chosen level, led by the same hosts each week."
+    },
+    {
+     "moment": "PARTICIPATION / SOCIAL MOMENT",
+     "text": "Short gathering after the run at the hub; introductions within the level group."
+    },
+    {
+     "moment": "EXIT",
+     "text": "Host confirms the next session date; opt-in check-in for those who agree."
+    },
+    {
+     "moment": "RETURN / FOLLOW-UP",
+     "text": "Invitation to the next session within the cycle; milestone at cycle end with a step to the next level."
+    }
+   ],
+   "requirements": {
+    "required": [
+     {
+      "element": "check-in / booking",
+      "why": "Opt-in check-in records repeat; it must not gate open entry."
+     },
+     {
+      "element": "community gathering area",
+      "why": "The social moment before / after the run is part of the repeat logic."
+     },
+     {
+      "element": "briefing / education area",
+      "why": "Level groups need a short briefing at the start."
+     }
+    ],
+    "optional": [
+     {
+      "element": "product trial",
+      "why": "Store baseline; may be offered, not part of the programme."
+     },
+     {
+      "element": "post-experience feedback point",
+      "why": "Only if the later belonging construct is planned."
+     }
+    ],
+    "notNeeded": [
+     {
+      "element": "test zone",
+      "why": "No technical claim."
+     },
+     {
+      "element": "fitting / scan area",
+      "why": "Proof not needed."
+     },
+     {
+      "element": "trial route",
+      "why": "The run uses public streets / parks; no dedicated route."
+     },
+     {
+      "element": "repair / service point",
+      "why": "No service objective."
+     },
+     {
+      "element": "workshop zone",
+      "why": "No small-group sessions beyond the run."
+     },
+     {
+      "element": "event / performance zone",
+      "why": "No programmed culture content."
+     },
+     {
+      "element": "archive / storytelling zone",
+      "why": "Culture not needed."
+     }
+    ],
+    "spatialRelationships": [
+     "Gathering should not block retail flow (group size changes week to week).",
+     "Check-in sits before the run start but is not mandatory for open entry.",
+     "The gathering area should connect directly to the street / route start."
+    ]
+   },
+   "measurement": {
+    "objective": "Community / Gathering",
+    "stage": "repeated",
+    "primary": "Share of first-time participants (identified by opt-in check-in) who return within 30 days",
+    "process": [
+     "Method-counted attendance per session (opt-in check-in + host count of non-opt-in runners)",
+     "Sessions held vs scheduled"
+    ],
+    "diagnostic": "First → second-session conversion by entry level",
+    "commercial": "Not used (Commercial Support is not an objective). Store Context (Level 0) may be shown beside the plan as context only.",
+    "method": "Opt-in check-in with minimum identifier; anonymous host head count for others.",
+    "window": "30 days (default for weekly recurring community programmes) plus cycle completion.",
+    "quality": {
+     "Directness": "Direct",
+     "Source": "Observed",
+     "Linkage": "Matched for opt-in participants; unmatched aggregate for others",
+     "Design": "None"
+    },
+    "limit": "Repeat ≠ belonging ≠ value. Opt-in participants may differ from others. Result applies to this hub, activity and cycle only.",
+    "cv": "Optional — belonging may be added later (proposed measurement constructs requiring consumer-side validation).",
+    "privacy": "Identity match is opt-in; minimum identifier only; defined retention period; non-opt-in runners counted anonymously (weaker but privacy-safe).",
+    "failure": "First-time runners rarely return within 30 days; attendance grows while repeat stays flat; or results rest only on self-reported head counts."
+   },
+   "rationale": [
+    {
+     "decision": "Primary layer",
+     "chosen": "Participation",
+     "rejected": "Proof or Culture",
+     "why": "Community success is return; there is no technical claim and culture is not the objective."
+    },
+    {
+     "decision": "Format",
+     "chosen": "Recurring programme at the existing hub",
+     "rejected": "Flagship / pop-up",
+     "why": "Repeat needs recurring touchpoints, not a new or temporary space."
+    },
+    {
+     "decision": "Participation structure",
+     "chosen": "Recurring + progression, open entry",
+     "rejected": "Open weekly run only / membership-gated club",
+     "why": "Open-only is standard here; a gate would raise the barrier for onboarding runners."
+    },
+    {
+     "decision": "Proof level",
+     "chosen": "None",
+     "rejected": "Basic trial / fitting",
+     "why": "No claim to prove; fitting stays as store baseline."
+    },
+    {
+     "decision": "Measurement target",
+     "chosen": "Repeated (30-day return of first-timers)",
+     "rejected": "Attendance / members",
+     "why": "Attendance ≠ repeat participation; members ≠ participants."
+    },
+    {
+     "decision": "Access",
+     "chosen": "Open + opt-in check-in",
+     "rejected": "Mandatory registration",
+     "why": "Measurement convenience must never be used as the sole reason to select an experience format."
+    }
+   ],
+   "unknowns": {
+    "basis": "Records show open store runs listed weekly in this kind of market and self-stated head counts; national data show large casual and core groups; surveys show organized group running is a minority.",
+    "inference": "That structure (progression and continuity) rather than presence is the differentiator; that a 30-day window fits weekly sessions.",
+    "unknown": "Any brand programme's repeat rate; local demand for organized group running; whether progression raises return.",
+    "change": "If the local market has few open runs (Community Baseline Pressure off), a simple open recurring run may already differentiate; if demand for organized groups is very low, the programme should be smaller."
+   },
+   "designHandoff": {
+    "principle": "Make the second visit easier than the first.",
+    "primary": "Participation",
+    "supporting": "None",
+    "enable": [
+     "Low-barrier entry for first-time runners",
+     "Sorting into level groups at the start",
+     "A gathering moment before / after that does not block retail",
+     "Opt-in check-in that never gates entry",
+     "A visible cue for the next session and the next level"
+    ],
+    "avoid": [
+     "A flagship-scale showpiece",
+     "A membership gate as an entry requirement",
+     "Turning the session into a sales event",
+     "Mandatory registration only to make it countable"
+    ],
+    "atmosphere": [
+     "low-barrier",
+     "social openness",
+     "continuity"
+    ]
+   }
+  },
+  {
+   "id": "TEST-ARCHETYPE-B",
+   "archetype": "Proof-led / Technical Credibility",
+   "label": "test archetype — no final brand assigned",
+   "isFinalDemonstration": false,
+   "brandAssigned": null,
+   "inputs": {
+    "brand": [
+     "Current role / position: an outdoor / trail brand with technical products and repair capability.",
+     "Existing experience baseline: in-store product information, try-on and occasional clinics.",
+     "Proof capability: technical product and repair capability exist; current in-store proof is informational.",
+     "Cultural role: not central to this objective.",
+     "Known evidence limitations: the credibility aim is stated rarely in public records; no record shows consumer belief; brand-family sources are interested."
+    ],
+    "activity": [
+     "Activity type: trail running.",
+     "Commitment profile: repeat and core trail runners targeted; local split unknown.",
+     "Context: Repeat and Core / Expert trail runners; Onboarding secondary.",
+     "Activity-specific unknowns: local split by commitment; local terrain access per site."
+    ],
+    "market": [
+     "Geography: city or region with direct trail / mountain access (not specified).",
+     "Local retail / community context: product education and clinics are offered by several brands.",
+     "Local participation context: trail groups exist; the share of trail runners who feel part of a community has been lower recently (trail survey).",
+     "Local cultural context: not decisive for this objective.",
+     "Market evidence limitations: no consumer data on belief in technical claims."
+    ],
+    "objective": [
+     "Primary objective: Technical Credibility.",
+     "Secondary objective: none.",
+     "Evidence status of the objective family: thin — rarely stated; consumer side unsupported."
+    ],
+    "value": [
+     "Price / accessibility stance: unknown (not supplied).",
+     "Paid vs free participation: small paid clinics exist in the market; brand stance unknown.",
+     "Premium-space intent: unknown (not supplied); no premium outcome is inferred from Proof."
+    ],
+    "context": [
+     "Proof Tiering — basic try-on is becoming standard; specialized proof is where credibility may differ.",
+     "Experience Accountability — requests to show use, not presence, of proof.",
+     "Participation Layering — core and repeat trail runners need activity-specific sessions.",
+     "Value Tension (open) — paid vs free clinics is an open decision."
+    ]
+   },
+   "diagnosis": {
+    "profile": "Repeat and Core / Expert trail runners; Onboarding runners welcome in introductory slots but not the main audience.",
+    "baseline": "Product information, basic try-on and occasional clinics — common across brands in this category.",
+    "differentiation": "Operable proof under realistic conditions: participants test specific, stated product claims on real or simulated terrain and see repair capability in action. Repair as a visible programme is rare in the reviewed records; that rarity is a hypothesis to test, not proof of opportunity.",
+    "proof": "Operable / specialized — WHY: the objective is belief in a technical claim; reading or trying on in a shop does not let the participant judge the claim, and basic try-on is becoming standard.",
+    "culture": "None — no objective requires it.",
+    "structure": "Activity-specific, small booked sessions (capacity and safety on terrain), with an open informational area. Why: tests need guidance and repeatable conditions."
+   },
+   "configuration": {
+    "experienceStrategy": "For repeat and core trail runners, create an operable terrain-proof programme that helps build technical credibility by letting participants test specific, stated product claims on real or simulated terrain and see repair capability, rather than relying on in-store displays or basic try-on that is becoming standard.",
+    "layers": {
+     "PROOF": {
+      "role": "Primary",
+      "detail": {
+       "level": "operable / specialized",
+       "mechanism": "guided test of stated claims (e.g. grip, stability) on an outdoor route and a simulated-terrain test surface; visible repair demonstration",
+       "location": "briefing before the test; test during the session; repair visible at the base",
+       "stage": "Believed (Proof chain); Used and Understood recorded separately"
+      }
+     },
+     "PARTICIPATION": {
+      "role": "Supporting",
+      "detail": {
+       "structure": "activity-specific, small booked sessions",
+       "frequency": "periodic within the trail season",
+       "access": "booked (capacity / safety); open informational area",
+       "progression": "not required",
+       "onboarding_repeat": "optional introductory slot; invitation to the next seasonal session"
+      }
+     },
+     "CULTURE": {
+      "role": "Not needed",
+      "detail": {}
+     }
+    }
+   },
+   "format": {
+    "chosen": "training base (semi-permanent base with trail access); travelling activation only as fallback where no base site exists",
+    "why": "Operable proof needs terrain access and repeatable test conditions; a base allows the same tests to run across the season.",
+    "whyNot": [
+     {
+      "q": "Why not a flagship?",
+      "a": "A city-centre flagship lacks terrain; size and visibility do not make a claim testable."
+     },
+     {
+      "q": "Why not a run club?",
+      "a": "An open run measures attendance, not belief in a claim."
+     },
+     {
+      "q": "Why not a pop-up?",
+      "a": "Credible claim testing needs repeatable conditions; a pop-up is a fallback, not the default."
+     },
+     {
+      "q": "Why not event-only?",
+      "a": "A one-off event cannot support delayed follow-up or repeated measurement of belief."
+     }
+    ],
+    "permanence": {
+     "chosen": "semi-permanent",
+     "why": "Repeatable tests need fixed infrastructure across the season; the programme itself is seasonal.",
+     "layers": {
+      "PROOF": [
+       "permanent infrastructure (test surface, repair point)",
+       "outdoor route"
+      ],
+      "PARTICIPATION": [
+       "in-session element"
+      ]
+     }
+    }
+   },
+   "journey": [
+    {
+     "moment": "BEFORE",
+     "text": "Participant books a session and chooses which claim / product to test; receives what to bring."
+    },
+    {
+     "moment": "ARRIVAL",
+     "text": "Orientation states the claim being tested and how it will be tested; establishes technical relevance."
+    },
+    {
+     "moment": "CORE EXPERIENCE",
+     "text": "Guided test on the outdoor route and simulated-terrain surface."
+    },
+    {
+     "moment": "PROOF MOMENT",
+     "text": "Side-by-side test of conditions or products; repair demonstration at the visible repair point."
+    },
+    {
+     "moment": "PARTICIPATION / SOCIAL MOMENT",
+     "text": "Short small-group debrief with the guide (supporting)."
+    },
+    {
+     "moment": "EXIT",
+     "text": "Short opt-in credibility and comprehension questions; no gating of exit."
+    },
+    {
+     "moment": "RETURN / FOLLOW-UP",
+     "text": "Opt-in delayed follow-up; next seasonal session; repair service."
+    }
+   ],
+   "requirements": {
+    "required": [
+     {
+      "element": "test zone",
+      "why": "Simulated terrain for repeatable claim tests."
+     },
+     {
+      "element": "trial route",
+      "why": "Real-condition testing needs immediate outdoor access."
+     },
+     {
+      "element": "briefing / education area",
+      "why": "The claim must be stated before the test (Understood)."
+     },
+     {
+      "element": "product trial",
+      "why": "A test pool of products is the proof mechanism."
+     },
+     {
+      "element": "repair / service point",
+      "why": "Repair is part of the proof; it must be visible."
+     },
+     {
+      "element": "check-in / booking",
+      "why": "Capacity and safety on terrain."
+     },
+     {
+      "element": "post-experience feedback point",
+      "why": "Planned consumer-side measures (opt-in)."
+     }
+    ],
+    "optional": [
+     {
+      "element": "fitting / scan area",
+      "why": "Only with explicit consent for foot-scan data."
+     },
+     {
+      "element": "community gathering area",
+      "why": "Small debrief space; not a social hub."
+     }
+    ],
+    "notNeeded": [
+     {
+      "element": "workshop zone",
+      "why": "Not part of the proof mechanism."
+     },
+     {
+      "element": "event / performance zone",
+      "why": "No culture programme."
+     },
+     {
+      "element": "archive / storytelling zone",
+      "why": "Culture not needed."
+     }
+    ],
+    "spatialRelationships": [
+     "Briefing comes before the test (claim before trial).",
+     "Trial needs immediate outdoor access.",
+     "Repair should remain visible rather than back-of-house.",
+     "Check-in comes before trial; the informational area stays open without booking."
+    ]
+   },
+   "measurement": {
+    "objective": "Technical Credibility",
+    "stage": "Believed (Proof chain)",
+    "primary": "Perceived credibility of the tested claim among participants vs a non-exposed comparison group — proposed measurement constructs requiring consumer-side validation. Status: planned — not yet measurable.",
+    "process": [
+     "Used: claim tests completed per product / claim (booking and test log)",
+     "Booked vs attended sessions"
+    ],
+    "diagnostic": "Understood: correct identification of the tested benefit — proposed measurement constructs requiring consumer-side validation",
+    "commercial": "Not used. Store Context (Level 0) may be shown as context only.",
+    "method": "Test log; short opt-in exit items; comparison intercept of non-exposed visitors; opt-in delayed follow-up.",
+    "window": "Exit and a delayed follow-up within the same season (programme cycle).",
+    "quality": {
+     "Directness": "Direct (belief) / Direct (Used)",
+     "Source": "Self-reported (belief, comprehension); Observed (tests)",
+     "Linkage": "Unmatched aggregate; matched only for opt-in follow-up",
+     "Design": "Comparative (exposed vs non-exposed)"
+    },
+    "limit": "Believed ≠ Valued; satisfaction ≠ belief; prior product users may bias results; belief right after a test may fade; the objective family is thin.",
+    "cv": "Required (planned only; not executed now).",
+    "privacy": "Booking data minimum necessary; foot-scan / biometric-like data only with explicit consent; follow-up contact opt-in; defined retention period.",
+    "failure": "No credibility difference between participants and the comparison group; tests completed but the tested benefit is not understood; or belief reported only through satisfaction."
+   },
+   "rationale": [
+    {
+     "decision": "Primary layer",
+     "chosen": "Proof",
+     "rejected": "Participation or Culture",
+     "why": "The objective is belief in a technical claim."
+    },
+    {
+     "decision": "Format",
+     "chosen": "Training base with trail access",
+     "rejected": "Flagship / pop-up / event-only",
+     "why": "Tests need terrain and repeatable conditions across a season."
+    },
+    {
+     "decision": "Participation structure",
+     "chosen": "Small booked activity-specific sessions (supporting)",
+     "rejected": "Open run club",
+     "why": "Guidance and safety on terrain; attendance is not the outcome."
+    },
+    {
+     "decision": "Proof level",
+     "chosen": "Operable / specialized",
+     "rejected": "Informational / basic try-on",
+     "why": "Basic try-on is becoming standard and does not let a claim be judged."
+    },
+    {
+     "decision": "Measurement target",
+     "chosen": "Believed (Proof chain), planned — not yet measurable",
+     "rejected": "Satisfaction / number of tests",
+     "why": "Satisfaction ≠ belief; Used ≠ Believed."
+    },
+    {
+     "decision": "Culture",
+     "chosen": "Not needed",
+     "rejected": "Culture supporting",
+     "why": "No second objective justifies it."
+    }
+   ],
+   "unknowns": {
+    "basis": "Records commonly describe proof elements that are presented, not used; no record shows understanding, belief or value; the credibility aim is stated rarely and by interested sources; trail participation grew in industry-affiliated data; community feeling among trail runners has been lower recently.",
+    "inference": "That operable proof on terrain differentiates when basic try-on is standard; that a training base suits repeatable tests.",
+    "unknown": "Whether testing changes belief; whether participants value it; how a repair programme performs (no records).",
+    "change": "If operable proof also becomes standard locally (Proof Tiering shifts further), differentiation moves to specialized proof; if the client does not confirm Technical Credibility as the objective, the Brief shifts to Trial or Product Understanding (Used / Understood)."
+   },
+   "designHandoff": {
+    "principle": "Let the participant test the claim, not just read it.",
+    "primary": "Proof",
+    "supporting": "Participation",
+    "enable": [
+     "Realistic terrain testing with repeatable conditions",
+     "The claim stated clearly before each test",
+     "Repair visible as part of the proof",
+     "Small guided groups",
+     "Side-by-side comparison of conditions or products"
+    ],
+    "avoid": [
+     "Display-only proof",
+     "A showpiece look without real test capability",
+     "Satisfaction surveys used as credibility",
+     "Turning the base into an open run club"
+    ],
+    "atmosphere": [
+     "technical clarity",
+     "expert credibility",
+     "focused experimentation"
+    ]
+   }
+  },
+  {
+   "id": "TEST-ARCHETYPE-C",
+   "archetype": "Culture-led / Cultural Relevance",
+   "label": "test archetype — no final brand assigned",
+   "isFinalDemonstration": false,
+   "brandAssigned": null,
+   "inputs": {
+    "brand": [
+     "Current role / position: a performance brand whose recent concept stores lead with style and local creative communities.",
+     "Existing experience baseline: culture-led concept stores and one-time activations.",
+     "Proof capability: not relevant to this objective.",
+     "Cultural role: host of local creative and sport-culture communities.",
+     "Known evidence limitations: culture-led spaces are described in records, but there is no attendance or valuation record; agency sources are interested."
+    ],
+    "activity": [
+     "Activity type: lifestyle-adjacent; sport is the cultural reference (e.g. football culture, personal style).",
+     "Commitment profile: not applicable — commitment categories are not forced where activity data are unknown.",
+     "Context: identity-based audiences rather than commitment levels.",
+     "Activity-specific unknowns: who takes part and how often."
+    ],
+    "market": [
+     "Geography: major city with an active local creative scene (not specified).",
+     "Local retail / community context: several brands run culture-led concept stores in such cities.",
+     "Local participation context: unknown.",
+     "Local cultural context: local creative and sport-culture communities.",
+     "Market evidence limitations: no data on cultural relevance or attendance."
+    ],
+    "objective": [
+     "Primary objective: Cultural Relevance / Identity.",
+     "Secondary objective: none.",
+     "Evidence status of the objective family: supported as stated intent; outcomes undescribed."
+    ],
+    "value": [
+     "Price / accessibility stance: as supplied by the client; otherwise unknown.",
+     "Paid vs free participation: unknown (not supplied).",
+     "Premium-space intent: unknown; premium wording in records is observational only and is not an outcome."
+    ],
+    "context": [
+     "Culture as a Separate Layer — culture works independently of proof and is measured on its own.",
+     "Experience Accountability — requests to show more than footfall.",
+     "Value Tension (open) — no premium inference from culture."
+    ]
+   },
+   "diagnosis": {
+    "profile": "Identity-based audiences: local creative and sport-culture communities. Onboarding / Repeat / Core categories are not applied.",
+    "baseline": "Culture-led concept stores with collaborations and one-time activations exist across several brands in major cities.",
+    "differentiation": "A locally co-programmed, recurring culture series in which local communities present their own work, with the brand as host. A recurring culture programme is rare in the reviewed records; that rarity is a hypothesis to test, not an opportunity in itself.",
+    "proof": "None — no technical claim serves this objective.",
+    "culture": "Local + collaboration / identity mode, dedicated (not layered onto another experience). Culture is primary.",
+    "structure": "One-time workshops and events within a recurring programme series; open entry; booking only for capacity-limited workshops. Why: relevance needs repeated local presence; participation supports culture and is not the objective."
+   },
+   "configuration": {
+    "experienceStrategy": "For local creative and sport-culture communities in a major city, create a locally co-programmed culture space that helps build cultural relevance by giving those communities a recurring stage for their own work and identity, rather than relying on footfall or a performance-proof showcase.",
+    "layers": {
+     "PROOF": {
+      "role": "Not needed",
+      "detail": {}
+     },
+     "PARTICIPATION": {
+      "role": "Supporting",
+      "detail": {
+       "structure": "one-time workshops / events within a recurring series",
+       "frequency": "per programme edition",
+       "access": "open entry; booking only for small workshops",
+       "progression": "not required",
+       "onboarding_repeat": "invitation to the next edition"
+      }
+     },
+     "CULTURE": {
+      "role": "Primary",
+      "detail": {
+       "mode": "local + collaboration / identity",
+       "local_global": "local first; global brand culture only as backdrop",
+       "identity_belonging": "identity fit for audiences; belonging only inside workshops (group context)",
+       "dedicated": "dedicated programme space, not layered onto a run or proof experience"
+      }
+     }
+    }
+   },
+   "format": {
+    "chosen": "standard retail with a culture-led programme space, plus a recurring event series (a pop-up may be used to test the concept first)",
+    "why": "Culture needs a local place and a rotating programme; relevance needs repeated presence in the local scene.",
+    "whyNot": [
+     {
+      "q": "Why not a flagship?",
+      "a": "No proof need; scale does not show relevance; no premium outcome is inferred."
+     },
+     {
+      "q": "Why not a run club?",
+      "a": "Participation is not the objective; a run would measure attendance, not relevance."
+     },
+     {
+      "q": "Why not pop-up only?",
+      "a": "A single pop-up cannot show relevance across editions; it can test the concept before the series."
+     }
+    ],
+    "permanence": {
+     "chosen": "semi-permanent",
+     "why": "A fixed, flexible programme space hosts a rotating recurring series.",
+     "layers": {
+      "CULTURE": [
+       "permanent infrastructure (flexible programme space)",
+       "temporary activation (each edition)"
+      ],
+      "PARTICIPATION": [
+       "in-session element"
+      ]
+     }
+    }
+   },
+   "journey": [
+    {
+     "moment": "BEFORE",
+     "text": "Local partners announce each edition; open entry; booking only for small workshops."
+    },
+    {
+     "moment": "ARRIVAL",
+     "text": "Work by local creators is visible at entry; establishes local relevance and orientation."
+    },
+    {
+     "moment": "CORE EXPERIENCE",
+     "text": "Exhibition, talk, performance or workshop in the edition."
+    },
+    {
+     "moment": "CULTURE MOMENT",
+     "text": "Co-created local work presented with the community."
+    },
+    {
+     "moment": "PARTICIPATION / SOCIAL MOMENT",
+     "text": "Small-group workshop (supporting)."
+    },
+    {
+     "moment": "EXIT",
+     "text": "Sampled, opt-in short relevance and identity-fit questions; never blocking exit."
+    },
+    {
+     "moment": "RETURN / FOLLOW-UP",
+     "text": "Next edition announced; sampled delayed follow-up (opt-in)."
+    }
+   ],
+   "requirements": {
+    "required": [
+     {
+      "element": "event / performance zone",
+      "why": "A flexible programme area for rotating editions."
+     },
+     {
+      "element": "workshop zone",
+      "why": "Small-group sessions within editions."
+     },
+     {
+      "element": "community gathering area",
+      "why": "Local communities need a place to meet around the programme."
+     },
+     {
+      "element": "post-experience feedback point",
+      "why": "Sampled consumer-side measures (opt-in)."
+     }
+    ],
+    "optional": [
+     {
+      "element": "archive / storytelling zone",
+      "why": "Only if brand heritage is part of the local story."
+     },
+     {
+      "element": "check-in / booking",
+      "why": "Only for capacity-limited workshops."
+     }
+    ],
+    "notNeeded": [
+     {
+      "element": "test zone",
+      "why": "No proof."
+     },
+     {
+      "element": "fitting / scan area",
+      "why": "No proof."
+     },
+     {
+      "element": "trial route",
+      "why": "No proof or outdoor participation."
+     },
+     {
+      "element": "repair / service point",
+      "why": "No service objective."
+     },
+     {
+      "element": "product trial",
+      "why": "No proof."
+     }
+    ],
+    "spatialRelationships": [
+     "The programme area should be visible from entry (it establishes relevance).",
+     "Programme and gathering should not block retail flow during editions.",
+     "Open entry without check-in; booking applies only to small workshops."
+    ]
+   },
+   "measurement": {
+    "objective": "Cultural Relevance / Identity",
+    "stage": "valued / trusted via the Culture Valuation Module (minimum process stage: used / attended)",
+    "primary": "Cultural relevance among attendees, measured separately from attendance — proposed measurement constructs requiring consumer-side validation. Status: planned — not yet measurable.",
+    "process": [
+     "Sampled attendance per edition (sample counts / intercepts)",
+     "Editions held vs scheduled"
+    ],
+    "diagnostic": "Identity fit — proposed measurement constructs requiring consumer-side validation",
+    "commercial": "Not used; no premium or commercial inference. Store Context (Level 0) may be shown as context only.",
+    "method": "Sampled anonymous intercepts; sample counts; opt-in delayed follow-up; repeated measurement across editions.",
+    "window": "Per edition and across editions (seasonal / next relevant cycle).",
+    "quality": {
+     "Directness": "Direct (relevance and attendance counts)",
+     "Source": "Self-reported (relevance, identity fit); Observed (sample counts)",
+     "Linkage": "Unmatched aggregate",
+     "Design": "None (repeated measurement); Comparative if a non-attending comparison sample is added"
+    },
+    "limit": "Footfall ≠ cultural relevance; no composite culture score; no premium or commercial inference.",
+    "cv": "Required (planned only; not executed now).",
+    "privacy": "No identity match needed; intercepts anonymous; follow-up opt-in; defined retention period.",
+    "failure": "High attendance but low cultural relevance or identity fit among the intended local communities; or relevance reported only through footfall or social reach."
+   },
+   "rationale": [
+    {
+     "decision": "Primary layer",
+     "chosen": "Culture",
+     "rejected": "Proof or Participation",
+     "why": "The objective is cultural relevance; proof does not serve it."
+    },
+    {
+     "decision": "Format",
+     "chosen": "Culture-led programme space in standard retail + recurring series",
+     "rejected": "Flagship / run club",
+     "why": "No proof need; participation is not the objective."
+    },
+    {
+     "decision": "Participation structure",
+     "chosen": "One-time workshops within a recurring series (supporting)",
+     "rejected": "Recurring community programme as objective",
+     "why": "Belonging is not the target; culture is."
+    },
+    {
+     "decision": "Proof level",
+     "chosen": "None",
+     "rejected": "Informational proof",
+     "why": "No technical claim."
+    },
+    {
+     "decision": "Measurement target",
+     "chosen": "Cultural relevance (Culture Valuation Module), planned — not yet measurable",
+     "rejected": "Footfall / social reach",
+     "why": "Footfall ≠ cultural relevance."
+    },
+    {
+     "decision": "Diagnostic",
+     "chosen": "Identity fit",
+     "rejected": "Composite culture score",
+     "why": "Culture dimensions are reported separately; no composite score."
+    }
+   ],
+   "unknowns": {
+    "basis": "Brand and agency records state culture aims (youth culture, local relevance, personal style); culture-led spaces reach \"described\" only; agency sources are interested.",
+    "inference": "That local co-programming builds relevance; that a recurring series suits relevance better than one-off activations.",
+    "unknown": "Attendance and cultural relevance of culture-led spaces; how relevance relates to any later outcome.",
+    "change": "If culture-led concepts are already common locally, a different culture mode is needed; if the client's real objective is Brand Experience, the Brief moves to the brand-experience minimal set."
+   },
+   "designHandoff": {
+    "principle": "Give local culture a recurring stage, with the brand as host rather than subject.",
+    "primary": "Culture",
+    "supporting": "Participation",
+    "enable": [
+     "Flexible rotation of programme editions",
+     "Contribution by local partners",
+     "Open, low-barrier entry",
+     "Small workshops within editions",
+     "Feedback sampling that never gates entry or exit"
+    ],
+    "avoid": [
+     "A performance-proof showcase",
+     "Premium cues treated as the goal",
+     "Footfall used as success",
+     "Generic global content replacing local work"
+    ],
+    "atmosphere": [
+     "local identity",
+     "social openness",
+     "creative participation"
+    ]
+   }
+  }
+ ],
+ "scenarios": [
+  {
+   "role": "Hero case",
+   "brand": "Arc'teryx",
+   "activity": "Trail / Outdoor",
+   "market": "Vancouver",
+   "objective": "Technical Credibility",
+   "relatedArchetype": "Proof-led / Technical Credibility"
+  },
+  {
+   "role": "Contrast A",
+   "brand": "New Balance",
+   "activity": "Road Running",
+   "market": "Boston",
+   "objective": "Community / Retention",
+   "relatedArchetype": "Participation-led / Community"
+  },
+  {
+   "role": "Contrast C",
+   "brand": "adidas",
+   "activity": "Football / Sport Culture",
+   "market": "London",
+   "objective": "Cultural Relevance",
+   "relatedArchetype": "Culture-led / Cultural Relevance"
+  }
+ ],
+ "failureModes": [
+  {
+   "failure": "objective confusion",
+   "risk": "Treating a stated objective as an achieved outcome.",
+   "guard": "Objective families are stated intent; outcomes require a success stage and method."
+  },
+  {
+   "failure": "layer over-selection",
+   "risk": "Adding all three layers by default.",
+   "guard": "Layers chosen independently; one primary by default."
+  },
+  {
+   "failure": "parity mistaken for differentiation",
+   "risk": "Recommending what the market already treats as standard.",
+   "guard": "Baseline vs Differentiation step is mandatory and local."
+  },
+  {
+   "failure": "activity mismatch",
+   "risk": "Importing one activity's profile into another.",
+   "guard": "Profile per activity; unknown if not available."
+  },
+  {
+   "failure": "geography mismatch",
+   "risk": "Applying one market's baseline elsewhere.",
+   "guard": "Market baseline assessed locally; missing inputs stay unknown."
+  },
+  {
+   "failure": "measurement bias",
+   "risk": "Using store productivity or platform member counts as experience success.",
+   "guard": "Experience level separated from store level; membership ≠ attendance; correlation ≠ causation."
+  },
+  {
+   "failure": "over-reliance on easily counted formats",
+   "risk": "Favouring booked / gated programmes because they produce numbers.",
+   "guard": "Countability is never a selection reason; open entry kept where the audience is onboarding."
+  },
+  {
+   "failure": "dataset selection",
+   "risk": "Reading rarity in a collected case dataset as a market gap.",
+   "guard": "Formats are a working list, not a taxonomy; absence in a dataset ≠ absence in a market."
+  },
+  {
+   "failure": "attendance used as success for every objective",
+   "risk": null,
+   "guard": "Objective → stage matrix fixes a different default per family; attendance is process unless objective = Participation or Service."
+  },
+  {
+   "failure": "membership count used as retention",
+   "risk": null,
+   "guard": "Retention defined as same identifiable participant returning in a defined period; membership is context only."
+  },
+  {
+   "failure": "satisfaction used as credibility",
+   "risk": null,
+   "guard": "Believed requires credibility / belief items; satisfaction labelled \"not belief\"."
+  },
+  {
+   "failure": "footfall used as cultural relevance",
+   "risk": null,
+   "guard": "Culture Valuation Module mandatory where Culture is primary or supporting; footfall ≠ cultural relevance."
+  },
+  {
+   "failure": "store sales used as experience contribution",
+   "risk": null,
+   "guard": "Commercial ladder Level 0 = context only; experience contribution requires Level A–D with level declared."
+  },
+  {
+   "failure": "correlation presented as causality",
+   "risk": null,
+   "guard": "Levels A–C reported as \"commercially associated\"; Level D only with a defensible design."
+  },
+  {
+   "failure": "unknown recorded as zero",
+   "risk": null,
+   "guard": "Template field \"unknowns recorded as unknown\"; missing stages shown as unknown / planned."
+  },
+  {
+   "failure": "gated formats preferred because easier to measure",
+   "risk": null,
+   "guard": "Measurement convenience must never be used as the sole reason to select an experience format. Open formats measured via sampling."
+  },
+  {
+   "failure": "overly many KPIs",
+   "risk": null,
+   "guard": "KPI Selection Rule ceiling (5; 6 with co-primary)."
+  },
+  {
+   "failure": "measurement method changing the experience itself",
+   "risk": null,
+   "guard": "Prefer passive / sampled methods; check-ins opt-in; record method changes; do not gate an open format only to count it."
+  },
+  {
+   "failure": "consumer-side construct substituted by a proxy when no data exist",
+   "risk": null,
+   "guard": "Primary KPI recorded as \"planned — not yet measurable\"; proxy cannot replace it."
+  },
+  {
+   "failure": "privacy / consent breach in identity matching or foot-scan data",
+   "risk": null,
+   "guard": "Privacy / consent note mandatory in template; matched purchase only where allowed."
+  },
+  {
+   "failure": "Brief becomes generic agency language",
+   "risk": null,
+   "guard": "Strategy statement must name audience, objective, mechanism and the rejected baseline / proxy; it must reflect the diagnosis."
+  },
+  {
+   "failure": "every Brief uses all three layers",
+   "risk": null,
+   "guard": "Layer roles decided independently; default one primary; never three."
+  },
+  {
+   "failure": "every Brief recommends flagship",
+   "risk": null,
+   "guard": "\"Why not a flagship?\" is mandatory in each Brief."
+  },
+  {
+   "failure": "every Brief recommends community programme",
+   "risk": null,
+   "guard": "Format follows configuration; only Participation-primary Briefs default to a recurring programme."
+  },
+  {
+   "failure": "aesthetic direction appears before strategic logic",
+   "risk": null,
+   "guard": "Design handoff lists strategic qualities only; colours, materials, furniture and visual language are excluded."
+  },
+  {
+   "failure": "attendance replaces true outcome",
+   "risk": null,
+   "guard": "Primary KPI follows the success stage; consumer-side primaries stay \"planned — not yet measurable\"."
+  },
+  {
+   "failure": "research uncertainty disappears",
+   "risk": null,
+   "guard": "Every Brief has 09 Uncertainty (client) + appendix evidence layer with UNKNOWN and WHAT COULD CHANGE."
+  },
+  {
+   "failure": "dataset white space becomes recommendation automatically",
+   "risk": null,
+   "guard": "Rarity is labelled \"a hypothesis to test, not an opportunity / proof of opportunity\" wherever it is used."
+  },
+  {
+   "failure": "measurement plan changes the experience only to make it countable",
+   "risk": null,
+   "guard": "Opt-in check-in never gates open entry; sampled, anonymous feedback; the measurement-convenience guard is quoted."
+  },
+  {
+   "failure": "too many KPIs",
+   "risk": null,
+   "guard": ": 1 primary, 1–2 process, ≤1 diagnostic, ≤1 linkage; ceiling 5 (6 co-primary)."
+  },
+  {
+   "failure": "client cannot tell why one option was rejected",
+   "risk": null,
+   "guard": "Why-this-not-that table with the five mandatory rows + why-not list per format."
+  },
+  {
+   "failure": "privacy shortcuts for countability",
+   "risk": null,
+   "guard": "fields mandatory: opt-in identity match, minimum identifier, explicit consent for scan data and purchase linkage, defined retention period."
+  }
+ ]
+}

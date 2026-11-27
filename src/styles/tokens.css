@@ -1,21 +1,44 @@
 /* ===========================================================================
-   DESIGN TOKENS — the whole visual language of the Atlas lives in this file.
+   DESIGN TOKENS — the whole visual language of TLR lives in this file.
    Change a hex value here and it changes everywhere. Nothing else to edit.
 
-   Light editorial: a near-white ground, true-white cards with soft edges and
-   generous radius, large light display type. The technical blue/red accents
-   and the monospaced labels are kept — they are what still says "research
-   document" rather than "inspiration feed".
+   EDITORIAL INTELLIGENCE — the TLR identity.
+
+   Swiss editorial and independent research publications, not a product site:
+   a warm paper ground, carbon text, almost no corner radius, and one accent
+   that is used as a mark rather than as decoration. The monospaced labels and
+   the numbered sections stay — they are what says "research document", and
+   they predate the identity rather than being applied over it.
+
+   FOUR APPROVED COLOURS, and where each one actually goes:
+
+     Paper White  #F1F0EB  the ground
+     Carbon Black #171717  every piece of primary text
+     Archive Grey #A6A69E  tertiary text, rules, the quiet layer
+     Signal Green #B8F344  the accent — see the note below
+
+   SIGNAL GREEN IS A MARK, NOT A TEXT COLOUR. At 1.3:1 against Paper White it
+   fails every contrast threshold there is, so it is never used for type on
+   the ground: it fills, underlines, marks the active item and carries the
+   eye. Where a green *text* colour is genuinely needed on a light ground,
+   `--signal-deep` is the readable relative, and the bright value is reserved
+   for fills behind Carbon Black, which is where it is at its best.
    =========================================================================== */
 
 :root {
   /* --- Paper & ink ------------------------------------------------------- */
-  --paper:        #f7f6f3;  /* page ground — light, barely warm             */
-  --paper-sunk:   #efedE8;  /* recessed panels, table stripes                */
-  --paper-raised: #ffffff;  /* cards sitting above the page                  */
-  --ink:          #14141a;  /* primary text                                  */
-  --graphite:     #5a5a63;  /* secondary text, captions, metadata values     */
-  --pencil:       #90909a;  /* tertiary text, disabled, placeholders         */
+  --paper:        #f1f0eb;  /* Paper White — the ground                      */
+  --paper-sunk:   #e7e6e0;  /* recessed panels, table stripes                */
+  --paper-raised: #fbfaf7;  /* sheets sitting above the page                 */
+  --ink:          #171717;  /* Carbon Black — primary text                   */
+  --graphite:     #5b5b55;  /* secondary text, captions, metadata values     */
+  --pencil:       #a6a69e;  /* Archive Grey — tertiary, disabled, rules      */
+
+  /* --- The accent --------------------------------------------------------
+     Signal Green, and the one darker relative that may carry type. */
+  --signal:       #b8f344;  /* fills, marks, active state, rules             */
+  --signal-sunk:  #eefbd0;  /* the lightest wash, for a highlighted block    */
+  --signal-deep:  #4f6b12;  /* readable green type on a light ground         */
 
   /* --- Glass -------------------------------------------------------------
      Panels that float over the map. Paper at partial opacity so the basemap
@@ -47,9 +70,9 @@
                     0 2px 8px -2px rgba(22, 22, 26, 0.10);
 
   /* --- Rules, edges & grid ---------------------------------------------- */
-  --rule:         #e4e1da;  /* hairline rules, card borders                  */
-  --rule-strong:  #c9c5bb;  /* section dividers                              */
-  --grid:         #eceae4;  /* background grid / graticule                   */
+  --rule:         #dddbd3;  /* hairline rules, card borders                  */
+  --rule-strong:  #c0beb5;  /* section dividers                              */
+  --grid:         #e5e3dc;  /* background grid / graticule                   */
 
   /* --- Technical accents ------------------------------------------------ */
   --blue:         #1e4fd8;  /* links, active state, primary accent           */
@@ -58,16 +81,24 @@
   --red-sunk:     #fceeeb;  /* red tint fills                                */
 
   /* --- Elevation --------------------------------------------------------- */
-  --shadow-card:  0 1px 2px rgba(20, 20, 26, 0.04),
-                  0 8px 24px -12px rgba(20, 20, 26, 0.10);
-  --shadow-lift:  0 2px 4px rgba(20, 20, 26, 0.05),
-                  0 16px 40px -16px rgba(20, 20, 26, 0.16);
+  /* Nearly nothing. Under the previous identity these lifted every card off
+     the page; editorially the page is the surface and a drop shadow is the
+     fastest way to make a research document look like a dashboard. What is
+     left is just enough to separate a floating panel from the map under it. */
+  --shadow-card:  0 1px 2px rgba(23, 23, 23, 0.04);
+  --shadow-lift:  0 1px 2px rgba(23, 23, 23, 0.05),
+                  0 10px 28px -18px rgba(23, 23, 23, 0.18);
 
   /* --- Metrics ----------------------------------------------------------- */
   --hairline: 1px;
-  --radius-card: 16px;      /* cards, panels, media                          */
-  --radius-pill: 999px;     /* buttons, chips                                */
-  --radius-sm: 8px;         /* inputs, small surfaces                        */
+  /* Minimal corner rounding is an identity decision, not a taste one: a
+     rounded card reads as software, a square one reads as a printed page.
+     These were 16 / 999 / 8 under the previous identity. Anything that must
+     stay a true circle — the wordmark, the back control — uses `rounded-full`
+     and is unaffected by this. */
+  --radius-card: 2px;       /* cards, panels, media                          */
+  --radius-pill: 2px;       /* buttons, chips                                */
+  --radius-sm: 2px;         /* inputs, small surfaces                        */
   /* Prose line length. 68ch left a third of the record pages' text column
      empty on a desktop — the §1 block stopped well short of the right edge.
      86ch fills most of it and still sits inside a readable measure at 15.5px

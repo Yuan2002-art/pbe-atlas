@@ -17,8 +17,12 @@
   --color-blue-sunk: var(--blue-sunk);
   --color-red: var(--red);
   --color-red-sunk: var(--red-sunk);
+  --color-signal: var(--signal);
+  --color-signal-sunk: var(--signal-sunk);
+  --color-signal-deep: var(--signal-deep);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
   --radius-sm: var(--radius-sm);
@@ -4725,6 +4729,993 @@ body {
     line-height: 1.6;
     color: var(--graphite);
     max-width: 72ch;
+  }
+
+
+  /* =========================================================================
+     TLR — EDITORIAL INTELLIGENCE
+
+     The company-facing surfaces: profile, studio, scenarios. Swiss editorial
+     rather than product UI, which here means specific things and not a mood:
+     type does the work, rules divide instead of boxes, there is almost no
+     radius and almost no shadow, and Signal Green appears as a mark rather
+     than as a surface.
+
+     WHY THESE CLASSES RATHER THAN UTILITIES
+
+     The research pages already own a dozen class families (`.research`,
+     `.sread`, `.lens`, `.prov` …) and this is the thirteenth. Keeping the
+     identity in named classes means the owner can retune the whole editorial
+     surface from one block when the final logo and tagline arrive, without
+     touching eight page files.
+
+     These live inside `@layer components` like everything else here. Outside
+     a layer they would beat every Tailwind utility at every call site, which
+     is the bug written up at the top of this file.
+     ====================================================================== */
+
+  .tlr {
+    --tlr-gutter: 16px;
+    --tlr-max: 1180px;
+    padding-bottom: 5rem;
+  }
+
+  .tlr-shell {
+    width: 100%;
+    max-width: var(--tlr-max);
+    margin-inline: auto;
+    padding-inline: var(--tlr-gutter);
+  }
+
+  @media (min-width: 768px) {
+    .tlr { --tlr-gutter: 32px; }
+  }
+  @media (min-width: 1280px) {
+    .tlr { --tlr-gutter: 48px; }
+  }
+
+  /* ---- Masthead ---------------------------------------------------------
+     One screen that has to say what TLR is before anything is scrolled. The
+     headline is set as large as the measure allows and no larger: at phone
+     width an oversized display line is the most common source of horizontal
+     overflow on an editorial page, so it is clamped against the viewport. */
+
+  .tlr-mast {
+    padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: var(--hairline) solid var(--ink);
+  }
+
+  .tlr-mast__eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .tlr-mast__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2.25rem, 7.2vw, 5.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  /* The accent as a mark: a short Signal Green rule set directly under the
+     wordline. It carries the eye and never has to be read, which is the only
+     honest use of a colour that fails contrast against the paper. */
+  .tlr-mast__rule {
+    display: block;
+    width: clamp(3.5rem, 9vw, 6rem);
+    height: 10px;
+    margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+    background: var(--signal);
+  }
+
+  .tlr-mast__lede {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.0625rem, 2.1vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: 52ch;
+    margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .tlr-mast__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  /* ---- Buttons ----------------------------------------------------------
+     Rectangles. A pill is the single clearest signal of a product site and
+     the identity rules it out. 44px minimum height is the touch target. */
+
+  .tlr-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: var(--hairline) solid var(--ink);
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .tlr-btn:hover {
+    background: var(--signal);
+    border-color: var(--signal);
+    color: var(--ink);
+  }
+
+  .tlr-btn--quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .tlr-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--signal);
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tlr-link:hover { background: var(--signal); }
+
+  /* ---- Sections ---------------------------------------------------------
+     A two-column editorial grid on desktop: the number and title sit in a
+     narrow left column, the content runs in the wide one. On a phone they
+     stack and the number stays, because the numbering is the research
+     furniture and not a desktop flourish. */
+
+  .tlr-sections > * + * {
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+
+  .tlr-section {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: clamp(2.75rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 900px) {
+    .tlr-section {
+      grid-template-columns: 15rem 1fr;
+      gap: 3rem;
+    }
+  }
+
+  .tlr-section__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .tlr-section__head {
+      position: sticky;
+      top: calc(var(--header) + 2rem);
+      align-self: start;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  .tlr-section__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--pencil);
+  }
+
+  .tlr-section__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tlr-section__body > * + * { margin-top: 1.25rem; }
+
+  /* ---- Editorial text --------------------------------------------------- */
+
+  .tlr-lead {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  .tlr-body {
+    font-size: 15.5px;
+    line-height: 1.68;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  .tlr-statement {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.1875rem, 2.4vw, 1.625rem);
+    line-height: 1.42;
+    color: var(--ink);
+    max-width: 46ch;
+  }
+
+  /* Signal Green at full strength, behind Carbon Black, which is the one
+     place the colour is both legible and at its best. */
+  .tlr-mark {
+    background: var(--signal);
+    color: var(--ink);
+    padding: 0 0.24em;
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* The caveat is furniture, not prose: a rule down the left and the mono
+     face, so it reads as an annotation on the statement above it rather than
+     as the next sentence of the argument. */
+  .tlr-caveat {
+    border-left: 2px solid var(--ink);
+    padding-left: 1rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 58ch;
+  }
+
+  .tlr-emphasis {
+    border-top: var(--hairline) solid var(--ink);
+    padding-top: 1rem;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 62ch;
+  }
+
+  .tlr-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  /* ---- 03 Expertise ------------------------------------------------------ */
+
+  .tlr-expertise {
+    border-top: var(--hairline) solid var(--rule);
+    margin-top: 2rem;
+  }
+
+  .tlr-expertise__item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.25rem 0.75rem;
+    padding-block: 1rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 700px) {
+    .tlr-expertise__item {
+      grid-template-columns: 2.5rem minmax(0, 18rem) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 1.25rem;
+    }
+  }
+
+  .tlr-expertise__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    color: var(--pencil);
+    letter-spacing: 0.1em;
+  }
+
+  .tlr-expertise__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .tlr-expertise__note {
+    grid-column: 2 / -1;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  @media (min-width: 700px) {
+    .tlr-expertise__note { grid-column: 3; }
+  }
+
+  /* ---- 04 Research figures -----------------------------------------------
+     Numbers set as display type. Tabular figures so the column of values
+     aligns on the digit rather than drifting. */
+
+  .tlr-figures {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--ink);
+    margin-top: 2rem;
+  }
+
+  .tlr-figure {
+    display: grid;
+    grid-template-columns: minmax(4.5rem, auto) 1fr;
+    gap: 0.25rem 1.25rem;
+    align-items: baseline;
+    padding-block: 1.125rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 700px) {
+    .tlr-figure {
+      grid-template-columns: 6rem minmax(0, 13rem) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  .tlr-figure__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .tlr-figure__unit {
+    font-family: var(--font-mono), monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .tlr-figure__scope {
+    grid-column: 1 / -1;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  @media (min-width: 700px) {
+    .tlr-figure__scope { grid-column: 3; }
+  }
+
+  .tlr-provenance {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    padding-top: 0.75rem;
+  }
+
+  .tlr-scope > p {
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+  .tlr-scope > p + p { margin-top: 0.75rem; }
+
+  /* ---- 05 Tools ----------------------------------------------------------
+     Two columns separated by a rule rather than two cards. The identity is
+     explicit about avoiding excessive cards, and a rule says "these are
+     siblings" as clearly as a border does. */
+
+  .tlr-tools {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--ink);
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 820px) {
+    .tlr-tools { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tlr-tool {
+    padding-block: 1.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 820px) {
+    .tlr-tool { padding-inline: 0 2rem; }
+    .tlr-tool + .tlr-tool {
+      border-left: var(--hairline) solid var(--rule);
+      padding-inline: 2rem 0;
+    }
+  }
+
+  .tlr-tool__role {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .tlr-tool__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.375rem, 3vw, 1.875rem);
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 0.4rem;
+  }
+
+  .tlr-tool__body {
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--graphite);
+    margin-top: 0.75rem;
+    max-width: 44ch;
+  }
+
+  .tlr-tool__cta { margin-top: 1.25rem; }
+
+  .tlr-tool__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ---- 06 Process --------------------------------------------------------
+     An editorial diagram, which here means a numbered sequence on a shared
+     baseline with a rule running through it — not six boxes with arrows.
+     The rule is Signal Green: it is the one element that has to be followed
+     rather than read. */
+
+  .tlr-process {
+    display: grid;
+    gap: 0;
+    margin-top: 1.5rem;
+    border-top: 3px solid var(--signal);
+  }
+
+  @media (min-width: 760px) {
+    .tlr-process {
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 3px solid var(--signal);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .tlr-process { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  .tlr-step {
+    padding: 1.125rem 1rem 1.25rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .tlr-step {
+      border-bottom: none;
+      border-right: var(--hairline) solid var(--rule);
+      padding-inline: 1rem;
+      min-height: 11rem;
+    }
+    .tlr-step:first-child { padding-left: 0; }
+    .tlr-step:last-child { border-right: none; }
+  }
+
+  .tlr-step__n {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--pencil);
+  }
+
+  .tlr-step__name {
+    display: block;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin-top: 0.5rem;
+  }
+
+  .tlr-step__note {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 0.4rem;
+  }
+
+  /* ---- 07 Models --------------------------------------------------------- */
+
+  .tlr-models {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--ink);
+    margin-top: 2rem;
+  }
+
+  .tlr-model {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 1.25rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    text-decoration: none;
+    transition: background 140ms ease, padding-left 140ms ease;
+  }
+
+  @media (min-width: 820px) {
+    .tlr-model {
+      grid-template-columns: 6rem minmax(0, 20rem) minmax(0, 1fr);
+      align-items: baseline;
+      gap: 1.5rem;
+    }
+  }
+
+  .tlr-model:hover {
+    background: var(--signal-sunk);
+    padding-left: 0.75rem;
+  }
+
+  .tlr-model__code {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .tlr-model__pattern {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+
+  .tlr-model__subject {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  @media (min-width: 820px) {
+    .tlr-model__subject { grid-column: 2; grid-row: 2; }
+    .tlr-model__note { grid-column: 3; grid-row: 1 / span 2; }
+  }
+
+  .tlr-model__note {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- 08 Founder, and any awaiting block --------------------------------
+     A dashed rule, the same visual grammar the Atlas already uses for a
+     record that is not research. It says "nothing is here yet" without
+     drawing a grey rectangle where a person will go. */
+
+  .tlr-awaiting {
+    border: var(--hairline) dashed var(--rule-strong);
+    padding: 1.5rem;
+    max-width: 44rem;
+  }
+
+  .tlr-awaiting__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .tlr-awaiting__body {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--graphite);
+    margin-top: 0.5rem;
+  }
+
+  .tlr-founder {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 760px) {
+    .tlr-founder { grid-template-columns: 16rem 1fr; gap: 2.5rem; }
+  }
+
+  .tlr-founder__portrait img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tlr-founder__portrait figcaption {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--pencil);
+    margin-top: 0.5rem;
+  }
+
+  .tlr-founder__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .tlr-founder__role {
+    font-family: var(--font-mono), monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-top: 0.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .tlr-colophon {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    border-top: var(--hairline) solid var(--rule);
+    padding-top: 1.25rem;
+  }
+
+
+  /* ---- The TLR header ----------------------------------------------------
+     A rule, a wordmark and four words. The previous header carried a badge,
+     a title, a subtitle and a standing line stacked in the left corner; an
+     editorial masthead does not explain itself in the furniture.
+     ---------------------------------------------------------------------- */
+
+  .tlr-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: var(--hairline) solid var(--ink);
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .tlr-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header);
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .tlr-header__bar { padding-inline: 32px; }
+  }
+
+  .tlr-wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  /* Temporary typographic wordmark. The Signal Green underline is the mark
+     that makes three letters read as an identity; it goes when the supplied
+     logo arrives, and nothing else here depends on it. */
+  .tlr-wordmark__letters {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    border-bottom: 4px solid var(--signal);
+    line-height: 1.1;
+  }
+
+  .tlr-wordmark__expansion {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .tlr-wordmark__expansion { display: block; }
+  }
+
+  .tlr-nav {
+    display: none;
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 880px) {
+    .tlr-nav { display: flex; }
+  }
+
+  .tlr-nav__group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .tlr-nav__item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .tlr-nav__item:hover { border-bottom-color: var(--rule-strong); }
+
+  /* Active state is the accent as a rule under the word — the mark doing
+     the work, with position and weight saying the same thing so it never
+     rests on hue alone. */
+  .tlr-nav__item--on {
+    border-bottom-color: var(--signal);
+    font-weight: 500;
+  }
+
+  .tlr-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    min-height: 44px;
+    margin-left: -0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 13px;
+    color: var(--graphite);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .tlr-nav__toggle:hover { color: var(--ink); }
+
+  .tlr-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 15rem;
+    background: var(--paper-raised);
+    border: var(--hairline) solid var(--ink);
+    padding: 0.25rem;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .tlr-menu__item {
+    display: block;
+    padding: 0.625rem 0.75rem;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+  }
+
+  .tlr-menu__item:hover {
+    background: var(--signal-sunk);
+    border-left-color: var(--signal);
+  }
+
+  .tlr-menu__item--on { border-left-color: var(--signal); }
+
+  .tlr-menu__label {
+    display: block;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+
+  .tlr-menu__note {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--graphite);
+    margin-top: 0.1rem;
+  }
+
+  .tlr-header__menu-btn { display: block; }
+
+  @media (min-width: 880px) {
+    .tlr-header__menu-btn { display: none; }
+  }
+
+  /* ---- Mobile navigation -------------------------------------------------
+     Every destination, flat, no accordions to open. A phone menu that hides
+     half the site behind a second tap is the one place a tidy structure
+     costs the reader something. */
+
+  .tlr-mobile {
+    border-top: var(--hairline) solid var(--rule);
+    background: var(--paper);
+    padding: 0.5rem 16px 1.25rem;
+    max-height: calc(100dvh - var(--header));
+    overflow-y: auto;
+  }
+
+  @media (min-width: 880px) {
+    .tlr-mobile { display: none; }
+  }
+
+  .tlr-mobile__group + .tlr-mobile__group {
+    border-top: var(--hairline) solid var(--rule);
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .tlr-mobile__head {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .tlr-mobile__head--on {
+    box-shadow: inset 4px 0 0 0 var(--signal);
+    padding-left: 0.75rem;
+  }
+
+  .tlr-mobile__links {
+    display: grid;
+    padding-bottom: 0.25rem;
+  }
+
+  .tlr-mobile__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-left: 0.75rem;
+    font-size: 15px;
+    color: var(--graphite);
+    text-decoration: none;
+  }
+
+  .tlr-mobile__link--on {
+    color: var(--ink);
+    font-weight: 500;
+    box-shadow: inset 2px 0 0 0 var(--signal);
+  }
+
+
+  /* ---- The TLR footer ---------------------------------------------------- */
+
+  .tlr-footer {
+    margin-top: 5rem;
+    border-top: var(--hairline) solid var(--ink);
+  }
+
+  .tlr-footer__banner {
+    border-bottom: var(--hairline) solid var(--rule);
+    padding: 0.625rem 16px;
+  }
+
+  @media (min-width: 768px) {
+    .tlr-footer__banner { padding-inline: 32px; }
+  }
+
+  .tlr-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: 3rem 16px;
+  }
+
+  @media (min-width: 640px) {
+    .tlr-footer__grid { grid-template-columns: 1fr 1fr; padding-inline: 32px; }
+  }
+
+  @media (min-width: 1000px) {
+    .tlr-footer__grid { grid-template-columns: 2fr 1fr 1fr; }
+  }
+
+  .tlr-footer__wordmark {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    border-bottom: 4px solid var(--signal);
+    display: inline-block;
+    line-height: 1.1;
+  }
+
+  .tlr-footer__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-top: 0.75rem;
+  }
+
+  .tlr-footer__line {
+    font-family: var(--font-serif), serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: 38ch;
+    margin-top: 0.5rem;
+  }
+
+  .tlr-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 13.5px;
+  }
+
+  .tlr-footer__links a {
+    color: var(--graphite);
+    text-decoration: none;
+  }
+
+  .tlr-footer__links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .tlr-footer__base {
+    border-top: var(--hairline) solid var(--rule);
+    padding: 1.25rem 16px;
+  }
+
+  @media (min-width: 768px) {
+    .tlr-footer__base { padding-inline: 32px; }
   }
 
 }

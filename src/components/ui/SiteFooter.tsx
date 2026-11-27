@@ -1,6 +1,11 @@
 import Link from "next/link";
 
+import { COMPANY, WORDMARK } from "@/company/public-copy";
 import { statusTally } from "@/lib/queries";
+
+/* The footer belongs to TLR now rather than to the Atlas, so the standing
+   line describes the consultancy and the Atlas is one of the columns. The
+   prototype banner is unchanged and still reads off the data — see below. */
 
 export function SiteFooter() {
   /* Read the banner off the data rather than asserting it. It used to say
@@ -13,12 +18,8 @@ export function SiteFooter() {
   const invented = tally.placeholder + tally["ai-reconstructed"];
 
   return (
-    <footer className="mt-20 border-t border-rule">
-      <div
-        className={`border-b border-rule px-4 py-2.5 sm:px-6 ${
-          invented > 0 ? "hatch-placeholder" : ""
-        }`}
-      >
+    <footer className="tlr-footer">
+      <div className={`tlr-footer__banner ${invented > 0 ? "hatch-placeholder" : ""}`}>
         <p
           className="label mx-auto max-w-[1400px]"
           style={{ color: invented > 0 ? "var(--red)" : "var(--graphite)" }}
@@ -38,42 +39,40 @@ export function SiteFooter() {
         </p>
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <p className="display text-[1.35rem]">
-            Performance Brand Experience Atlas
-          </p>
-          <p className="mt-2 max-w-[42ch] text-[13.5px] leading-snug text-graphite">
-            How performance brands use permanent retail, races, pop-ups,
-            launches and activations to build performance credibility and
-            cultural meaning.
+      <div className="tlr-footer__grid">
+        <div className="tlr-footer__brand">
+          <p className="tlr-footer__wordmark">{WORDMARK.letters}</p>
+          <p className="tlr-footer__name">{COMPANY.name}</p>
+          <p className="tlr-footer__line">
+            An independent research and strategy consultancy for performance
+            brands and physical experiences.
           </p>
         </div>
 
-        <nav aria-label="Browse">
-          <p className="label mb-3">Browse</p>
-          <ul className="flex flex-col gap-2 text-[13.5px]">
-            <li><Link href="/" className="hover:underline">Global map</Link></li>
-            <li><Link href="/cases" className="hover:underline">Case register</Link></li>
-            <li><Link href="/brands" className="hover:underline">Brands</Link></li>
-            <li><Link href="/events" className="hover:underline">Events</Link></li>
+        <nav aria-label="Research Atlas">
+          <p className="label mb-3">Research Atlas</p>
+          <ul className="tlr-footer__links">
+            <li><Link href="/atlas">Map Explorer</Link></li>
+            <li><Link href="/cases">Case register</Link></li>
+            <li><Link href="/brands">Brands</Link></li>
+            <li><Link href="/events">Events</Link></li>
+            <li><Link href="/research">Research layer</Link></li>
           </ul>
         </nav>
 
-        <nav aria-label="About">
-          <p className="label mb-3">Research</p>
-          <ul className="flex flex-col gap-2 text-[13.5px]">
-            <li><Link href="/about" className="hover:underline">Method &amp; classification</Link></li>
-            <li><Link href="/about" className="hover:underline">Evidence status</Link></li>
-            <li>
-              <span className="text-graphite">Data in </span>
-              <span className="data" style={{ fontSize: 11 }}>/data</span>
-            </li>
+        <nav aria-label="Decision Studio">
+          <p className="label mb-3">Decision Studio</p>
+          <ul className="tlr-footer__links">
+            <li><Link href="/studio">Start a consultation</Link></li>
+            <li><Link href="/strategy/demonstration">Worked demonstration</Link></li>
+            <li><Link href="/strategy">The framework</Link></li>
+            <li><Link href="/scenarios">Scenarios</Link></li>
+            <li><Link href="/about">Method &amp; classification</Link></li>
           </ul>
         </nav>
       </div>
 
-      <div className="border-t border-rule px-4 py-5 sm:px-6">
+      <div className="tlr-footer__base">
         <p className="label mx-auto max-w-[1400px]">
           Basemap © OpenFreeMap · © OpenMapTiles · data from OpenStreetMap
         </p>

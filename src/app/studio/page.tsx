@@ -11,33 +11,45 @@ import {
   type SearchParams,
 } from "@/strategy/engine/input";
 import { StepForm } from "@/studio/components/StepForm";
-import { confirmedContext, nextStep, prevStep, stepAt, STEPS } from "@/studio/steps";
+import {
+  confirmedContext,
+  confirmedSteps,
+  needsReconfirm,
+  nextStep,
+  rowsForStep,
+  stepAt,
+  STEPS,
+} from "@/studio/steps";
 
 /* ===========================================================================
-   TLR Studio — the guided consultation.
+   TLR Studio — the consultation, as a transcript.
 
-   One question at a time, in the consultant's language, each answer written
-   straight into the `StrategyInput` encoding the decision engine already
-   reads. The engine is not touched: this route produces an input and nothing
-   else, and `/strategy/*` keeps rendering the same analysis it always did.
+   WHAT CHANGED FROM THE STEP FORM
 
-   WHY THE WHOLE CONSULTATION LIVES IN THE QUERY STRING
+   It asked one question per screen and threw the previous one away. A
+   consultation is not a form: what was asked and answered stays on the page,
+   in order, so the consultant can see the shape of the brief forming and a
+   client can read it back. The current question sits at the end of the
+   transcript, where the next thing to say belongs.
 
-   Because it makes every screen after the controls a server component. The
-   engine stays on the server, a consultation can be reopened exactly as it
-   was, and there is no store and no database to keep in step.
+   WHAT DID NOT CHANGE
 
-   The cost is that the answers are in the address bar, which is why the
-   confidentiality notice below is not a footnote. This is a prototype for
-   demonstration inputs; a real client brief does not belong in a URL, and
-   the page says so where the consultant is typing rather than in a policy
-   page nobody opens.
+   The engine. This route still produces a `StrategyInput` and stops;
+   `derive.ts`, the encoding, `isRunnable()`, `missingFields()` and the
+   fail-closed behaviour are untouched. The transcript is an interaction
+   layer over the same deterministic system.
 
-   WHAT THIS IS NOT
+   Still a scripted interview: every question is written in advance, the
+   sequence is fixed, and the client's own question is recorded verbatim and
+   never parsed. No model is in the loop. See `src/studio/steps.ts`.
 
-   Not a chatbot. Every question is written in advance, the sequence is
-   fixed, and the client's own question is recorded verbatim and never
-   parsed. See the long note at the top of `src/studio/steps.ts`.
+   RE-EVALUATING DOWNSTREAM ANSWERS
+
+   `confirmed` carries the steps the consultant has walked through. Editing
+   an earlier answer drops everything after it from that list, so later
+   answers are kept but marked as given before the change. Silently carrying
+   them would let a constraint answered under one objective stand unexamined
+   under another.
    =========================================================================== */
 
 export const metadata: Metadata = {
@@ -54,12 +66,14 @@ export default async function Studio({
   const params = await searchParams;
   const input = decodeInput(params);
   const clientQuestion = typeof params.cq === "string" ? params.cq : "";
+  const confirmed = confirmedSteps(
+    typeof params.confirmed === "string" ? params.confirmed : null,
+  );
   const pkg = getFramework();
 
   const stepParam = typeof params.step === "string" ? params.step : null;
   const step = stepAt(stepParam);
   const next = nextStep(step.key);
-  const back = prevStep(step.key);
 
   if (pkg.state.kind === "absent") {
     return (
@@ -81,23 +95,35 @@ export default async function Studio({
   const context = confirmedContext(input, clientQuestion, objectiveName);
   const missing = missingFields(input);
 
-  /* A link back to any step, carrying everything answered so far. This is
-     what "support editing previous answers" is: a step is a URL, so going
-     back to one is a link and not a state machine. */
-  const hrefFor = (key: string) => {
+  const qs = (extra: Record<string, string> = {}) => {
     const q = new URLSearchParams(encodeInput(input));
     if (clientQuestion.trim()) q.set("cq", clientQuestion.trim());
-    q.set("step", key);
-    return `/studio?${q.toString()}`;
+    if (confirmed.length) q.set("confirmed", confirmed.join(","));
+    for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    return q.toString();
   };
 
+  const hrefFor = (key: string) => `/studio?${qs({ step: key })}`;
   const recommendationHref = () => {
     const q = new URLSearchParams(encodeInput(input));
     if (clientQuestion.trim()) q.set("cq", clientQuestion.trim());
     return `/studio/recommendation?${q.toString()}`;
   };
 
-  const index = STEPS.findIndex((s) => s.key === step.key);
+  const currentIndex = STEPS.findIndex((s) => s.key === step.key);
+  /* The transcript is everything before the current question that has an
+     answer. A step skipped past without answering simply is not in it. */
+  const past = STEPS.slice(0, currentIndex).filter((s) =>
+    s.answered(input, clientQuestion),
+  );
+  /* Only steps already walked past can be un-re-confirmed. A step further
+     down the consultation has not been given an answer to carry forward,
+     and several of them read as "answered" by default because unknown is a
+     legitimate recorded state — flagging those would report a problem the
+     consultant has not had the chance to create. */
+  const stale = STEPS.slice(0, currentIndex).filter((s) =>
+    needsReconfirm(s, input, clientQuestion, confirmed),
+  );
 
   return (
     <div className="tlr st-page">
@@ -131,26 +157,82 @@ export default async function Studio({
 
         <div className="st-body">
           <main className="st-main">
-            <p className="st-step-n">Step {step.number}</p>
-            <h1 className="st-question">{step.question}</h1>
-            <p className="st-why">{step.why}</p>
+            {/* ---- The transcript ------------------------------------
+                Chronological. Consultant asks, client answers, and both
+                stay on the page. */}
+            {past.length > 0 && (
+              <ol className="st-transcript" aria-label="What has been asked and answered">
+                {past.map((s) => {
+                  const rows = rowsForStep(context, s.key).filter((r) => r.supplied);
+                  const unconfirmed = !confirmed.includes(s.key);
+                  return (
+                    <li key={s.key} className="st-turn">
+                      <div className="st-turn__ask">
+                        <span className="st-turn__who">TLR</span>
+                        <p className="st-turn__q">{s.question}</p>
+                      </div>
 
-            {step.key === "brief" && (
-              /* Where the consultant is actually typing, not in a policy
-                 page. The consultation travels in the address bar, and a
-                 real client brief does not belong there. */
-              <p className="st-confidential">
-                <strong>Demonstration inputs only.</strong> Everything answered here
-                travels in the address bar so the consultation can be reopened and
-                shared. Do not enter confidential client information.
-              </p>
+                      <div className="st-turn__reply">
+                        <span className="st-turn__who st-turn__who--client">Recorded</span>
+                        <div className="st-turn__a">
+                          {s.key === "brief" ? (
+                            <p className="st-turn__quote">{clientQuestion}</p>
+                          ) : rows.length > 0 ? (
+                            <dl className="st-turn__rows">
+                              {rows.map((r) => (
+                                <div key={r.label}>
+                                  <dt>{r.label}</dt>
+                                  <dd>{r.value}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          ) : (
+                            <p className="st-turn__none">Left unknown, and recorded as unknown.</p>
+                          )}
+                          <p className="st-turn__tools">
+                            <Link href={hrefFor(s.key)} className="st-turn__edit">
+                              Edit this answer
+                            </Link>
+                            {unconfirmed && (
+                              <span className="st-turn__stale">
+                                Given before a later edit — not re-confirmed
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             )}
 
-            {!step.frameworkName && step.key !== "brief" ? null : (
+            {/* ---- The current question ------------------------------- */}
+            <div className="st-current">
+              <p className="st-step-n">
+                Step {step.number}
+                {step.frameworkName && <span> · {step.frameworkName}</span>}
+              </p>
+              <h1 className="st-question">{step.question}</h1>
+              <p className="st-why">{step.why}</p>
+
+              {step.key === "brief" && (
+                /* Where the consultant is actually typing, not in a policy
+                   page. The consultation travels in the address bar, and a
+                   real client brief does not belong there. */
+                <p className="st-confidential">
+                  <strong>Demonstration inputs only.</strong> Everything answered here
+                  travels in the address bar so the consultation can be reopened and
+                  shared. Do not enter confidential client information.
+                </p>
+              )}
+
               <StepForm
                 fields={step.fields}
+                stepKey={step.key}
                 initial={input}
                 clientQuestion={clientQuestion}
+                confirmed={confirmed}
                 nextKey={next}
                 brands={atlas.brands
                   .map((b) => ({ slug: b.slug, name: b.name }))
@@ -170,73 +252,83 @@ export default async function Studio({
                   invariant: c.invariant,
                 }))}
               />
-            )}
-
-            <p className="st-nav">
-              {back && (
-                <Link href={hrefFor(back)} className="st-back">
-                  ← {stepAt(back).frameworkName ?? "Client question"}
-                </Link>
-              )}
-            </p>
+            </div>
           </main>
 
           {/* ---- Confirmed context -------------------------------------
-              The transcript. Every row names the step it came from and
-              links back to it, so an answer can be corrected where it is
-              read rather than by starting again. */}
+              A secondary panel on desktop; a collapsed disclosure on a
+              phone, where a sticky column would take the screen the
+              question needs. */}
           <aside className="st-aside" aria-label="Confirmed context">
-            <p className="st-aside__title">Confirmed context</p>
+            <details className="st-aside__box" open>
+              <summary className="st-aside__title">
+                Confirmed context
+                <span className="st-aside__count">
+                  {context.filter((r) => r.supplied).length}/{context.length}
+                </span>
+              </summary>
 
-            {missing.length > 0 ? (
-              <div className="st-missing">
-                <p className="st-missing__label">Still needed</p>
-                <ul>
-                  {missing.map((m) => (
-                    <li key={m}>{m}</li>
-                  ))}
-                </ul>
-                <p className="st-missing__note">
-                  {isRunnable(input)
-                    ? "The framework can run without these. They are carried into the Brief as recorded unknowns rather than guessed."
-                    : "A primary strategic objective is required before anything can be derived. The framework will not choose one."}
-                </p>
-              </div>
-            ) : (
-              <p className="st-missing__complete">
-                Every question has an answer. Unknowns are recorded as unknowns.
-              </p>
-            )}
-
-            <dl className="st-context">
-              {context.map((row) => (
-                <div
-                  key={`${row.step}-${row.label}`}
-                  className={`st-context__row${row.supplied ? "" : " st-context__row--empty"}`}
-                >
-                  <dt>{row.label}</dt>
-                  <dd>
-                    {row.value}
-                    <Link href={hrefFor(row.step)} className="st-context__edit">
-                      edit
-                    </Link>
-                  </dd>
+              {missing.length > 0 ? (
+                <div className="st-missing">
+                  <p className="st-missing__label">Still needed</p>
+                  <ul>
+                    {missing.map((m) => (
+                      <li key={m}>{m}</li>
+                    ))}
+                  </ul>
+                  <p className="st-missing__note">
+                    {isRunnable(input)
+                      ? "The framework can run without these. They are carried into the Brief as recorded unknowns rather than guessed."
+                      : "A primary strategic objective is required before anything can be derived. The framework will not choose one."}
+                  </p>
                 </div>
-              ))}
-            </dl>
+              ) : (
+                <p className="st-missing__complete">
+                  Every question has an answer. Unknowns are recorded as unknowns.
+                </p>
+              )}
 
-            {isRunnable(input) && (
-              <p className="st-aside__cta">
-                <Link href={recommendationHref()} className="tlr-btn">
-                  See the recommendation
-                </Link>
+              {stale.length > 0 && (
+                <div className="st-restale">
+                  <p className="st-missing__label">Not re-confirmed</p>
+                  <p className="st-restale__note">
+                    {stale.length} answer{stale.length === 1 ? "" : "s"} were given before
+                    a later edit. They are kept, and marked in the transcript, until you
+                    walk through them again.
+                  </p>
+                </div>
+              )}
+
+              <dl className="st-context">
+                {context.map((row) => (
+                  <div
+                    key={`${row.step}-${row.label}`}
+                    className={`st-context__row${row.supplied ? "" : " st-context__row--empty"}`}
+                  >
+                    <dt>{row.label}</dt>
+                    <dd>
+                      {row.value}
+                      <Link href={hrefFor(row.step)} className="st-context__edit">
+                        edit
+                      </Link>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {isRunnable(input) && (
+                <p className="st-aside__cta">
+                  <Link href={recommendationHref()} className="tlr-btn">
+                    See the recommendation
+                  </Link>
+                </p>
+              )}
+
+              <p className="st-aside__foot">
+                Step {currentIndex + 1} of {STEPS.length}. Nothing is stored — the
+                consultation is the address bar.
               </p>
-            )}
-
-            <p className="st-aside__foot">
-              Step {index + 1} of {STEPS.length}. Nothing is stored — the consultation
-              is the address bar.
-            </p>
+            </details>
           </aside>
         </div>
       </div>

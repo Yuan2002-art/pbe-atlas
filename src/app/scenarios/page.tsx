@@ -1,27 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { pick, MODEL_PLATES } from "@/company/imagery";
 import { getAtlas } from "@/lib/queries";
 import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@/scenarios/models";
 
 /* ===========================================================================
    The Client Scenario Portfolio.
 
-   Three models, three editorial chapters. Each one states what is real, what
-   is researched and what is hypothetical before it states anything else.
+   WHAT CHANGED IN v0.3, AND WHY
 
-   THE EVIDENCE DEPTH IS COUNTED, NOT ASSERTED
+   The first build opened with a four-row legend explaining how to read the
+   marks. It was accurate and it was the wrong thing to put first: a reader
+   arrived at a portfolio and met a methodology note, which made the
+   provenance apparatus the portfolio's message rather than its apparatus.
 
-   The three models are not equally evidenced and the page must not pretend
-   otherwise. UTMB has researched records in the Atlas; Arc'teryx has two;
-   Nike × Formula 1 has none, because the frozen Research Core does not cover
-   Formula 1. Three identical tiles would claim those are the same kind of
-   thing.
+   So the models lead — title, subject, a documentary photograph, the
+   decision-makers and their questions — and the legend moves to a
+   disclosure at the foot, where it stays one click from every mark that
+   uses it. Nothing was removed.
 
-   So the counts are read from the Atlas at render time. If a case is added
-   tomorrow the number moves on its own — the same rule the footer banner
-   follows, and for the same reason: a standing claim about the dataset must
-   come from the dataset.
+   THE EVIDENCE GAPS DID NOT MOVE INTO THE DISCLOSURE
+
+   They are stated inside the model they belong to, because that is where
+   they mean something. "Nike ACG has no researched cases" is a fact about
+   Model 02 and belongs in Model 02; it is not a banner for the portfolio.
+   The counts are still read from the Atlas at render time rather than
+   written down — if a case is added tomorrow the number moves on its own.
    =========================================================================== */
 
 export const metadata: Metadata = {
@@ -39,157 +44,155 @@ const MARKS: Provenance[] = [
 
 export default function Scenarios() {
   const atlas = getAtlas();
-
-  /* Counted from the Atlas rather than written down. */
   const casesFor = (slug: string) => atlas.cards.filter((c) => c.brand === slug).length;
   const casesAtEvent = (slug: string) =>
     atlas.cards.filter((c) => c.relatedEvent === slug).length;
 
   return (
     <div className="tlr sc-page">
-      <header className="tlr-mast">
-        <div className="tlr-shell">
+      <header className="tlr-hero tlr-hero--text">
+        <div className="tlr-hero__text">
           <p className="tlr-mast__eyebrow">Client Scenario Portfolio</p>
-          <h1 className="tlr-mast__title">
-            Three ways a commission gets framed
-            <span className="tlr-mast__rule" aria-hidden />
+          <h1 className="tlr-hero__title">
+            Three ways a
+            <br />
+            commission
+            <br />
+            gets framed
           </h1>
-          <p className="tlr-mast__lede">
+          <span className="tlr-mast__rule" aria-hidden />
+          <p className="tlr-hero__lede">
             Each model holds one thing constant and varies another, so what changes
-            in the answer can be traced to what changed in the question.
+            in the answer can be traced to what changed in the question. Every client
+            and commission is hypothetical; the brands, partnerships and events they
+            respond to are real.
           </p>
         </div>
       </header>
 
-      <div className="tlr-shell">
-        {/* ---- The legend ------------------------------------------------
-            Printed before the first chapter, because every claim below
-            carries one of these marks and a reader needs them first. */}
-        <section className="sc-legend" aria-label="How to read these pages">
-          <p className="sc-legend__title">How to read these pages</p>
-          <dl className="sc-legend__list">
-            {MARKS.map((m) => (
-              <div key={m} className="sc-legend__row">
-                <dt>
-                  <span className={`sc-mark sc-mark--${m}`}>{PROVENANCE_LABEL[m]}</span>
-                </dt>
-                <dd>{PROVENANCE_MEANING[m]}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="sc-legend__note">
-            Every client, persona and commission in this portfolio is hypothetical.
-            The brands, partnerships and events they respond to are real, and the
-            research records drawn on are the Atlas&rsquo;s own.
-          </p>
-        </section>
+      {MODELS.map((model, i) => {
+        const brandCounts = model.atlasBrands.map((b) => ({ ...b, count: casesFor(b.slug) }));
+        const eventCount = model.atlasEvent ? casesAtEvent(model.atlasEvent.slug) : 0;
+        const totalEvidence =
+          brandCounts.reduce((n, b) => n + b.count, 0) + eventCount;
+        const ref = MODEL_PLATES[model.id];
+        const plate = ref ? pick(...ref) : null;
+        const zeros = brandCounts.filter((b) => b.count === 0);
 
-        {/* ---- The three chapters ---------------------------------------- */}
-        {MODELS.map((model) => {
-          const brandCounts = model.atlasBrands.map((b) => ({
-            ...b,
-            count: casesFor(b.slug),
-          }));
-          const eventCount = model.atlasEvent ? casesAtEvent(model.atlasEvent.slug) : 0;
-          const totalEvidence =
-            brandCounts.reduce((n, b) => n + b.count, 0) + (model.atlasEvent ? eventCount : 0);
+        return (
+          <section
+            key={model.id}
+            id={model.id}
+            className={`sc-chapter${i % 2 === 1 ? " sc-chapter--sunk" : ""}`}
+          >
+            <div className="tlr-shell">
+              {/* ---- The model leads ------------------------------------ */}
+              <div className="sc-chapter__top">
+                <div className="sc-chapter__title">
+                  <p className="sc-model__code">{model.code}</p>
+                  <h2 className="sc-chapter__pattern">{model.pattern}</h2>
+                  <p className="sc-chapter__subject">{model.subject}</p>
+                  <p className="sc-premise">{model.premise}</p>
+                </div>
 
-          return (
-            <section key={model.id} id={model.id} className="sc-model">
-              <div className="sc-model__head">
-                <p className="sc-model__code">{model.code}</p>
-                <h2 className="sc-model__pattern">{model.pattern}</h2>
-                <p className="sc-model__subject">{model.subject}</p>
+                {plate && (
+                  <figure className="sc-chapter__plate">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={plate.src} alt={plate.caption} loading="lazy" />
+                    <figcaption>
+                      <Link href={`/cases/${plate.caseSlug}`}>{plate.caseTitle}</Link>
+                      <span>{plate.credit}</span>
+                    </figcaption>
+                  </figure>
+                )}
               </div>
 
-              <div className="sc-model__body">
-                <p className="sc-premise">{model.premise}</p>
+              {/* ---- The decision-makers and their questions ------------- */}
+              {model.personas.length > 0 && (
+                <div className="sc-roles">
+                  <p className="sc-roles__title">
+                    {model.personas.length === 1
+                      ? "The decision-maker"
+                      : `${model.personas.length} candidate decision-makers`}
+                    <span className="sc-mark sc-mark--hypothetical">
+                      {PROVENANCE_LABEL.hypothetical}
+                    </span>
+                  </p>
+                  <ul className="sc-roles__list">
+                    {model.personas.map((p) => (
+                      <li key={p.role + p.focus} className="sc-role">
+                        <span className="sc-role__name">{p.role}</span>
+                        {p.market && <span className="sc-role__market">{p.market}</span>}
+                        <span className="sc-role__focus">{p.focus}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-                <p className="sc-real">
+              {/* ---- Developed cases, with their questions --------------- */}
+              {model.cases.length > 0 && (
+                <div className="sc-cases">
+                  {model.cases.map((c) => (
+                    <Link key={c.id} href={`/scenarios/${c.id}`} className="sc-case">
+                      <span className="sc-case__code">
+                        {c.code} · {c.persona.role}
+                        {c.persona.market ? ` · ${c.persona.market}` : ""}
+                      </span>
+                      <span className="sc-case__title">{c.title}</span>
+                      {c.question && <span className="sc-case__q">{c.question}</span>}
+                      <span className="sc-case__go">Read the commission →</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {/* ---- Footing: what is real, what is researched -----------
+                  Compact, and at the foot of the chapter rather than the
+                  head of the portfolio. The gap stays where it means
+                  something. */}
+              <div className="sc-footing">
+                <p className="sc-footing__real">
                   <span className="sc-mark sc-mark--real-world">
                     {PROVENANCE_LABEL["real-world"]}
                   </span>
                   {model.realWorld}
                 </p>
 
-                {/* ---- Evidence depth, counted ------------------------- */}
-                <div className="sc-evidence">
-                  <p className="sc-evidence__title">Research behind this model</p>
+                <p className="sc-footing__evidence">
                   {totalEvidence === 0 ? (
-                    <p className="sc-evidence__none">
-                      No records in the Research Atlas. Everything in this model rests
-                      on separately sourced client intelligence, which is held apart
-                      from the frozen Research Core.
-                    </p>
+                    <>
+                      <strong>No records in the Research Atlas.</strong> This model rests
+                      on separately sourced client intelligence, held apart from the
+                      frozen Research Core.
+                    </>
                   ) : (
-                    <ul className="sc-evidence__list">
+                    <>
                       {model.atlasEvent && (
-                        <li>
-                          <Link href={`/events/${model.atlasEvent.slug}`}>
-                            <strong>{eventCount}</strong> researched cases at{" "}
-                            {model.atlasEvent.label}
-                          </Link>
-                        </li>
+                        <Link href={`/events/${model.atlasEvent.slug}`}>
+                          <strong>{eventCount}</strong> researched cases at{" "}
+                          {model.atlasEvent.label}
+                        </Link>
                       )}
-                      {brandCounts.map((b) => (
-                        <li key={b.slug}>
-                          {b.count > 0 ? (
-                            <Link href={`/brands/${b.slug}`}>
-                              <strong>{b.count}</strong> researched{" "}
-                              {b.count === 1 ? "case" : "cases"} for {b.label}
-                            </Link>
-                          ) : (
-                            <span className="sc-evidence__zero">
-                              <strong>0</strong> researched cases for {b.label} — the
-                              Atlas holds none
-                            </span>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
+                      {brandCounts
+                        .filter((b) => b.count > 0)
+                        .map((b) => (
+                          <Link key={b.slug} href={`/brands/${b.slug}`}>
+                            <strong>{b.count}</strong> for {b.label}
+                          </Link>
+                        ))}
+                      {zeros.length > 0 && (
+                        <span className="sc-footing__zero">
+                          <strong>0</strong> for {zeros.map((z) => z.label).join(" and ")} —
+                          the Atlas holds none
+                        </span>
+                      )}
+                    </>
                   )}
-                </div>
-
-                {/* ---- Personas ---------------------------------------- */}
-                {model.personas.length > 0 && (
-                  <div className="sc-personas">
-                    <p className="sc-personas__title">
-                      {model.personas.length === 1
-                        ? "The decision-maker"
-                        : `${model.personas.length} candidate decision-makers`}
-                      <span className="sc-mark sc-mark--hypothetical">
-                        {PROVENANCE_LABEL.hypothetical}
-                      </span>
-                    </p>
-                    <ul className="sc-personas__list">
-                      {model.personas.map((p) => (
-                        <li key={p.role + p.focus} className="sc-persona">
-                          <span className="sc-persona__role">{p.role}</span>
-                          {p.market && <span className="sc-persona__market">{p.market}</span>}
-                          <span className="sc-persona__focus">{p.focus}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* ---- Developed cases --------------------------------- */}
-                {model.cases.length > 0 && (
-                  <div className="sc-cases">
-                    {model.cases.map((c) => (
-                      <Link key={c.id} href={`/scenarios/${c.id}`} className="sc-case">
-                        <span className="sc-case__code">{c.code}</span>
-                        <span className="sc-case__title">{c.title}</span>
-                        {c.question && <span className="sc-case__q">{c.question}</span>}
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                </p>
 
                 {model.status && <p className="sc-status">{model.status}</p>}
 
-                {/* The approved worked demonstration already exists for
-                    Arc'teryx and stays where it is, under the Studio. */}
                 {model.id === "model-03" && (
                   <p className="tlr-more">
                     <Link href="/strategy/demonstration" className="tlr-link">
@@ -197,17 +200,43 @@ export default function Scenarios() {
                     </Link>
                   </p>
                 )}
-                {model.atlasEvent && (
-                  <p className="tlr-more">
-                    <Link href={`/events/${model.atlasEvent.slug}`} className="tlr-link">
-                      {model.atlasEvent.label} →
-                    </Link>
-                  </p>
-                )}
               </div>
-            </section>
-          );
-        })}
+            </div>
+          </section>
+        );
+      })}
+
+      {/* ---- Methodology, as a disclosure --------------------------------
+          Every mark used above is defined here, one click from where it is
+          used. It is at the foot because a portfolio should open with the
+          work, not with the apparatus for reading it — and nothing has been
+          removed to achieve that. */}
+      <div className="tlr-shell">
+        <details className="sc-method">
+          <summary>
+            How to read these pages — the four source marks
+            <span className="sc-method__hint">methodology</span>
+          </summary>
+          <div className="sc-method__body">
+            <dl className="sc-legend__list">
+              {MARKS.map((m) => (
+                <div key={m} className="sc-legend__row">
+                  <dt>
+                    <span className={`sc-mark sc-mark--${m}`}>{PROVENANCE_LABEL[m]}</span>
+                  </dt>
+                  <dd>{PROVENANCE_MEANING[m]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="sc-legend__note">
+              Every client, persona and commission in this portfolio is hypothetical.
+              The brands, partnerships and events they respond to are real, and the
+              research records drawn on are the Atlas&rsquo;s own. A block whose approved
+              content has not been supplied says so rather than being written in its
+              place.
+            </p>
+          </div>
+        </details>
       </div>
     </div>
   );

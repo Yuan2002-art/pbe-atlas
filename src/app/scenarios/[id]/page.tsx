@@ -6,6 +6,7 @@ import { BackLink } from "@/components/ui/BackLink";
 import {
   ALL_CASES,
   BLOCKS,
+  SECONDARY_BLOCKS,
   caseById,
   PROVENANCE_LABEL,
   PROVENANCE_MEANING,
@@ -14,31 +15,32 @@ import {
 } from "@/scenarios/models";
 
 /* ===========================================================================
-   One scenario, in the reusable eight-block template.
+   One commission, read as a consulting case.
 
-   THE HIERARCHY IS FIXED AND IT IS NOT THE TEMPLATE ORDER
+   THE HIERARCHY IS THE CLIENT'S, NOT THE SYSTEM'S
 
-   The owner's requirement is that the client's question and the clear
-   recommendation carry the strongest visual weight. So the question is set
-   as the page's opening statement, above the numbered blocks, and the
-   recommendation block is drawn at display scale. The other six support
-   them at body scale — which is what makes this read as a consulting
-   document rather than as a form with eight equal fields.
+   Persona, question, findings, recommendation, proposition, measurement.
+   That is what a client reads. Decision traces, alternatives considered,
+   the source register and the methodology are kept in full and sit behind
+   disclosures underneath — reachable in one click, and not what the page
+   opens with. Transparency that obstructs the case is not transparency; it
+   is just the apparatus in front of the work.
 
-   EVERY BLOCK CARRIES ITS PROVENANCE
+   THE LABEL THAT MUST NEVER SLIP
 
-   Real-world context, Research Core, client intelligence and hypothetical
-   are four different kinds of statement, and a scenario page is exactly
-   where they get mixed. The mark is on the block, not on the page, because
-   one page legitimately contains all four.
+   A recommendation on this page is the consultant's. The framework can be
+   run on the same inputs — the page offers that, as a link — but what it
+   returns is a separate thing. Labelling a consultant-authored
+   recommendation as engine-generated would borrow the framework's
+   authority for a judgement it never made, so the recommendation block
+   carries the consultant mark and says so in words as well.
 
    AWAITING IS A STATE, NOT AN EMPTY DIV
 
-   Where approved content has not been supplied the block says so and says
-   what it is waiting for. Nothing is written in its place: no recommendation
-   is invented, no format is pre-selected, and the engine is not run on the
-   scenario's behalf to fill the space. A recommendation invented to make a
-   page look finished would carry exactly the authority of a derived one.
+   Where approved content has not been supplied the block says what it is
+   waiting for. Nothing is written in its place, no recommendation is
+   invented, no format is pre-selected, and the engine is not run on the
+   scenario's behalf to fill the space.
    =========================================================================== */
 
 export function generateStaticParams() {
@@ -77,6 +79,9 @@ function BlockBody({ block }: { block: Block | undefined }) {
 
   return (
     <>
+      {/* Interim status reads before the content it qualifies. */}
+      {block.interim && <p className="sc-interim">{block.interim}</p>}
+
       {block.rows && block.rows.length > 0 && (
         <dl className="sc-rows">
           {block.rows.map((r) => (
@@ -97,10 +102,28 @@ function BlockBody({ block }: { block: Block | undefined }) {
         </p>
       ))}
 
-      {block.provenance === "awaiting" && (
+      {/* Options under exploration, shown as a set. Resolving them into
+          one is the owner's decision, not this page's. */}
+      {block.options && block.options.length > 0 && (
+        <ul className="sc-options">
+          {block.options.map((o) => (
+            <li key={o.code} className="sc-option">
+              <span className="sc-option__code">{o.code}</span>
+              <span className="sc-option__name">{o.name}</span>
+              {o.note && <span className="sc-option__note">{o.note}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {block.needs && (
         <div className="sc-awaiting">
-          <p className="sc-awaiting__label">{PROVENANCE_LABEL.awaiting}</p>
-          {block.needs && <p className="sc-awaiting__needs">{block.needs}</p>}
+          <p className="sc-awaiting__label">
+            {block.provenance === "awaiting"
+              ? PROVENANCE_LABEL.awaiting
+              : "Still outstanding"}
+          </p>
+          <p className="sc-awaiting__needs">{block.needs}</p>
         </div>
       )}
     </>
@@ -117,11 +140,13 @@ export default async function ScenarioPage({
   const { model, scenario } = found;
 
   /* Offered, never run here. The consultation is something a consultant
-     performs; printing its output on this page would be selecting a format
-     for a scenario whose approved recommendation has not been supplied. */
+     performs, and what it returns is the framework's answer — a separate
+     thing from the consultant's recommendation on this page. */
   const studioHref = scenario.studio
     ? `/studio?${new URLSearchParams({ ...scenario.studio, step: "brief" }).toString()}`
     : null;
+
+  const secondary = SECONDARY_BLOCKS.filter((d) => scenario.blocks[d.key]);
 
   return (
     <div className="tlr sc-case-page">
@@ -134,8 +159,6 @@ export default async function ScenarioPage({
           <p className="sc-case-head__code">{scenario.code}</p>
           <h1 className="sc-case-head__title">{scenario.title}</h1>
 
-          {/* The whole commission is hypothetical and says so before
-              anything else on the page. */}
           <p className="sc-case-head__flag">
             <Mark p="hypothetical" />
             {scenario.persona.name} is a hypothetical client and this commission is
@@ -144,7 +167,7 @@ export default async function ScenarioPage({
           </p>
         </div>
 
-        {/* ---- The question, at the top, at display scale --------------- */}
+        {/* ---- The question, at display scale --------------------------- */}
         {scenario.question && (
           <blockquote className="sc-question">
             <p className="sc-question__label">
@@ -155,19 +178,30 @@ export default async function ScenarioPage({
           </blockquote>
         )}
 
+        {/* Stated before the recommendation block is reached, because it is
+            the thing a reader must not get wrong about this case. */}
+        {scenario.recommendationIsConsultantLed && (
+          <p className="sc-led">
+            <Mark p="consultant" />
+            The recommendation for this commission is consultant-led. It is not an
+            automated engine output, and it is not presented as one.
+          </p>
+        )}
+
         {studioHref && (
           <p className="sc-studio">
             <Link href={studioHref} className="tlr-btn">
               Open these inputs in the Studio
             </Link>
             <span className="sc-studio__note">
-              The framework derives the configuration and the format there, with the
-              rule shown for each step. Nothing is derived on this page.
+              The framework derives its own configuration and format there, with the
+              rule shown at each step. That is a separate output from the
+              consultant&rsquo;s recommendation, and nothing is derived on this page.
             </span>
           </p>
         )}
 
-        {/* ---- The eight blocks ------------------------------------------ */}
+        {/* ---- The six client-facing blocks ----------------------------- */}
         <div className="sc-blocks">
           {BLOCKS.map((def) => {
             const block = scenario.blocks[def.key];
@@ -184,15 +218,17 @@ export default async function ScenarioPage({
                   {block && block.provenance !== "awaiting" && (
                     <Mark p={block.provenance} />
                   )}
+                  {/* The recommendation's mark is fixed by who wrote it,
+                      not by what the block happens to contain. */}
+                  {def.key === "recommendation" &&
+                    scenario.recommendationIsConsultantLed &&
+                    block?.provenance === "awaiting" && <Mark p="consultant" />}
                 </div>
                 <div className="sc-block__body">
-                  {/* 02 is the question itself; it is already set above at
-                      display scale, so repeating the text here would weaken
-                      the hierarchy the requirement asks for. */}
                   {def.key === "question" && scenario.question ? (
                     <p className="sc-body">
-                      Set above, in the client&rsquo;s words. The recommendation is
-                      written to answer that question and nothing wider.
+                      Set above, in the client&rsquo;s words. Everything below answers
+                      that question and nothing wider.
                     </p>
                   ) : (
                     <BlockBody block={block} />
@@ -202,6 +238,33 @@ export default async function ScenarioPage({
             );
           })}
         </div>
+
+        {/* ---- The technical layer, behind disclosures -------------------
+            Kept in full, one click away, and underneath the case rather
+            than in front of it. */}
+        {secondary.length > 0 && (
+          <section className="sc-secondary" aria-label="Detail and methodology">
+            <p className="sc-secondary__title">Detail, trace and methodology</p>
+            {secondary.map((def) => {
+              const block = scenario.blocks[def.key];
+              return (
+                <details key={def.key} className="sc-detail">
+                  <summary>
+                    {def.title}
+                    {block && block.provenance !== "awaiting" ? (
+                      <Mark p={block.provenance} />
+                    ) : (
+                      <span className="sc-detail__pending">awaiting content</span>
+                    )}
+                  </summary>
+                  <div className="sc-detail__body">
+                    <BlockBody block={block} />
+                  </div>
+                </details>
+              );
+            })}
+          </section>
+        )}
 
         <div className="sc-foot">
           <p className="sc-foot__note">

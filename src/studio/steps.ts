@@ -338,3 +338,51 @@ export function confirmedContext(
     ),
   ];
 }
+
+/* ---------------------------------------------------------------------------
+   Re-evaluating downstream answers
+
+   An answer given before an earlier one changed was given on a different
+   basis. The consultation records which steps the consultant has explicitly
+   passed through, and editing an earlier answer drops every step after it
+   from that list: the answers are kept — nothing is thrown away — but the
+   transcript marks them as not re-confirmed since the change, and the
+   consultant walks forward through them again.
+
+   The alternative, silently carrying them, is the behaviour the brief rules
+   out: a client constraint that was answered under one objective must not
+   quietly stand under another.
+   ------------------------------------------------------------------------ */
+
+/** Steps the consultant has explicitly confirmed, read from the query. */
+export function confirmedSteps(raw: string | null | undefined): StepKey[] {
+  if (!raw) return [];
+  const keys = new Set(STEP_KEYS as readonly string[]);
+  return raw
+    .split(",")
+    .map((k) => k.trim())
+    .filter((k): k is StepKey => keys.has(k));
+}
+
+/** Everything up to and including `key`, in step order. Used when an earlier
+ *  answer changes: what came after it is no longer confirmed. */
+export function truncateConfirmed(confirmed: StepKey[], key: StepKey): StepKey[] {
+  const cut = STEP_KEYS.indexOf(key);
+  return confirmed.filter((k) => STEP_KEYS.indexOf(k) <= cut);
+}
+
+/** A step that has an answer but has not been walked through since an
+ *  earlier answer changed. */
+export function needsReconfirm(
+  step: Step,
+  input: StrategyInput,
+  clientQuestion: string,
+  confirmed: StepKey[],
+): boolean {
+  return step.answered(input, clientQuestion) && !confirmed.includes(step.key);
+}
+
+/** The context rows belonging to one step, for the transcript. */
+export function rowsForStep(rows: ContextRow[], key: StepKey): ContextRow[] {
+  return rows.filter((r) => r.step === key);
+}

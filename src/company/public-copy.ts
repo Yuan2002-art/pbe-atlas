@@ -33,6 +33,11 @@ export const INTRODUCTION = {
     "Technical Luxury Research (TLR) is an independent research and strategy consultancy specializing in performance brands and physical experiences.",
   body:
     "We combine curated industry intelligence, structured decision-making and creative interpretation to develop evidence-led experience strategies.",
+  /* Stated plainly and near the top, because the alternative is a company
+     page that lets a reader assume a trading business with clients. There
+     are none, and the page must not imply any. */
+  standing:
+    "TLR is a proposed consultancy developed through a graduate thesis project. It has no commercial clients and no trading history; every client, commission and persona on this site is hypothetical and labelled as such.",
 } as const;
 
 /* ---- 02 Our Perspective --------------------------------------------------- */
@@ -41,12 +46,20 @@ export const PERSPECTIVE = {
   number: "02",
   title: "Our Perspective",
   lens: "Technical Luxury",
+  /* Revised and approved 2026-11-27. The opening sentence is the one that
+     does the positioning work — it names the assumption the perspective
+     argues against before stating the perspective itself. */
+  opening:
+    "Luxury in the performance industry is not necessarily separate from function.",
   statement:
-    "Technical Luxury is our founding research lens: the proposition that technical excellence, cultural meaning and desirability can coexist within performance-driven markets.",
-  /* The second sentence is the load-bearing one. It is what keeps the lens a
-     lens rather than a finding, and it must never be edited down for rhythm. */
+    "Technical Luxury is our founding perspective: the proposition that technical excellence, cultural meaning and desirability can coexist and contribute to the value of a performance brand.",
+  application:
+    "Through this lens, we examine how brands communicate performance, make innovation tangible, build cultural relevance and translate these qualities into physical experiences.",
+  /* The qualification is retained at the owner's explicit instruction and
+     is load-bearing: it is what keeps the perspective a perspective rather
+     than a finding, and it must never be edited down for rhythm. */
   caveat:
-    "We use this perspective to examine brand value and physical experience opportunities, rather than treating Technical Luxury as an empirically established market category.",
+    "Technical Luxury is a research perspective, not an empirically established market category.",
   readingHref: "/research/proof-in-experience",
   readingLabel: "Where the lens was tested",
 } as const;
@@ -126,16 +139,21 @@ export const AUDIT = {
       scope: "Figures recorded with their period, unit, geography and method.",
     },
     {
-      value: "55",
-      unit: "coded experience units",
-      scope: "Physical experiences coded against the research framework.",
-    },
-    {
       value: "169",
       unit: "distinct publisher keys",
       scope: "Separate publishing organisations behind those sources.",
     },
   ],
+  /* Counted under a different definition and therefore displayed apart.
+     Folding it into the four above would be exactly the conflation the
+     owner ruled out. */
+  separate: {
+    value: "55",
+    unit: "coded experience units",
+    source: "Industry Landscape Study",
+    scope:
+      "Physical experiences coded for the Industry Landscape Study. A different counting unit from the Core figures above: it excludes seven company-level units and is not a Research Core registry count.",
+  },
   /* The scope note. It exists to stop five numbers reading as a bigger claim
      than they are, and every sentence in it was requested. */
   scopeNote: [
@@ -190,17 +208,22 @@ export const TOOLS = {
 export const PROCESS = {
   number: "06",
   title: "How We Work",
+  /* The public-facing five. Approved 2026-11-27, replacing the six-step
+     version. Each step pairs what the client experiences with what TLR is
+     actually doing — which is why the second half of each line names the
+     instruments rather than restating the verb. */
   steps: [
-    { n: "1", name: "Client Brief", note: "The decision the client is actually trying to make." },
-    { n: "2", name: "Consultation", note: "Brand, activity, audience, market, objective, constraints." },
-    { n: "3", name: "Research Intelligence", note: "What the record supports, and where it is silent." },
-    { n: "4", name: "Decision Analysis", note: "The framework applied, with the rule shown for each step." },
-    { n: "5", name: "Consultant Interpretation", note: "Judgement the framework cannot supply, marked as ours." },
-    { n: "6", name: "Experience Proposition", note: "A proposition, a measurement plan and a design handoff." },
+    { n: "01", name: "Understand", detail: "Client Brief & Consultation" },
+    { n: "02", name: "Investigate", detail: "Atlas Research & Client-specific Intelligence" },
+    { n: "03", name: "Decide", detail: "Decision Engine & Consultant Interpretation" },
+    { n: "04", name: "Create", detail: "Experience Strategy & Creative Proposition" },
+    { n: "05", name: "Evaluate", detail: "Measurement & Evaluation Plan" },
   ],
-  /* Requested explicitly, and it is also the honest description of the
-     system: the engine fails closed rather than guessing, so a consultant is
-     structurally required, not rhetorically credited. */
+  /* The detailed process is not hidden — it is the Studio's own eight-step
+     consultation, and it stays one link away rather than being flattened
+     into this summary. */
+  detailHref: "/studio",
+  detailLabel: "The detailed consultation, step by step",
   emphasis:
     "The technology supports the consultant's judgement rather than replacing it. Where the framework does not cover a situation, the system says so and stops — it does not produce an answer to fill the space.",
 } as const;
@@ -245,13 +268,25 @@ export const APPLICATIONS = {
 
 export const FOUNDER = {
   number: "08",
-  title: "Founder",
-  /** Set when the owner supplies them. Null renders the awaiting state. */
-  name: null as string | null,
-  role: null as string | null,
-  biography: null as string[] | null,
+  title: "Founder & Strategy Lead",
+  name: "Hsin Yuan Hung",
+  knownAs: "Ruta",
+  role: "Founder & Strategy Lead",
+  /* Owner-supplied editorial copy, approved 2026-11-27, reproduced as
+     written. Nothing here is inferred: no architectural licensure, no
+     athletic record beyond the words given, no additional credential. The
+     wording remains subject to the owner's final approval. */
+  standfirst: "Athlete. Architect. Strategist.",
+  biography: [
+    "A former world-class swimmer from Taiwan, Ruta brings an athlete's understanding of performance together with architectural design, brand experience and strategic research.",
+    "Currently pursuing a Master of Science in Architecture at Syracuse University, she has developed experience across spatial design, retail environments and brand experience through academic research and professional practice, including a summer retail design internship at Gensler Shanghai.",
+    "Technical Luxury Research originated from her investigation into the relationship between technical performance, cultural meaning and physical brand experiences.",
+    "Her work explores how research can inform not only what brands design, but what they should design, why it matters and how its value can be evaluated.",
+  ] as string[] | null,
+  /* Portrait, credit and contact are supplied separately. The layout
+     reserves the frame; it does not invent the assets. */
   portrait: null as { src: string; alt: string; credit: string } | null,
-  awaiting: "Biography and portrait to be supplied.",
+  awaiting: "Portrait, image credit and contact details to be supplied.",
 } as const;
 
 /* ---- The temporary wordmark ------------------------------------------------

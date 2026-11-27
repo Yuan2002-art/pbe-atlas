@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { encodeInput, type StrategyInput } from "@/strategy/engine/input";
-import type { StepField, StepKey } from "@/studio/steps";
+import { truncateConfirmed, type StepField, type StepKey } from "@/studio/steps";
 
 /* ===========================================================================
    One question on screen, and nothing else.
@@ -49,16 +49,21 @@ export interface ConditionOption {
 
 export function StepForm({
   fields,
+  stepKey,
   initial,
   clientQuestion,
+  confirmed,
   nextKey,
   brands,
   objectives,
   conditions,
 }: {
   fields: StepField[];
+  stepKey: StepKey;
   initial: StrategyInput;
   clientQuestion: string;
+  /** Steps the consultant has walked through so far. */
+  confirmed: StepKey[];
   /** Null on the last step, which goes to the recommendation instead. */
   nextKey: StepKey | null;
   brands: BrandOption[];
@@ -72,22 +77,48 @@ export function StepForm({
   const set = <K extends keyof StrategyInput>(key: K, value: StrategyInput[K]) =>
     setInput((prev) => ({ ...prev, [key]: value }));
 
-  const go = (to: string) => {
-    const params = new URLSearchParams(encodeInput(input));
-    if (question.trim()) params.set("cq", question.trim());
-    router.push(`${to}?${params.toString()}`);
+  /* Did this step's answer actually change? Comparing the encodings is the
+     honest test: it is the same string the engine reads, so anything the
+     engine would see differently counts, and a re-typed identical value
+     does not. */
+  const changed = () =>
+    encodeInput(input) !== encodeInput(initial) || question.trim() !== clientQuestion.trim();
+
+  /* Confirming this step, and — where an earlier answer has just changed —
+     dropping every later step from the confirmed list so the consultant
+     walks through them again rather than carrying them silently. */
+  const nextConfirmed = (): StepKey[] => {
+    const base = changed() ? truncateConfirmed(confirmed, stepKey) : confirmed;
+    return base.includes(stepKey) ? base : [...base, stepKey];
+  };
+
+  const params = (opts: { confirm: boolean }) => {
+    const p = new URLSearchParams(encodeInput(input));
+    if (question.trim()) p.set("cq", question.trim());
+    const list = opts.confirm ? nextConfirmed() : confirmed;
+    if (list.length) p.set("confirmed", list.join(","));
+    return p;
   };
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    const p = params({ confirm: true });
     if (nextKey) {
-      const params = new URLSearchParams(encodeInput(input));
-      if (question.trim()) params.set("cq", question.trim());
-      params.set("step", nextKey);
-      router.push(`/studio?${params.toString()}`);
+      p.set("step", nextKey);
+      router.push(`/studio?${p.toString()}`);
     } else {
-      go("/studio/recommendation");
+      /* The recommendation reads the engine's own parameters only — the
+         transcript's bookkeeping does not travel with it. */
+      const r = new URLSearchParams(encodeInput(input));
+      if (question.trim()) r.set("cq", question.trim());
+      router.push(`/studio/recommendation?${r.toString()}`);
     }
+  };
+
+  const go = (to: string) => {
+    const r = new URLSearchParams(encodeInput(input));
+    if (question.trim()) r.set("cq", question.trim());
+    router.push(`${to}?${r.toString()}`);
   };
 
   return (

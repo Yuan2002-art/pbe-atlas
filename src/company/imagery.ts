@@ -1,0 +1,88 @@
+import { getCase } from "@/lib/queries";
+import type { CaseImage } from "@/lib/schema";
+
+/* ===========================================================================
+   Editorial imagery for the company-facing pages.
+
+   WHERE THE PICTURES COME FROM, AND WHY NOT FROM A STOCK LIBRARY
+
+   Every image on the TLR pages is one the Atlas already holds: a researched
+   case photograph with a caption, a named rights holder and the url it came
+   from. Nothing here is decorative filler, and nothing is introduced that has
+   not already been through the picture rule — first-party or named source,
+   provenance recorded, stored locally.
+
+   THE CREDIT IS NEVER WRITTEN HERE
+
+   This file names a case and an index. The caption, the credit and the source
+   url are read from the record at render time, so a picture cannot drift away
+   from its attribution and an uncredited photograph cannot appear by
+   accident. If a case is renamed or an image removed, `pick()` returns null
+   and the composition renders without it rather than with a broken frame.
+
+   USED AS DOCUMENTARY VISUALS, NOT AS EVIDENCE FOR A CLAIM
+
+   A photograph on the company profile is showing what this field looks like.
+   It is not being offered as proof of anything the surrounding copy says, and
+   the credit line is what keeps that distinction visible.
+   =========================================================================== */
+
+export interface Plate {
+  src: string;
+  caption: string;
+  credit: string;
+  sourceUrl: string;
+  /** The case it belongs to, so a reader can go and read the research. */
+  caseSlug: string;
+  caseTitle: string;
+}
+
+/** One image from a case, by position. Null where the case or the image is
+ *  gone — the page then composes without it. */
+export function pick(caseSlug: string, index = 0): Plate | null {
+  const record = getCase(caseSlug);
+  if (!record) return null;
+  const images = (record.images ?? []) as CaseImage[];
+  const image = images[index];
+  if (!image) return null;
+  return {
+    src: image.src,
+    caption: image.caption,
+    credit: image.credit,
+    sourceUrl: image.sourceUrl,
+    caseSlug,
+    caseTitle: record.title,
+  };
+}
+
+/** Several plates, skipping any that have gone missing. */
+export function plates(refs: [string, number][]): Plate[] {
+  return refs.map(([slug, i]) => pick(slug, i)).filter((p): p is Plate => p !== null);
+}
+
+/* ---- The chosen plates ---------------------------------------------------
+   Named rather than selected at random, so the page is the same every time
+   it is screenshotted into a thesis or a presentation. */
+
+/** The masthead image: a built space at scale, at an event, in daylight. */
+export const HERO_PLATE: [string, number] = ["the-north-face-basecamp-chamonix", 0];
+
+/** The Atlas preview strip — six real cases, six different spatial forms. */
+export const ATLAS_STRIP: [string, number][] = [
+  ["hoka-base-camp-utmb-2024", 0],
+  ["satisfy-chamonix-off-road-supply", 0],
+  ["puma-nitro-lab-london", 0],
+  ["arcteryx-distance-aid-station", 0],
+  ["tracksmith-tokyo-2025", 0],
+  ["brooks-outernet-london", 0],
+];
+
+/** One plate per application model, chosen to match its subject. */
+export const MODEL_PLATES: Record<string, [string, number]> = {
+  "model-01": ["puma-the-high-point-boston-2025", 0],
+  "model-02": ["ultra-trail-village-chamonix", 0],
+  "model-03": ["arcteryx-echoes", 0],
+};
+
+/** The studio section's plate: a space built to demonstrate a product. */
+export const STUDIO_PLATE: [string, number] = ["enduraw-performance-center", 0];

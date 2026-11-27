@@ -13,7 +13,17 @@ import {
   TOOLS,
   WHAT_WE_DO,
 } from "@/company/public-copy";
+import {
+  ATLAS_STRIP,
+  HERO_PLATE,
+  MODEL_PLATES,
+  STUDIO_PLATE,
+  pick,
+  plates,
+  type Plate,
+} from "@/company/imagery";
 import { FILTER_GROUPS } from "@/lib/filters";
+import { researchedCount } from "@/lib/queries";
 
 /* ===========================================================================
    The Company Profile — TLR's front door.
@@ -30,13 +40,28 @@ import { FILTER_GROUPS } from "@/lib/filters";
    The rule is therefore the query string and nothing else: a request
    carrying a known map filter is a map link and is forwarded with its query
    intact; a request carrying none is a visitor and gets the company page.
-   Any other test — a referrer, a cookie, a header — would be guessing.
+
+   THE VISUAL ARGUMENT
+
+   This page used to be a column of text with rules between the sections,
+   which read as a research document rather than as a practice. Three things
+   changed it, and none of them is decoration:
+
+   1. The masthead is asymmetric and carries a photograph of a built space.
+      A consultancy that designs physical experiences should show one before
+      it describes one.
+   2. The process section is inverted onto Carbon Black. The contrast is
+      structural — it separates "what we do" from "how we do it" without a
+      heading having to say so.
+   3. The Atlas section shows the Atlas: six real cases with their real
+      credits, not an illustration of a map.
+
+   Every photograph is a researched Atlas record and carries its credit,
+   read from the record rather than written here. See `company/imagery.ts`.
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: {
-    absolute: "TLR — Technical Luxury Research",
-  },
+  title: { absolute: "TLR — Technical Luxury Research" },
   description:
     "An independent research and strategy consultancy specializing in performance brands and physical experiences.",
 };
@@ -62,30 +87,55 @@ export default async function CompanyProfile({
   const legacy = mapQuery(await searchParams);
   if (legacy) redirect(`/atlas?${legacy}`);
 
+  const hero = pick(...HERO_PLATE);
+  const strip = plates(ATLAS_STRIP);
+  const studioPlate = pick(...STUDIO_PLATE);
+  const researched = researchedCount();
+
   return (
     <div className="tlr">
       {/* ---- Masthead ----------------------------------------------------
-          No tagline: the owner has not decided one, and a stand-in line
-          under a wordmark is the most quoted thing on a company site. */}
-      <header className="tlr-mast">
-        <div className="tlr-shell">
+          Asymmetric: the statement on the left, a built space on the right,
+          the photograph running to the edge of the viewport. No tagline —
+          the owner has not decided one, and a stand-in line under a wordmark
+          is the most quoted thing on a company site. */}
+      <header className="tlr-hero">
+        <div className="tlr-hero__text">
           <p className="tlr-mast__eyebrow">
             Independent research &amp; strategy consultancy
           </p>
-          <h1 className="tlr-mast__title">
-            {INTRODUCTION.lede.split(" is ")[0]}
-            <span className="tlr-mast__rule" aria-hidden />
+          <h1 className="tlr-hero__title">
+            Technical Luxury
+            <br />
+            Research
           </h1>
-          <p className="tlr-mast__lede">{INTRODUCTION.body}</p>
+          <span className="tlr-mast__rule" aria-hidden />
+          <p className="tlr-hero__lede">{INTRODUCTION.lede}</p>
           <p className="tlr-mast__links">
-            <Link href={TOOLS.items[1].href} className="tlr-btn">
-              {TOOLS.items[1].cta}
+            <Link href={TOOLS.items[0].href} className="tlr-btn">
+              Research Atlas
+            </Link>
+            <Link href={TOOLS.items[1].href} className="tlr-btn tlr-btn--quiet">
+              Decision Studio
             </Link>
             <Link href={APPLICATIONS.cta.href} className="tlr-btn tlr-btn--quiet">
-              {APPLICATIONS.cta.label}
+              Scenario Portfolio
             </Link>
           </p>
+          {/* Stated, not implied. A company page that stays silent on this
+              lets a reader assume a trading business with clients. */}
+          <p className="tlr-standing">{INTRODUCTION.standing}</p>
         </div>
+
+        {hero && (
+          <figure className="tlr-hero__plate">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={hero.src} alt={hero.caption} />
+            <figcaption>
+              <Credit plate={hero} />
+            </figcaption>
+          </figure>
+        )}
       </header>
 
       <div className="tlr-shell tlr-sections">
@@ -97,10 +147,15 @@ export default async function CompanyProfile({
 
         {/* ---- 02 Our Perspective --------------------------------------- */}
         <Section number={PERSPECTIVE.number} title={PERSPECTIVE.title}>
+          {/* The opening line is set largest: it names the assumption the
+              perspective argues against, and the proposition only reads as
+              a position once that assumption is on the page. */}
+          <p className="tlr-opening">{PERSPECTIVE.opening}</p>
           <p className="tlr-statement">
             <mark className="tlr-mark">{PERSPECTIVE.lens}</mark>{" "}
             {PERSPECTIVE.statement.replace(`${PERSPECTIVE.lens} is `, "is ")}
           </p>
+          <p className="tlr-body">{PERSPECTIVE.application}</p>
           {/* The caveat is set as a note, not as body text, because its job
               is to stop the statement above being read as a finding. */}
           <p className="tlr-caveat">{PERSPECTIVE.caveat}</p>
@@ -126,25 +181,53 @@ export default async function CompanyProfile({
             ))}
           </ol>
         </Section>
+      </div>
 
-        {/* ---- 04 Research Intelligence ---------------------------------- */}
-        <Section number={AUDIT.number} title={AUDIT.title}>
-          <p className="tlr-lead">{AUDIT.statement}</p>
+      {/* ---- 04 Research Intelligence ------------------------------------
+          Out of the text column and onto its own ground, because this is the
+          section that has to read as a research operation rather than as a
+          claim about one. The bar beside each figure is scaled against the
+          largest of them — a proportion, not a chart with invented axes. */}
+      <section className="tlr-band tlr-band--sunk" id="section-04">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{AUDIT.number}</span>
+            <h2 className="tlr-band__title">{AUDIT.title}</h2>
+            <p className="tlr-band__lede">{AUDIT.statement}</p>
+          </div>
 
           <dl className="tlr-figures">
-            {AUDIT.figures.map((f) => (
-              <div key={f.unit} className="tlr-figure">
-                <dt className="tlr-figure__value">{f.value}</dt>
-                <dd className="tlr-figure__unit">{f.unit}</dd>
-                <dd className="tlr-figure__scope">{f.scope}</dd>
-              </div>
-            ))}
+            {AUDIT.figures.map((f) => {
+              const max = Math.max(...AUDIT.figures.map((x) => Number(x.value)));
+              const pct = Math.round((Number(f.value) / max) * 100);
+              return (
+                <div key={f.unit} className="tlr-figure">
+                  <dt className="tlr-figure__value">{f.value}</dt>
+                  <dd className="tlr-figure__unit">{f.unit}</dd>
+                  <dd className="tlr-figure__bar" aria-hidden>
+                    <span style={{ width: `${pct}%` }} />
+                  </dd>
+                  <dd className="tlr-figure__scope">{f.scope}</dd>
+                </div>
+              );
+            })}
           </dl>
 
-          {/* The provenance line is not decoration and is not optional: these
-              are audited figures from a stated date, and without the label
-              they would read as a live count of the installed data. */}
-          <p className="tlr-provenance">{AUDIT.provenance}</p>
+          {/* The provenance line is not decoration and is not optional:
+              these are audited figures from a stated date, and without the
+              label they would read as a live count of the installed data. */}
+          <p className="tlr-provenance">{AUDIT.provenance} · Research Core</p>
+
+          {/* Counted under a different definition, so displayed apart
+              rather than added to the four above. */}
+          <div className="tlr-separate">
+            <p className="tlr-separate__value">{AUDIT.separate.value}</p>
+            <div>
+              <p className="tlr-separate__unit">{AUDIT.separate.unit}</p>
+              <p className="tlr-separate__source">{AUDIT.separate.source}</p>
+              <p className="tlr-separate__scope">{AUDIT.separate.scope}</p>
+            </div>
+          </div>
 
           <div className="tlr-scope">
             {AUDIT.scopeNote.map((p) => (
@@ -159,99 +242,217 @@ export default async function CompanyProfile({
               </Link>
             ))}
           </p>
-        </Section>
+        </div>
+      </section>
 
-        {/* ---- 05 Our Tools ---------------------------------------------- */}
-        <Section number={TOOLS.number} title={TOOLS.title}>
-          <p className="tlr-lead">{TOOLS.statement}</p>
-          <div className="tlr-tools">
-            {TOOLS.items.map((tool) => (
-              <article key={tool.name} className="tlr-tool">
-                <p className="tlr-tool__role">{tool.role}</p>
-                <h3 className="tlr-tool__name">{tool.name}</h3>
-                <p className="tlr-tool__body">{tool.body}</p>
-                <p className="tlr-tool__cta">
-                  <Link href={tool.href} className="tlr-btn">
-                    {tool.cta}
-                  </Link>
-                </p>
-                <p className="tlr-tool__links">
-                  {tool.secondary.map((s) => (
-                    <Link key={s.href} href={s.href} className="tlr-link">
-                      {s.label}
-                    </Link>
-                  ))}
-                </p>
-              </article>
-            ))}
+      {/* ---- 05 Our Tools -------------------------------------------------
+          The Atlas section shows the Atlas. Six researched cases, six real
+          credits — an actual preview rather than an illustration of one. */}
+      <section className="tlr-band" id="section-05">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{TOOLS.number}</span>
+            <h2 className="tlr-band__title">{TOOLS.title}</h2>
+            <p className="tlr-band__lede">{TOOLS.statement}</p>
           </div>
-        </Section>
 
-        {/* ---- 06 How We Work -------------------------------------------- */}
-        <Section number={PROCESS.number} title={PROCESS.title}>
-          <ol className="tlr-process">
+          <article className="tlr-tool-feature">
+            <div className="tlr-tool-feature__text">
+              <p className="tlr-tool__role">{TOOLS.items[0].role}</p>
+              <h3 className="tlr-tool__name">{TOOLS.items[0].name}</h3>
+              <p className="tlr-tool__body">{TOOLS.items[0].body}</p>
+              <p className="tlr-tool__count">
+                <strong>{researched}</strong> researched cases in the register today
+              </p>
+              <p className="tlr-tool__cta">
+                <Link href={TOOLS.items[0].href} className="tlr-btn">
+                  {TOOLS.items[0].cta}
+                </Link>
+              </p>
+              <p className="tlr-tool__links">
+                {TOOLS.items[0].secondary.map((s) => (
+                  <Link key={s.href} href={s.href} className="tlr-link">
+                    {s.label}
+                  </Link>
+                ))}
+              </p>
+            </div>
+
+            {strip.length > 0 && (
+              <div className="tlr-strip">
+                {strip.map((p) => (
+                  <figure key={p.src} className="tlr-strip__plate">
+                    <Link href={`/cases/${p.caseSlug}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.src} alt={p.caption} loading="lazy" />
+                    </Link>
+                    <figcaption>
+                      <span className="tlr-strip__case">{p.caseTitle}</span>
+                      <span className="tlr-strip__credit">{p.credit}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </article>
+
+          <article className="tlr-tool-feature tlr-tool-feature--flip">
+            <div className="tlr-tool-feature__text">
+              <p className="tlr-tool__role">{TOOLS.items[1].role}</p>
+              <h3 className="tlr-tool__name">{TOOLS.items[1].name}</h3>
+              <p className="tlr-tool__body">{TOOLS.items[1].body}</p>
+              <p className="tlr-tool__cta">
+                <Link href={TOOLS.items[1].href} className="tlr-btn">
+                  {TOOLS.items[1].cta}
+                </Link>
+              </p>
+              <p className="tlr-tool__links">
+                {TOOLS.items[1].secondary.map((s) => (
+                  <Link key={s.href} href={s.href} className="tlr-link">
+                    {s.label}
+                  </Link>
+                ))}
+              </p>
+            </div>
+
+            {studioPlate && (
+              <figure className="tlr-tool-feature__plate">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={studioPlate.src} alt={studioPlate.caption} loading="lazy" />
+                <figcaption>
+                  <Credit plate={studioPlate} />
+                </figcaption>
+              </figure>
+            )}
+          </article>
+        </div>
+      </section>
+
+      {/* ---- 06 How We Work -----------------------------------------------
+          Inverted. The contrast is the structure: it separates what we do
+          from how we do it without a heading having to announce the change,
+          and it is where Signal Green is at full strength, which is on a
+          carbon ground rather than on paper. */}
+      <section className="tlr-band tlr-band--invert" id="section-06">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{PROCESS.number}</span>
+            <h2 className="tlr-band__title">{PROCESS.title}</h2>
+          </div>
+
+          <ol className="tlr-process tlr-process--five">
             {PROCESS.steps.map((s) => (
               <li key={s.n} className="tlr-step">
                 <span className="tlr-step__n">{s.n}</span>
                 <span className="tlr-step__name">{s.name}</span>
-                <span className="tlr-step__note">{s.note}</span>
+                <span className="tlr-step__note">{s.detail}</span>
               </li>
             ))}
           </ol>
           <p className="tlr-emphasis">{PROCESS.emphasis}</p>
-        </Section>
+          {/* The detailed process is accessible, not hidden: it is the
+              Studio's own eight-step consultation. */}
+          <p className="tlr-more">
+            <Link href={PROCESS.detailHref} className="tlr-link">
+              {PROCESS.detailLabel} →
+            </Link>
+          </p>
+        </div>
+      </section>
 
-        {/* ---- 07 Selected Applications ---------------------------------- */}
-        <Section number={APPLICATIONS.number} title={APPLICATIONS.title}>
-          <p className="tlr-lead">{APPLICATIONS.statement}</p>
-          <div className="tlr-models">
-            {APPLICATIONS.models.map((m) => (
-              <Link key={m.code} href={m.href} className="tlr-model">
-                <span className="tlr-model__code">{m.code}</span>
-                <span className="tlr-model__pattern">{m.pattern}</span>
-                <span className="tlr-model__subject">{m.subject}</span>
-                <span className="tlr-model__note">{m.note}</span>
-              </Link>
-            ))}
+      {/* ---- 07 Selected Applications ------------------------------------
+          Each model leads with a documentary visual, because the models are
+          about built experiences and a list of three titles is not. */}
+      <section className="tlr-band" id="section-07">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{APPLICATIONS.number}</span>
+            <h2 className="tlr-band__title">{APPLICATIONS.title}</h2>
+            <p className="tlr-band__lede">{APPLICATIONS.statement}</p>
           </div>
+
+          <div className="tlr-models">
+            {APPLICATIONS.models.map((m, i) => {
+              const ref = MODEL_PLATES[m.href.split("#")[1] ?? ""];
+              const plate = ref ? pick(...ref) : null;
+              return (
+                <Link key={m.code} href={m.href} className="tlr-model">
+                  {plate && (
+                    <span className="tlr-model__plate">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={plate.src} alt={plate.caption} loading="lazy" />
+                      <span className="tlr-model__credit">{plate.credit}</span>
+                    </span>
+                  )}
+                  <span className="tlr-model__code">{m.code}</span>
+                  <span className="tlr-model__pattern">{m.pattern}</span>
+                  <span className="tlr-model__subject">{m.subject}</span>
+                  <span className="tlr-model__note">{m.note}</span>
+                  <span className="tlr-model__go" aria-hidden>
+                    {String(i + 1).padStart(2, "0")} →
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
           <p className="tlr-more">
             <Link href={APPLICATIONS.cta.href} className="tlr-link">
               {APPLICATIONS.cta.label} →
             </Link>
           </p>
-        </Section>
+        </div>
+      </section>
 
-        {/* ---- 08 Founder ------------------------------------------------
-            Built and deliberately empty. Nothing here invents a name, a
-            credential or a history; the gap is printed instead. */}
-        <Section number={FOUNDER.number} title={FOUNDER.title}>
-          {FOUNDER.name ? (
-            <div className="tlr-founder">
-              {FOUNDER.portrait && (
-                <figure className="tlr-founder__portrait">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={FOUNDER.portrait.src} alt={FOUNDER.portrait.alt} />
-                  <figcaption>{FOUNDER.portrait.credit}</figcaption>
-                </figure>
+      {/* ---- 08 Founder --------------------------------------------------
+          Built and deliberately empty. Nothing here invents a name, a
+          credential or a history; the gap is printed instead. */}
+      <section className="tlr-band tlr-band--sunk" id="section-08">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{FOUNDER.number}</span>
+            <h2 className="tlr-band__title">{FOUNDER.title}</h2>
+          </div>
+
+          <div className="tlr-founder">
+            {FOUNDER.portrait ? (
+              <figure className="tlr-founder__portrait">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={FOUNDER.portrait.src} alt={FOUNDER.portrait.alt} />
+                <figcaption>{FOUNDER.portrait.credit}</figcaption>
+              </figure>
+            ) : (
+              <figure className="tlr-founder__slot">
+                <div className="tlr-founder__frame" aria-hidden />
+                <figcaption>Portrait to be supplied</figcaption>
+              </figure>
+            )}
+            <div>
+              <h3 className="tlr-founder__name">
+                {FOUNDER.name}
+                {FOUNDER.knownAs && (
+                  <span className="tlr-founder__known"> ({FOUNDER.knownAs})</span>
+                )}
+              </h3>
+              <p className="tlr-founder__role">{FOUNDER.role}</p>
+              {FOUNDER.standfirst && (
+                <p className="tlr-founder__standfirst">{FOUNDER.standfirst}</p>
               )}
-              <div>
-                <h3 className="tlr-founder__name">{FOUNDER.name}</h3>
-                {FOUNDER.role && <p className="tlr-founder__role">{FOUNDER.role}</p>}
-                {(FOUNDER.biography ?? []).map((p) => (
+              {FOUNDER.biography ? (
+                FOUNDER.biography.map((p) => (
                   <p key={p.slice(0, 24)} className="tlr-body">
                     {p}
                   </p>
-                ))}
-              </div>
+                ))
+              ) : null}
+              {/* The biography is owner-supplied and reproduced as written.
+                  The portrait and contact details are not, and nothing is
+                  invented in their place. */}
+              <p className="tlr-founder__pending">{FOUNDER.awaiting}</p>
             </div>
-          ) : (
-            <div className="tlr-awaiting">
-              <p className="tlr-awaiting__label">Awaiting owner content</p>
-              <p className="tlr-awaiting__body">{FOUNDER.awaiting}</p>
-            </div>
-          )}
-        </Section>
-      </div>
+          </div>
+        </div>
+      </section>
 
       {/* ---- Colophon ----------------------------------------------------- */}
       <div className="tlr-shell">
@@ -264,7 +465,31 @@ export default async function CompanyProfile({
 }
 
 /* ---------------------------------------------------------------------------
-   One section shape, used eight times. The number is part of the identity,
+   The credit line. Read from the record, linked to its source where there is
+   one, and never written by hand.
+   ------------------------------------------------------------------------ */
+
+function Credit({ plate }: { plate: Plate }) {
+  return (
+    <>
+      <span className="tlr-credit__case">
+        <Link href={`/cases/${plate.caseSlug}`}>{plate.caseTitle}</Link>
+      </span>
+      <span className="tlr-credit__by">
+        {plate.sourceUrl ? (
+          <a href={plate.sourceUrl} target="_blank" rel="noreferrer noopener">
+            {plate.credit}
+          </a>
+        ) : (
+          plate.credit
+        )}
+      </span>
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   One section shape for the text column. The number is part of the identity,
    not an ornament: it is the same numbered-section furniture the research
    pages use, which is what keeps this reading as a research practice rather
    than as a brand site.

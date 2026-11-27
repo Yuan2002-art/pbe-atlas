@@ -5718,6 +5718,1144 @@ body {
     .tlr-footer__base { padding-inline: 32px; }
   }
 
+
+  /* =========================================================================
+     TLR STUDIO — the guided consultation and its recommendation.
+
+     Two screens with one job each: ask a question, then answer one. The
+     editorial grammar from the company pages carries over — rules instead of
+     boxes, mono for furniture, Signal Green as a mark — and the additions
+     here are all about making the status of a value legible at a glance.
+
+     THE MARKS ARE THE IMPORTANT PART. Engine analysis, consultant
+     interpretation, creative proposition and unknown are drawn differently
+     on purpose, and each one differs in more than hue so the distinction
+     survives greyscale printing and colour-vision deficiency: the engine
+     mark is a filled rule, the consultant mark is an outline, the creative
+     mark is dotted, and the unknown mark is dashed.
+     ====================================================================== */
+
+  .st-page { padding-bottom: 5rem; }
+
+  .st-eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .st-title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 0.75rem;
+    max-width: 22ch;
+  }
+
+  /* ---- The step rail ----------------------------------------------------
+     Eight steps, always visible, each one a link. "Support editing previous
+     answers" is this: a step is a URL, so going back is a link rather than a
+     state machine. Scrolls sideways on a phone rather than wrapping into
+     three ragged rows. */
+
+  .st-head {
+    border-bottom: var(--hairline) solid var(--ink);
+    padding-bottom: 1rem;
+  }
+
+  .st-rail {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 1rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 2px;
+  }
+
+  .st-rail > li {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .st-rail__gap {
+    width: 1.25rem;
+    height: var(--hairline);
+    background: var(--rule-strong);
+    flex: 0 0 auto;
+  }
+
+  .st-rail__item {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.5rem 0.7rem;
+    border: var(--hairline) solid var(--rule);
+    background: transparent;
+    text-decoration: none;
+    min-width: 6.5rem;
+  }
+
+  .st-rail__item:hover { border-color: var(--rule-strong); }
+
+  .st-rail__item--done { border-color: var(--ink); }
+
+  .st-rail__item--on {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .st-rail__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--pencil);
+  }
+
+  .st-rail__item--on .st-rail__n { color: var(--signal); }
+
+  .st-rail__label {
+    font-size: 12px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .st-rail__item--on .st-rail__label { color: var(--paper); }
+
+  /* ---- Layout ----------------------------------------------------------- */
+
+  .st-body {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  @media (min-width: 1000px) {
+    .st-body {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: 3.5rem;
+    }
+  }
+
+  .st-step-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .st-question {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.625rem, 4vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 0.5rem;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .st-why {
+    font-family: var(--font-serif), serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: 54ch;
+    margin-top: 1rem;
+  }
+
+  /* Where the consultant is typing, not in a policy page. */
+  .st-confidential {
+    border: var(--hairline) dashed var(--red);
+    background: var(--red-sunk);
+    padding: 0.875rem 1rem;
+    margin-top: 1.5rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 54ch;
+  }
+
+  /* ---- Controls ---------------------------------------------------------
+     16px minimum on every input: anything smaller makes iOS Safari zoom the
+     page on focus, which on a question-at-a-time interface throws the layout
+     out at exactly the moment the consultant starts typing. */
+
+  .st-form { margin-top: 2rem; }
+
+  .st-field + .st-field {
+    margin-top: 1.75rem;
+    padding-top: 1.75rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .st-field__label {
+    display: block;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .st-field__opt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-left: 0.6rem;
+  }
+
+  /* The plain-English gloss. Nobody should have to learn the framework's
+     vocabulary before answering a question about their own client. */
+  .st-field__plain {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 0.4rem;
+    max-width: 60ch;
+  }
+
+  .st-field__hint {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+    margin-top: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .st-input {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper-raised);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: 0;
+  }
+
+  .st-input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    border-color: var(--ink);
+  }
+
+  .st-input--area {
+    resize: vertical;
+    min-height: 6rem;
+    font-family: var(--font-serif), serif;
+    font-size: 16px;
+  }
+
+  .st-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+  }
+
+  .st-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border: var(--hairline) solid var(--rule-strong);
+    font-size: 14px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .st-choice input { accent-color: var(--ink); }
+
+  .st-choice:hover { border-color: var(--ink); }
+
+  .st-choice--on {
+    border-color: var(--ink);
+    box-shadow: inset 0 -3px 0 0 var(--signal);
+  }
+
+  .st-objectives {
+    display: grid;
+    gap: 0;
+    margin-top: 0.875rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .st-objective {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 0.6rem;
+    align-items: baseline;
+    padding: 0.8rem 0.5rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    cursor: pointer;
+  }
+
+  .st-objective:hover { background: var(--paper-sunk); }
+
+  .st-objective--on {
+    background: var(--signal-sunk);
+    box-shadow: inset 3px 0 0 0 var(--signal);
+  }
+
+  .st-objective--off { opacity: 0.4; cursor: not-allowed; }
+
+  .st-objective input { accent-color: var(--ink); }
+
+  .st-objective__name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .st-objective__flag,
+  .st-objective__note {
+    grid-column: 2;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .st-objective__flag {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .st-conditions {
+    display: grid;
+    gap: 0;
+    margin-top: 0.875rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .st-condition {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 0.6rem;
+    padding: 0.8rem 0.5rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    cursor: pointer;
+  }
+
+  .st-condition input { accent-color: var(--ink); margin-top: 0.2rem; }
+
+  .st-condition--fixed { cursor: default; grid-template-columns: 1fr; }
+
+  .st-condition--off { background: var(--paper-sunk); }
+
+  .st-condition__name {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .st-condition__meaning,
+  .st-condition__state,
+  .st-condition__fixed {
+    grid-column: 2;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .st-condition--fixed .st-condition__meaning,
+  .st-condition--fixed .st-condition__fixed { grid-column: 1; }
+
+  .st-condition__state {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .st-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: var(--hairline) solid var(--ink);
+  }
+
+  .st-skip,
+  .st-back {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 44px;
+  }
+
+  .st-skip:hover,
+  .st-back:hover { color: var(--ink); }
+
+  .st-nav { margin-top: 1.5rem; }
+
+  /* ---- Confirmed context ------------------------------------------------- */
+
+  .st-aside {
+    border-top: 3px solid var(--ink);
+    padding-top: 1.25rem;
+    align-self: start;
+  }
+
+  @media (min-width: 1000px) {
+    .st-aside {
+      position: sticky;
+      top: calc(var(--header) + 1.5rem);
+      max-height: calc(100dvh - var(--header) - 3rem);
+      overflow-y: auto;
+    }
+  }
+
+  .st-aside__title {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .st-missing {
+    border: var(--hairline) dashed var(--rule-strong);
+    padding: 0.875rem;
+    margin-top: 1rem;
+  }
+
+  .st-missing__label,
+  .st-gap__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .st-missing ul { margin-top: 0.4rem; }
+
+  .st-missing li {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .st-missing li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--pencil);
+  }
+
+  .st-missing__note {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 0.6rem;
+  }
+
+  .st-missing__complete {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 1rem;
+    border-left: 3px solid var(--signal);
+    padding-left: 0.7rem;
+  }
+
+  .st-context {
+    margin-top: 1.25rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .st-context__row {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.55rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .st-context__row dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .st-context__row dd {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .st-context__row--empty dd { color: var(--pencil); font-style: italic; }
+
+  .st-context__edit {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-underline-offset: 2px;
+    flex: 0 0 auto;
+  }
+
+  .st-aside__cta { margin-top: 1.25rem; }
+
+  .st-aside__foot {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+    margin-top: 1rem;
+  }
+
+  /* ---- The recommendation ------------------------------------------------ */
+
+  .st-block {
+    border-top: var(--hairline) solid var(--rule-strong);
+    padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .st-block:first-of-type { border-top: 3px solid var(--ink); }
+
+  .st-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .st-block__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--pencil);
+  }
+
+  .st-block__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ---- The four marks ----------------------------------------------------
+     Four statuses that must never be confused, told apart by border style
+     before colour so the distinction survives a greyscale print. */
+
+  .st-mark {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    white-space: nowrap;
+  }
+
+  .st-mark--engine {
+    background: var(--ink);
+    color: var(--paper);
+    border: var(--hairline) solid var(--ink);
+  }
+
+  .st-mark--consultant {
+    background: transparent;
+    color: var(--ink);
+    border: var(--hairline) solid var(--ink);
+  }
+
+  .st-mark--creative {
+    background: transparent;
+    color: var(--ink);
+    border: var(--hairline) dotted var(--ink);
+  }
+
+  .st-mark--unknown {
+    background: transparent;
+    color: var(--red);
+    border: var(--hairline) dashed var(--red);
+  }
+
+  /* ---- The client's question --------------------------------------------- */
+
+  .st-cq {
+    border-left: 4px solid var(--signal);
+    padding-left: 1.25rem;
+    margin-block: 1rem;
+  }
+
+  .st-cq__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .st-cq__text {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.1875rem, 2.6vw, 1.625rem);
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 0.5rem;
+    max-width: 48ch;
+  }
+
+  .st-brief {
+    display: grid;
+    gap: 0.75rem 2rem;
+    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  .st-brief dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .st-brief dd {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-top: 0.15rem;
+  }
+
+  /* ---- The recommendation itself ----------------------------------------- */
+
+  .st-direction {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 5vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  .st-direction__why {
+    font-family: var(--font-serif), serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 1rem;
+    max-width: 56ch;
+  }
+
+  .st-permanence {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1.25rem;
+    border-left: 3px solid var(--ink);
+    padding-left: 0.9rem;
+  }
+
+  .st-permanence > span:first-child {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* The approved sentence the value was read from, printed rather than
+     paraphrased. That visibility is the product. */
+  .st-because {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .st-owner {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 1.25rem;
+    border: var(--hairline) solid var(--ink);
+    padding: 0.875rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .st-owner__tag {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .st-owner__gap {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .st-guard {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+    max-width: 62ch;
+  }
+
+  .st-strategy {
+    font-family: var(--font-serif), serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 56ch;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ---- Gaps and withheld answers -----------------------------------------
+     Where the framework does not cover a combination, the system says so and
+     names the missing rule. Drawn as a bordered block so it reads as a
+     deliberate output rather than as a failure to render. */
+
+  .st-gap {
+    border: var(--hairline) dashed var(--red);
+    padding: 1.25rem;
+    margin-top: 1rem;
+    max-width: 56rem;
+  }
+
+  .st-gap__statement {
+    font-family: var(--font-serif), serif;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-block: 0.5rem 1rem;
+    max-width: 48ch;
+  }
+
+  .st-gap__rule {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-top: 0.3rem;
+    max-width: 56ch;
+  }
+
+  .st-gap__note {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    margin-top: 0.75rem;
+    max-width: 58ch;
+  }
+
+  .st-gap ul { margin-top: 0.4rem; }
+
+  .st-gap li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .st-gap li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--pencil);
+  }
+
+  /* ---- Tables ------------------------------------------------------------
+     The rationale table is wide by nature. It scrolls inside its own
+     container rather than pushing the page sideways. */
+
+  .st-table-wrap {
+    overflow-x: auto;
+    border: var(--hairline) solid var(--rule);
+  }
+
+  .st-table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .st-table th {
+    text-align: left;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    padding: 0.6rem 0.75rem;
+    border-bottom: var(--hairline) solid var(--ink);
+    white-space: nowrap;
+  }
+
+  .st-table td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .st-table__chosen { color: var(--ink); font-weight: 500; }
+  .st-table__rejected { text-decoration: line-through; color: var(--pencil); }
+
+  /* ---- Configuration ------------------------------------------------------ */
+
+  .st-layers {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--ink);
+  }
+
+  .st-layer {
+    display: grid;
+    gap: 0.2rem 1rem;
+    padding: 0.9rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .st-layer {
+      grid-template-columns: 9rem 8rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  .st-layer__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+
+  .st-layer__role {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .st-layer--primary .st-layer__role { box-shadow: inset 0 -3px 0 0 var(--signal); }
+  .st-layer--not-needed .st-layer__name { color: var(--pencil); text-decoration: line-through; }
+  .st-layer--not-needed .st-layer__role { color: var(--pencil); }
+
+  .st-layer__why,
+  .st-layer__cond {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .st-layer__cond { color: var(--red); }
+
+  @media (min-width: 760px) {
+    .st-layer__why, .st-layer__cond { grid-column: 3; }
+  }
+
+  .st-counts {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-top: 0.875rem;
+  }
+
+  /* ---- Progressive disclosure -------------------------------------------- */
+
+  .st-details {
+    border-top: var(--hairline) solid var(--rule);
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+  }
+
+  .st-details > summary {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .st-details > summary:hover { color: var(--ink); }
+
+  .st-rejected,
+  .st-rules,
+  .st-unknowns,
+  .st-change {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 0.5rem;
+  }
+
+  .st-rejected li,
+  .st-unknowns li {
+    display: grid;
+    gap: 0.15rem;
+    padding-bottom: 0.6rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .st-rejected__format {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pencil);
+    text-decoration: line-through;
+  }
+
+  .st-rejected__why,
+  .st-unknown__why,
+  .st-unknown__resolve {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .st-unknown__what {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .st-unknown__resolve {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .st-rules li,
+  .st-change li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    padding-left: 1rem;
+    position: relative;
+    max-width: 62ch;
+  }
+
+  .st-rules li::before,
+  .st-change li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--pencil);
+  }
+
+  .st-thin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    max-width: 62ch;
+  }
+
+  /* ---- Measurement -------------------------------------------------------- */
+
+  .st-stage {
+    display: grid;
+    gap: 0.2rem;
+    border-left: 3px solid var(--ink);
+    padding-left: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .st-stage > span:first-child {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .st-kpis {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .st-kpi {
+    display: grid;
+    gap: 0.2rem 1rem;
+    padding: 0.8rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .st-kpi { grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; }
+  }
+
+  .st-kpi__slot {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .st-kpi--primary .st-kpi__slot { color: var(--ink); box-shadow: inset 0 -3px 0 0 var(--signal); }
+
+  .st-kpi__text {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* The package forbids substituting a proxy for an outcome that cannot be
+     measured yet, so this label stays on the KPI that carries it. */
+  .st-kpi__planned {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: var(--hairline) dashed var(--red);
+    padding: 0.15rem 0.4rem;
+    justify-self: start;
+  }
+
+  @media (min-width: 760px) {
+    .st-kpi__planned { grid-column: 2; }
+  }
+
+  .st-limit {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 1rem;
+    max-width: 62ch;
+  }
+
+  /* ---- Handoff ------------------------------------------------------------ */
+
+  .st-principle {
+    font-family: var(--font-serif), serif;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 52ch;
+  }
+
+  .st-handoff {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: var(--hairline) solid var(--rule);
+    padding-top: 1.25rem;
+  }
+
+  @media (min-width: 760px) {
+    .st-handoff { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; }
+  }
+
+  .st-handoff__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.4rem;
+  }
+
+  .st-handoff p,
+  .st-handoff li {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .st-handoff li {
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .st-handoff li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--pencil);
+  }
+
+  .st-handoff__note {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+    max-width: 62ch;
+  }
+
+  .st-none {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--pencil);
+  }
+
+  .st-foot {
+    border-top: 3px solid var(--ink);
+    padding-top: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .st-foot__note {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 68ch;
+  }
+
 }
 
 /* --------------------------------------------------------------------------

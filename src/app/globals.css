@@ -6856,6 +6856,557 @@ body {
     max-width: 68ch;
   }
 
+
+  /* =========================================================================
+     THE CLIENT SCENARIO PORTFOLIO
+
+     Editorial chapters, and one template used by every developed scenario.
+
+     THE FIVE MARKS carry the whole honesty of this section: real-world
+     context, Research Core, client intelligence, hypothetical, and awaiting.
+     They are told apart by border style and weight before colour — solid
+     fill, solid outline, double rule, dotted, dashed — so a printed or
+     colour-blind reading still separates "this is documented" from "this is
+     invented for demonstration". That separation is the one thing these
+     pages cannot be allowed to blur.
+     ====================================================================== */
+
+  .sc-mark {
+    display: inline-block;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  /* Documented outside this system: filled, the most solid of the five. */
+  .sc-mark--real-world {
+    background: var(--ink);
+    color: var(--paper);
+    border: var(--hairline) solid var(--ink);
+  }
+
+  /* The Atlas's own research: outlined, with the accent beneath it. */
+  .sc-mark--research-core {
+    background: transparent;
+    color: var(--ink);
+    border: var(--hairline) solid var(--ink);
+    box-shadow: inset 0 -3px 0 0 var(--signal);
+  }
+
+  /* Real research, held apart from the frozen Core: double rule, because it
+     is neither Core nor invention and must not be mistaken for either. */
+  .sc-mark--client-intelligence {
+    background: transparent;
+    color: var(--ink);
+    border: 3px double var(--ink);
+  }
+
+  /* Invented for demonstration. Dotted, and never filled. */
+  .sc-mark--hypothetical {
+    background: transparent;
+    color: var(--graphite);
+    border: var(--hairline) dotted var(--graphite);
+  }
+
+  /* Nothing written yet. Dashed and red, the same grammar the Atlas already
+     uses for a record that is not research. */
+  .sc-mark--awaiting {
+    background: transparent;
+    color: var(--red);
+    border: var(--hairline) dashed var(--red);
+  }
+
+  /* ---- The legend --------------------------------------------------------- */
+
+  .sc-legend {
+    border-top: 3px solid var(--ink);
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    padding-block: 1.75rem;
+  }
+
+  .sc-legend__title {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .sc-legend__row {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .sc-legend__row {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+  }
+
+  .sc-legend__row dd {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .sc-legend__note {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    border-top: var(--hairline) solid var(--ink);
+    max-width: 68ch;
+  }
+
+  /* ---- A model chapter ---------------------------------------------------- */
+
+  .sc-model {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
+    border-bottom: var(--hairline) solid var(--rule-strong);
+  }
+
+  @media (min-width: 900px) {
+    .sc-model { grid-template-columns: 17rem 1fr; gap: 3rem; }
+  }
+
+  .sc-model__head { align-self: start; }
+
+  @media (min-width: 900px) {
+    .sc-model__head {
+      position: sticky;
+      top: calc(var(--header) + 2rem);
+    }
+  }
+
+  .sc-model__code {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-model__pattern {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 0.4rem;
+  }
+
+  .sc-model__subject {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    margin-top: 0.6rem;
+    border-bottom: 3px solid var(--signal);
+    display: inline-block;
+  }
+
+  .sc-premise {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.125rem, 2.4vw, 1.4375rem);
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 52ch;
+  }
+
+  .sc-real {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    border-left: 3px solid var(--ink);
+    padding-left: 1rem;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  /* ---- Evidence depth, counted -------------------------------------------- */
+
+  .sc-evidence {
+    border: var(--hairline) solid var(--rule-strong);
+    padding: 1rem 1.125rem;
+  }
+
+  .sc-evidence__title {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-bottom: 0.6rem;
+  }
+
+  .sc-evidence__list { display: grid; gap: 0.35rem; }
+
+  .sc-evidence__list li { font-size: 14px; line-height: 1.5; }
+
+  .sc-evidence__list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  .sc-evidence__list strong { font-variant-numeric: tabular-nums; }
+
+  /* A zero is a finding, not a blank. */
+  .sc-evidence__zero { color: var(--graphite); }
+
+  .sc-evidence__none {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 58ch;
+  }
+
+  /* ---- Personas ----------------------------------------------------------- */
+
+  .sc-personas__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-bottom: 0.75rem;
+  }
+
+  .sc-personas__list {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .sc-persona {
+    display: grid;
+    gap: 0.15rem 1rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .sc-persona {
+      grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  .sc-persona__role {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .sc-persona__market {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-persona__focus {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  @media (min-width: 760px) {
+    .sc-persona__market { grid-column: 1; }
+    .sc-persona__focus { grid-column: 2; grid-row: 1 / span 2; }
+  }
+
+  /* ---- Developed cases ----------------------------------------------------- */
+
+  .sc-cases {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--ink);
+  }
+
+  .sc-case {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 1.125rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    text-decoration: none;
+    transition: background 140ms ease, padding-left 140ms ease;
+  }
+
+  .sc-case:hover { background: var(--signal-sunk); padding-left: 0.75rem; }
+
+  .sc-case__code {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-case__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+  }
+
+  .sc-case__q {
+    font-family: var(--font-serif), serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  .sc-status {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    border-top: var(--hairline) solid var(--rule);
+    padding-top: 0.875rem;
+    max-width: 62ch;
+  }
+
+  /* ---- One scenario -------------------------------------------------------- */
+
+  .sc-case-page { padding-bottom: 5rem; }
+
+  .sc-case-head {
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .sc-case-head__model,
+  .sc-case-head__code {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-case-head__model { margin-top: 1.25rem; }
+  .sc-case-head__code { color: var(--ink); margin-top: 0.4rem; }
+
+  .sc-case-head__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4.6vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.032em;
+    font-weight: 500;
+    color: var(--ink);
+    margin-top: 0.5rem;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  .sc-case-head__flag {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    margin-top: 1.25rem;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  /* The client's question, at display scale. The requirement is explicit
+     that this and the recommendation carry the strongest hierarchy. */
+  .sc-question {
+    border-left: 4px solid var(--signal);
+    padding-left: clamp(1rem, 3vw, 1.75rem);
+    margin-block: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .sc-question__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .sc-question__text {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.3125rem, 3.2vw, 2rem);
+    line-height: 1.34;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin-top: 0.75rem;
+    max-width: 44ch;
+    text-wrap: pretty;
+  }
+
+  .sc-studio {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    padding-bottom: clamp(1.5rem, 4vw, 2.25rem);
+    border-bottom: var(--hairline) solid var(--ink);
+  }
+
+  .sc-studio__note {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 58ch;
+  }
+
+  /* ---- The eight blocks ----------------------------------------------------- */
+
+  .sc-block {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 900px) {
+    .sc-block { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
+  }
+
+  .sc-block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    align-self: start;
+  }
+
+  @media (min-width: 900px) {
+    .sc-block__head { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  }
+
+  .sc-block__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--pencil);
+  }
+
+  .sc-block__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.125rem;
+    letter-spacing: -0.018em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* The recommendation reads at display scale. Everything else supports it. */
+  .sc-block--strong .sc-block__title {
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  }
+
+  .sc-block--strong .sc-body {
+    font-family: var(--font-serif), serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .sc-body {
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  .sc-body + .sc-body { margin-top: 0.875rem; }
+
+  .sc-rows {
+    display: grid;
+    gap: 0;
+    border-top: var(--hairline) solid var(--rule);
+    margin-bottom: 1.25rem;
+  }
+
+  .sc-row {
+    display: grid;
+    gap: 0.2rem 1.25rem;
+    padding-block: 0.7rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 640px) {
+    .sc-row { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; }
+  }
+
+  .sc-row dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-row dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ---- Awaiting -------------------------------------------------------------
+     A state with a name, not an empty div. It says what it is waiting for,
+     so a reader knows the gap is deliberate. */
+
+  .sc-awaiting {
+    border: var(--hairline) dashed var(--rule-strong);
+    padding: 1rem 1.125rem;
+    max-width: 48rem;
+  }
+
+  .sc-awaiting__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .sc-awaiting__needs {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    margin-top: 0.5rem;
+    max-width: 58ch;
+  }
+
+  .sc-foot {
+    border-top: 3px solid var(--ink);
+    padding-top: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .sc-foot__note {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 68ch;
+    margin-bottom: 1rem;
+  }
+
 }
 
 /* --------------------------------------------------------------------------

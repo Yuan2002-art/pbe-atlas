@@ -8638,6 +8638,909 @@ body {
     max-width: 52ch;
   }
 
+
+  /* =========================================================================
+     v0.4 DESIGN PROTOTYPES
+
+     Scoped under `.pr-root` so nothing here can move a pixel on the live
+     site. Built to the owner-approved reference screenshots rather than
+     interpreted independently.
+
+     TWO DEPARTURES FROM THE v0.3 SYSTEM, BOTH FROM THE REFERENCES:
+
+     1. ROUNDED CORNERS RETURN, in the Studio. The v0.3 identity squared
+        everything to 2px on the reasoning that a rounded card reads as
+        software. The references round the Studio's panels and inputs
+        generously — and they are right for this surface, because the Studio
+        IS software. The editorial pages stay square; the application
+        does not. That is a distinction between surfaces, not a reversal.
+
+     2. A DARK WORKING ENVIRONMENT. Stage 01 and 02 are Carbon Black, Stage
+        03 returns to Paper White. The switch marks the moment the
+        consultation ends and the recommendation begins, without a label.
+     ====================================================================== */
+
+  /* The prototypes are a standalone application, so the site header and
+     footer are hidden on these routes only. */
+  body:has(.pr-root) > header,
+  body:has(.pr-root) > footer {
+    display: none;
+  }
+
+  .pr-root {
+    --pr-ink: #171717;
+    --pr-paper: #f1f0eb;
+    --pr-grey: #a6a69e;
+    --pr-signal: #b8f344;
+    --pr-dark-2: #1f1f1f;
+    --pr-dark-3: #2a2a2a;
+    background: #e9e8e2;
+    min-height: 100vh;
+    padding: clamp(1rem, 3vw, 2.5rem) 0 4rem;
+  }
+
+  .pr-page {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  .pr-head { margin-bottom: 1.25rem; }
+
+  .pr-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pr-ink);
+    text-decoration: none;
+  }
+
+  .pr-stage {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--pr-ink);
+  }
+
+  .pr-stage__note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5b5b55;
+    max-width: 60ch;
+    margin-top: 0.3rem;
+  }
+
+  .pr-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+  }
+
+  .pr-stages__item {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 1px solid rgba(23, 23, 23, 0.2);
+    border-radius: 999px;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pr-ink);
+    text-decoration: none;
+  }
+
+  .pr-stages__item--on {
+    background: var(--pr-ink);
+    color: var(--pr-paper);
+    border-color: var(--pr-ink);
+  }
+
+  /* ---- The frame ---------------------------------------------------------- */
+
+  .pr-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--pr-paper);
+    box-shadow: 0 24px 60px -30px rgba(23, 23, 23, 0.4);
+  }
+
+  .pr-frame--dark { background: var(--pr-ink); color: var(--pr-paper); }
+
+  .pr-caption {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #5b5b55;
+    max-width: 72ch;
+    margin-top: 1rem;
+  }
+
+  .pr-caption code {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    background: rgba(23, 23, 23, 0.07);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+  }
+
+  /* ---- The app bar -------------------------------------------------------- */
+
+  .pr-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .pr-word {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+
+  .pr-bar__right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(241, 240, 235, 0.72);
+  }
+
+  .pr-bar--light { color: var(--pr-ink); border-bottom: 1px solid rgba(23,23,23,0.14); }
+  .pr-bar--light .pr-bar__right { color: rgba(23, 23, 23, 0.6); }
+
+  .pr-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--pr-signal);
+    display: inline-block;
+  }
+
+  .pr-bar__nav { gap: 1.25rem; }
+  .pr-bar__cta {
+    border-bottom: 2px solid var(--pr-signal);
+    padding-bottom: 2px;
+    color: var(--pr-ink);
+  }
+
+  /* ---- Stage 01 ----------------------------------------------------------- */
+
+  .pr-describe {
+    padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3.5rem) clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+  }
+
+  .pr-ask {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4.6vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    color: var(--pr-paper);
+  }
+
+  .pr-sub {
+    font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+    color: rgba(241, 240, 235, 0.62);
+    margin-top: 0.75rem;
+  }
+
+  .pr-input {
+    text-align: left;
+    background: var(--pr-dark-2);
+    border: 1px solid rgba(241, 240, 235, 0.16);
+    border-radius: 14px;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    margin: clamp(1.5rem, 4vw, 2.5rem) auto 0;
+    max-width: 44rem;
+  }
+
+  .pr-input__text {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.45;
+    color: var(--pr-paper);
+    min-height: 4.5rem;
+  }
+
+  .pr-input__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .pr-input__hint {
+    font-size: 14px;
+    color: rgba(241, 240, 235, 0.45);
+  }
+
+  /* The one saturated element on the screen. */
+  .pr-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--pr-signal);
+    color: var(--pr-ink);
+    font-size: 18px;
+  }
+
+  .pr-note {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(241, 240, 235, 0.5);
+    max-width: 48rem;
+    margin: 0.875rem auto 0;
+  }
+
+  .pr-or {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(241, 240, 235, 0.45);
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  .pr-examples {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    text-align: left;
+  }
+
+  @media (min-width: 620px) {
+    .pr-examples { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .pr-example { text-decoration: none; display: block; }
+
+  .pr-example__label {
+    display: block;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--pr-paper);
+    margin-top: 0.6rem;
+  }
+
+  .pr-example__sub {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(241, 240, 235, 0.5);
+  }
+
+  /* ---- Plates and reserved slots ------------------------------------------ */
+
+  .pr-plate {
+    margin: 0;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--pr-dark-3);
+  }
+
+  .pr-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pr-mono { filter: grayscale(1) contrast(1.08); }
+
+  .pr-plate__credit {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.2rem 0.45rem;
+    background: rgba(23, 23, 23, 0.72);
+    color: rgba(241, 240, 235, 0.85);
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pr-plate--empty { background: rgba(23,23,23,0.1); border-radius: 10px; }
+
+  /* A reservation, not a grey rectangle pretending to be a picture. It
+     prints what the slot is for and what has to arrive with the file. */
+  .pr-reserved {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px dashed rgba(241, 240, 235, 0.35);
+    border-radius: 10px;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(241, 240, 235, 0.045) 10px,
+        rgba(241, 240, 235, 0.045) 20px
+      );
+  }
+
+  .pr-frame:not(.pr-frame--dark) .pr-reserved {
+    border-color: rgba(23, 23, 23, 0.35);
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(23, 23, 23, 0.05) 10px,
+        rgba(23, 23, 23, 0.05) 20px
+      );
+  }
+
+  .pr-reserved__tag {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pr-signal);
+  }
+
+  .pr-frame:not(.pr-frame--dark) .pr-reserved__tag { color: #4f6b12; }
+
+  .pr-reserved__purpose {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: inherit;
+  }
+
+  .pr-reserved__spec,
+  .pr-reserved__needs {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: rgba(241, 240, 235, 0.55);
+  }
+
+  .pr-frame:not(.pr-frame--dark) .pr-reserved__spec,
+  .pr-frame:not(.pr-frame--dark) .pr-reserved__needs { color: rgba(23,23,23,0.55); }
+
+  /* ---- Stage 02 ----------------------------------------------------------- */
+
+  .pr-refine {
+    padding: 0 clamp(1rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .pr-h2 {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    font-weight: 600;
+    color: var(--pr-paper);
+  }
+
+  .pr-rule {
+    height: 1px;
+    background: rgba(241, 240, 235, 0.16);
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0;
+  }
+
+  .pr-fields {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 620px) {
+    .pr-fields { grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+  }
+
+  .pr-field { display: grid; gap: 0.35rem; }
+
+  .pr-field__label {
+    font-size: 13px;
+    color: rgba(241, 240, 235, 0.55);
+  }
+
+  .pr-field__box {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 1rem;
+    border: 1px solid rgba(241, 240, 235, 0.22);
+    border-radius: 999px;
+    font-size: 16px;
+    color: var(--pr-paper);
+  }
+
+  .pr-qlabel {
+    font-size: 14.5px;
+    color: rgba(241, 240, 235, 0.62);
+    margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .pr-choices { display: grid; gap: 0.25rem; margin-top: 0.75rem; }
+
+  .pr-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0.6rem 0.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .pr-choice:hover { background: rgba(241, 240, 235, 0.05); }
+
+  .pr-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(241, 240, 235, 0.4);
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+  }
+
+  .pr-choice--on .pr-radio {
+    border-color: var(--pr-paper);
+    background:
+      radial-gradient(circle at center, var(--pr-paper) 0 5px, transparent 5px);
+  }
+
+  .pr-choice__label {
+    display: block;
+    font-size: 1.0625rem;
+    color: var(--pr-paper);
+  }
+
+  .pr-choice__plain {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgba(241, 240, 235, 0.45);
+    margin-top: 0.15rem;
+    max-width: 52ch;
+  }
+
+  .pr-more {
+    border-top: 1px solid rgba(241, 240, 235, 0.16);
+    margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .pr-more > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--pr-paper);
+    list-style: none;
+  }
+
+  .pr-more > summary::-webkit-details-marker { display: none; }
+  .pr-more > summary::after { content: "⌄"; color: rgba(241,240,235,0.5); }
+  .pr-more[open] > summary::after { content: "⌃"; }
+
+  .pr-more__count {
+    margin-left: auto;
+    margin-right: 0.75rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: rgba(241, 240, 235, 0.4);
+  }
+
+  .pr-more__body { padding-bottom: 1rem; }
+
+  .pr-more__note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(241, 240, 235, 0.5);
+    max-width: 64ch;
+  }
+
+  .pr-more__note--flag {
+    border-left: 2px solid var(--pr-signal);
+    padding-left: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .pr-go {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 60px;
+    padding: 0 1.5rem;
+    margin-top: clamp(1.25rem, 3vw, 1.75rem);
+    border-radius: 12px;
+    background: var(--pr-signal);
+    color: var(--pr-ink);
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  /* ---- Stage 03 ----------------------------------------------------------- */
+
+  .pr-discover {
+    padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1rem, 3.5vw, 2.25rem) clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--pr-ink);
+  }
+
+  .pr-kicker {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 23, 0.55);
+  }
+
+  .pr-h1 {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--pr-ink);
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  .pr-h1--wide { max-width: 18ch; }
+
+  /* The recommendation: the dominant element on the page. */
+  .pr-rec {
+    background: var(--pr-signal);
+    color: var(--pr-ink);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    margin-top: 1.25rem;
+    border-radius: 4px;
+  }
+
+  .pr-rec__tag {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pr-rec__text {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.125rem, 2.6vw, 1.625rem);
+    line-height: 1.22;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    max-width: 34ch;
+  }
+
+  .pr-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  .pr-pair__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 23, 0.55);
+  }
+
+  .pr-pair__value {
+    font-size: 1.0625rem;
+    color: var(--pr-ink);
+    margin-top: 0.2rem;
+  }
+
+  .pr-rows { display: grid; }
+
+  .pr-row { border-bottom: 1px solid rgba(23, 23, 23, 0.14); }
+
+  .pr-row > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 60px;
+    cursor: pointer;
+    font-size: 1.0625rem;
+    color: var(--pr-ink);
+    list-style: none;
+  }
+
+  .pr-row > summary::-webkit-details-marker { display: none; }
+  .pr-row > summary span { color: rgba(23,23,23,0.45); font-size: 20px; }
+
+  .pr-row__body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(23, 23, 23, 0.65);
+    padding-bottom: 1rem;
+    max-width: 64ch;
+  }
+
+  .pr-foot {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(23, 23, 23, 0.55);
+    margin-top: 1.25rem;
+    max-width: 64ch;
+  }
+
+  /* ---- Company first viewport --------------------------------------------- */
+
+  .pr-frame--tall { background: var(--pr-paper); }
+
+  .pr-hero {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3.5vw, 2.5rem) 0;
+  }
+
+  @media (min-width: 860px) {
+    .pr-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+    }
+    .pr-hero__plate { grid-column: 1 / -1; }
+  }
+
+  .pr-hero__eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 23, 0.55);
+    margin-bottom: 0.875rem;
+  }
+
+  .pr-hero__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    color: var(--pr-ink);
+  }
+
+  /* The green does one job on this screen. */
+  .pr-hero__mark {
+    background: var(--pr-signal);
+    padding: 0 0.1em;
+  }
+
+  .pr-hero__lede {
+    font-family: var(--font-serif), serif;
+    font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+    line-height: 1.45;
+    color: rgba(23, 23, 23, 0.75);
+    max-width: 38ch;
+  }
+
+  .pr-hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .pr-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid rgba(23, 23, 23, 0.25);
+    border-radius: 999px;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pr-ink);
+  }
+
+  .pr-pill--on { background: var(--pr-ink); color: var(--pr-paper); border-color: var(--pr-ink); }
+
+  .pr-hero__standing {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    line-height: 1.6;
+    color: rgba(23, 23, 23, 0.5);
+    max-width: 44ch;
+    margin-top: 1rem;
+  }
+
+  .pr-hero__plate { margin-top: clamp(1rem, 3vw, 2rem); }
+
+  /* ---- Portfolio ----------------------------------------------------------- */
+
+  .pr-portfolio {
+    padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .pr-chapter {
+    display: grid;
+    gap: 1rem;
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    border-top: 2px solid var(--pr-ink);
+  }
+
+  @media (min-width: 820px) {
+    .pr-chapter { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  }
+
+  .pr-chapter__media { position: relative; }
+
+  .pr-chapter__num {
+    position: absolute;
+    left: -0.1em;
+    top: -0.52em;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    color: var(--pr-ink);
+    -webkit-text-stroke: 0;
+  }
+
+  .pr-chapter__subject {
+    font-family: var(--font-mono), monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pr-ink);
+    border-bottom: 3px solid var(--pr-signal);
+    display: inline-block;
+  }
+
+  .pr-chapter__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.375rem, 3.2vw, 2.125rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--pr-ink);
+    margin-top: 0.6rem;
+    max-width: 16ch;
+  }
+
+  .pr-chapter__line {
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(23, 23, 23, 0.7);
+    margin-top: 0.75rem;
+    max-width: 44ch;
+  }
+
+  .pr-chapter__status {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 23, 0.5);
+    margin-top: 0.875rem;
+  }
+
+  /* ---- Index and manifest --------------------------------------------------- */
+
+  .pr-index {
+    display: grid;
+    gap: 1px;
+    background: rgba(23, 23, 23, 0.14);
+    border: 1px solid rgba(23, 23, 23, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 720px) {
+    .pr-index { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .pr-index__item {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+    padding: 1.25rem 1rem;
+    background: var(--pr-paper);
+    text-decoration: none;
+    min-height: 44px;
+  }
+
+  .pr-index__item:hover { background: #fff; }
+
+  .pr-index__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(23, 23, 23, 0.45);
+  }
+
+  .pr-index__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--pr-ink);
+  }
+
+  .pr-index__sub { font-size: 12.5px; color: rgba(23,23,23,0.55); }
+
+  .pr-manifest {
+    margin-top: 2rem;
+    border-top: 2px solid var(--pr-ink);
+    padding-top: 1rem;
+  }
+
+  .pr-manifest__title {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pr-ink);
+  }
+
+  .pr-manifest__row {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.14);
+  }
+
+  @media (min-width: 860px) {
+    .pr-manifest__row { grid-template-columns: 9rem minmax(0,1fr) 13rem 16rem; gap: 1.25rem; align-items: baseline; }
+  }
+
+  .pr-manifest__id {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    color: #4f6b12;
+  }
+
+  .pr-manifest__purpose { font-size: 14.5px; color: var(--pr-ink); }
+
+  .pr-manifest__spec,
+  .pr-manifest__needs {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    color: rgba(23, 23, 23, 0.55);
+  }
+
+  .pr-manifest__note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(23, 23, 23, 0.6);
+    margin-top: 0.875rem;
+    max-width: 72ch;
+  }
+
 }
 
 /* --------------------------------------------------------------------------

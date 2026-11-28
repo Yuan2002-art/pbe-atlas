@@ -10595,33 +10595,10 @@ body {
 
   .sb__para--rec { color: var(--ink); font-size: 14.5px; }
 
-  /* ---- S01-2, on the board inside the site's chrome ----------------------- */
+  /* ---- Shared provenance marks -------------------------------------------
+     Used by the S01-2 register. Shape and weight carry the distinction
+     before colour does, so it survives greyscale. */
 
-  .sc-board {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding-bottom: clamp(2rem, 5vw, 4rem);
-  }
-
-  .sc-board-head {
-    max-width: 48rem;
-    margin-inline: auto;
-    padding-block: 1.25rem 1.5rem;
-  }
-
-  .sc-board-head__flag {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 0.75rem;
-    margin-top: 0.75rem;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--graphite);
-  }
-
-  /* The statement kind, as the research team names it. Shape and weight
-     carry the distinction before colour does, so it survives greyscale. */
   .sc-kind {
     display: inline-block;
     font-family: var(--font-mono), monospace;
@@ -10660,171 +10637,650 @@ body {
     text-underline-offset: 2px;
   }
 
-  .sc-stmt { padding-block: 0.875rem; border-bottom: var(--hairline) solid var(--rule); }
-  .sc-stmt:last-child { border-bottom: 0; }
+  /* =========================================================================
+     S01-2 — the developed consultancy case, as an editorial proposal.
 
-  .sc-stmt__text { font-size: 15px; line-height: 1.6; color: var(--ink); max-width: 64ch; }
+     Two type systems on one page, on purpose. Layer A is display sizes and
+     long measures: a proposal someone reads. Layer B is mono labels and
+     dense rows: a register someone checks. Mixing them was the fault in the
+     first build — the register's furniture was sitting on top of the
+     proposal and the proposal could not be read through.
+     ====================================================================== */
 
-  .sc-stmt--lead .sc-stmt__text {
-    font-size: clamp(1rem, 2.2vw, 1.1875rem);
-    line-height: 1.5;
+  .s12-page { background: var(--paper); }
+
+  .s12-shell {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding: 0 16px clamp(3rem, 7vw, 6rem);
   }
 
-  .sc-stmt__marks {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.9rem;
-    margin-top: 0.5rem;
-  }
+  @media (min-width: 768px) { .s12-shell { padding-inline: 2.5rem; } }
 
-  .sc-stmt__scope,
-  .sc-stmt__note {
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--graphite);
-    max-width: 66ch;
-    margin-top: 0.4rem;
-  }
+  .s12-nav { padding-block: 1rem 0.5rem; }
 
-  .sc-stmt__note { border-left: 2px solid var(--rule-strong); padding-left: 0.7rem; }
-
-  .sc-site {
+  .s12__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.4rem 0.75rem;
-    padding-block: 0.75rem;
-    border-bottom: var(--hairline) solid var(--rule);
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--ink);
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  .sc-site__label {
+  .s12__model { color: var(--graphite); }
+
+  /* ---- The hero slot ------------------------------------------------------
+     An empty frame that says what is coming, at the scale the photograph
+     will occupy. Not a grey box with a specification inside it: the spec is
+     in Layer B, where whoever supplies the file will look for it. */
+
+  .s12__hero {
+    position: relative;
+    margin: 1.25rem 0 0;
+    aspect-ratio: 4 / 3;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ink) 4%, transparent) 0 2px,
+        transparent 2px 10px
+      ),
+      color-mix(in srgb, var(--ink) 3%, transparent);
+    border: var(--hairline) solid var(--rule-strong);
+    display: grid;
+    place-content: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) { .s12__hero { aspect-ratio: 21 / 9; } }
+
+  .s12__hero-label {
     font-family: var(--font-mono), monospace;
-    font-size: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s12__hero-cap { font-size: 12px; color: var(--pencil); }
+
+  /* ---- The masthead ------------------------------------------------------- */
+
+  .s12__kicker {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s12__title {
+    margin-top: 0.5rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2.5rem, 7.5vw, 5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .s12__subtitle {
+    margin-top: 0.875rem;
+    font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 34ch;
+  }
+
+  .s12__disclosure {
+    margin-top: 0.75rem;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  /* ---- Sections ----------------------------------------------------------- */
+
+  .s12__sec {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1.25rem;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+
+  .s12__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s12__lead {
+    margin-top: 0.5rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.375rem, 3.4vw, 2.125rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s12__note {
+    margin-top: 1rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  .s12__note--wide { margin-top: 0.875rem; }
+
+  .s12__caption {
+    margin-top: 0.875rem;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ---- The three insights ------------------------------------------------- */
+
+  .s12__cols {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 760px) {
+    .s12__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  }
+
+  .s12__col { border-top: 2px solid var(--ink); padding-top: 0.75rem; }
+
+  .s12__col-head {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s12__col-sub {
+    margin-top: 0.2rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--pencil);
+    color: var(--graphite);
   }
 
-  .sc-site__value { font-size: 14.5px; color: var(--ink); }
-
-  /* The approval condition, inside the recommendation panel. It is not a
-     footnote to the recommendation: without it the recommendation changes. */
-  .sc-condition {
+  .s12__col-text {
     margin-top: 0.75rem;
-    padding: 0.7rem 0.85rem;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .s12__col-text--second {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+    color: var(--graphite);
+  }
+
+  /* The source annotation: present, checkable, and not competing with the
+     sentence it belongs to. */
+  .s12__ref { white-space: nowrap; }
+
+  .s12__ref a {
+    display: inline-block;
+    margin-left: 0.25rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    vertical-align: super;
+    color: var(--graphite);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 1px;
+  }
+
+  /* ---- The strategy panel -------------------------------------------------
+     The one element on the page that changes ground. It is the answer, and
+     it should be the thing a reader's eye lands on from across a room. */
+
+  .s12__strategy {
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    background: var(--signal);
+    color: var(--ink);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+  }
+
+  .s12__label--on { color: color-mix(in srgb, var(--ink) 62%, transparent); }
+
+  .s12__strategy-head {
+    margin-top: 0.875rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4.6vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .s12__strategy-rest {
+    margin-top: 0.875rem;
+    font-size: clamp(0.9375rem, 2vw, 1.125rem);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+
+  .s12__strategy-tag {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .s12__after-strategy {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 760px) {
+    .s12__after-strategy {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  .s12__why {
+    font-size: clamp(1rem, 2.1vw, 1.1875rem);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* Without the condition the recommendation becomes a different one, so it
+     is set as a bordered note rather than as small print. */
+  .s12__condition {
+    padding: 0.9rem 1rem;
     border: var(--hairline) solid var(--ink);
     font-size: 13px;
     line-height: 1.55;
     color: var(--ink);
-    max-width: 64ch;
   }
 
-  .sc-hyp { display: grid; gap: 0.5rem; }
+  /* ---- The three hypotheses ----------------------------------------------- */
+
+  .s12__hyps {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
 
   @media (min-width: 640px) {
-    .sc-hyp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .s12__hyps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
   }
 
-  .sc-hyp__item {
+  .s12__hyp { margin: 0; }
+
+  .s12__hyp-plate {
     display: grid;
-    gap: 0.25rem;
-    padding: 0.8rem;
-    border: 2px dotted var(--rule-strong);
+    place-content: center;
+    aspect-ratio: 4 / 3;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ink) 4%, transparent) 0 2px,
+        transparent 2px 10px
+      ),
+      color-mix(in srgb, var(--ink) 3%, transparent);
+    border: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
   }
 
-  .sc-hyp__name {
+  .s12__hyp figcaption {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.6rem;
+  }
+
+  .s12__hyp-n {
     font-family: var(--font-mono), monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .s12__hyp-name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
     color: var(--ink);
   }
 
-  .sc-hyp__text { font-size: 14px; line-height: 1.45; color: var(--graphite); }
+  .s12__hyp-text { font-size: 13.5px; line-height: 1.45; color: var(--graphite); }
 
-  .sc-hyp__status {
+  /* ---- The journey --------------------------------------------------------
+     Five nodes on one path and one optional node branching off it. The
+     sequence is 1 → 2 → 3 → (4) → 5 → 6, so the optional node sits below the
+     rail with a dashed connector and says where it rejoins. */
+
+  .jny { margin-top: 1.75rem; }
+
+  .jny__path { display: grid; gap: 1.75rem 1.5rem; }
+
+  @media (min-width: 860px) {
+    .jny__path {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.75rem;
+      align-items: start;
+    }
+    /* Five nodes on one rail, and the optional one dropped below the gap
+       it branches from. Explicit placement, because the branch is the
+       point: a diagram that lays six boxes in a row is not showing the
+       design, it is listing it. */
+    .jny__node:nth-child(1) { grid-column: 1; grid-row: 1; }
+    .jny__node:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .jny__node:nth-child(3) { grid-column: 3; grid-row: 1; }
+    .jny__node--opt { grid-column: 3 / span 2; grid-row: 2; margin-top: 0.5rem; }
+    .jny__node:nth-child(5) { grid-column: 4; grid-row: 1; }
+    .jny__node:nth-child(6) { grid-column: 5; grid-row: 1; }
+  }
+
+  .jny__node {
+    position: relative;
     display: grid;
-    gap: 0.45rem;
-    justify-items: start;
-    margin-top: 0.75rem;
-    font-size: 12.5px;
-    line-height: 1.55;
+    gap: 0.2rem;
+    align-content: start;
+    padding: 0.75rem 0.8rem;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper);
+  }
+
+  .jny__node--accent {
+    background: var(--signal);
+    border-color: var(--signal-deep);
+  }
+
+  /* The optional node is drawn as a branch, not as a step: dashed, and it
+     says where it rejoins. */
+  .jny__node--opt { border-style: dashed; }
+
+  /* The connector. Vertical in the stacked layout, horizontal on the rail,
+     and never after the optional node or the last one. */
+  .jny__node:not(.jny__node--opt):not(:last-child)::after {
+    content: "\2193";
+    position: absolute;
+    left: 50%;
+    bottom: -1.35rem;
+    transform: translateX(-50%);
+    font-size: 13px;
+    line-height: 1;
     color: var(--graphite);
-    max-width: 66ch;
   }
 
-  .sc-node {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 0.6rem;
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--graphite);
+  /* The dashed riser from the rail down to the branch. */
+  .jny__node--opt::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    top: -1.35rem;
+    width: 0;
+    height: 1.35rem;
+    border-left: 1px dashed var(--rule-strong);
   }
 
-  .sc-node__n {
+  @media (min-width: 860px) {
+    .jny__node:not(.jny__node--opt):not(:last-child)::after {
+      content: "\2192";
+      left: auto;
+      right: -1.1rem;
+      bottom: auto;
+      top: 1.6rem;
+      transform: none;
+    }
+    .jny__node--opt::before { top: -0.85rem; height: 0.85rem; }
+  }
+
+  .jny__n {
     font-family: var(--font-mono), monospace;
-    font-size: 10.5px;
-    letter-spacing: 0.1em;
-    color: var(--pencil);
-    padding-top: 0.2rem;
-  }
-
-  .sc-terr { display: grid; gap: 0.4rem; }
-
-  .sc-terr__item {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 0.75rem;
-    padding: 0.5rem 0.7rem;
-    border: var(--hairline) solid var(--rule);
-  }
-
-  .sc-terr__item--on { border-color: var(--ink); border-left-width: 3px; }
-
-  .sc-terr__code {
-    font-family: var(--font-mono), monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.12em;
-    color: var(--pencil);
+    color: var(--graphite);
   }
 
-  .sc-terr__name { font-size: 14.5px; color: var(--ink); }
+  .jny__node--accent .jny__n { color: color-mix(in srgb, var(--ink) 62%, transparent); }
 
-  .sc-terr__flag {
+  .jny__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .jny__detail { font-size: 12.5px; line-height: 1.45; color: var(--graphite); }
+
+  .jny__node--accent .jny__detail {
+    color: color-mix(in srgb, var(--ink) 72%, transparent);
+  }
+
+  .jny__flag {
     font-family: var(--font-mono), monospace;
     font-size: 9.5px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--ink);
-    border-bottom: 3px solid var(--signal);
+    color: var(--pencil);
+    margin-top: 0.2rem;
   }
 
-  .sc-srcs { display: grid; gap: 1rem; margin-top: 0.75rem; }
+  /* ---- The outcome -------------------------------------------------------- */
 
-  .sc-src { border-left: 2px solid var(--rule-strong); padding-left: 0.85rem; }
-  .sc-src:target { border-left-color: var(--signal); border-left-width: 3px; }
+  .s12__outcome {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ink);
+  }
 
-  .sc-src__id {
+  @media (min-width: 640px) {
+    .s12__outcome {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+    }
+  }
+
+  .s12__outcome-name {
+    margin-top: 0.5rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s12__outcome-status {
+    margin-top: 0.35rem;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .s12__outcome-side { text-align: left; }
+
+  @media (min-width: 640px) { .s12__outcome-side { text-align: right; } }
+
+  .s12__outcome-value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .s12__outcome-unit {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s12__foot {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.4rem 0.7rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+    padding-top: 0.875rem;
+    border-top: var(--hairline) solid var(--rule-strong);
     font-family: var(--font-mono), monospace;
-    font-size: 10.5px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s12__foot a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* =========================================================================
+     LAYER B — the register.
+
+     Quieter ground, mono furniture, every statement with both of the
+     research team's axes, its sources and its handoff id. Nothing here was
+     removed from Layer A; it was moved off it.
+     ====================================================================== */
+
+  .s12b {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 3vw, 1.75rem);
+    background: color-mix(in srgb, var(--ink) 3.5%, transparent);
+    border-top: 2px solid var(--ink);
+  }
+
+  .s12b__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s12b__intro {
+    margin-top: 0.5rem;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 70ch;
+  }
+
+  .s12b__d { border-bottom: var(--hairline) solid var(--rule); }
+  .s12b__d:first-of-type { border-top: var(--hairline) solid var(--rule); margin-top: 1.25rem; }
+
+  .s12b__d > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding-block: 0.6rem;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink);
   }
 
-  .sc-src__class,
-  .sc-src__official { color: var(--pencil); }
+  .s12b__d > summary::-webkit-details-marker { display: none; }
+  .s12b__d > summary span { color: var(--graphite); transition: transform 140ms ease; }
+  .s12b__d[open] > summary span { transform: rotate(45deg); }
 
-  .sc-src__title { font-size: 14.5px; line-height: 1.45; margin-top: 0.25rem; }
+  .s12b__body { padding-bottom: 1.25rem; }
 
-  .sc-src__title a {
+  .s12b__stmt {
+    padding-block: 0.75rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .s12b__text { font-size: 14px; line-height: 1.6; color: var(--ink); max-width: 72ch; }
+
+  .s12b__marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    margin-top: 0.45rem;
+  }
+
+  .s12b__cls,
+  .s12b__id {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .s12b__scope,
+  .s12b__note {
+    margin-top: 0.35rem;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  .s12b__note { border-left: 2px solid var(--rule-strong); padding-left: 0.7rem; }
+
+  .s12b__para {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  .s12b__para + .s12b__para { margin-top: 0.6rem; }
+
+  .s12b__quiet {
+    margin-top: 0.6rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+    max-width: 72ch;
+  }
+
+  .s12b__link {
     color: var(--ink);
     text-decoration: underline;
     text-decoration-color: var(--signal);
@@ -10832,8 +11288,337 @@ body {
     text-underline-offset: 3px;
   }
 
-  .sc-src__meta { font-size: 12px; line-height: 1.5; color: var(--graphite); margin-top: 0.2rem; }
-  .sc-src__note { font-size: 12px; line-height: 1.5; color: var(--pencil); margin-top: 0.2rem; }
+  .s12b__list { display: grid; gap: 0.4rem; margin-top: 0.75rem; }
+
+  .s12b__list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .s12b__list li::before {
+    content: "\2014";
+    position: absolute;
+    left: 0;
+    color: var(--pencil);
+  }
+
+  .s12b__list strong { color: var(--ink); }
+
+  .s12b__terr { display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+
+  .s12b__terr li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.7rem;
+    padding: 0.45rem 0.65rem;
+    border: var(--hairline) solid var(--rule);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .s12b__terr li.is-on { border-color: var(--ink); border-left-width: 3px; }
+
+  .s12b__terr li > span {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--pencil);
+  }
+
+  .s12b__terr li > i {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    font-style: normal;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--signal);
+  }
+
+  .s12b__prog,
+  .s12b__assets { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+
+  .s12b__prog > div,
+  .s12b__assets > div {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.6rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .s12b__prog > div,
+    .s12b__assets > div { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.25rem; }
+  }
+
+  .s12b__prog dt,
+  .s12b__assets dt {
+    display: grid;
+    gap: 0.15rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .s12b__asset-label { color: var(--pencil); }
+
+  .s12b__prog dd,
+  .s12b__assets dd {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .s12b__prog dd .s12b__id,
+  .s12b__assets dd .s12b__id { display: block; margin-top: 0.2rem; }
+
+  .s12b__srcs { display: grid; gap: 1rem; margin-top: 0.75rem; }
+
+  .s12b__srcs li { border-left: 2px solid var(--rule-strong); padding-left: 0.85rem; }
+  .s12b__srcs li:target { border-left-color: var(--signal); border-left-width: 3px; }
+
+  .s12b__src-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.7rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .s12b__src-id > span { color: var(--pencil); }
+
+  .s12b__src-title { font-size: 14px; line-height: 1.45; margin-top: 0.25rem; }
+
+  .s12b__src-title a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .s12b__src-meta { font-size: 12px; line-height: 1.5; color: var(--graphite); margin-top: 0.2rem; }
+  .s12b__src-note { font-size: 12px; line-height: 1.5; color: var(--pencil); margin-top: 0.2rem; }
+
+
+
+  /* =========================================================================
+     04 Research Intelligence — Carbon Black.
+
+     The one inverted section on the Company Profile. It is the section that
+     has to read as a research operation rather than as a claim about one,
+     and inverting it does more for that than any amount of extra copy.
+
+     NO PROPORTIONAL BARS, and the reason is not aesthetic. A source record,
+     an evidence record, a metric record and a publisher key are four
+     different units. Drawing them on one axis scaled to the largest says
+     they are one unit and that one is bigger than another, which is a
+     comparison nothing in the data supports.
+     ====================================================================== */
+
+  .tlr-band--dark {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+
+  .tlr-dark__head { max-width: 46rem; }
+
+  .tlr-dark__n {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--signal);
+  }
+
+  .tlr-dark__title {
+    margin-top: 0.75rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.042em;
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  .tlr-dark__title::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-top: 1rem;
+    background: var(--signal);
+  }
+
+  .tlr-dark__lede {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--paper) 72%, transparent);
+    max-width: 44ch;
+  }
+
+  .tlr-figs {
+    display: grid;
+    gap: 0;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  }
+
+  @media (min-width: 760px) {
+    .tlr-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tlr-fig:nth-child(odd) {
+      border-right: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+      padding-right: 2rem;
+    }
+    .tlr-fig:nth-child(even) { padding-left: 2rem; }
+  }
+
+  @media (min-width: 1100px) {
+    .tlr-figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tlr-fig:nth-child(even) { padding-left: 1.5rem; }
+    .tlr-fig:nth-child(odd) { padding-right: 1.5rem; }
+    .tlr-fig:not(:last-child) {
+      border-right: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+      padding-right: 1.5rem;
+    }
+    .tlr-fig:not(:first-child) { padding-left: 1.5rem; }
+  }
+
+  .tlr-fig {
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  }
+
+  @media (min-width: 1100px) { .tlr-fig { border-bottom: 0; } }
+
+  .tlr-fig__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(3rem, 8vw, 5.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+  }
+
+  .tlr-fig__unit {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--paper) 62%, transparent);
+    max-width: 18ch;
+  }
+
+  .tlr-dark__prov {
+    margin-top: 1.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--paper) 52%, transparent);
+  }
+
+  .tlr-figs-sep {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 3px solid color-mix(in srgb, var(--paper) 40%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .tlr-figs-sep { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .tlr-fig-sep__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+  }
+
+  .tlr-fig-sep__unit {
+    margin-top: 0.3rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--paper) 72%, transparent);
+  }
+
+  .tlr-fig-sep__src {
+    margin-top: 0.25rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--paper) 48%, transparent);
+  }
+
+  .tlr-dark__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .tlr-dark__links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+
+  /* The Studio's preview is a screenshot of the Studio, so it is framed as
+     an interface rather than bled like a photograph: a rule around it, and
+     a caption that is a description rather than a credit, because there is
+     no external rights holder to credit. */
+  /* The whole screen, not a crop of it: an interface cropped to a frame
+     shows a rectangle of background, which is what `cover` did here. */
+  .tlr-tool-feature__plate--ui img {
+    object-fit: contain;
+    object-position: center;
+    aspect-ratio: 800 / 561;
+    height: auto;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--ink);
+  }
+
+  .tlr-tool-feature__plate--ui figcaption {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 0.5rem;
+  }
 
 }
 

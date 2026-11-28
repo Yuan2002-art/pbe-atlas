@@ -113,7 +113,10 @@ export function strategicStatement(
   let text = parts.join(" ").replace(/\s+/g, " ").trim() + ".";
 
   if (supporting.length > 0) {
-    text += ` ${supporting.join(" and ")} support it rather than leading.`;
+    /* One supporting layer takes a singular verb. The sentence is assembled
+       from engine values, which does not excuse it from being a sentence. */
+    const verb = supporting.length === 1 ? "supports" : "support";
+    text += ` ${supporting.join(" and ")} ${verb} it rather than leading.`;
     text = text.charAt(0).toUpperCase() + text.slice(1);
     /* Re-capitalise only the inserted clause's first letter, which the
        layer names start lowercase for. */

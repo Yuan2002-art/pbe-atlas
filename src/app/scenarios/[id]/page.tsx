@@ -146,20 +146,12 @@ export default async function ScenarioPage({
      still serves the cases whose approved content has not been supplied. */
   if (scenario.id === "s01-2") {
     return (
-      <div className="tlr sc-case-page">
-        <div className="tlr-shell">
-          <div className="sc-board-head">
+      <div className="tlr s12-page">
+        <div className="s12-shell">
+          <div className="s12-nav">
             <BackLink fallback={{ href: "/scenarios", label: "Scenarios" }} />
-            <p className="sc-board-head__flag">
-              <Mark p="hypothetical" />
-              {scenario.persona.name} is a hypothetical client and this commission
-              is invented for demonstration. The brand, the partnership and the
-              occasion are real.
-            </p>
           </div>
-          <div className="sc-board">
-            <S012Case />
-          </div>
+          <S012Case />
         </div>
       </div>
     );

@@ -17,7 +17,7 @@ import {
   ATLAS_STRIP,
   HERO_PLATE,
   MODEL_PLATES,
-  STUDIO_PLATE,
+  STUDIO_SHOT,
   pick,
   plates,
   type Plate,
@@ -89,7 +89,7 @@ export default async function CompanyProfile({
 
   const hero = pick(...HERO_PLATE);
   const strip = plates(ATLAS_STRIP);
-  const studioPlate = pick(...STUDIO_PLATE);
+  /* The Studio's preview is the Studio, not a photograph of a building. */
   const researched = researchedCount();
 
   return (
@@ -190,61 +190,58 @@ export default async function CompanyProfile({
       </div>
 
       {/* ---- 04 Research Intelligence ------------------------------------
-          Out of the text column and onto its own ground, because this is the
-          section that has to read as a research operation rather than as a
-          claim about one. The bar beside each figure is scaled against the
-          largest of them — a proportion, not a chart with invented axes. */}
-      <section className="tlr-band tlr-band--sunk" id="section-04">
+          Carbon Black, and the only inverted section on the page. The figures
+          are the claim this section exists to make, so they are set at
+          display scale and given the ground to themselves.
+
+          NO PROPORTIONAL BARS. There were bars here, scaled against the
+          largest figure, and they implied a comparison between counts that
+          are not comparable: a source record, an evidence record, a metric
+          record and a publisher key are four different units, and drawing
+          them on one axis says they are one. The figures stand as figures.
+
+          Signal Green is used three times and no more — the section number,
+          the rule under the title, and the links. Across a black ground it
+          is a pointer, and pointing at everything points at nothing. */}
+      <section className="tlr-band tlr-band--dark" id="section-04">
         <div className="tlr-shell">
-          <div className="tlr-band__head">
-            <span className="tlr-section__n">{AUDIT.number}</span>
-            <h2 className="tlr-band__title">{AUDIT.title}</h2>
-            <p className="tlr-band__lede">{AUDIT.statement}</p>
+          <div className="tlr-dark__head">
+            <span className="tlr-dark__n">{AUDIT.number}</span>
+            <h2 className="tlr-dark__title">{AUDIT.title}</h2>
+            <p className="tlr-dark__lede">{AUDIT.statement}</p>
           </div>
 
-          {/* The bar beside each figure is scaled against the largest of
-              them — a proportion, not a chart with invented axes. What each
-              figure counts is in the Methodology, linked below: a research
-              graphic carrying three paragraphs of definition turns back into
-              a research document, which is the thing this section is not. */}
-          <dl className="tlr-figures">
-            {AUDIT.figures.map((f) => {
-              const max = Math.max(...AUDIT.figures.map((x) => Number(x.value)));
-              const pct = Math.round((Number(f.value) / max) * 100);
-              return (
-                <div key={f.unit} className="tlr-figure">
-                  <dt className="tlr-figure__value">{f.value}</dt>
-                  <dd className="tlr-figure__unit">{f.unit}</dd>
-                  <dd className="tlr-figure__bar" aria-hidden>
-                    <span style={{ width: `${pct}%` }} />
-                  </dd>
-                </div>
-              );
-            })}
+          <dl className="tlr-figs">
+            {AUDIT.figures.map((f) => (
+              <div key={f.unit} className="tlr-fig">
+                <dt className="tlr-fig__value">{f.value}</dt>
+                <dd className="tlr-fig__unit">{f.unit}</dd>
+              </div>
+            ))}
           </dl>
 
           {/* The provenance line is not decoration and is not optional:
               these are audited figures from a stated date, and without the
               label they would read as a live count of the installed data. */}
-          <p className="tlr-provenance">{AUDIT.provenance} · Research Core</p>
+          <p className="tlr-dark__prov">{AUDIT.provenance} · Research Core</p>
 
-          {/* Counted under different definitions, so displayed apart rather
-              than added to the four above. */}
-          <div className="tlr-separate">
+          {/* Counted under different definitions, so set apart below a heavy
+              rule rather than added to the four above. */}
+          <div className="tlr-figs-sep">
             {AUDIT.separate.map((sep) => (
-              <div key={sep.unit} className="tlr-separate__item">
-                <p className="tlr-separate__value">{sep.value}</p>
-                <p className="tlr-separate__unit">{sep.unit}</p>
-                <p className="tlr-separate__source">
+              <div key={sep.unit} className="tlr-fig-sep">
+                <p className="tlr-fig-sep__value">{sep.value}</p>
+                <p className="tlr-fig-sep__unit">{sep.unit}</p>
+                <p className="tlr-fig-sep__src">
                   {sep.source} · counted under its own definition
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="tlr-more">
+          <p className="tlr-dark__links">
             {AUDIT.links.map((l) => (
-              <Link key={l.href} href={l.href} className="tlr-link">
+              <Link key={l.href} href={l.href}>
                 {l.label} →
               </Link>
             ))}
@@ -322,15 +319,11 @@ export default async function CompanyProfile({
               </p>
             </div>
 
-            {studioPlate && (
-              <figure className="tlr-tool-feature__plate">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={studioPlate.src} alt={studioPlate.caption} loading="lazy" />
-                <figcaption>
-                  <Credit plate={studioPlate} />
-                </figcaption>
-              </figure>
-            )}
+            <figure className="tlr-tool-feature__plate tlr-tool-feature__plate--ui">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={STUDIO_SHOT.src} alt={STUDIO_SHOT.caption} loading="lazy" />
+              <figcaption>{STUDIO_SHOT.caption}</figcaption>
+            </figure>
           </article>
         </div>
       </section>

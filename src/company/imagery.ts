@@ -93,4 +93,20 @@ export const MODEL_PLATES: Record<string, [string, number]> = {
 };
 
 /** The studio section's plate: a space built to demonstrate a product. */
+/* THE STUDIO SHOWS THE STUDIO.
+
+   It used to show a researched case photograph — a built space standing in
+   for a piece of software. That is the same substitution the Atlas forbids
+   everywhere else: a picture that is not of the thing it illustrates. This
+   is a screenshot of the Studio's own first screen, taken from the running
+   application, so the preview is the product.
+
+   It carries no external credit because there is no external rights holder.
+   It is TLR's own interface, and the caption says so. */
+export const STUDIO_SHOT = {
+  src: "/images/product/studio-describe.jpg",
+  caption: "The Decision Studio, first stage: one business question, in the consultant's words.",
+};
+
+/** Retained for any page still composing with an Atlas plate here. */
 export const STUDIO_PLATE: [string, number] = ["enduraw-performance-center", 0];

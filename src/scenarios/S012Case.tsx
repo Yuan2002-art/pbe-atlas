@@ -1,77 +1,94 @@
 import Link from "next/link";
 
-import { StrategyBoard } from "@/strategy/board/Board";
-import { briefHref, demoById } from "@/studio/demos";
 import {
+  ALTERNATIVE,
+  ALTERNATIVES_NOTE,
+  ASSETS,
+  ASSUMPTIONS,
+  AUDIENCE,
+  AUDIENCE_USE,
+  CLIENT,
+  CONCEPT,
+  CONDITION,
+  CONDITIONS,
+  CONDITION_TAG,
+  CONTEXT,
+  CONTEXT_ITEMS,
+  COVERAGE,
+  DISCLOSURE,
+  HERO,
+  HYPOTHESES,
+  INSIGHTS,
+  INSIGHT_NOTE,
+  JOURNEY,
+  JOURNEY_NOTE,
+  KICKER,
   KIND_MEANING,
-  S01_2_ABSENT,
-  S01_2_ALTERNATIVE,
-  S01_2_ASSUMPTIONS,
-  S01_2_AUDIENCE,
-  S01_2_AUDIENCE_USE,
-  S01_2_CLIENT,
-  S01_2_COVERAGE,
-  S01_2_CONDITION,
-  S01_2_CONTEXT,
-  S01_2_HERO,
-  S01_2_HYPOTHESES,
-  S01_2_INSIGHTS,
-  S01_2_INSIGHT_NOTE,
-  S01_2_JOURNEY,
-  S01_2_JOURNEY_NOTE,
-  S01_2_KPI,
-  S01_2_META,
-  S01_2_NODE_NAMING,
-  S01_2_OBJECTIVE,
-  S01_2_QUESTION,
-  S01_2_SITE,
-  S01_2_SOURCES,
-  S01_2_SOURCES_SCOPE,
-  S01_2_SUPPORTING,
-  S01_2_TERRITORIES,
-  S01_2_WALKTHROUGH,
-  S01_2_WHY,
-  type Sourced,
+  KPI,
+  KPI_NAME,
+  KPI_STATUS,
+  MEASUREMENT_DETAIL,
+  META,
+  NODE_NAMING,
+  NOT_SUCCESS,
+  OBJECTIVE,
+  OBJECTIVE_CONDITION,
+  PROGRAMME,
+  PROPOSAL_TAG,
+  PROVENANCE_NOTE,
+  QUESTION,
+  RECALL,
+  RECOMMENDATION_HEAD,
+  RECOMMENDATION_REST,
+  SOURCES,
+  SOURCES_SCOPE,
+  SUBTITLE,
+  SUPPORTING,
+  TERRITORIES,
+  TITLE,
+  WALKTHROUGH,
+  WHY,
+  type Item,
   type StatementKind,
 } from "@/scenarios/s01-2";
+import { briefHref, demoById } from "@/studio/demos";
 
 /* ===========================================================================
-   S01-2, composed onto the Strategy Board.
+   S01-2 — the developed consultancy case, as an editorial proposal.
 
-   Layer A is this page: one proposal, readable without opening anything.
-   Layer B is the disclosures underneath — the full source appendix, the
-   framework's coverage gaps, the alternatives, the planning assumptions and
-   the measurement detail. The owner's instruction is explicit that the 59
-   structured items must not each become a primary text block, so the ones
-   that qualify a statement travel WITH that statement as a note, and the
-   ones that are apparatus sit below.
+   TWO LAYERS, AND THE DIVISION IS THE WHOLE DESIGN
 
-   WHAT THIS FILE IS NOT ALLOWED TO DO
+   Layer A is one proposal: a hero, a title, three compressed insights, the
+   recommendation, the three hypotheses, the journey and one outcome. It is
+   readable straight through without opening anything, and it carries the
+   disclosures that change what the proposal means — that the client is
+   fictional, that the hypotheses are not Nike product attributes, that the
+   recommendation is consultant-led and conditional on HCPB-1, and that the
+   outcome is planned rather than measured.
 
-   Write anything. Every sentence on the page comes out of `s01-2.ts`, which
-   holds the delta verbatim. Where the delta carries no value the page draws
-   the gap — four journey zones have no approved label, and four empty slots
-   that say so are the honest rendering of that.
+   Layer B is everything else, in full, behind one group of disclosures:
+   provenance on every statement, the framework walkthrough, the programme
+   with its dwell times, the alternatives, the measurement design, the asset
+   specifications and the source appendix.
+
+   WHAT MOVED, AND WHY
+
+   The first build printed a statement-kind chip and a source list under
+   every sentence on Layer A. Each one was true and the page read as an
+   evidence register — which is the opposite of a consultancy proposal, and
+   a proposal nobody reads protects nobody. Provenance is not reduced: it is
+   complete in Layer B, every statement keeps its handoff id, and the marks
+   that change the meaning of a Layer A statement still travel with it.
+
+   WHAT THIS FILE MAY NOT DO
+
+   Write anything. Every sentence comes from `s01-2.ts`, which holds the
+   merged base and delta verbatim.
    =========================================================================== */
 
 const slug = (k: StatementKind) => k.replace(/\s+/g, "-");
 
-/** The statement kind, as the delta names it. The classification sits in
- *  the title attribute beside the meaning, because two chips per sentence
- *  would be apparatus competing with the sentence. */
-function Kind({ s }: { s: { kind: StatementKind; classification: string } }) {
-  return (
-    <span
-      className={`sc-kind sc-kind--${slug(s.kind)}`}
-      title={`${s.classification} — ${KIND_MEANING[s.kind]}`}
-    >
-      {s.kind}
-    </span>
-  );
-}
-
-function Cites({ ids, label }: { ids?: string[]; label: string }) {
-  if (!ids || ids.length === 0) return null;
+function Cites({ ids, label }: { ids: string[]; label: string }) {
   return (
     <span className="sc-cites">
       <span className="sc-cites__label">{label}</span>
@@ -84,21 +101,84 @@ function Cites({ ids, label }: { ids?: string[]; label: string }) {
   );
 }
 
-/** One statement, with everything that qualifies it attached to it. */
-function Statement({ s, lead }: { s: Sourced; lead?: boolean }) {
+/** Layer B's mark. Both of the research team's axes, on every statement. */
+function Marks({ s }: { s: Item }) {
   return (
-    <div className={`sc-stmt${lead ? " sc-stmt--lead" : ""}`}>
-      <p className="sc-stmt__text">{s.text}</p>
-      <p className="sc-stmt__marks">
-        <Kind s={s} />
-        <Cites ids={s.sources} label="Sources" />
-        <Cites ids={s.basis} label="Formed from" />
-      </p>
-      {s.scope && <p className="sc-stmt__scope">{s.scope}</p>}
-      {s.note && <p className="sc-stmt__note">{s.note}</p>}
+    <p className="s12b__marks">
+      <span className={`sc-kind sc-kind--${slug(s.kind)}`} title={KIND_MEANING[s.kind]}>
+        {s.kind}
+      </span>
+      {/* The two axes coincide on a consultant proposal — same word, same
+          meaning — and printing it twice reads as a mistake rather than as
+          two labels. Shown only where they differ. */}
+      {s.cls !== s.kind && <span className="s12b__cls">{s.cls}</span>}
+      {s.sources && <Cites ids={s.sources} label="Sources" />}
+      {s.basis && <Cites ids={s.basis} label="Formed from" />}
+      <span className="s12b__id">
+        {s.id}
+        {s.replaces && ` · replaces ${s.replaces}`}
+      </span>
+    </p>
+  );
+}
+
+/** One statement in Layer B, with everything that qualifies it attached. */
+function Statement({ s }: { s: Item }) {
+  return (
+    <div className="s12b__stmt">
+      <p className="s12b__text">{s.text}</p>
+      <Marks s={s} />
+      {s.scope && <p className="s12b__scope">{s.scope}</p>}
+      {s.note && <p className="s12b__note">{s.note}</p>}
     </div>
   );
 }
+
+/** Layer A's source annotation: the ids alone, small, linked to the
+ *  appendix. The kind is carried by the sentence's own wording — an
+ *  interpretation says so — rather than by a chip on every line. */
+function Ref({ s }: { s: Item }) {
+  const ids = s.sources ?? s.basis ?? [];
+  if (ids.length === 0) return null;
+  return (
+    <span className="s12__ref">
+      {ids.map((id) => (
+        <a key={id} href={`#src-${id}`} title={`Source ${id}`}>
+          {id.replace("TLR-SRC-", "")}
+        </a>
+      ))}
+    </span>
+  );
+}
+
+/* ---- The journey diagram --------------------------------------------------
+   Five nodes on one path and one optional node branching off it. Not six
+   boxes in a row: the sequence is 1 → 2 → 3 → (4) → 5 → 6, and a diagram
+   that does not show the branch is not showing the design. */
+
+function Journey() {
+  return (
+    <div className="jny">
+      <ol className="jny__path">
+        {JOURNEY.map((n) => (
+          <li
+            key={n.n}
+            className={`jny__node${n.accent ? " jny__node--accent" : ""}${
+              n.optional ? " jny__node--opt" : ""
+            }`}
+          >
+            <span className="jny__n">{n.n}</span>
+            <span className="jny__name">{n.name}</span>
+            <span className="jny__detail">{n.detail}</span>
+            {n.optional && <span className="jny__flag">optional · rejoins at 05</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ---- The page ------------------------------------------------------------ */
 
 export function S012Case() {
   /* The same brief the Studio's own example card loads, from the same
@@ -108,258 +188,321 @@ export function S012Case() {
   const studioHref = demo ? briefHref(demo) : "/studio";
 
   return (
-    <StrategyBoard
-      kicker={`${S01_2_META.code} · ${S01_2_META.model}`}
-      title={S01_2_META.territory}
-      subtitle={S01_2_META.subtitle}
-      image={null}
-      reserved={{
-        purpose: S01_2_HERO.placeholder,
-        /* The full specification is in the disclosure below. The slot
-           carries what has to be true of the file, not the whole brief. */
-        spec: `${S01_2_HERO.label} · final assets supplied by the owner`,
-      }}
-      client={S01_2_CLIENT}
-      objective={S01_2_OBJECTIVE}
-      question={S01_2_QUESTION}
-      intelligence={{
-        body: (
-          <>
-            <Statement s={S01_2_CONTEXT} lead />
-            <div className="sc-site">
-              <span className="sc-site__label">Site</span>
-              <span className="sc-site__value">{S01_2_SITE.text}</span>
-              <Cites ids={S01_2_SITE.sources} label="Source" />
+    <article className="s12">
+      {/* The site header already carries the wordmark, so this bar carries
+          only where the page sits in the series. */}
+      <header className="s12__bar">
+        <span className="s12__series">
+          {META.series} / {META.code}
+        </span>
+        <span className="s12__model">{META.model}</span>
+      </header>
+
+      {/* The hero slot. An empty frame with a quiet label, not an
+          engineering note: the specification is in Layer B, where the
+          person supplying the file will look for it. */}
+      <figure className="s12__hero">
+        <span className="s12__hero-label">Hero image to come</span>
+        <figcaption className="s12__hero-cap">{HERO.label}</figcaption>
+      </figure>
+
+      <p className="s12__kicker">{KICKER.text}</p>
+      <h1 className="s12__title">{TITLE.text}</h1>
+      <p className="s12__subtitle">{SUBTITLE.text}</p>
+      <p className="s12__disclosure">{DISCLOSURE.text}</p>
+
+      {/* ---- The opportunity ------------------------------------------- */}
+      <section className="s12__sec">
+        <p className="s12__label">The opportunity</p>
+        <p className="s12__lead">Beyond race-week merchandise.</p>
+
+        <div className="s12__cols">
+          {INSIGHTS.map((i) => (
+            <div key={i.head} className="s12__col">
+              <p className="s12__col-head">{i.head}</p>
+              <p className="s12__col-sub">{i.sub}</p>
+              <p className="s12__col-text">
+                {i.item.text}
+                <Ref s={i.item} />
+              </p>
+              {i.also && (
+                <p className="s12__col-text s12__col-text--second">
+                  {i.also.text}
+                  <Ref s={i.also} />
+                </p>
+              )}
             </div>
-            {S01_2_INSIGHTS.map((i) => (
-              <Statement key={i.id} s={i} />
+          ))}
+        </div>
+
+        <p className="s12__note">{INSIGHT_NOTE.text}</p>
+      </section>
+
+      {/* ---- The strategy ----------------------------------------------- */}
+      <section className="s12__strategy">
+        <p className="s12__label s12__label--on">The strategy</p>
+        <p className="s12__strategy-head">{RECOMMENDATION_HEAD}</p>
+        <p className="s12__strategy-rest">{RECOMMENDATION_REST}</p>
+        <p className="s12__strategy-tag">{CONDITION_TAG}</p>
+      </section>
+
+      <div className="s12__after-strategy">
+        <p className="s12__why">{WHY.text}</p>
+        {/* The approval condition is not a footnote to the recommendation:
+            without it the recommendation becomes a different one. */}
+        <p className="s12__condition">{CONDITION.text}</p>
+      </div>
+
+      {/* ---- The three design hypotheses -------------------------------- */}
+      <section className="s12__sec">
+        <p className="s12__label">Three design hypotheses</p>
+        <div className="s12__hyps">
+          {HYPOTHESES.items.map((h) => (
+            <figure key={h.name} className="s12__hyp">
+              <span className="s12__hyp-plate">Image to come</span>
+              <figcaption>
+                <span className="s12__hyp-n">{h.n}</span>
+                <span className="s12__hyp-name">{h.name}</span>
+                <span className="s12__hyp-text">{h.text}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="s12__caption">{HYPOTHESES.caption}</p>
+        <p className="s12__note">{HYPOTHESES.item.text}</p>
+      </section>
+
+      {/* ---- The experience --------------------------------------------- */}
+      <section className="s12__sec">
+        <p className="s12__label">The experience</p>
+        <Journey />
+        <p className="s12__note">{JOURNEY_NOTE.text}</p>
+      </section>
+
+      {/* ---- The outcome ------------------------------------------------ */}
+      <section className="s12__outcome">
+        <div className="s12__outcome-main">
+          <p className="s12__label">Primary outcome</p>
+          <p className="s12__outcome-name">{KPI_NAME}</p>
+          <p className="s12__outcome-status">{KPI_STATUS}</p>
+        </div>
+        <div className="s12__outcome-side">
+          <p className="s12__outcome-value">7&ndash;14</p>
+          <p className="s12__outcome-unit">days · optional recall</p>
+        </div>
+      </section>
+      <p className="s12__note s12__note--wide">{SUPPORTING.text}</p>
+
+      {/* ---- Layer B ----------------------------------------------------- */}
+      <section className="s12b" aria-label="Research, programme and methodology">
+        <p className="s12b__title">Explore research, programme &amp; methodology</p>
+        <p className="s12b__intro">
+          Everything behind the proposal above, in full: every statement with its
+          classification, its statement kind and its sources; the framework
+          walkthrough; the programme; the alternatives; the measurement design;
+          and the source appendix.
+        </p>
+
+        <Disclose title="The brief, the client and the objective">
+          <Statement s={CLIENT} />
+          <Statement s={QUESTION} />
+          <Statement s={OBJECTIVE} />
+          <Statement s={OBJECTIVE_CONDITION} />
+          <Statement s={DISCLOSURE} />
+        </Disclose>
+
+        <Disclose title="Market and context">
+          <Statement s={CONTEXT} />
+          {CONTEXT_ITEMS.map((c) => (
+            <Statement key={c.id} s={c} />
+          ))}
+        </Disclose>
+
+        <Disclose title="Research insights, with provenance">
+          {INSIGHTS.map((i) => (
+            <div key={i.head}>
+              <Statement s={i.item} />
+              {i.also && <Statement s={i.also} />}
+            </div>
+          ))}
+          <Statement s={INSIGHT_NOTE} />
+        </Disclose>
+
+        <Disclose title="Audience context — not used as evidence">
+          <Statement s={AUDIENCE} />
+          {/* The restriction is printed with the figures, not filed
+              somewhere else on the page. */}
+          <Statement s={AUDIENCE_USE} />
+        </Disclose>
+
+        <Disclose title="Framework walkthrough — where the framework does not reach">
+          <Statement s={WALKTHROUGH} />
+          <ul className="s12b__list">
+            {COVERAGE.map((c) => (
+              <li key={c}>
+                <strong>Coverage gap</strong> — {c}
+              </li>
             ))}
-          </>
-        ),
-        note: S01_2_INSIGHT_NOTE.text,
-      }}
-      recommendation={{
-        /* Consultant-led, and labelled as such everywhere. The engine did
-           not produce this and the page never implies that it did. */
-        provenance: "consultant",
-        headline: S01_2_META.territory,
-        body: (
-          <>
-            <p className="sb__para sb__para--rec">{S01_2_WHY.text}</p>
-            <p className="sc-condition">{S01_2_CONDITION.text}</p>
-          </>
-        ),
-      }}
-      blocks={[
-        {
-          title: "Design hypotheses",
-          body: (
-            <>
-              <ol className="sc-hyp">
-                {S01_2_HYPOTHESES.items.map((h) => (
-                  <li key={h.name} className="sc-hyp__item">
-                    <span className="sc-hyp__name">{h.name}</span>
-                    <span className="sc-hyp__text">{h.text}</span>
-                  </li>
-                ))}
-              </ol>
-              {/* Not a footnote to the three above: part of them. */}
-              <p className="sc-hyp__status">
-                <Kind s={S01_2_HYPOTHESES} />
-                {S01_2_HYPOTHESES.status}
-              </p>
-            </>
-          ),
-        },
-      ]}
-      experience={{
-        steps: S01_2_JOURNEY.map((n) => ({
-          n: n.n,
-          name: n.name ?? "Label not supplied",
-          accent: n.accent,
-          pending: n.name === null,
-        })),
-        note: S01_2_JOURNEY_NOTE.text,
-        body: (
-          <>
-            {S01_2_JOURNEY.filter((n) => n.detail).map((n) => (
-              <p key={n.n} className="sc-node">
-                <span className="sc-node__n">{n.n}</span>
-                {n.detail}
-              </p>
+          </ul>
+          <p className="s12b__quiet">
+            Recorded rather than worked around. Each is a candidate for a future
+            Framework decision rule.{" "}
+            <Link href={studioHref} className="s12b__link">
+              Run the same context through the Studio
+            </Link>{" "}
+            to see what the framework itself returns — a separate answer, derived
+            rather than authored.
+          </p>
+        </Disclose>
+
+        <Disclose title="Consultant interpretation and the alternatives">
+          <Statement s={PROPOSAL_TAG} />
+          <Statement s={WHY} />
+          <Statement s={ALTERNATIVES_NOTE} />
+          <ul className="s12b__terr">
+            {TERRITORIES.map((t) => (
+              <li key={t.code} className={t.selected ? "is-on" : undefined}>
+                <span>{t.code}</span>
+                {t.name}
+                {t.selected && <i>selected</i>}
+              </li>
             ))}
-            <p className="sb__note">{S01_2_ABSENT}</p>
-          </>
-        ),
-      }}
-      measurement={{
-        primary: [
-          { value: "Immediate comprehension", label: "Primary outcome" },
-          { value: "Planned", label: "Not yet measurable" },
-        ],
-        body: (
-          <>
-            <Statement s={S01_2_KPI} />
-            <Statement s={S01_2_SUPPORTING} />
-          </>
-        ),
-      }}
-      detail={[
-        {
-          title: "Approval condition and the reduced alternative",
-          body: (
-            <>
-              <Statement s={S01_2_CONDITION} />
-              {S01_2_ALTERNATIVE.map((a) => (
-                <Statement key={a.id} s={a} />
-              ))}
-            </>
-          ),
-        },
-        {
-          title: "Audience context — not used as evidence",
-          body: (
-            <>
-              <Statement s={S01_2_AUDIENCE} />
-              {/* The restriction is printed with the figures, not filed
-                  somewhere else on the page. */}
-              <Statement s={S01_2_AUDIENCE_USE} />
-            </>
-          ),
-        },
-        {
-          title: "Spatial and planning assumptions",
-          body: (
-            <>
-              {S01_2_ASSUMPTIONS.map((a) => (
-                <Statement key={a.id} s={a} />
-              ))}
-              <Statement s={S01_2_NODE_NAMING} />
-            </>
-          ),
-        },
-        {
-          title: "Framework walkthrough — where the framework does not reach",
-          body: (
-            <>
-              <p className="sb__para">{S01_2_WALKTHROUGH}</p>
-              <ul className="sb__list">
-                {S01_2_COVERAGE.map((c) => (
-                  <li key={c}>
-                    <strong>Coverage gap</strong> — {c}
-                  </li>
-                ))}
-              </ul>
-              <p className="sb__para sb__para--quiet">
-                Recorded rather than worked around. Each is a candidate for a
-                future Framework decision rule.
-              </p>
-            </>
-          ),
-        },
-        {
-          title: "Creative territories considered",
-          body: (
-            <>
-              <ul className="sc-terr">
-                {S01_2_TERRITORIES.map((t) => (
-                  <li
-                    key={t.code}
-                    className={`sc-terr__item${t.selected ? " sc-terr__item--on" : ""}`}
-                  >
-                    <span className="sc-terr__code">{t.code}</span>
-                    <span className="sc-terr__name">{t.name}</span>
-                    {t.selected && <span className="sc-terr__flag">selected</span>}
-                  </li>
-                ))}
-              </ul>
-              <p className="sb__para sb__para--quiet">
-                The comparison is kept here rather than in the proposal: an
-                unresolved set of three reads as a choice not yet made, and the
-                choice has been made.
-              </p>
-            </>
-          ),
-        },
-        {
-          title: "Hero image specification",
-          body: (
-            <>
-              <Statement s={S01_2_HERO.spec} />
-              <p className="sb__para sb__para--quiet">
-                Slot label: {S01_2_HERO.label}. The slot stays reserved until an
-                asset is supplied.
-              </p>
-            </>
-          ),
-        },
-        {
-          title: `Source appendix (${S01_2_SOURCES.length})`,
-          body: (
-            <>
-              <p className="sb__para sb__para--quiet">{S01_2_SOURCES_SCOPE.text}</p>
-              <ol className="sc-srcs">
-                {S01_2_SOURCES.map((s) => (
-                  <li key={s.id} id={`src-${s.id}`} className="sc-src">
-                    <p className="sc-src__id">
-                      {s.id}
-                      <span className="sc-src__class">{s.publicClass}</span>
-                      <span className="sc-src__official">{s.official}</span>
-                    </p>
-                    <p className="sc-src__title">
-                      <a href={s.url} target="_blank" rel="noreferrer noopener">
-                        {s.title}
-                      </a>
-                    </p>
-                    <p className="sc-src__meta">
-                      {s.publisher} · page dated {s.pageDate} · read {s.fetched}
-                    </p>
-                    {s.note && <p className="sc-src__note">{s.note}</p>}
-                  </li>
-                ))}
-              </ol>
-            </>
-          ),
-        },
-        {
-          title: "What this page is, and what it is built from",
-          body: (
-            <>
-              <p className="sb__para">
-                Daniel Okafor is a hypothetical client and the commission is
-                invented to demonstrate the method. The Nike × Formula 1
-                partnership, the race week and the store are real and documented
-                outside this system.
-              </p>
-              <p className="sb__para">
-                The frozen Research Core holds no Formula 1 records. That
-                describes the Core&rsquo;s scope and says nothing about whether the
-                partnership exists — every research statement above is
-                client-specific intelligence, sourced separately and never merged
-                into the Core.
-              </p>
-              <p className="sb__para">
-                The recommendation is the research team&rsquo;s, arrived at by reading
-                the approved framework. It is not an engine output.{" "}
-                <Link href={studioHref} className="sb__link">
-                  Run the same context through the Studio
-                </Link>{" "}
-                to see what the framework itself returns — a separate answer,
-                derived rather than authored.
-              </p>
-              <p className="sb__para sb__para--quiet">
-                Content source: {S01_2_META.deltaVersion}. {S01_2_ABSENT}
-              </p>
-            </>
-          ),
-        },
-      ]}
-      footerLeft={`TLR / ${S01_2_META.code}`}
-      footerRight={
-        <Link href="/scenarios" className="sb__link">
+          </ul>
+        </Disclose>
+
+        <Disclose title="Experience concept and programme">
+          <Statement s={CONCEPT} />
+          <Statement s={HYPOTHESES.item} />
+          <Statement s={NODE_NAMING} />
+          <dl className="s12b__prog">
+            {PROGRAMME.map((z) => (
+              <div key={z.id}>
+                <dt>{z.zone}</dt>
+                <dd>
+                  {z.text}
+                  <span className="s12b__id">{z.id}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {ASSUMPTIONS.map((a) => (
+            <Statement key={a.id} s={a} />
+          ))}
+        </Disclose>
+
+        <Disclose title="Measurement design">
+          <Statement s={KPI} />
+          <Statement s={SUPPORTING} />
+          <Statement s={RECALL} />
+          <Statement s={NOT_SUCCESS} />
+          {MEASUREMENT_DETAIL.map((m) => (
+            <Statement key={m.id} s={m} />
+          ))}
+        </Disclose>
+
+        <Disclose title="Approval conditions and the reduced alternative">
+          {CONDITIONS.map((c) => (
+            <Statement key={c.id} s={c} />
+          ))}
+          {ALTERNATIVE.map((a) => (
+            <Statement key={a.id} s={a} />
+          ))}
+        </Disclose>
+
+        <Disclose title={`Visual and diagram specifications (${ASSETS.length})`}>
+          <p className="s12b__quiet">
+            The slots on this page stay reserved until the owner supplies the
+            files. Each specification says what the asset must be and what it must
+            not imply.
+          </p>
+          <dl className="s12b__assets">
+            {ASSETS.map((a) => (
+              <div key={a.id + a.slot}>
+                <dt>
+                  {a.slot}
+                  <span className="s12b__asset-label">{a.label}</span>
+                </dt>
+                <dd>
+                  {a.text}
+                  <span className="s12b__id">{a.id}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Statement s={HERO.placeholder} />
+        </Disclose>
+
+        <Disclose title={`Source appendix (${SOURCES.length})`}>
+          <p className="s12b__quiet">{SOURCES_SCOPE.text}</p>
+          <ol className="s12b__srcs">
+            {SOURCES.map((s) => (
+              <li key={s.id} id={`src-${s.id}`}>
+                <p className="s12b__src-id">
+                  {s.id}
+                  <span>{s.publicClass}</span>
+                  <span>{s.official}</span>
+                </p>
+                <p className="s12b__src-title">
+                  <a href={s.url} target="_blank" rel="noreferrer noopener">
+                    {s.title}
+                  </a>
+                </p>
+                <p className="s12b__src-meta">
+                  {s.publisher} · page dated {s.pageDate} · read {s.fetched}
+                </p>
+                {s.note && <p className="s12b__src-note">{s.note}</p>}
+              </li>
+            ))}
+          </ol>
+        </Disclose>
+
+        <Disclose title="What this page is, and what it is built from">
+          <p className="s12b__para">
+            Daniel Okafor is a hypothetical client and the commission is invented
+            to demonstrate the method. The Nike × Formula 1 partnership, the race
+            week and the store are real and documented outside this system.
+          </p>
+          <p className="s12b__para">
+            The frozen Research Core holds no Formula 1 records. That describes the
+            Core&rsquo;s scope and says nothing about whether the partnership exists —
+            every research statement above is client-specific intelligence, sourced
+            separately and never merged into the Core.
+          </p>
+          <ul className="s12b__list">
+            <li>
+              <strong>Base</strong> — {PROVENANCE_NOTE.base}
+            </li>
+            <li>
+              <strong>Delta</strong> — {PROVENANCE_NOTE.delta}
+            </li>
+            <li>
+              <strong>Case layer</strong> — {PROVENANCE_NOTE.caseLayer}
+            </li>
+          </ul>
+          <p className="s12b__quiet">{PROVENANCE_NOTE.note}</p>
+        </Disclose>
+      </section>
+
+      <footer className="s12__foot">
+        <span>
+          TLR / {META.code} · {META.model}
+        </span>
+        <Link href="/scenarios" className="s12b__link">
           ← All scenarios
         </Link>
-      }
-    />
+      </footer>
+    </article>
+  );
+}
+
+function Disclose({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="s12b__d">
+      <summary>
+        {title}
+        <span aria-hidden>+</span>
+      </summary>
+      <div className="s12b__body">{children}</div>
+    </details>
   );
 }

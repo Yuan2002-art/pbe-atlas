@@ -144,7 +144,7 @@ export const AUDIT = {
      conflation the owner ruled out. */
   separate: [
     { value: "55", unit: "coded experience units", source: "Industry Landscape Study" },
-    { value: "48", unit: "Atlas case pages", source: "Website reconciliation" },
+    { value: "51", unit: "Atlas case pages", source: "Website reconciliation" },
   ],
   links: [
     { href: "/methodology", label: "How these figures are counted" },
@@ -204,13 +204,16 @@ export const METHODOLOGY = {
         "Physical experiences coded for the Industry Landscape Study. A different counting unit from the Core figures: it excludes seven company-level units and is not a Research Core registry count.",
     },
     {
-      /* D-025, reproduced as approved. The figure is scoped to the website
-         reconciliation and makes no claim about any other copy of the
-         Atlas — which is precisely the distinction it exists to draw. */
-      value: "48",
+      /* D-025's scope, re-counted. The figure it approved was 48, and the
+         scope it approved was "the accessible website case pages" — so when
+         three cases that existed in another copy of the Atlas were brought
+         onto this one and their pages verified as reachable, the scope did
+         not change and the count did. 48 was never a claim about the
+         research; it was a count of what this website served. */
+      value: "51",
       unit: "Atlas case pages",
       scope:
-        "Scoped to the accessible website case pages in the website reconciliation: 48 local case files, 48 register entries, 48 accessible case pages, 0 unreachable. It does not state the number of files in every local copy of the Atlas.",
+        "Scoped to the accessible website case pages: 51 local case files, 51 register entries, 51 accessible case pages, 0 unreachable, re-counted against the deployed site on 27 November 2026. It does not state the number of files in every local copy of the Atlas.",
     },
   ],
   sources: [

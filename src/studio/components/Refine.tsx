@@ -1,0 +1,364 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+import {
+  CAPABILITY_LABEL,
+  COMMITMENT_LABEL,
+  PAID_LABEL,
+  PREMIUM_LABEL,
+  PRICE_LABEL,
+  encodeInput,
+  missingFields,
+  type StrategyInput,
+} from "@/strategy/engine/input";
+import { needsTechnicalSubstance, technicalSubstanceOutstanding } from "@/studio/v4";
+
+/* ===========================================================================
+   STAGE 02 — REFINE
+
+   One compact screen: five fields, the objective as chips, and everything
+   else behind Advanced Context.
+
+   WHY THESE FIVE
+
+   `isRunnable()` gates on the objective alone; `missingFields()` adds
+   brand, activity and market, which are reported and carried as recorded
+   unknowns rather than enforced. Those four plus audience are the whole of
+   what the framework needs asked up front. The remaining nine fields have a
+   legitimate unknown state the package is explicit about preserving, so
+   they sit under the disclosure and stay unknown unless answered.
+
+   NOTHING IS SILENTLY DEFAULTED. An untouched field keeps the value the
+   engine reads as "not supplied", and the screen says what is missing
+   rather than filling it.
+
+   THE ONE PROMOTED FIELD
+
+   Technical substance moves up beside the objective for the three
+   Proof-typical objectives — Product Understanding, Trial and Technical
+   Credibility. See the note in `v4.ts`: this is a disclosure rule only, and
+   `derive()` reads the field exactly as it always did.
+   =========================================================================== */
+
+export interface ObjectiveChip {
+  key: string;
+  name: string;
+  plain: string;
+  exploratory: boolean;
+  thinEvidence: boolean;
+}
+
+export function Refine({
+  initial,
+  clientQuestion,
+  demo,
+  objectives,
+  brands,
+}: {
+  initial: StrategyInput;
+  clientQuestion: string;
+  /** Set when an approved demonstration brief was loaded. */
+  demo: string | null;
+  objectives: ObjectiveChip[];
+  brands: { slug: string; name: string }[];
+}) {
+  const router = useRouter();
+  const [input, setInput] = useState<StrategyInput>(initial);
+  const [openPlain, setOpenPlain] = useState<string | null>(null);
+
+  const set = <K extends keyof StrategyInput>(key: K, value: StrategyInput[K]) =>
+    setInput((prev) => ({ ...prev, [key]: value }));
+
+  const missing = missingFields(input);
+  const askProof = needsTechnicalSubstance(input);
+  const proofOutstanding = technicalSubstanceOutstanding(input);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams(encodeInput(input));
+    if (clientQuestion.trim()) params.set("cq", clientQuestion.trim());
+    router.push(`/studio/discover?${params.toString()}`);
+  };
+
+  return (
+    <div className="sv-dark">
+      <header className="sv-bar">
+        <a href="/" className="sv-word">TLR.</a>
+        <span className="sv-bar__right">02 / Refine</span>
+      </header>
+
+      <form className="sv-refine" onSubmit={submit}>
+        <h1 className="sv-h2">Let&rsquo;s define the opportunity.</h1>
+        <p className="sv-sub">Confirm the essential context before analysis.</p>
+
+        {/* A loaded brief is shown for confirmation, not treated as fact. */}
+        {demo && (
+          <p className="sv-demo">
+            Context preloaded from an approved demonstration brief. Confirm or change
+            anything below — nothing is treated as confirmed until you continue.
+          </p>
+        )}
+
+        {clientQuestion && (
+          <blockquote className="sv-cq">
+            <span>The question</span>
+            <p>{clientQuestion}</p>
+          </blockquote>
+        )}
+
+        <div className="sv-fields">
+          <Field label="Brand">
+            <input
+              className="sv-box"
+              list="sv-brands"
+              value={input.brand}
+              onChange={(e) => {
+                const value = e.target.value;
+                const match = brands.find((b) => b.name === value);
+                setInput((p) => ({
+                  ...p,
+                  brand: match ? match.slug : value,
+                  brandFromAtlas: !!match,
+                }));
+              }}
+              placeholder="Brand or scenario name"
+            />
+            <datalist id="sv-brands">
+              {brands.map((b) => (
+                <option key={b.slug} value={b.name} />
+              ))}
+            </datalist>
+          </Field>
+
+          <Field label="Market">
+            <input
+              className="sv-box"
+              value={input.market}
+              onChange={(e) => set("market", e.target.value)}
+              placeholder="City or region"
+            />
+          </Field>
+
+          <Field label="Sport / activity">
+            <input
+              className="sv-box"
+              value={input.activity}
+              onChange={(e) => set("activity", e.target.value)}
+              placeholder="Trail running, motorsport…"
+            />
+          </Field>
+
+          <Field label="Audience">
+            <select
+              className="sv-box"
+              value={input.commitment}
+              onChange={(e) => set("commitment", e.target.value as StrategyInput["commitment"])}
+            >
+              {(["unknown", "onboarding", "repeat", "core"] as const).map((k) => (
+                <option key={k} value={k}>
+                  {COMMITMENT_LABEL[k]}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+
+        {/* ---- Objective, as chips ---------------------------------------
+            Every supported objective is here. The plain-English line is one
+            tap away rather than printed under all eleven, which is what
+            made the previous screen long. */}
+        <p className="sv-qlabel">What should the experience achieve?</p>
+        <div className="sv-chips">
+          {objectives.map((o) => {
+            const on = input.objective === o.key;
+            return (
+              <span key={o.key} className="sv-chipwrap">
+                <button
+                  type="button"
+                  className={`sv-chip${on ? " sv-chip--on" : ""}`}
+                  aria-pressed={on}
+                  onClick={() => set("objective", on ? null : o.key)}
+                >
+                  {o.name}
+                  {o.exploratory && <i className="sv-chip__flag">exploratory</i>}
+                  {o.thinEvidence && <i className="sv-chip__flag">thin evidence</i>}
+                </button>
+                <button
+                  type="button"
+                  className="sv-why"
+                  aria-expanded={openPlain === o.key}
+                  aria-label={`What ${o.name} means`}
+                  onClick={() => setOpenPlain(openPlain === o.key ? null : o.key)}
+                >
+                  ?
+                </button>
+                {openPlain === o.key && <span className="sv-plain">{o.plain}</span>}
+              </span>
+            );
+          })}
+        </div>
+
+        {/* ---- The one conditional field ------------------------------- */}
+        {askProof && (
+          <div className={`sv-conditional${proofOutstanding ? " sv-conditional--open" : ""}`}>
+            <p className="sv-conditional__q">
+              Is there documented technical substance behind the product?
+            </p>
+            <p className="sv-conditional__why">
+              This objective rests on proof, so the framework reads this directly. If it
+              is not documented, leave it unknown — it will not be assumed.
+            </p>
+            <div className="sv-choices">
+              {(["yes", "no", "unknown"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={`sv-chip${input.proofCapability === k ? " sv-chip--on" : ""}`}
+                  aria-pressed={input.proofCapability === k}
+                  onClick={() => set("proofCapability", k)}
+                >
+                  {CAPABILITY_LABEL[k]}
+                </button>
+              ))}
+            </div>
+            {proofOutstanding && (
+              <p className="sv-conditional__flag">
+                Unanswered — any recommendation will be marked conditional on it.
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* ---- Advanced context ---------------------------------------- */}
+        <details className="sv-advanced">
+          <summary>
+            Advanced context
+            <span className="sv-advanced__count">
+              optional · left unknown unless answered
+            </span>
+          </summary>
+          <div className="sv-advanced__body">
+            <div className="sv-fields">
+              <Field label="Known for">
+                <input
+                  className="sv-box"
+                  value={input.brandRole}
+                  onChange={(e) => set("brandRole", e.target.value)}
+                />
+              </Field>
+              <Field label="Cultural role">
+                <input
+                  className="sv-box"
+                  value={input.culturalRole}
+                  onChange={(e) => set("culturalRole", e.target.value)}
+                />
+              </Field>
+              <Field label="Price stance">
+                <select
+                  className="sv-box"
+                  value={input.price}
+                  onChange={(e) => set("price", e.target.value as StrategyInput["price"])}
+                >
+                  {(["unknown", "accessible", "mid", "premium"] as const).map((k) => (
+                    <option key={k} value={k}>{PRICE_LABEL[k]}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Participation">
+                <select
+                  className="sv-box"
+                  value={input.paid}
+                  onChange={(e) => set("paid", e.target.value as StrategyInput["paid"])}
+                >
+                  {(["unknown", "free", "paid", "mixed"] as const).map((k) => (
+                    <option key={k} value={k}>{PAID_LABEL[k]}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Premium intent">
+                <select
+                  className="sv-box"
+                  value={input.premiumIntent}
+                  onChange={(e) =>
+                    set("premiumIntent", e.target.value as StrategyInput["premiumIntent"])
+                  }
+                >
+                  {(["unknown", "yes", "no"] as const).map((k) => (
+                    <option key={k} value={k}>{PREMIUM_LABEL[k]}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Secondary objective">
+                <select
+                  className="sv-box"
+                  value={input.objectiveSecondary ?? ""}
+                  onChange={(e) => set("objectiveSecondary", e.target.value || null)}
+                >
+                  <option value="">None</option>
+                  {objectives
+                    .filter((o) => o.key !== input.objective)
+                    .map((o) => (
+                      <option key={o.key} value={o.key}>{o.name}</option>
+                    ))}
+                </select>
+              </Field>
+            </div>
+            <Field label="Anything specific about this market">
+              <textarea
+                className="sv-box sv-box--area"
+                rows={2}
+                value={input.marketNote}
+                onChange={(e) => set("marketNote", e.target.value)}
+              />
+            </Field>
+            {!askProof && (
+              <Field label="Documented technical substance">
+                <select
+                  className="sv-box"
+                  value={input.proofCapability}
+                  onChange={(e) =>
+                    set("proofCapability", e.target.value as StrategyInput["proofCapability"])
+                  }
+                >
+                  {(["unknown", "yes", "no"] as const).map((k) => (
+                    <option key={k} value={k}>{CAPABILITY_LABEL[k]}</option>
+                  ))}
+                </select>
+              </Field>
+            )}
+          </div>
+        </details>
+
+        {/* ---- What is still missing, in the user's words -------------- */}
+        {missing.length > 0 && (
+          <p className="sv-missing">
+            <span>Still needed</span>
+            {missing.join(" · ")}
+            {!input.objective && (
+              <i>
+                An objective is required before anything can be derived — the framework
+                will not choose one.
+              </i>
+            )}
+          </p>
+        )}
+
+        <button type="submit" className="sv-go" disabled={!input.objective}>
+          Review &amp; analyse
+          <span aria-hidden>→</span>
+        </button>
+      </form>
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="sv-field">
+      <span className="sv-field__label">{label}</span>
+      {children}
+    </label>
+  );
+}

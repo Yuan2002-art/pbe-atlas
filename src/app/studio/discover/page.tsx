@@ -1,0 +1,382 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { getFramework, objectiveByKey } from "@/strategy/framework/package";
+import { derive } from "@/strategy/engine/derive";
+import {
+  COMMITMENT_LABEL,
+  decodeInput,
+  encodeInput,
+  isRunnable,
+  missingFields,
+  type SearchParams,
+  type StrategyInput,
+} from "@/strategy/engine/input";
+import { StrategyBoard } from "@/strategy/board/Board";
+import { classify, technicalSubstanceOutstanding } from "@/studio/v4";
+
+/* ===========================================================================
+   STAGE 03 — DISCOVER.
+
+   The working environment was dark; the answer comes back on paper. The
+   same Strategy Board the scenario cases use, so a client cannot tell a
+   derived answer from an authored one by its layout — only by its label,
+   which is explicit.
+
+   THE ENGINE IS CALLED HERE AND NOWHERE ELSE IN THE THREE STAGES.
+   `derive()`, the encoding, `isRunnable()`, `missingFields()` and the
+   fail-closed behaviour are exactly as they were.
+
+   FOUR OUTCOMES, AND THE FAILED ONES ARE NOT DRESSED AS ANSWERS
+
+   - No objective → the consultation is incomplete, and the screen says what
+     is missing rather than deriving from a guess.
+   - Commercial Support alone → the engine withholds the configuration and
+     asks for an experience objective. Reported, not filled.
+   - No rule for the combination → the standing sentence and the name of the
+     missing decision rule. Candidate formats are shown as what they are —
+     formats one changed fact away — and never as a recommendation.
+   - A derived format → an engine recommendation, marked conditional where
+     an assumption it rests on is unconfirmed.
+   =========================================================================== */
+
+export const metadata: Metadata = {
+  title: "Recommendation",
+  description: "TLR's strategic recommendation for a described opportunity.",
+};
+
+function back(input: StrategyInput, cq: string) {
+  const q = new URLSearchParams(encodeInput(input));
+  if (cq.trim()) q.set("cq", cq.trim());
+  return `/studio/refine?${q.toString()}`;
+}
+
+export default async function Discover({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await searchParams;
+  const input = decodeInput(params);
+  const cq = typeof params.cq === "string" ? params.cq : "";
+  const pkg = getFramework();
+
+  const shell = (children: React.ReactNode) => (
+    <div className="sv-light">
+      <header className="sv-light__bar">
+        <a href="/" className="sv-word">TLR. / Strategy</a>
+        <span className="sv-light__bar-right">03 / Discover</span>
+      </header>
+      <div className="sv-light__inner">{children}</div>
+    </div>
+  );
+
+  if (pkg.state.kind === "absent") {
+    return shell(
+      <p className="sb__note">The approved framework package is not installed here.</p>,
+    );
+  }
+
+  const objectiveName = (k: string | null) => objectiveByKey(pkg, k)?.name ?? null;
+  const clientLines = [
+    input.brand || "Brand not supplied",
+    input.market || "Market not supplied",
+    input.activity || "Activity not supplied",
+  ];
+
+  /* ---- Incomplete: no objective, nothing to derive --------------------- */
+  if (!isRunnable(input)) {
+    return shell(
+      <StrategyBoard
+        kicker={[input.brand, input.market].filter(Boolean).join(" — ") || "New consultation"}
+        title="Further information required."
+        image={null}
+        client={{ label: "The client", lines: clientLines }}
+        objective={{ label: "The objective", lines: ["Not supplied"] }}
+        question={cq || "No business question was recorded."}
+        intelligence={null}
+        recommendation={{
+          provenance: "incomplete",
+          headline: "No recommendation can be made from what has been supplied.",
+          body: `Still needed: ${missingFields(input).join(", ")}. A primary objective decides which layers lead, and the layers decide the format — the framework will not choose one on a client's behalf.`,
+        }}
+        experience={null}
+        measurement={null}
+        footerRight={
+          <Link href={back(input, cq)} className="sb__link">
+            Complete the context →
+          </Link>
+        }
+      />,
+    );
+  }
+
+  const out = derive(pkg, input);
+
+  /* ---- Withheld: an experience objective is required ------------------- */
+  if (out.needsExperienceObjective) {
+    const g = out.needsExperienceObjective;
+    return shell(
+      <StrategyBoard
+        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        title="Further information required."
+        image={null}
+        client={{ label: "The client", lines: clientLines }}
+        objective={{
+          label: "The objective",
+          lines: [objectiveName(input.objective) ?? "—"],
+        }}
+        question={cq || "No business question was recorded."}
+        intelligence={null}
+        recommendation={{
+          provenance: "incomplete",
+          headline: g.message,
+          body: g.explanation,
+        }}
+        experience={null}
+        measurement={null}
+        detail={[
+          {
+            title: "Objectives that would resolve it",
+            body: (
+              <ul className="sb__list">
+                {g.offer.map((o) => (
+                  <li key={o.key}>{o.name}</li>
+                ))}
+              </ul>
+            ),
+          },
+        ]}
+        footerRight={
+          <Link href={back(input, cq)} className="sb__link">
+            Add an experience objective →
+          </Link>
+        }
+      />,
+    );
+  }
+
+  const fmt = out.format;
+  const cfg = out.configuration;
+
+  /* ---- Fail closed: the framework has no rule for this ----------------- */
+  if (!out.ok || !cfg || !fmt || fmt.notSpecified) {
+    const ns = fmt?.notSpecified;
+    return shell(
+      <StrategyBoard
+        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        title="Further information required."
+        image={null}
+        client={{ label: "The client", lines: clientLines }}
+        objective={{
+          label: "The objective",
+          lines: [objectiveName(input.objective) ?? "—"],
+        }}
+        question={cq || "No business question was recorded."}
+        intelligence={null}
+        recommendation={{
+          provenance: "incomplete",
+          headline:
+            ns?.statement ??
+            out.blocked ??
+            "The framework does not specify a recommendation for this combination.",
+          body: ns ? `The decision rule that is missing: ${ns.missingRule}` : undefined,
+        }}
+        experience={null}
+        measurement={null}
+        detail={
+          fmt && fmt.nearest.length > 0
+            ? [
+                {
+                  title: "Rules that would apply if one fact were different",
+                  body: (
+                    <ul className="sb__list">
+                      {fmt.nearest.map((n) => (
+                        <li key={n.rule}>
+                          <strong>{n.candidates.join(", ")}</strong> — if {n.ifChanged}
+                        </li>
+                      ))}
+                    </ul>
+                  ),
+                },
+              ]
+            : undefined
+        }
+        footerRight={
+          <Link href={back(input, cq)} className="sb__link">
+            Revisit the context →
+          </Link>
+        }
+      />,
+    );
+  }
+
+  /* ---- A derived recommendation ---------------------------------------- */
+  const proofOutstanding = technicalSubstanceOutstanding(input);
+  const provenance = classify({
+    ok: out.ok,
+    hasFormat: true,
+    notSpecified: false,
+    needsExperienceObjective: false,
+    outstandingConditions: proofOutstanding ? 1 : 0,
+  });
+
+  const primary = cfg.layers.filter((l) => l.role === "Primary").map((l) => l.layer);
+  const supporting = cfg.layers.filter((l) => l.role === "Supporting").map((l) => l.layer);
+  const kpis = out.measurement?.kpis ?? [];
+  const primaryKpi = kpis.find((k) => k.slot === "primary");
+
+  return shell(
+    <StrategyBoard
+      kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+      title={fmt.candidates[0] ?? "Recommended direction"}
+      image={null}
+      client={{
+        label: "The client",
+        lines: [
+          input.brand || "Not supplied",
+          input.activity || "Activity not supplied",
+          COMMITMENT_LABEL[input.commitment],
+        ],
+      }}
+      objective={{
+        label: "The objective",
+        lines: [
+          objectiveName(input.objective) ?? "—",
+          input.market || "Market not supplied",
+        ],
+      }}
+      question={cq || "No business question was recorded."}
+      intelligence={null}
+      recommendation={{
+        provenance,
+        headline: fmt.candidates.join(" / "),
+        body: fmt.why,
+        condition: proofOutstanding
+          ? "Conditional on documented product substance, which has not been confirmed"
+          : undefined,
+      }}
+      experience={
+        out.journey.length > 0
+          ? {
+              steps: out.journey.slice(0, 6).map((m, i) => ({
+                n: String(i + 1).padStart(2, "0"),
+                name: m.moment,
+              })),
+              note: "Derived sequence · not a store plan and not spatial geometry.",
+            }
+          : null
+      }
+      measurement={
+        out.measurement
+          ? {
+              primary: [
+                {
+                  value: out.measurement.stage.value,
+                  label: "Target success stage",
+                },
+                ...(primaryKpi
+                  ? [
+                      {
+                        value: primaryKpi.planned ? "Planned" : "Measurable",
+                        label: primaryKpi.planned
+                          ? "Primary outcome — not yet measurable"
+                          : "Primary outcome",
+                      },
+                    ]
+                  : []),
+              ],
+              note: out.measurement.interpretationLimit,
+            }
+          : null
+      }
+      detail={[
+        {
+          title: "Why this direction",
+          body: (
+            <>
+              <p className="sb__para">{fmt.permanence.because}</p>
+              <p className="sb__para">
+                Layers — primary: {primary.join(", ") || "none"}; supporting:{" "}
+                {supporting.join(", ") || "none"}.
+              </p>
+              {fmt.ownerRule && (
+                <p className="sb__para">
+                  <strong>Owner-approved rule.</strong> {fmt.ownerRule.statedAs}
+                </p>
+              )}
+              <p className="sb__para sb__para--quiet">{fmt.guard}</p>
+            </>
+          ),
+        },
+        ...(fmt.rejected.length > 0
+          ? [
+              {
+                title: `Formats tested and not recommended (${fmt.rejected.length})`,
+                body: (
+                  <ul className="sb__list">
+                    {fmt.rejected.map((r) => (
+                      <li key={r.format}>
+                        <strong>{r.format}</strong> — {r.why}
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+            ]
+          : []),
+        ...(out.unknowns.length > 0
+          ? [
+              {
+                title: `Recorded unknowns (${out.unknowns.length})`,
+                body: (
+                  <ul className="sb__list">
+                    {out.unknowns.map((u) => (
+                      <li key={u.what}>
+                        <strong>{u.what}</strong> — {u.why}. Resolved by: {u.resolve}
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              },
+            ]
+          : []),
+        {
+          title: "The full analysis",
+          body: (
+            <p className="sb__para">
+              The diagnosis, the configuration, the measurement plan and the ten-block
+              Brief are unchanged and open in their own pages:{" "}
+              <Link href={`/strategy/diagnosis?${encodeInput(input)}`} className="sb__link">
+                diagnosis
+              </Link>
+              {" · "}
+              <Link
+                href={`/strategy/configuration?${encodeInput(input)}`}
+                className="sb__link"
+              >
+                configuration
+              </Link>
+              {" · "}
+              <Link
+                href={`/strategy/measurement?${encodeInput(input)}`}
+                className="sb__link"
+              >
+                measurement
+              </Link>
+              {" · "}
+              <Link href={`/strategy/brief?${encodeInput(input)}`} className="sb__link">
+                Brief
+              </Link>
+            </p>
+          ),
+        },
+      ]}
+      footerRight={
+        <Link href={back(input, cq)} className="sb__link">
+          ← Edit the context
+        </Link>
+      }
+    />,
+  );
+}

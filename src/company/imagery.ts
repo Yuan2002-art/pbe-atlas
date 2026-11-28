@@ -64,14 +64,22 @@ export function plates(refs: [string, number][]): Plate[] {
    Named rather than selected at random, so the page is the same every time
    it is screenshotted into a thesis or a presentation. */
 
-/** The masthead image: a built space at scale, at an event, in daylight. */
-export const HERO_PLATE: [string, number] = ["the-north-face-basecamp-chamonix", 0];
+/** The masthead image.
+ *
+ *  It was an aerial of a chalet, which read as architecture rather than as
+ *  performance — the first thing a visitor saw said "buildings", not
+ *  "performance brands". This one carries all four of the things TLR's
+ *  first impression has to communicate in a single frame: runners on
+ *  treadmills (human performance) on a raised stage under LED panels
+ *  showing their own figures (technology), inside a brand's own built
+ *  experience (culture). */
+export const HERO_PLATE: [string, number] = ["puma-nitro-lab-london", 0];
 
 /** The Atlas preview strip — six real cases, six different spatial forms. */
 export const ATLAS_STRIP: [string, number][] = [
   ["hoka-base-camp-utmb-2024", 0],
   ["satisfy-chamonix-off-road-supply", 0],
-  ["puma-nitro-lab-london", 0],
+  ["new-balance-london-run-house", 0],
   ["arcteryx-distance-aid-station", 0],
   ["tracksmith-tokyo-2025", 0],
   ["brooks-outernet-london", 0],

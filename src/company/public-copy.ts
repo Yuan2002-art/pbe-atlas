@@ -36,8 +36,12 @@ export const INTRODUCTION = {
   /* Stated plainly and near the top, because the alternative is a company
      page that lets a reader assume a trading business with clients. There
      are none, and the page must not imply any. */
+  /* The concise public line, approved 2026-11-27. The fuller disclosure —
+     no commercial clients, every persona hypothetical — stays on the
+     scenario pages and in the methodology, where a reader meets it beside
+     the thing it qualifies rather than on the first screen. */
   standing:
-    "TLR is a proposed consultancy developed through a graduate thesis project. It has no commercial clients and no trading history; every client, commission and persona on this site is hypothetical and labelled as such.",
+    "An independent consultancy concept developed through graduate research at Syracuse University.",
 } as const;
 
 /* ---- 02 Our Perspective --------------------------------------------------- */

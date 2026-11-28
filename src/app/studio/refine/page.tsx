@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+
+import { getAtlas } from "@/lib/queries";
+import { getFramework } from "@/strategy/framework/package";
+import { decodeInput, type SearchParams } from "@/strategy/engine/input";
+import { Refine } from "@/studio/components/Refine";
+import { plainFor } from "@/studio/v4";
+
+/* ===========================================================================
+   STAGE 02 — REFINE.
+
+   Seven screens become one. The objectives come from the installed package
+   rather than from a list in this file, so an objective added upstream
+   appears here without an edit — and none can quietly disappear.
+   =========================================================================== */
+
+export const metadata: Metadata = {
+  title: "Refine the context",
+  description: "Confirm the essential context before TLR's framework analyses it.",
+};
+
+export default async function StudioRefine({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await searchParams;
+  const input = decodeInput(params);
+  const clientQuestion = typeof params.cq === "string" ? params.cq : "";
+  const demo = typeof params.demo === "string" ? params.demo : null;
+  const pkg = getFramework();
+
+  if (pkg.state.kind === "absent") {
+    return (
+      <div className="sv-dark sv-dark--flat">
+        <div className="sv-describe">
+          <h1 className="sv-ask">The framework is not installed here</h1>
+        </div>
+      </div>
+    );
+  }
+
+  const atlas = getAtlas();
+
+  return (
+    <Refine
+      initial={input}
+      clientQuestion={clientQuestion}
+      demo={demo}
+      objectives={pkg.objectives.map((o) => ({
+        key: o.key,
+        name: o.name,
+        plain: plainFor(o),
+        exploratory: !o.isDefault,
+        thinEvidence: o.thinEvidence,
+      }))}
+      brands={atlas.brands
+        .map((b) => ({ slug: b.slug, name: b.name }))
+        .sort((a, b) => a.name.localeCompare(b.name))}
+    />
+  );
+}

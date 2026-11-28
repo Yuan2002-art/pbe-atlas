@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BackLink } from "@/components/ui/BackLink";
-import { S012Case } from "@/scenarios/S012Case";
+import { CaseBoard } from "@/scenarios/CaseBoard";
+import { developedById } from "@/scenarios/developed";
 import {
   ALL_CASES,
   BLOCKS,
@@ -144,14 +145,15 @@ export default async function ScenarioPage({
      cannot tell a derived answer from an authored one by the layout — only
      by the label, which is explicit on both. The eight-block template below
      still serves the cases whose approved content has not been supplied. */
-  if (scenario.id === "s01-2") {
+  const developed = developedById(scenario.id);
+  if (developed) {
     return (
       <div className="tlr s12-page">
         <div className="s12-shell">
           <div className="s12-nav">
             <BackLink fallback={{ href: "/scenarios", label: "Scenarios" }} />
           </div>
-          <S012Case />
+          <CaseBoard c={developed} />
         </div>
       </div>
     );

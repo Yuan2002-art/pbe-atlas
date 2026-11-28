@@ -36,50 +36,22 @@
       demand, understanding or effectiveness. D-007 is printed beside them.
    =========================================================================== */
 
-export type Classification =
-  | "research"
-  | "hypothetical client input"
-  | "consultant proposal";
+/* The shape is shared with every other developed case — see
+   `case-types.ts`. It is re-exported here because this file was the first
+   to define it and other modules still import it from here. */
+export type {
+  AssetKind,
+  Classification,
+  Item,
+  Node,
+  Slot,
+  SourceRecord,
+  StatementKind,
+} from "@/scenarios/case-types";
+export { ASSET_KIND_LABEL, KIND_MEANING } from "@/scenarios/case-types";
 
-export type StatementKind =
-  | "sourced observation"
-  | "consultant interpretation"
-  | "consultant proposal"
-  | "hypothetical input";
-
-export const KIND_MEANING: Record<StatementKind, string> = {
-  "sourced observation":
-    "What a listed source states. The sources are named with it.",
-  "consultant interpretation":
-    "A reading of the reviewed material by the research team. Not a finding, and not the framework's output.",
-  "consultant proposal":
-    "A proposal authored by the research team. It was not derived by the decision engine and is never labelled as though it had been.",
-  "hypothetical input":
-    "Supplied as a scenario input for this demonstration. Invented, and labelled wherever it appears.",
-};
-
-export interface Item {
-  /** The handoff's own id — OP-nnn (base), D-nnn (delta), S01-2-nnn (case
-   *  layer). Carried so a line on the page can be traced to the file. */
-  id: string;
-  cls: Classification;
-  kind: StatementKind;
-  text: string;
-  /** Sources that state it. */
-  sources?: string[];
-  /** Sources an interpretation was formed from. */
-  basis?: string[];
-  /** Sources that supply context for a claim without supporting it. Named,
-   *  never cited: a context source listed as a citation is a claim that it
-   *  states something it does not. */
-  context?: string[];
-  /** What each cited source does and does not carry. */
-  scope?: string;
-  /** The qualification that travels with the statement. */
-  note?: string;
-  /** The base item this delta item replaces. */
-  replaces?: string;
-}
+import type { Item, Node, Slot, SourceRecord } from "@/scenarios/case-types";
+import type { DevelopedCase } from "@/scenarios/case-types";
 
 const item = (i: Item): Item => i;
 
@@ -419,17 +391,6 @@ export const ASSUMPTIONS: Item[] = [
    on the public face. The sequence is 1 → 2 → 3 → (4) → 5 → 6: node 04 is
    optional and branches off the main path. */
 
-export interface Node {
-  n: string;
-  name: string;
-  detail: string;
-  id: string;
-  optional?: boolean;
-  accent?: boolean;
-  /** Used in the detailed programme only, never on the public face. */
-  programmeName?: string;
-}
-
 export const JOURNEY: Node[] = [
   {
     n: "01",
@@ -724,24 +685,6 @@ export const TERRITORIES = [
    a later edit can produce by forgetting.
    ------------------------------------------------------------------------ */
 
-export type AssetKind = "conceptual" | "documentary";
-
-export const ASSET_KIND_LABEL: Record<AssetKind, string> = {
-  conceptual: "Conceptual image — not a photograph of an existing activation",
-  documentary: "Documentary photograph",
-};
-
-export interface Slot {
-  /** Null until the owner supplies the file. */
-  src: string | null;
-  /** Required with `src`: what the picture shows, for a screen reader. */
-  alt?: string;
-  kind?: AssetKind;
-  /** Required with a documentary photograph. */
-  credit?: string;
-  sourceUrl?: string;
-}
-
 export const HERO = {
   /** Drop the file at this path and set `src`; the frame is already sized. */
   slot: { src: null } as Slot,
@@ -814,18 +757,6 @@ export const SOURCES_SCOPE = item({
   text:
     "The S01-2 source appendix only. The UTMB source appendix is separate and not linked from the S01-2 page.",
 });
-
-export interface SourceRecord {
-  id: string;
-  title: string;
-  publisher: string;
-  url: string;
-  pageDate: string;
-  fetched: string;
-  publicClass: string;
-  official: "official" | "secondary";
-  note?: string;
-}
 
 export const SOURCES: SourceRecord[] = [
   {
@@ -919,4 +850,148 @@ export const META = {
   code: "S01-2",
   series: "Selected Applications",
   model: "Model 01 · One Partnership, Multiple Perspectives",
+};
+
+/* ===========================================================================
+   The case, in the shape the Strategy Board takes.
+
+   Everything above is the merged handoff; this is the arrangement of it.
+   The board is a component shared with Model 02, so a change to the layout
+   happens in one place and a change to the wording happens here.
+   ======================================================================== */
+
+export const S01_2_CASE: DevelopedCase = {
+  id: "s01-2",
+  code: META.code,
+  series: META.series,
+  model: META.model,
+  modelHref: "/scenarios#model-01",
+  demoId: "s01-2",
+
+  hero: {
+    slot: HERO.slot,
+    waiting: "Hero image to come",
+    note: HERO.label,
+  },
+  kicker: KICKER,
+  title: TITLE,
+  subtitle: SUBTITLE,
+  disclosure: DISCLOSURE,
+
+  opportunity: {
+    label: "The opportunity",
+    lead: "Beyond race-week merchandise.",
+    insights: INSIGHTS,
+    note: INSIGHT_NOTE,
+  },
+
+  recommendation: {
+    item: RECOMMENDATION,
+    head: RECOMMENDATION_HEAD,
+    rest: RECOMMENDATION_REST,
+    tag: CONDITION_TAG,
+  },
+  why: WHY,
+  condition: CONDITION,
+
+  hypotheses: {
+    label: "Three design hypotheses",
+    item: HYPOTHESES.item,
+    caption: HYPOTHESES.caption,
+    items: HYPOTHESES.items,
+  },
+
+  journey: {
+    label: "The experience",
+    nodes: JOURNEY.map((n) => (n.optional ? { ...n, rejoinsAt: "05" } : n)),
+    note: JOURNEY_NOTE,
+    slots: SPATIAL,
+  },
+
+  outcome: {
+    label: "Primary outcome",
+    name: KPI_NAME,
+    status: KPI_STATUS,
+    side: { value: "7\u201314", unit: "days · optional recall" },
+    supporting: SUPPORTING,
+  },
+
+  layerB: {
+    title: "Explore research, programme & methodology",
+    intro:
+      "Everything behind the proposal above, in full: every statement with its classification, its statement kind and its sources; the framework walkthrough; the programme; the alternatives; the measurement design; and the source appendix.",
+    blocks: [
+      {
+        title: "The brief, the client and the objective",
+        items: [CLIENT, QUESTION, OBJECTIVE, OBJECTIVE_CONDITION, DISCLOSURE],
+      },
+      { title: "Market and context", items: [CONTEXT, ...CONTEXT_ITEMS] },
+      {
+        title: "Research insights, with provenance",
+        items: [
+          ...INSIGHTS.flatMap((i) => (i.also ? [i.item, i.also] : [i.item])),
+          INSIGHT_NOTE,
+        ],
+      },
+      {
+        title: "Audience context — not used as evidence",
+        /* The restriction is printed with the figures, not filed somewhere
+           else on the page. */
+        items: [AUDIENCE, AUDIENCE_USE],
+      },
+      {
+        title: "Framework walkthrough — where the framework does not reach",
+        items: [WALKTHROUGH],
+        list: COVERAGE.map((c) => ({ label: "Coverage gap", value: c })),
+        note:
+          "Recorded rather than worked around. Each is a candidate for a future Framework decision rule.",
+      },
+      {
+        title: "Consultant interpretation and the alternatives",
+        items: [PROPOSAL_TAG, WHY, ALTERNATIVES_NOTE],
+        list: TERRITORIES.map((t) => ({
+          label: t.code,
+          value: `${t.name}${t.selected ? " — selected" : ""}`,
+        })),
+        note:
+          "The comparison is kept here rather than in the proposal: an unresolved set of three reads as a choice not yet made, and the choice has been made.",
+      },
+      {
+        title: "Experience concept and programme",
+        items: [CONCEPT, HYPOTHESES.item, NODE_NAMING, ...ASSUMPTIONS],
+        list: PROGRAMME.map((z) => ({ label: z.zone, value: `${z.text} [${z.id}]` })),
+      },
+      {
+        title: "Measurement design",
+        items: [KPI, SUPPORTING, RECALL, NOT_SUCCESS, ...MEASUREMENT_DETAIL],
+      },
+      {
+        title: "Approval conditions and the reduced alternative",
+        items: [...CONDITIONS, ...ALTERNATIVE],
+      },
+      {
+        title: `Visual and diagram specifications (${ASSETS.length})`,
+        intro:
+          "The slots on this page stay reserved until the owner supplies the files. Each specification says what the asset must be and what it must not imply.",
+        list: ASSETS.map((a) => ({
+          label: `${a.slot} · ${a.label}`,
+          value: `${a.text} [${a.id}]`,
+        })),
+        items: [HERO.placeholder],
+      },
+    ],
+    sourcesTitle: "Source appendix",
+    sourcesIntro: SOURCES_SCOPE.text,
+    sources: SOURCES,
+    provenance: [
+      { label: "Base", value: PROVENANCE_NOTE.base },
+      { label: "Delta", value: PROVENANCE_NOTE.delta },
+      { label: "Case layer", value: PROVENANCE_NOTE.caseLayer },
+    ],
+    provenanceNote: PROVENANCE_NOTE.note,
+    closing: [
+      "Daniel Okafor is a hypothetical client and the commission is invented to demonstrate the method. The Nike \u00d7 Formula 1 partnership, the race week and the store are real and documented outside this system.",
+      "The frozen Research Core holds no Formula 1 records. That describes the Core\u2019s scope and says nothing about whether the partnership exists \u2014 every research statement above is client-specific intelligence, sourced separately and never merged into the Core.",
+    ],
+  },
 };

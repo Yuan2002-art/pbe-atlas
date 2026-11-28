@@ -37,16 +37,36 @@ export interface Example {
   reserved?: string;
 }
 
+/* A set of briefs offered behind one card. Three more full-size cards
+   would have made this screen a list to scroll; one card that opens into
+   three choices is the same three briefs in a quarter of the height. */
+export interface Group {
+  id: string;
+  label: string;
+  sub: string;
+  blurb: string;
+  options: {
+    id: string;
+    label: string;
+    sub: string;
+    question: string;
+    input: Partial<StrategyInput>;
+  }[];
+}
+
 export function Describe({
   examples,
+  groups = [],
   initialQuestion = "",
 }: {
   examples: Example[];
+  groups?: Group[];
   /** Carried back from Refine, so stepping back does not lose the brief. */
   initialQuestion?: string;
 }) {
   const router = useRouter();
   const [question, setQuestion] = useState(initialQuestion);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   const go = (q: string, preset?: Partial<StrategyInput>, from?: string) => {
     const params = new URLSearchParams(
@@ -125,6 +145,44 @@ export function Describe({
             </button>
           ))}
         </div>
+
+        {groups.map((g) => {
+          const open = openGroup === g.id;
+          return (
+            <div key={g.id} className={`sv-group${open ? " sv-group--open" : ""}`}>
+              <button
+                type="button"
+                className="sv-group__head"
+                aria-expanded={open}
+                onClick={() => setOpenGroup(open ? null : g.id)}
+              >
+                <span className="sv-group__label">{g.label}</span>
+                <span className="sv-group__sub">{g.sub}</span>
+                <span className="sv-group__count" aria-hidden>
+                  {open ? "−" : `+${g.options.length}`}
+                </span>
+              </button>
+              {open && (
+                <div className="sv-group__body">
+                  <p className="sv-group__blurb">{g.blurb}</p>
+                  <div className="sv-group__opts">
+                    {g.options.map((o) => (
+                      <button
+                        key={o.id}
+                        type="button"
+                        className="sv-group__opt"
+                        onClick={() => go(o.question, o.input, o.id)}
+                      >
+                        <span className="sv-group__opt-label">{o.label}</span>
+                        <span className="sv-group__opt-sub">{o.sub}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

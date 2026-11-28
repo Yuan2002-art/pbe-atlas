@@ -24,12 +24,49 @@ export interface Demo {
   sub: string;
   question: string;
   input: Partial<StrategyInput>;
+  /** Set where the brief is one of several offered behind one card. */
+  group?: string;
   /** The developed consultancy case, where one is published. */
   caseHref: string | null;
   caseLabel?: string;
 }
 
+const M02_QUESTION =
+  "How can our brand use the race-week opportunity in Chamonix to help visitors better understand the design and function of our trail-running products?";
+
+/* The Model 02 briefs share a question, a market, an activity and an
+   objective: that is the model's point, and the three differ only in the
+   brand. Technical substance stays unknown on all three, because the
+   research records it as undocumented for an Alpine trail event — so the
+   engine reaches the same limitation the research team documented, which
+   is worth more as a demonstration than a configuration would be. */
+function m02(
+  id: string,
+  label: string,
+  sub: string,
+  brand: string,
+  caseHref: string,
+): Demo {
+  return {
+    id,
+    label,
+    sub,
+    group: "model-02",
+    question: M02_QUESTION,
+    input: {
+      brand,
+      brandFromAtlas: true,
+      activity: "Trail running",
+      market: "Chamonix",
+      objective: "OBJ-PRODUCT-UNDERSTANDING",
+    },
+    caseHref,
+    caseLabel: `${label} — the developed consultancy case`,
+  };
+}
+
 export const DEMOS: Demo[] = [
+
   {
     id: "s01-2",
     label: "Nike × F1",
@@ -79,7 +116,36 @@ export const DEMOS: Demo[] = [
     caseHref: "/strategy/demonstration",
     caseLabel: "The approved Arc'teryx demonstration",
   },
+  m02("s02-1", "Built to Drain.", "Nike ACG · private venue", "nike-running-acg", "/scenarios/s02-1"),
+  m02("s02-2", "Three Layers, One Descent.", "Arc'teryx · own store", "arcteryx", "/scenarios/s02-2"),
+  m02("s02-3", "Open the Race Shoe.", "HOKA · partner site", "hoka", "/scenarios/s02-3"),
 ];
+
+/* ---- Groups ---------------------------------------------------------------
+   Three more full-size cards would have made the first screen a list to
+   scroll. One card opens into three brand choices instead, which is the
+   same three briefs in a quarter of the height. */
+
+export interface DemoGroup {
+  id: string;
+  label: string;
+  sub: string;
+  blurb: string;
+}
+
+export const DEMO_GROUPS: DemoGroup[] = [
+  {
+    id: "model-02",
+    label: "Chamonix 2027",
+    sub: "Three brands, one question",
+    blurb:
+      "One race week and one objective, read from three brands with different access to the event.",
+  },
+];
+
+export function demosInGroup(groupId: string): Demo[] {
+  return DEMOS.filter((d) => d.group === groupId);
+}
 
 export function demoById(id: string | null): Demo | null {
   return id ? DEMOS.find((d) => d.id === id) ?? null : null;

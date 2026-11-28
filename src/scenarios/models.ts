@@ -219,6 +219,70 @@ const S01_2: ScenarioCase = {
   blocks: {},
 };
 
+const M02_QUESTION =
+  "How can our brand use the race-week opportunity in Chamonix to help visitors better understand the design and function of our trail-running products?";
+
+/* ---- Model 02's three developed cases ------------------------------------
+   The listing's entry for each. The page content lives in
+   `scenarios/model-02/`, which the register in `developed.ts` points the
+   route at; these records carry what the portfolio index shows. */
+
+const M02_CASES: ScenarioCase[] = [
+  {
+    id: "s02-1",
+    model: "model-02",
+    code: "S02-1",
+    title: "Built to Drain. — Nike ACG, Chamonix race week 2027",
+    question: M02_QUESTION,
+    persona: {
+      name: "Lena Hart",
+      role: "Brand Experience Director",
+      brand: "Nike ACG",
+      market: "Chamonix",
+      focus: "A race week with no event permissions to rely on",
+    },
+    studio: null,
+    recommendationIsConsultantLed: true,
+    blocks: {},
+  },
+  {
+    id: "s02-2",
+    model: "model-02",
+    code: "S02-2",
+    title: "Three Layers, One Descent. — Arc'teryx, Chamonix race week 2027",
+    question: M02_QUESTION,
+    persona: {
+      name: "Tom Reyes",
+      role: "Brand Experience Director",
+      brand: "Arc'teryx",
+      market: "Chamonix",
+      focus: "A store the brand already controls",
+    },
+    studio: null,
+    recommendationIsConsultantLed: true,
+    blocks: {},
+  },
+  {
+    id: "s02-3",
+    model: "model-02",
+    code: "S02-3",
+    title: "Open the Race Shoe. — HOKA, Chamonix race week 2027",
+    question: M02_QUESTION,
+    persona: {
+      name: "Claire Dubois",
+      role: "Brand Experience Director",
+      brand: "HOKA",
+      market: "Chamonix",
+      focus: "The partner position is held; the depth is not",
+    },
+    studio: null,
+    recommendationIsConsultantLed: true,
+    blocks: {},
+  },
+];
+
+const M02_PERSONAS: Persona[] = M02_CASES.map((c) => c.persona);
+
 /* ---- The three models ----------------------------------------------------- */
 
 export const MODELS: Model[] = [
@@ -280,7 +344,7 @@ export const MODELS: Model[] = [
     pattern: "One Event, Multiple Brands",
     subject: "UTMB",
     premise:
-      "One race week, and the brands that build into it. The same event, the same dates and the same audience produce different experiences because the brands arrive with different objectives — which is the clearest demonstration that the format follows the objective rather than the occasion.",
+      "One race week, one question, one objective — and three brands whose answers differ because their access to the event does. Nike ACG has no partner relationship and no venue; Arc'teryx has a store it already controls; HOKA is the title partner. What stays the same is held still on purpose, so what changes can be traced to what changed.",
     realWorld:
       "UTMB Mont-Blanc is a real event with real editions, and the Atlas holds researched records of branded spaces built around them. Those records are research; the commissions in this model are not.",
     atlasBrands: [
@@ -289,10 +353,9 @@ export const MODELS: Model[] = [
       { slug: "hoka", label: "HOKA" },
     ],
     atlasEvent: { slug: "utmb-mont-blanc-2026", label: "UTMB Mont-Blanc 2026" },
-    personas: [],
-    cases: [],
-    status:
-      "Scenario briefs for this model have not been written. The researched records behind it are already in the Atlas and are linked below.",
+    personas: M02_PERSONAS,
+    cases: M02_CASES,
+    status: null,
   },
 
   {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { getAtlas } from "@/lib/queries";
 import { getFramework, objectiveByKey } from "@/strategy/framework/package";
 import { derive } from "@/strategy/engine/derive";
 import {
@@ -119,8 +120,16 @@ export default async function Discover({
   }
 
   const objectiveName = (k: string | null) => objectiveByKey(pkg, k)?.name ?? null;
+
+  /* A brief loaded from the Atlas carries the brand's slug, which is an
+     identifier and not a name. The register has the name; printing
+     "nike-running-acg" to a client would be showing them the plumbing. */
+  const brandName = input.brandFromAtlas
+    ? getAtlas().brands.find((b) => b.slug === input.brand)?.name ?? input.brand
+    : input.brand;
+
   const clientLines = [
-    input.brand || "Brand not supplied",
+    brandName || "Brand not supplied",
     input.market || "Market not supplied",
     input.activity || "Activity not supplied",
   ];
@@ -129,7 +138,7 @@ export default async function Discover({
   if (!isRunnable(input)) {
     return shell(
       <StrategyBoard
-        kicker={[input.brand, input.market].filter(Boolean).join(" — ") || "New consultation"}
+        kicker={[brandName, input.market].filter(Boolean).join(" — ") || "New consultation"}
         title="Further information required."
         image={null}
         client={{ label: "The client", lines: clientLines }}
@@ -159,7 +168,7 @@ export default async function Discover({
     const g = out.needsExperienceObjective;
     return shell(
       <StrategyBoard
-        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        kicker={[brandName, input.market].filter(Boolean).join(" — ")}
         title="Further information required."
         image={null}
         client={{ label: "The client", lines: clientLines }}
@@ -205,7 +214,7 @@ export default async function Discover({
     const ns = fmt?.notSpecified;
     return shell(
       <StrategyBoard
-        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        kicker={[brandName, input.market].filter(Boolean).join(" — ")}
         title="Further information required."
         image={null}
         client={{ label: "The client", lines: clientLines }}
@@ -270,7 +279,7 @@ export default async function Discover({
     const u = out.configurationUnsupported;
     return shell(
       <StrategyBoard
-        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        kicker={[brandName, input.market].filter(Boolean).join(" — ")}
         title="Further information required."
         image={null}
         client={{ label: "The client", lines: clientLines }}
@@ -339,7 +348,7 @@ export default async function Discover({
     const u = fmt.unresolved;
     return shell(
       <StrategyBoard
-        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        kicker={[brandName, input.market].filter(Boolean).join(" — ")}
         title="The framework does not fully resolve this combination."
         image={null}
         client={{ label: "The client", lines: clientLines }}
@@ -414,7 +423,7 @@ export default async function Discover({
       client={{
         label: "The client",
         lines: [
-          input.brand || "Not supplied",
+          brandName || "Not supplied",
           input.activity || "Activity not supplied",
           COMMITMENT_LABEL[input.commitment],
         ],

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pick } from "@/company/imagery";
 import { getFramework } from "@/strategy/framework/package";
 import { Describe, type Example } from "@/studio/components/Describe";
-import { DEMOS } from "@/studio/demos";
+import { DEMO_GROUPS, DEMOS, demosInGroup } from "@/studio/demos";
 import type { SearchParams } from "@/strategy/engine/input";
 
 /* ===========================================================================
@@ -32,7 +32,9 @@ const PLATES: Record<string, [string, number]> = {
 };
 
 function examples(): Example[] {
-  return DEMOS.map((d) => {
+  /* Grouped briefs are offered behind one card, not as cards of their own:
+     see `studio/demos.ts`. */
+  return DEMOS.filter((d) => !d.group).map((d) => {
     const ref = PLATES[d.id];
     const plate = ref ? pick(...ref) : null;
     return {
@@ -73,5 +75,20 @@ export default async function StudioDescribe({
     );
   }
 
-  return <Describe examples={examples()} initialQuestion={initialQuestion} />;
+  return (
+    <Describe
+      examples={examples()}
+      groups={DEMO_GROUPS.map((g) => ({
+        ...g,
+        options: demosInGroup(g.id).map((d) => ({
+          id: d.id,
+          label: d.label,
+          sub: d.sub,
+          question: d.question,
+          input: d.input,
+        })),
+      }))}
+      initialQuestion={initialQuestion}
+    />
+  );
 }

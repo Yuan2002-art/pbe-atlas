@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pick } from "@/company/imagery";
 import { getFramework } from "@/strategy/framework/package";
 import { Describe, type Example } from "@/studio/components/Describe";
+import { DEMOS } from "@/studio/demos";
 import type { SearchParams } from "@/strategy/engine/input";
 
 /* ===========================================================================
@@ -21,65 +22,32 @@ export const metadata: Metadata = {
     "Describe a business question and TLR guides the consultation that turns it into a structured experience strategy.",
 };
 
-/* Approved demonstration briefs. Each carries context that Refine shows for
-   confirmation — loading one fills the form, it does not skip the step. */
-function examples(): Example[] {
-  const utmb = pick("ultra-trail-village-chamonix", 0);
-  const arc = pick("arcteryx-echoes", 0);
+/* Approved demonstration briefs. The context itself lives in
+   `studio/demos.ts`, which Discover also reads — so the brief that fills
+   the form and the brief Discover checks against can never drift apart.
+   What is added here is the picture, which only this screen uses. */
+const PLATES: Record<string, [string, number]> = {
+  utmb: ["ultra-trail-village-chamonix", 0],
+  arcteryx: ["arcteryx-echoes", 0],
+};
 
-  return [
-    {
-      id: "s01-2",
-      label: "Nike × F1",
-      sub: "Race-week retail, Las Vegas",
-      question:
-        "Following the launch of the Nike × F1 partnership, how can Nike turn its Las Vegas retail presence into an experience that communicates the relationship between sport, speed and product innovation, rather than simply selling race-weekend merchandise?",
-      input: {
-        brand: "Nike",
-        activity: "Formula 1 race-week retail",
-        market: "Las Vegas",
-        commitment: "onboarding",
-        objective: "OBJ-PRODUCT-UNDERSTANDING",
-      },
+function examples(): Example[] {
+  return DEMOS.map((d) => {
+    const ref = PLATES[d.id];
+    const plate = ref ? pick(...ref) : null;
+    return {
+      id: d.id,
+      label: d.label,
+      sub: d.sub,
+      question: d.question,
+      input: d.input,
+      image: plate ? { src: plate.src, credit: plate.credit } : null,
       /* The Atlas holds no Formula 1 photography and the frozen Core has no
          F1 records. The slot stays reserved rather than borrowing an
          unrelated picture's credit. */
-      image: null,
-      reserved: "F1 image slot reserved",
-    },
-    {
-      id: "utmb",
-      label: "UTMB",
-      sub: "Race week, Chamonix",
-      question:
-        "How should a trail brand build into UTMB race week so that runners leave understanding what the product does?",
-      input: {
-        brand: "arcteryx",
-        brandFromAtlas: true,
-        activity: "Trail running",
-        market: "Chamonix",
-        commitment: "core",
-        objective: "OBJ-TECH-CREDIBILITY",
-      },
-      image: utmb ? { src: utmb.src, credit: utmb.credit } : null,
-    },
-    {
-      id: "arcteryx",
-      label: "Arc'teryx",
-      sub: "Climbing opportunities",
-      question:
-        "Which climbing-related opportunity should we build an experience around, and what would it have to prove?",
-      input: {
-        brand: "arcteryx",
-        brandFromAtlas: true,
-        activity: "Climbing",
-        market: "Vancouver",
-        commitment: "core",
-        objective: "OBJ-CULTURAL-RELEVANCE",
-      },
-      image: arc ? { src: arc.src, credit: arc.credit } : null,
-    },
-  ];
+      reserved: plate ? undefined : "F1 image slot reserved",
+    };
+  });
 }
 
 export default async function StudioDescribe({

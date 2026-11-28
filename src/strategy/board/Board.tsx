@@ -39,40 +39,61 @@ export interface JourneyStep {
   optional?: boolean;
   /** The one step the recommendation turns on. */
   accent?: boolean;
+  /** No approved label for this step. Drawn as an empty slot that says so,
+   *  never as a name invented to complete the diagram. */
+  pending?: boolean;
 }
 
 export interface BoardProps {
   kicker: string;
   title: string;
+  /** A second line under the title, where the title is a territory or a
+   *  statement rather than the name of the thing. */
+  subtitle?: string;
   /** The hero. Null renders the reserved slot instead of a photograph. */
   image: { src: string; alt: string; credit: string; href?: string } | null;
   reserved?: { purpose: string; spec: string };
   client: { label: string; lines: string[] };
   objective: { label: string; lines: string[] };
   question: string;
-  intelligence: { stats: Stat[]; note?: string } | null;
+  intelligence: { stats?: Stat[]; body?: React.ReactNode; note?: string } | null;
   recommendation: {
     provenance: Provenance;
     headline: string;
-    body?: string;
+    body?: React.ReactNode;
     /** Printed with a conditional recommendation, never omitted. */
     condition?: string;
   };
-  experience: { steps: JourneyStep[]; note: string } | null;
-  measurement: { primary: { value: string; label: string }[]; note?: string } | null;
+  experience: { steps: JourneyStep[]; note: string; body?: React.ReactNode } | null;
+  measurement: {
+    primary: { value: string; label: string }[];
+    note?: string;
+    body?: React.ReactNode;
+  } | null;
+  /** Numbered blocks inserted between the recommendation and the
+   *  experience. The board stays a layout system: what goes in them is
+   *  composed by the page, so nothing case-specific lands in this file. */
+  blocks?: { title: string; body: React.ReactNode }[];
   /** Progressive disclosure. Each one renders only if it has children. */
   detail?: { title: string; body: React.ReactNode }[];
   footerLeft?: string;
   footerRight?: React.ReactNode;
 }
 
+/** Two digits, so the section numbers read as a register rather than as a
+ *  list. The extra blocks push the experience and the measurement along:
+ *  the board numbers what is on the page, never what a template expected. */
+const pad = (n: number) => String(n).padStart(2, "0");
+
 export function StrategyBoard(props: BoardProps) {
   const p = PROVENANCE[props.recommendation.provenance];
+  const extra = props.blocks?.length ?? 0;
 
   return (
     <article className="sb">
       <p className="sb__kicker">{props.kicker}</p>
       <h1 className="sb__title">{props.title}</h1>
+      {props.subtitle && <p className="sb__subtitle">{props.subtitle}</p>}
 
       {props.image ? (
         <figure className="sb__plate">
@@ -117,14 +138,17 @@ export function StrategyBoard(props: BoardProps) {
 
       {props.intelligence && (
         <Block n="02" title="The intelligence">
-          <div className="sb__stats">
-            {props.intelligence.stats.map((s) => (
-              <div key={s.label} className="sb__stat">
-                <p className="sb__stat-value">{s.value}</p>
-                <p className="sb__stat-label">{s.label}</p>
-              </div>
-            ))}
-          </div>
+          {props.intelligence.stats && props.intelligence.stats.length > 0 && (
+            <div className="sb__stats">
+              {props.intelligence.stats.map((s) => (
+                <div key={s.label} className="sb__stat">
+                  <p className="sb__stat-value">{s.value}</p>
+                  <p className="sb__stat-label">{s.label}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          {props.intelligence.body}
           {props.intelligence.note && (
             <p className="sb__note">{props.intelligence.note}</p>
           )}
@@ -137,7 +161,7 @@ export function StrategyBoard(props: BoardProps) {
         <p className="sb__rec-n">03 / Our recommendation</p>
         <p className="sb__rec-head">{props.recommendation.headline}</p>
         {props.recommendation.body && (
-          <p className="sb__rec-body">{props.recommendation.body}</p>
+          <div className="sb__rec-body">{props.recommendation.body}</div>
         )}
         <p className="sb__rec-prov" title={p.meaning}>
           {p.label}
@@ -147,15 +171,21 @@ export function StrategyBoard(props: BoardProps) {
         </p>
       </section>
 
+      {props.blocks?.map((b, i) => (
+        <Block key={b.title} n={pad(4 + i)} title={b.title}>
+          {b.body}
+        </Block>
+      ))}
+
       {props.experience && (
-        <Block n="04" title="The experience">
+        <Block n={pad(4 + extra)} title="The experience">
           <ol className="sb__flow">
             {props.experience.steps.map((s) => (
               <li
                 key={s.n}
                 className={`sb__step${s.optional ? " sb__step--optional" : ""}${
                   s.accent ? " sb__step--accent" : ""
-                }`}
+                }${s.pending ? " sb__step--pending" : ""}`}
               >
                 <span className="sb__step-n">{s.n}</span>
                 <span className="sb__step-name">{s.name}</span>
@@ -163,11 +193,12 @@ export function StrategyBoard(props: BoardProps) {
             ))}
           </ol>
           <p className="sb__note">{props.experience.note}</p>
+          {props.experience.body}
         </Block>
       )}
 
       {props.measurement && (
-        <Block n="05" title="Measurement">
+        <Block n={pad(5 + extra)} title="Measurement">
           <div className="sb__measure">
             {props.measurement.primary.map((m) => (
               <div key={m.label}>
@@ -177,6 +208,7 @@ export function StrategyBoard(props: BoardProps) {
             ))}
           </div>
           {props.measurement.note && <p className="sb__note">{props.measurement.note}</p>}
+          {props.measurement.body}
         </Block>
       )}
 

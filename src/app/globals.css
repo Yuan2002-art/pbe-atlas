@@ -10458,6 +10458,383 @@ body {
     .sv-example__label { font-size: 0.9375rem; }
   }
 
+
+  /* =========================================================================
+     v0.4.1 — the approved opening, the trimmed figures, the Methodology
+     page, and S01-2 on the Strategy Board.
+
+     Everything here is inside @layer components for the reason written at
+     the head of this file: unlayered CSS beats every layer whatever its
+     specificity, and a utility on the element has to keep winning.
+     ====================================================================== */
+
+  /* ---- The approved opening ---------------------------------------------- */
+
+  .tlr-hero__helps {
+    font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 46ch;
+    margin-top: 0.75rem;
+  }
+
+  /* ---- Research Intelligence, with the definitions moved out -------------
+     Two figures counted under their own definitions, side by side under a
+     heavy rule, so neither can be read as part of the four above. */
+
+  .tlr-separate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (min-width: 700px) {
+    .tlr-separate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .tlr-separate__item { display: grid; gap: 0.2rem; align-content: start; }
+
+  /* ---- Methodology -------------------------------------------------------- */
+
+  .tlr-doc-head { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+
+  .tlr-doc-head__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(2.25rem, 7vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tlr-defs { display: grid; border-top: var(--hairline) solid var(--ink); }
+
+  .tlr-def {
+    display: grid;
+    gap: 0.35rem 1.5rem;
+    padding-block: 1.125rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 760px) {
+    .tlr-def { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+  }
+
+  .tlr-def__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+
+  .tlr-def__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.75rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .tlr-def__unit {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .tlr-def__scope {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 62ch;
+  }
+
+  .tlr-srcs { display: grid; gap: 1.25rem; margin-top: 0.5rem; }
+
+  .tlr-src { border-left: 3px solid var(--signal); padding-left: 1rem; }
+
+  .tlr-src__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tlr-src__date {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-top: 0.15rem;
+  }
+
+  .tlr-src__note {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 64ch;
+    margin-top: 0.4rem;
+  }
+
+  /* ---- Strategy Board additions ------------------------------------------ */
+
+  .sb__subtitle {
+    font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+    line-height: 1.4;
+    color: var(--graphite);
+    margin: -0.75rem 0 1.25rem;
+  }
+
+  /* A zone with no approved label. Drawn as an empty slot that says so,
+     which is the honest rendering of an absent field — a name invented to
+     complete the diagram would be indistinguishable from an approved one. */
+  .sb__step--pending {
+    border-style: dashed;
+    color: var(--pencil);
+    background: transparent;
+  }
+
+  .sb__step--pending .sb__step-name { font-style: italic; }
+
+  .sb__para--rec { color: var(--ink); font-size: 14.5px; }
+
+  /* ---- S01-2, on the board inside the site's chrome ----------------------- */
+
+  .sc-board {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .sc-board-head {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .sc-board-head__flag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* The statement kind, as the research team names it. Shape and weight
+     carry the distinction before colour does, so it survives greyscale. */
+  .sc-kind {
+    display: inline-block;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    border: var(--hairline) solid var(--rule-strong);
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+
+  .sc-kind--sourced-observation { border-color: var(--ink); color: var(--ink); }
+  .sc-kind--consultant-interpretation { border-style: dashed; }
+  .sc-kind--consultant-proposal { border-style: dashed; }
+  .sc-kind--hypothetical-input { border-style: dotted; border-width: 2px; }
+
+  .sc-cites { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+
+  .sc-cites__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-cite {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+
+  .sc-stmt { padding-block: 0.875rem; border-bottom: var(--hairline) solid var(--rule); }
+  .sc-stmt:last-child { border-bottom: 0; }
+
+  .sc-stmt__text { font-size: 15px; line-height: 1.6; color: var(--ink); max-width: 64ch; }
+
+  .sc-stmt--lead .sc-stmt__text {
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    line-height: 1.5;
+  }
+
+  .sc-stmt__marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .sc-stmt__scope,
+  .sc-stmt__note {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 66ch;
+    margin-top: 0.4rem;
+  }
+
+  .sc-stmt__note { border-left: 2px solid var(--rule-strong); padding-left: 0.7rem; }
+
+  .sc-site {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .sc-site__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-site__value { font-size: 14.5px; color: var(--ink); }
+
+  /* The approval condition, inside the recommendation panel. It is not a
+     footnote to the recommendation: without it the recommendation changes. */
+  .sc-condition {
+    margin-top: 0.75rem;
+    padding: 0.7rem 0.85rem;
+    border: var(--hairline) solid var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 64ch;
+  }
+
+  .sc-hyp { display: grid; gap: 0.5rem; }
+
+  @media (min-width: 640px) {
+    .sc-hyp { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .sc-hyp__item {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.8rem;
+    border: 2px dotted var(--rule-strong);
+  }
+
+  .sc-hyp__name {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .sc-hyp__text { font-size: 14px; line-height: 1.45; color: var(--graphite); }
+
+  .sc-hyp__status {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+    margin-top: 0.75rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 66ch;
+  }
+
+  .sc-node {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .sc-node__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--pencil);
+    padding-top: 0.2rem;
+  }
+
+  .sc-terr { display: grid; gap: 0.4rem; }
+
+  .sc-terr__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.7rem;
+    border: var(--hairline) solid var(--rule);
+  }
+
+  .sc-terr__item--on { border-color: var(--ink); border-left-width: 3px; }
+
+  .sc-terr__code {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--pencil);
+  }
+
+  .sc-terr__name { font-size: 14.5px; color: var(--ink); }
+
+  .sc-terr__flag {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border-bottom: 3px solid var(--signal);
+  }
+
+  .sc-srcs { display: grid; gap: 1rem; margin-top: 0.75rem; }
+
+  .sc-src { border-left: 2px solid var(--rule-strong); padding-left: 0.85rem; }
+  .sc-src:target { border-left-color: var(--signal); border-left-width: 3px; }
+
+  .sc-src__id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.7rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .sc-src__class,
+  .sc-src__official { color: var(--pencil); }
+
+  .sc-src__title { font-size: 14.5px; line-height: 1.45; margin-top: 0.25rem; }
+
+  .sc-src__title a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .sc-src__meta { font-size: 12px; line-height: 1.5; color: var(--graphite); margin-top: 0.2rem; }
+  .sc-src__note { font-size: 12px; line-height: 1.5; color: var(--pencil); margin-top: 0.2rem; }
+
 }
 
 /* --------------------------------------------------------------------------

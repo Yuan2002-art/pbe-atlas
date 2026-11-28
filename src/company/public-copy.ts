@@ -29,19 +29,23 @@ export const COMPANY = {
 export const INTRODUCTION = {
   number: "01",
   title: "Introduction",
+  /* THE APPROVED OPENING — owner-decision delta v0.4.1, item D-023.
+
+     Three sentences, printed without enclosing quotation marks, and
+     superseding the earlier opening line. They are split into fields only
+     so the masthead and the section can place them; the wording is the
+     owner's and is reproduced exactly. */
   lede:
     "Technical Luxury Research (TLR) is an independent research and strategy consultancy specializing in performance brands and physical experiences.",
-  body:
-    "We combine curated industry intelligence, structured decision-making and creative interpretation to develop evidence-led experience strategies.",
+  helps:
+    "We help brands determine what experiences to create, where to create them, why they matter and how their value can be evaluated.",
   /* Stated plainly and near the top, because the alternative is a company
      page that lets a reader assume a trading business with clients. There
      are none, and the page must not imply any. */
-  /* The concise public line, approved 2026-11-27. The fuller disclosure —
-     no commercial clients, every persona hypothetical — stays on the
-     scenario pages and in the methodology, where a reader meets it beside
-     the thing it qualifies rather than on the first screen. */
   standing:
     "An independent consultancy concept developed through graduate research at Syracuse University.",
+  body:
+    "We combine curated industry intelligence, structured decision-making and creative interpretation to develop evidence-led experience strategies.",
 } as const;
 
 /* ---- 02 Our Perspective --------------------------------------------------- */
@@ -104,29 +108,71 @@ export const WHAT_WE_DO = {
 } as const;
 
 /* ---- 04 Research Intelligence ---------------------------------------------
-   THE FIGURES ARE A DATED AUDIT, NOT A LIVE COUNT, AND THE PAGE SAYS SO.
+   SELECTED, DATED CANONICAL AUDIT STATISTICS — AND NOTHING ELSE.
 
    The owner's standing rule is that a claim about the dataset should be
    computed rather than written down. This section is the one deliberate
    exception, and it is deliberate because the alternative is worse: the
    installed runtime snapshot is a subset of what the audit counted, so a
    computed figure here would silently report a smaller research operation
-   than the one that exists. The owner approved the audit figures on
-   2026-11-27 and directed that they be used with their provenance visible.
+   than the one that exists.
 
-   So the number carries its date and its source on the page. What must never
-   happen is the figures drifting loose from that label and being read as a
-   live count — which is the whole reason `AUDIT.provenance` is not optional
-   and is printed beside them.
+   WHAT MOVED OUT OF HERE, AND WHY
+
+   The counting definitions, the snapshot reconciliation and the technical
+   provenance are now in `METHODOLOGY` and on its own page. They were sitting
+   under the figures, and three paragraphs of definition under a number is
+   how a research graphic turns back into a research document. The figures
+   keep the one thing they cannot lose — the date and the source of the
+   audit that produced them — and the rest is one link away.
    ------------------------------------------------------------------------- */
 
 export const AUDIT = {
   number: "04",
   title: "Research Intelligence",
-  provenance: "Research audit, 27 November 2026",
+  provenance: "Canonical research audit, 27 November 2026",
   statement:
     "Our intelligence is a structured research corpus, built record by record and cited to its sources.",
   figures: [
+    { value: "390", unit: "source records" },
+    { value: "645", unit: "structured evidence records" },
+    { value: "301", unit: "quantitative metric records" },
+    { value: "169", unit: "distinct publisher keys" },
+  ],
+  /* Counted under different definitions, so displayed apart rather than
+     added to the four above. Folding either in would be exactly the
+     conflation the owner ruled out. */
+  separate: [
+    { value: "55", unit: "coded experience units", source: "Industry Landscape Study" },
+    { value: "48", unit: "Atlas case pages", source: "Website reconciliation" },
+  ],
+  links: [
+    { href: "/methodology", label: "How these figures are counted" },
+    { href: "/research", label: "The research layer" },
+    { href: "/research/gaps", label: "Where the evidence runs out" },
+  ],
+} as const;
+
+/* ---- Methodology -----------------------------------------------------------
+   The definitions behind the figures, the two sources they come from, and
+   what each one does not claim. This is where a reader goes to find out
+   whether a number means what they assumed it meant.
+
+   TWO SOURCES, NEVER MERGED
+
+   The canonical audit of 27 November 2026 and the research snapshot
+   installed in this website (dated 15 November 2026) are different sources
+   of different ages. They are identified separately here at the owner's
+   explicit direction, and the snapshot's own figures were not re-counted in
+   this pass — so none is stated. Printing an unchecked count beside an
+   audited one is how two sources become one wrong number.
+   ------------------------------------------------------------------------- */
+
+export const METHODOLOGY = {
+  title: "Methodology",
+  lede:
+    "What each research figure counts, where it came from, and what it does not claim.",
+  definitions: [
     {
       value: "390",
       unit: "source records",
@@ -138,36 +184,57 @@ export const AUDIT = {
       scope: "Individual claims, each attached to the sources that state them.",
     },
     {
+      /* D-026, reproduced as approved. The definition is the answer to a
+         question that was open for a fortnight: what, exactly, is a
+         quantitative metric record. */
       value: "301",
       unit: "quantitative metric records",
-      scope: "Figures recorded with their period, unit, geography and method.",
+      scope:
+        "Canonical Core records where the claim type is metric and the value is numeric (canonical audit, 27 November 2026). The installed website snapshot dated 15 November 2026 is a separate source and is identified separately.",
     },
     {
       value: "169",
       unit: "distinct publisher keys",
       scope: "Separate publishing organisations behind those sources.",
     },
+    {
+      value: "55",
+      unit: "coded experience units",
+      scope:
+        "Physical experiences coded for the Industry Landscape Study. A different counting unit from the Core figures: it excludes seven company-level units and is not a Research Core registry count.",
+    },
+    {
+      /* D-025, reproduced as approved. The figure is scoped to the website
+         reconciliation and makes no claim about any other copy of the
+         Atlas — which is precisely the distinction it exists to draw. */
+      value: "48",
+      unit: "Atlas case pages",
+      scope:
+        "Scoped to the accessible website case pages in the website reconciliation: 48 local case files, 48 register entries, 48 accessible case pages, 0 unreachable. It does not state the number of files in every local copy of the Atlas.",
+    },
   ],
-  /* Counted under a different definition and therefore displayed apart.
-     Folding it into the four above would be exactly the conflation the
-     owner ruled out. */
-  separate: {
-    value: "55",
-    unit: "coded experience units",
-    source: "Industry Landscape Study",
-    scope:
-      "Physical experiences coded for the Industry Landscape Study. A different counting unit from the Core figures above: it excludes seven company-level units and is not a Research Core registry count.",
-  },
-  /* The scope note. It exists to stop five numbers reading as a bigger claim
-     than they are, and every sentence in it was requested. */
+  sources: [
+    {
+      name: "Canonical research audit",
+      date: "27 November 2026",
+      note: "The audit the figures on the Company Profile are taken from.",
+    },
+    {
+      name: "Installed website research snapshot",
+      date: "15 November 2026",
+      note:
+        "The research data this website renders from. It is older than the audit and holds a subset of it; its own counts were not re-run in this pass and are therefore not stated here. The difference between the two is recorded as known technical debt rather than reconciled by adjusting either one.",
+    },
+  ],
   scopeNote: [
     "These are counts of a curated research corpus, not of a crawl. Each record was entered deliberately and carries the source it came from.",
     "Research Core, the Atlas case register, staged evidence and separately sourced client intelligence are kept apart and counted apart. A figure above describes one of them, never a total of all of them.",
     "The corpus is assembled with machine assistance and reviewed selectively. It is not comprehensively human-verified, it is not updated in real time, and we make no claim to a research volume beyond what is listed here.",
   ],
   links: [
-    { href: "/research", label: "The research layer" },
+    { href: "/about", label: "How the Atlas classifies a case" },
     { href: "/research/gaps", label: "Where the evidence runs out" },
+    { href: "/strategy", label: "How a decision is made" },
   ],
 } as const;
 

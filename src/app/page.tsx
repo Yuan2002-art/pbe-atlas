@@ -110,7 +110,9 @@ export default async function CompanyProfile({
             Research
           </h1>
           <span className="tlr-mast__rule" aria-hidden />
+          {/* The approved opening, in full and in order. */}
           <p className="tlr-hero__lede">{INTRODUCTION.lede}</p>
+          <p className="tlr-hero__helps">{INTRODUCTION.helps}</p>
           <p className="tlr-mast__links">
             <Link href={TOOLS.items[0].href} className="tlr-btn">
               Research Atlas
@@ -140,6 +142,10 @@ export default async function CompanyProfile({
 
       <div className="tlr-shell tlr-sections">
         {/* ---- 01 Introduction ------------------------------------------ */}
+        {/* The approved opening's second sentence stays in the masthead,
+            where the opening is. Printing it here as well would put it
+            two sections above the near-identical line in What We Do, and
+            a reader meets the same sentence twice. */}
         <Section number={INTRODUCTION.number} title={INTRODUCTION.title}>
           <p className="tlr-lead">{INTRODUCTION.lede}</p>
           <p className="tlr-body">{INTRODUCTION.body}</p>
@@ -196,6 +202,11 @@ export default async function CompanyProfile({
             <p className="tlr-band__lede">{AUDIT.statement}</p>
           </div>
 
+          {/* The bar beside each figure is scaled against the largest of
+              them — a proportion, not a chart with invented axes. What each
+              figure counts is in the Methodology, linked below: a research
+              graphic carrying three paragraphs of definition turns back into
+              a research document, which is the thing this section is not. */}
           <dl className="tlr-figures">
             {AUDIT.figures.map((f) => {
               const max = Math.max(...AUDIT.figures.map((x) => Number(x.value)));
@@ -207,7 +218,6 @@ export default async function CompanyProfile({
                   <dd className="tlr-figure__bar" aria-hidden>
                     <span style={{ width: `${pct}%` }} />
                   </dd>
-                  <dd className="tlr-figure__scope">{f.scope}</dd>
                 </div>
               );
             })}
@@ -218,20 +228,17 @@ export default async function CompanyProfile({
               label they would read as a live count of the installed data. */}
           <p className="tlr-provenance">{AUDIT.provenance} · Research Core</p>
 
-          {/* Counted under a different definition, so displayed apart
-              rather than added to the four above. */}
+          {/* Counted under different definitions, so displayed apart rather
+              than added to the four above. */}
           <div className="tlr-separate">
-            <p className="tlr-separate__value">{AUDIT.separate.value}</p>
-            <div>
-              <p className="tlr-separate__unit">{AUDIT.separate.unit}</p>
-              <p className="tlr-separate__source">{AUDIT.separate.source}</p>
-              <p className="tlr-separate__scope">{AUDIT.separate.scope}</p>
-            </div>
-          </div>
-
-          <div className="tlr-scope">
-            {AUDIT.scopeNote.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+            {AUDIT.separate.map((sep) => (
+              <div key={sep.unit} className="tlr-separate__item">
+                <p className="tlr-separate__value">{sep.value}</p>
+                <p className="tlr-separate__unit">{sep.unit}</p>
+                <p className="tlr-separate__source">
+                  {sep.source} · counted under its own definition
+                </p>
+              </div>
             ))}
           </div>
 

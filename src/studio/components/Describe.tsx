@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { encodeInput, type StrategyInput } from "@/strategy/engine/input";
+import { EMPTY_INPUT } from "@/studio/demos";
 
 /* ===========================================================================
    STAGE 01 — DESCRIBE
@@ -49,7 +50,7 @@ export function Describe({
 
   const go = (q: string, preset?: Partial<StrategyInput>, from?: string) => {
     const params = new URLSearchParams(
-      preset ? encodeInput({ ...EMPTY, ...preset } as StrategyInput) : "",
+      preset ? encodeInput({ ...EMPTY_INPUT, ...preset } as StrategyInput) : "",
     );
     if (q.trim()) params.set("cq", q.trim());
     if (from) params.set("demo", from);
@@ -128,22 +129,3 @@ export function Describe({
     </div>
   );
 }
-
-/* The engine's empty input, so a preset only has to name what it sets. */
-const EMPTY: StrategyInput = {
-  brand: "",
-  brandFromAtlas: false,
-  brandRole: "",
-  proofCapability: "unknown",
-  culturalRole: "",
-  activity: "",
-  commitment: "unknown",
-  market: "",
-  marketNote: "",
-  objective: null,
-  objectiveSecondary: null,
-  price: "unknown",
-  paid: "unknown",
-  premiumIntent: "unknown",
-  conditionsOff: [],
-};

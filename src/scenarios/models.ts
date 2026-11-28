@@ -209,130 +209,14 @@ const S01_2: ScenarioCase = {
      and conflating them would lend the framework's authority to a
      judgement the framework did not make. */
   recommendationIsConsultantLed: true,
-  blocks: {
-    persona: {
-      provenance: "hypothetical",
-      body: [
-        "Daniel Okafor is a hypothetical client. The role, the brief and the commission are invented for demonstration; the partnership and the race week he is responding to are not.",
-      ],
-      rows: [
-        { label: "Client", value: "Daniel Okafor", provenance: "hypothetical" },
-        { label: "Role", value: "Retail Experience Lead", provenance: "hypothetical" },
-        { label: "Brand", value: "Nike", provenance: "real-world" },
-        { label: "Market", value: "Las Vegas", provenance: "real-world" },
-        { label: "Occasion", value: "Formula 1 race week", provenance: "real-world" },
-        { label: "Objective", value: "Product Understanding", provenance: "hypothetical" },
-      ],
-    },
-    question: { provenance: "hypothetical", body: [] },
+  /* THE CONTENT LIVES IN `s01-2.ts`, NOT HERE.
 
-    findings: {
-      provenance: "awaiting",
-      body: [],
-      needs:
-        "The first targeted research dossier is complete and awaiting its public-safe handoff. Findings will be published here once supplied, separated into real-world context, Research Core evidence and client-specific intelligence. The frozen Research Core holds no Formula 1 records and will not be expanded to accommodate this scenario.",
-    },
-
-    /* The direction below is the research team's, arrived at by a
-       consultant reading the framework — not by an executed software run.
-       It carries the consultant mark everywhere it appears. */
-    recommendation: {
-      provenance: "consultant",
-      interim:
-        "Current consultant-led direction. Not an automated engine output, and not final — the approved creative strategy handoff is still outstanding.",
-      body: [],
-      rows: [
-        { label: "Site", value: "Existing Nike Las Vegas retail location at Caesars Palace", provenance: "consultant" },
-        { label: "Duration", value: "Temporary race-week experience", provenance: "consultant" },
-        { label: "Primary objective", value: "Product Understanding", provenance: "consultant" },
-        { label: "Configuration", value: "Conditional Proof-led", provenance: "consultant" },
-        { label: "Supporting layers", value: "Participation and Culture, optional", provenance: "consultant" },
-      ],
-      needs:
-        "The specific technical product input and the final creative concept are pending. Final case conclusions are published only after the approved public-safe handoff.",
-    },
-
-    proposition: {
-      provenance: "creative",
-      interim:
-        "Three territories under exploration. These are not a recommendation, and none has been selected.",
-      body: [],
-      options: [
-        { code: "A", name: "The Speed Lab" },
-        { code: "B", name: "Engineered for the Human" },
-        { code: "C", name: "From Track to Street" },
-      ],
-      needs:
-        "The approved creative strategy has not been supplied. No concept is selected here and no design proposal is published.",
-    },
-
-    measurement: {
-      provenance: "awaiting",
-      body: [],
-      needs:
-        "Follows the recommendation: the measurement plan is derived from the objective and the success stage, and cannot be written before them.",
-    },
-
-    /* ---- Secondary, behind disclosures --------------------------------- */
-    context: {
-      provenance: "real-world",
-      body: [
-        "The Nike × Formula 1 partnership is real and documented outside this system. The frozen Research Core holds no Formula 1 records, which describes the Core's scope and says nothing about whether the partnership exists.",
-        "Client-specific intelligence for this commission is sourced separately. It is held apart from the Core and marked as client intelligence wherever it appears — the frozen Core is not expanded to accommodate a scenario.",
-      ],
-      rows: [
-        { label: "Partnership", value: "Nike × Formula 1", provenance: "real-world" },
-        { label: "Occasion", value: "Formula 1 race week, Las Vegas", provenance: "real-world" },
-        {
-          label: "Records in Research Core",
-          value: "None — the Core does not cover Formula 1",
-          provenance: "research-core",
-        },
-        {
-          label: "Commission",
-          value: "Hypothetical, built to demonstrate the method",
-          provenance: "hypothetical",
-        },
-      ],
-    },
-    trace: {
-      provenance: "consultant",
-      /* A documented walkthrough by the research team, not an executed
-         software run. The distinction is the owner's and it is load-bearing:
-         representing a read-through as an engine invocation would claim a
-         provenance the output does not have. */
-      interim:
-        "A documented Framework assessment, read through by the research team. No software run has been executed for this scenario.",
-      body: [
-        "The assessment identifies three areas the Framework does not currently cover for this commission. They are recorded rather than worked around, and each one is a candidate for a future Framework decision rule.",
-      ],
-      rows: [
-        { label: "Coverage gap", value: "Product-specific technical proof capability", provenance: "framework" },
-        { label: "Coverage gap", value: "Motorsport spectator activity profiles", provenance: "framework" },
-        { label: "Coverage gap", value: "Partnership and commercial rights", provenance: "framework" },
-      ],
-      needs:
-        "The Studio can be run on these inputs at any time; what it returns is the Framework's own answer and a separate output from the consultant-led direction above.",
-    },
-    alternatives: {
-      provenance: "awaiting",
-      body: [],
-      needs: "Alternatives considered are published with the approved recommendation.",
-    },
-    sources: {
-      provenance: "awaiting",
-      body: [],
-      needs:
-        "The source register is published with the research dossier. Each entry will carry its own class and, where it is client intelligence, will state that it is not Research Core.",
-    },
-    methodology: {
-      provenance: "framework",
-      body: [
-        "Every commission follows the same five steps: understand the brief, investigate with the Atlas and client-specific intelligence, decide with the framework and the consultant's reading of it, create the experience proposition, and plan how its value would be evaluated.",
-        "Where the framework does not cover a combination it says so and names the missing decision rule rather than producing an answer to fill the space.",
-      ],
-    },
-  },
+     This case is rendered on the shared Strategy Board from the approved
+     owner-decision delta, so the eight-block template below is not used
+     for it and the earlier interim blocks have been removed rather than
+     left behind. A second copy of superseded wording in a data file is how
+     an old recommendation finds its way back onto a page. */
+  blocks: {},
 };
 
 /* ---- The three models ----------------------------------------------------- */

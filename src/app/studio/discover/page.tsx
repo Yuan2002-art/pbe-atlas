@@ -13,6 +13,7 @@ import {
   type StrategyInput,
 } from "@/strategy/engine/input";
 import { StrategyBoard } from "@/strategy/board/Board";
+import { demoById, matchesBrief } from "@/studio/demos";
 import { strategicStatement } from "@/studio/statement";
 import {
   PROOF_IF_UNKNOWN,
@@ -51,9 +52,10 @@ export const metadata: Metadata = {
   description: "TLR's strategic recommendation for a described opportunity.",
 };
 
-function back(input: StrategyInput, cq: string) {
+function back(input: StrategyInput, cq: string, demo?: string | null) {
   const q = new URLSearchParams(encodeInput(input));
   if (cq.trim()) q.set("cq", cq.trim());
+  if (demo) q.set("demo", demo);
   return `/studio/refine?${q.toString()}`;
 }
 
@@ -66,6 +68,44 @@ export default async function Discover({
   const input = decodeInput(params);
   const cq = typeof params.cq === "string" ? params.cq : "";
   const pkg = getFramework();
+
+  /* ---- The developed consultancy case, offered only where it applies ----
+     An approved brief may have a consultant-authored case written for it.
+     It is offered ONLY while every value that brief set is unchanged: a
+     fixed authored recommendation attached to an edited context would be
+     answering a question nobody asked. The engine's own answer below is
+     unaffected either way — the two are shown as two things. */
+  const brief = demoById(typeof params.demo === "string" ? params.demo : null);
+  const developed =
+    brief && brief.caseHref && matchesBrief(brief, input)
+      ? [
+          {
+            title: "The developed consultancy case for this brief",
+            body: (
+              <>
+                <p className="sb__para">
+                  This context is an approved demonstration brief, and the research
+                  team has written a consultancy case for it. That case is
+                  consultant-led: it was authored by reading the framework, not
+                  derived by running it, and it is a separate answer from the one
+                  above.
+                </p>
+                <p className="sb__para">
+                  <Link href={brief.caseHref} className="sb__link">
+                    {brief.caseLabel ?? "Open the developed case"} →
+                  </Link>
+                </p>
+                <p className="sb__para sb__para--quiet">
+                  Shown because the context still matches the approved brief
+                  exactly. Change any value the brief set and this offer
+                  disappears — an authored recommendation is not transferable to a
+                  different question.
+                </p>
+              </>
+            ),
+          },
+        ]
+      : [];
 
   const shell = (children: React.ReactNode) => (
     <div className="sv-light">
@@ -109,7 +149,7 @@ export default async function Discover({
         experience={null}
         measurement={null}
         footerRight={
-          <Link href={back(input, cq)} className="sb__link">
+          <Link href={back(input, cq, brief?.id)} className="sb__link">
             Complete the context →
           </Link>
         }
@@ -154,7 +194,7 @@ export default async function Discover({
           },
         ]}
         footerRight={
-          <Link href={back(input, cq)} className="sb__link">
+          <Link href={back(input, cq, brief?.id)} className="sb__link">
             Add an experience objective →
           </Link>
         }
@@ -190,8 +230,8 @@ export default async function Discover({
         }}
         experience={null}
         measurement={null}
-        detail={
-          fmt && fmt.nearest.length > 0
+        detail={[
+          ...(fmt && fmt.nearest.length > 0
             ? [
                 {
                   title: "Rules that would apply if one fact were different",
@@ -206,10 +246,11 @@ export default async function Discover({
                   ),
                 },
               ]
-            : undefined
-        }
+            : []),
+          ...developed,
+        ]}
         footerRight={
-          <Link href={back(input, cq)} className="sb__link">
+          <Link href={back(input, cq, brief?.id)} className="sb__link">
             Revisit the context →
           </Link>
         }
@@ -264,9 +305,10 @@ export default async function Discover({
               </>
             ),
           },
+          ...developed,
         ]}
         footerRight={
-          <Link href={back(input, cq)} className="sb__link">
+          <Link href={back(input, cq, brief?.id)} className="sb__link">
             Supply the technical substance →
           </Link>
         }
@@ -439,9 +481,10 @@ export default async function Discover({
             </p>
           ),
         },
+        ...developed,
       ]}
       footerRight={
-        <Link href={back(input, cq)} className="sb__link">
+        <Link href={back(input, cq, brief?.id)} className="sb__link">
           ← Edit the context
         </Link>
       }

@@ -85,6 +85,10 @@ export function Refine({
     e.preventDefault();
     const params = new URLSearchParams(encodeInput(input));
     if (clientQuestion.trim()) params.set("cq", clientQuestion.trim());
+    /* Carried so Discover can check the context against the approved
+       brief. It is an identifier, not an answer: Discover compares the
+       values and offers nothing if they have changed. */
+    if (demo) params.set("demo", demo);
     router.push(`/studio/discover?${params.toString()}`);
   };
 

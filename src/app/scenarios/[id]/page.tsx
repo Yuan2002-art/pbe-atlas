@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { S012Case } from "@/scenarios/S012Case";
 import {
   ALL_CASES,
   BLOCKS,
@@ -138,6 +139,31 @@ export default async function ScenarioPage({
   const found = caseById((await params).id);
   if (!found) notFound();
   const { model, scenario } = found;
+
+  /* A developed case is rendered on the shared Strategy Board, so a client
+     cannot tell a derived answer from an authored one by the layout — only
+     by the label, which is explicit on both. The eight-block template below
+     still serves the cases whose approved content has not been supplied. */
+  if (scenario.id === "s01-2") {
+    return (
+      <div className="tlr sc-case-page">
+        <div className="tlr-shell">
+          <div className="sc-board-head">
+            <BackLink fallback={{ href: "/scenarios", label: "Scenarios" }} />
+            <p className="sc-board-head__flag">
+              <Mark p="hypothetical" />
+              {scenario.persona.name} is a hypothetical client and this commission
+              is invented for demonstration. The brand, the partnership and the
+              occasion are real.
+            </p>
+          </div>
+          <div className="sc-board">
+            <S012Case />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   /* Offered, never run here. The consultation is something a consultant
      performs, and what it returns is the framework's answer — a separate

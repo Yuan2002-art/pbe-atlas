@@ -15,12 +15,7 @@ import {
 import { StrategyBoard } from "@/strategy/board/Board";
 import { demoById, matchesBrief } from "@/studio/demos";
 import { strategicStatement } from "@/studio/statement";
-import {
-  PROOF_IF_UNKNOWN,
-  PROOF_RULE,
-  classify,
-  proofPrimaryOnAssumption,
-} from "@/studio/v4";
+import { PROOF_RULE, classify } from "@/studio/v4";
 
 /* ===========================================================================
    STAGE 03 — DISCOVER.
@@ -258,14 +253,21 @@ export default async function Discover({
     );
   }
 
-  /* ---- Withheld: Proof made primary on a forbidden assumption ----------
-     The package permits a primary Proof layer only where the brand HAS
-     substance to make operable, and states that an undocumented capability
-     must not select the layer on assumption. The engine does it anyway, so
-     the recommendation is withheld here rather than presented as
-     conditional. See the long note in `v4.ts`. */
-  const proofRole = cfg.layers.find((l) => l.layer === "PROOF")?.role;
-  if (proofPrimaryOnAssumption(input, proofRole)) {
+  /* ---- Withheld: the configuration has no leading layer -----------------
+     The engine now refuses to make Proof primary on an undocumented
+     capability, which is what the package's layer rule and its Brand
+     `if_unknown` record both require. What comes back is a configuration
+     with nothing leading it and a format rule that still matches on the
+     remaining facts.
+
+     That is not a recommendation and is not shown as one. The engine says
+     so itself — `configurationUnsupported` is set only where the matched
+     rule does not contemplate a missing lead — and this branch prints the
+     reason and the missing input in the engine's own words. The format
+     candidates are kept, under a disclosure, labelled as what the rule set
+     matches rather than as an answer. */
+  if (out.configurationUnsupported) {
+    const u = out.configurationUnsupported;
     return shell(
       <StrategyBoard
         kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
@@ -280,36 +282,58 @@ export default async function Discover({
         intelligence={null}
         recommendation={{
           provenance: "incomplete",
-          headline:
-            "No supported configuration exists until the product's technical substance is documented.",
-          body: "This objective rests on the Proof layer, and the framework permits Proof as the primary layer only where the brand has substance that can be made operable. Without it there is no supported configuration to recommend, so none is shown.",
+          headline: "No supported configuration exists for this context.",
+          body: u.why,
         }}
         experience={null}
         measurement={null}
         detail={[
           {
-            title: "The rule this rests on",
+            title: "The rule this rests on, and what would resolve it",
             body: (
               <>
                 <p className="sb__para">
                   <strong>Layer rule · Proof.</strong> {PROOF_RULE}
                 </p>
                 <p className="sb__para">
-                  <strong>Input field · Brand, if unknown.</strong> {PROOF_IF_UNKNOWN}
+                  <strong>What would resolve it.</strong> {u.resolve}
                 </p>
                 <p className="sb__para sb__para--quiet">
-                  Both are quoted from the approved decision framework. Supplying the
-                  technical substance, or choosing an objective that does not rest on
-                  Proof, resolves it.
+                  Quoted from the approved decision framework. The engine
+                  withholds the lead rather than assuming it, so no format is
+                  recommended from a configuration with nothing leading it.
                 </p>
               </>
             ),
           },
+          ...(fmt.candidates.length > 0
+            ? [
+                {
+                  title: `Formats the rule set still matches (${fmt.candidates.length})`,
+                  body: (
+                    <>
+                      <ul className="sb__list">
+                        {fmt.candidates.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                      <p className="sb__para sb__para--quiet">
+                        Matched by{" "}
+                        {fmt.matchedRule ? `“${fmt.matchedRule}”` : "the rule set"} on
+                        the facts that remain. Shown because what the framework
+                        matches is worth seeing; it is not a recommendation, because
+                        the configuration it would sit in has no leading layer.
+                      </p>
+                    </>
+                  ),
+                },
+              ]
+            : []),
           ...developed,
         ]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
-            Supply the technical substance →
+            Revisit the context →
           </Link>
         }
       />,

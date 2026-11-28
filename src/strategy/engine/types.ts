@@ -145,9 +145,14 @@ export interface Configuration {
   layers: LayerConfig[];
   primaryLayers: LayerName[];
   coPrimary: boolean;
-  /** Set where the objective selects no layer at all — Service / Utility, or
-   *  Commercial Support without an experience objective beside it. */
+  /** Set where the objective selects no layer at all — Service / Utility,
+   *  Commercial Support without an experience objective beside it, or a
+   *  Proof-typical objective whose proof capability is not documented. */
   noPrimaryReason: string | null;
+  /** What would resolve it. The three cases have three different remedies
+   *  and printing one remedy for all of them sends a reader to fix the
+   *  wrong input. */
+  noPrimaryResolve: string | null;
   /** The ceiling rules, printed beside the configuration so a reader can see
    *  the constraint rather than infer it. */
   rules: string[];
@@ -295,6 +300,18 @@ export interface Derivation {
    *  page checks this rather than rendering an empty framework. */
   ok: boolean;
   blocked: string | null;
+  /** Set where the configuration has no leading layer AND the format rule
+   *  that matched does not itself contemplate one — so a format came back
+   *  for a configuration with nothing leading it.
+   *
+   *  It is not an error state in general: the package has an approved rule
+   *  whose own words are "Service / Utility objective; no layer primary",
+   *  and that case is supported. This flag is for the other case, where the
+   *  lead was withheld because an input the rule requires is missing. The
+   *  format candidates are still carried, because what the rule set matches
+   *  is a fact worth showing — but it is not a recommendation, and the
+   *  pages that answer a client must not print it as one. */
+  configurationUnsupported: { why: string; resolve: string } | null;
 
   objectiveName: string | null;
   secondaryName: string | null;

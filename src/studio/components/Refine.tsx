@@ -255,7 +255,9 @@ export function Refine({
             </div>
             {proofOutstanding && (
               <p className="sv-conditional__flag">
-                Unanswered — any recommendation will be marked conditional on it.
+                Unanswered — the framework will not make proof the leading layer on
+                an assumption, so no configuration can be recommended until this is
+                documented.
               </p>
             )}
           </div>

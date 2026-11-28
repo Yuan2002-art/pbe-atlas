@@ -355,13 +355,51 @@ function deriveConfiguration(
 
   const primaryLayers: LayerName[] = [];
   let noPrimaryReason: string | null = null;
+  let noPrimaryResolve: string | null = null;
+
+  /* The package's own sentence for an undocumented brand capability, read
+     from the installed package rather than restated here. */
+  const brandIfUnknown =
+    pkg.inputFields.find((f) => f.name === "Brand")?.ifUnknown ??
+    "If proof capability or cultural role is not documented, record unknown and do not select that layer as primary on assumption.";
 
   const resolve = (o: ObjectiveFamily | null): LayerName | null => {
     if (!o) return null;
     const r = primaryLayerFromTypical(o.typicalPrimaryLayer);
-    if (r.kind === "layer") return r.layer;
+    if (r.kind === "layer") {
+      /* THE PROOF LAYER RULE IS A CONJUNCTION, AND BOTH HALVES BIND.
+
+         "Primary if the objective is Trial, Product Understanding or
+         Technical Credibility AND the brand has substance to make
+         operable."
+
+         The objective is only the first half. The second is a fact about
+         the brand, and the Brand input field says what to do when it is
+         missing: record unknown and DO NOT SELECT THAT LAYER AS PRIMARY ON
+         ASSUMPTION. This branch used to read the objective alone, make
+         Proof primary, and then attach that same prohibition to the layer
+         as a "condition" — which is the engine quoting the rule it had
+         just broken.
+
+         So the second half is tested here. Only a documented capability
+         selects Proof as the primary layer; "no" fails the rule on its
+         face and "unknown" is the case the input field governs. The layer
+         can still be Supporting, which the same rule permits, and the
+         by-brand-role branch below has always worked this way. */
+      if (r.layer === "PROOF" && input.proofCapability !== "yes") {
+        noPrimaryReason =
+          input.proofCapability === "no"
+            ? `${o.name} takes Proof as its primary layer only where the brand has substance that can be made operable. The input records that it does not.`
+            : `${o.name} takes Proof as its primary layer only where the brand has substance that can be made operable, and that capability is not documented. ${brandIfUnknown}`;
+        noPrimaryResolve =
+          "Documented technical substance for the product, or an objective that does not rest on the Proof layer.";
+        return null;
+      }
+      return r.layer;
+    }
     if (r.kind === "none") {
       noPrimaryReason = `${o.name}: ${r.why}`;
+      noPrimaryResolve = "An experience objective alongside the one supplied.";
       return null;
     }
     if (r.kind === "by-brand-role") {
@@ -371,6 +409,8 @@ function deriveConfiguration(
       if (input.culturalRole.trim()) return "CULTURE";
       if (input.proofCapability === "yes") return "PROOF";
       noPrimaryReason = `${o.name} takes Culture or Proof by brand role, and neither a cultural role nor a documented proof capability was supplied.`;
+      noPrimaryResolve =
+        "A documented cultural role for the brand, or documented technical substance for the product.";
       return null;
     }
     return null;
@@ -437,6 +477,7 @@ function deriveConfiguration(
     primaryLayers,
     coPrimary: primaryLayers.length > 1,
     noPrimaryReason,
+    noPrimaryResolve,
     rules: pkg.layerSelection?.rules ?? [independence].filter(Boolean),
   };
 }
@@ -1115,7 +1156,9 @@ function deriveUnknowns(
     out.push({
       what: "Which layer leads",
       why: configuration.noPrimaryReason,
-      resolve: "An experience objective alongside the one supplied.",
+      resolve:
+        configuration.noPrimaryResolve ??
+        "An experience objective alongside the one supplied.",
     });
   }
   if (measurement && !measurement.consumerValidation.executed) {
@@ -1302,6 +1345,7 @@ function deriveStrategyStatement(
 const BLOCKED: Derivation = {
   ok: false,
   blocked: null,
+  configurationUnsupported: null,
   objectiveName: null,
   secondaryName: null,
   exploratory: false,
@@ -1378,6 +1422,25 @@ export function derive(pkg: FrameworkPackage, input: StrategyInput): Derivation 
   const measurement = deriveMeasurement(pkg, input, objectives, configuration, diagnosis);
   const stage = measurement?.stage.value ?? null;
   const format = deriveFormat(pkg, configuration, diagnosis, objectives, stage);
+
+  /* A format arrived for a configuration with no leading layer. One approved
+     rule contemplates exactly that — its own configuration string says "no
+     layer primary" — and where that rule matched, the result stands. Where a
+     different rule matched, the lead was withheld for a missing input and the
+     format is a match on the remaining facts rather than a recommendation.
+     The flag says which, and the pages decide what to print. */
+  const contemplatesNoPrimary = /no layer primary/i.test(format.matchedRule ?? "");
+  const configurationUnsupported =
+    configuration.primaryLayers.length === 0 &&
+    configuration.noPrimaryReason &&
+    !contemplatesNoPrimary
+      ? {
+          why: configuration.noPrimaryReason,
+          resolve:
+            configuration.noPrimaryResolve ??
+            "An experience objective alongside the one supplied.",
+        }
+      : null;
   const consumerNeeded = measurement
     ? /^yes/i.test(measurement.consumerValidation.required)
     : false;
@@ -1419,6 +1482,7 @@ export function derive(pkg: FrameworkPackage, input: StrategyInput): Derivation 
   return {
     ok: true,
     blocked: null,
+    configurationUnsupported,
     objectiveName: primary.name,
     secondaryName: secondary?.name ?? null,
     exploratory: !primary.isDefault,

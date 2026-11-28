@@ -33,3 +33,6 @@ demonstration-handoff/
 
 .vercel
 .env*
+
+# ...but the committed example file is not a secret.
+!.env.example

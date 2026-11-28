@@ -103,6 +103,16 @@ export const MODEL_PLATES: Record<string, [string, number]> = {
 
    It carries no external credit because there is no external rights holder.
    It is TLR's own interface, and the caption says so. */
+/* ---- The masthead -----------------------------------------------------
+   THE OWNER'S OWN IMAGE GOES HERE WHEN IT ARRIVES.
+
+   Until then the masthead borrows a researched Atlas plate, which carries
+   its credit and its source. That is honest but it is somebody else's
+   brand in TLR's largest frame. Set `src` here and the plate is replaced;
+   the frame, the asymmetric grid and the crop are unchanged, so nothing
+   else on the page moves. */
+export const MASTHEAD: { src: string; alt: string; credit?: string } | null = null;
+
 export const STUDIO_SHOT = {
   src: "/images/product/studio-describe.jpg",
   caption: "The Decision Studio, first stage: one business question, in the consultant's words.",

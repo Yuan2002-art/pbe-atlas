@@ -130,12 +130,17 @@ export const WHAT_WE_DO = {
 export const AUDIT = {
   number: "04",
   title: "Research Intelligence",
-  provenance: "Canonical research audit, 27 November 2026",
+  /* v0.4.1a · S-003, printed as approved. The detailed definitions,
+     counting rules, dataset versions, limitations, the 55 Industry
+     Landscape units, the accessible Atlas case count and the November 15
+     snapshot reconciliation all stay in Methodology. */
+  label: "Research Intelligence — November 27 canonical audit",
+  provenance: "November 27 canonical audit · Research Core",
   statement:
     "Our intelligence is a structured research corpus, built record by record and cited to its sources.",
   figures: [
-    { value: "390", unit: "source records" },
-    { value: "645", unit: "structured evidence records" },
+    { value: "390", unit: "canonical Core source records" },
+    { value: "645", unit: "canonical Core evidence records" },
     { value: "301", unit: "quantitative metric records" },
     { value: "169", unit: "distinct publisher keys" },
   ],
@@ -371,4 +376,8 @@ export const WORDMARK = {
   letters: "TLR",
   expansion: "Technical Luxury Research",
   temporary: true,
+  /* Set this to the supplied file and the header and footer draw the mark
+     instead of the letters. The box is the same height either way, so the
+     header does not change height when the logo arrives. */
+  logo: null as { src: string; alt: string } | null,
 } as const;

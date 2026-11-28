@@ -185,6 +185,11 @@ export interface FormatChoice {
    *  "the framework covers this combination one step away" is useful; a
    *  format invented to fill the hole is not. */
   nearest: { rule: string; ifChanged: string; candidates: string[] }[];
+  /** Set where the rule that matched has a clause the system cannot test —
+   *  see PARTIAL_PREDICATES. The candidates are then unresolved candidates
+   *  rather than a supported recommendation, and the pages that answer a
+   *  client must not present them as the answer. */
+  unresolved: { rule: string; untested: string; why: string } | null;
   /** Set where an owner addendum produced this result rather than a rule in
    *  the approved package. The interface says which, every time: the Atlas
    *  must never report an owner decision as something the Framework says. */

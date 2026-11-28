@@ -309,26 +309,72 @@ export default async function Discover({
           ...(fmt.candidates.length > 0
             ? [
                 {
-                  title: `Formats the rule set still matches (${fmt.candidates.length})`,
-                  body: (
-                    <>
-                      <ul className="sb__list">
-                        {fmt.candidates.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
-                      <p className="sb__para sb__para--quiet">
-                        Matched by{" "}
-                        {fmt.matchedRule ? `“${fmt.matchedRule}”` : "the rule set"} on
-                        the facts that remain. Shown because what the framework
-                        matches is worth seeing; it is not a recommendation, because
-                        the configuration it would sit in has no leading layer.
-                      </p>
-                    </>
-                  ),
+                  title: `Unresolved format candidates (${fmt.candidates.length})`,
+                  body: <Candidates fmt={fmt} why="the configuration it would sit in has no leading layer" />,
                 },
               ]
             : []),
+          ...developed,
+        ]}
+        footerRight={
+          <Link href={back(input, cq, brief?.id)} className="sb__link">
+            Revisit the context →
+          </Link>
+        }
+      />,
+    );
+  }
+
+  /* ---- Withheld: the matched rule has a clause we cannot test -----------
+     One approved format rule names "Participation class-based", and the
+     package's participation vocabulary has no such value — so the predicate
+     tests the proof half and nothing else. A format matched that way is an
+     unresolved candidate, and the owner's decision is explicit that it must
+     never appear as a definitive client-facing answer.
+
+     Nothing is reinterpreted here and no vocabulary value is invented. The
+     engine still returns the candidates and the limitation is carried with
+     them; this screen declines to call them the answer. */
+  if (fmt.unresolved) {
+    const u = fmt.unresolved;
+    return shell(
+      <StrategyBoard
+        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        title="The framework does not fully resolve this combination."
+        image={null}
+        client={{ label: "The client", lines: clientLines }}
+        objective={{
+          label: "The objective",
+          lines: [objectiveName(input.objective) ?? "—", input.market || "—"],
+        }}
+        question={cq || "No business question was recorded."}
+        intelligence={null}
+        recommendation={{
+          provenance: "incomplete",
+          headline: "No supported recommendation — the matching rule is only half testable.",
+          body: `The rule that matches this configuration states a condition the system cannot evaluate: “${u.untested}”. What it offers is therefore a set of unresolved candidates, not a recommendation, and it is not presented as one.`,
+        }}
+        experience={null}
+        measurement={null}
+        detail={[
+          {
+            title: "The limitation, stated",
+            body: (
+              <>
+                <p className="sb__para">
+                  <strong>Format rule.</strong> “{u.rule}”
+                </p>
+                <p className="sb__para">
+                  <strong>Clause not tested.</strong> {u.untested}
+                </p>
+                <p className="sb__para sb__para--quiet">{u.why}</p>
+              </>
+            ),
+          },
+          {
+            title: `Unresolved format candidates (${fmt.candidates.length})`,
+            body: <Candidates fmt={fmt} why="one clause of the matching rule cannot be tested" />,
+          },
           ...developed,
         ]}
         footerRight={
@@ -513,5 +559,29 @@ export default async function Discover({
         </Link>
       }
     />,
+  );
+}
+
+function Candidates({
+  fmt,
+  why,
+}: {
+  fmt: { candidates: string[]; matchedRule: string | null };
+  why: string;
+}) {
+  return (
+    <>
+      <ul className="sb__list">
+        {fmt.candidates.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ul>
+      <p className="sb__para sb__para--quiet">
+        Matched by {fmt.matchedRule ? `\u201c${fmt.matchedRule}\u201d` : "the rule set"} on
+        the facts that could be tested. Shown because what the framework matches is
+        worth seeing. They are unresolved candidates and not a recommendation,
+        because {why}.
+      </p>
+    </>
   );
 }

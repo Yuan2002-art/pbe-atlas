@@ -5383,9 +5383,12 @@ body {
     .tlr-founder { grid-template-columns: 16rem 1fr; gap: 2.5rem; }
   }
 
+  /* The same box the reserved frame holds, so supplying the portrait does
+     not move the biography beside it. */
   .tlr-founder__portrait img {
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
     display: block;
   }
 
@@ -10683,7 +10686,7 @@ body {
      in Layer B, where whoever supplies the file will look for it. */
 
   .s12__hero {
-    position: relative;
+    display: grid;
     margin: 1.25rem 0 0;
     aspect-ratio: 4 / 3;
     background:
@@ -10701,6 +10704,43 @@ body {
   }
 
   @media (min-width: 768px) { .s12__hero { aspect-ratio: 21 / 9; } }
+
+  /* The frame owns the ratio, so a supplied file changes what is inside it
+     and nothing around it. */
+  .s12__hero > img,
+  .s12__hyp-plate > img,
+  .s12__spatial-plate > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .s12__slot { margin: 0; }
+
+  .s12__slot-label {
+    align-self: center;
+    justify-self: center;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  /* The caption sits in normal flow under the frame and reserves two lines
+     whether or not it has anything to say. An empty slot and a filled one
+     then occupy the same height, which is the whole point: supplying a file
+     must not move what is beneath it. */
+  .s12__slot-cap {
+    min-height: 2.3rem;
+    margin-top: 0.4rem;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--pencil);
+  }
 
   .s12__hero-label {
     font-family: var(--font-mono), monospace;
@@ -10941,8 +10981,9 @@ body {
   .s12__hyp { margin: 0; }
 
   .s12__hyp-plate {
+    position: relative;
     display: grid;
-    place-content: center;
+    margin: 0;
     aspect-ratio: 4 / 3;
     background:
       repeating-linear-gradient(
@@ -10959,10 +11000,29 @@ body {
     color: var(--pencil);
   }
 
-  .s12__hyp figcaption {
+  .s12__hyp-cap { display: grid; gap: 0.15rem; }
+
+  /* The spatial illustrations, beside the journey and on the same system as
+     the hypotheses: same frame, same caption, same labelling rule. */
+  .s12__spatial { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+
+  @media (min-width: 700px) {
+    .s12__spatial { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  }
+
+  .s12__spatial-plate {
+    position: relative;
     display: grid;
-    gap: 0.15rem;
-    margin-top: 0.6rem;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ink) 4%, transparent) 0 2px,
+        transparent 2px 10px
+      ),
+      color-mix(in srgb, var(--ink) 3%, transparent);
+    border: var(--hairline) solid var(--rule-strong);
   }
 
   .s12__hyp-n {
@@ -11618,6 +11678,15 @@ body {
     line-height: 1.5;
     color: var(--graphite);
     margin-top: 0.5rem;
+  }
+
+
+  /* The supplied mark takes the height the letters already occupy, so the
+     header does not change height when the logo arrives. */
+  .tlr-wordmark__logo {
+    display: block;
+    height: 1.25rem;
+    width: auto;
   }
 
 }

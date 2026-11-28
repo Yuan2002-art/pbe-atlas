@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import {
   ALTERNATIVE,
+  ASSET_KIND_LABEL,
   ALTERNATIVES_NOTE,
   ASSETS,
   ASSUMPTIONS,
@@ -42,6 +43,7 @@ import {
   RECOMMENDATION_REST,
   SOURCES,
   SOURCES_SCOPE,
+  SPATIAL,
   SUBTITLE,
   SUPPORTING,
   TERRITORIES,
@@ -49,6 +51,7 @@ import {
   WALKTHROUGH,
   WHY,
   type Item,
+  type Slot as SlotType,
   type StatementKind,
 } from "@/scenarios/s01-2";
 import { briefHref, demoById } from "@/studio/demos";
@@ -114,6 +117,9 @@ function Marks({ s }: { s: Item }) {
       {s.cls !== s.kind && <span className="s12b__cls">{s.cls}</span>}
       {s.sources && <Cites ids={s.sources} label="Sources" />}
       {s.basis && <Cites ids={s.basis} label="Formed from" />}
+      {/* Named, never cited. A context source printed as a citation is a
+          claim that it states something it does not. */}
+      {s.context && <Cites ids={s.context} label="Context only" />}
       <span className="s12b__id">
         {s.id}
         {s.replaces && ` · replaces ${s.replaces}`}
@@ -148,6 +154,47 @@ function Ref({ s }: { s: Item }) {
         </a>
       ))}
     </span>
+  );
+}
+
+/* ---- Asset slots ----------------------------------------------------------
+   One renderer for every picture on this page. The frame carries the aspect
+   ratio, so a supplied file changes what is inside it and nothing around
+   it; and the caption is assembled from `kind`, so a conceptual image
+   cannot be published unlabelled by someone forgetting to write the label.
+   ------------------------------------------------------------------------ */
+
+function Slot({
+  slot,
+  frame,
+  waiting,
+  note,
+}: {
+  slot: SlotType;
+  /** The frame's class — it owns the aspect ratio. */
+  frame: string;
+  /** What the empty frame says. */
+  waiting: string;
+  note?: string;
+}) {
+  const label = slot.src && slot.kind ? ASSET_KIND_LABEL[slot.kind] : null;
+  /* The caption is a sibling of the frame, never a child of it: inside, it
+     would be content the frame has to grow for, and the frame's whole job
+     is to keep its box whether or not a file has arrived. */
+  return (
+    <figure className="s12__slot">
+      <span className={frame}>
+        {slot.src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={slot.src} alt={slot.alt ?? ""} />
+        ) : (
+          <span className="s12__slot-label">{waiting}</span>
+        )}
+      </span>
+      <figcaption className="s12__slot-cap">
+        {[label, slot.credit, note].filter(Boolean).join(" · ")}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -201,10 +248,12 @@ export function S012Case() {
       {/* The hero slot. An empty frame with a quiet label, not an
           engineering note: the specification is in Layer B, where the
           person supplying the file will look for it. */}
-      <figure className="s12__hero">
-        <span className="s12__hero-label">Hero image to come</span>
-        <figcaption className="s12__hero-cap">{HERO.label}</figcaption>
-      </figure>
+      <Slot
+        slot={HERO.slot}
+        frame="s12__hero"
+        waiting="Hero image to come"
+        note={HERO.label}
+      />
 
       <p className="s12__kicker">{KICKER.text}</p>
       <h1 className="s12__title">{TITLE.text}</h1>
@@ -258,14 +307,14 @@ export function S012Case() {
         <p className="s12__label">Three design hypotheses</p>
         <div className="s12__hyps">
           {HYPOTHESES.items.map((h) => (
-            <figure key={h.name} className="s12__hyp">
-              <span className="s12__hyp-plate">Image to come</span>
-              <figcaption>
+            <div key={h.name} className="s12__hyp">
+              <Slot slot={h.slot} frame="s12__hyp-plate" waiting="Image to come" />
+              <p className="s12__hyp-cap">
                 <span className="s12__hyp-n">{h.n}</span>
                 <span className="s12__hyp-name">{h.name}</span>
                 <span className="s12__hyp-text">{h.text}</span>
-              </figcaption>
-            </figure>
+              </p>
+            </div>
           ))}
         </div>
         <p className="s12__caption">{HYPOTHESES.caption}</p>
@@ -276,6 +325,21 @@ export function S012Case() {
       <section className="s12__sec">
         <p className="s12__label">The experience</p>
         <Journey />
+        <div className="s12__spatial">
+          {SPATIAL.map((sp) => (
+            <div key={sp.id} className="s12__spatial-item">
+              <Slot
+                slot={sp.slot}
+                frame="s12__spatial-plate"
+                waiting="Illustration to come"
+              />
+              <p className="s12__hyp-cap">
+                <span className="s12__hyp-name">{sp.name}</span>
+                <span className="s12__hyp-text">{sp.note}</span>
+              </p>
+            </div>
+          ))}
+        </div>
         <p className="s12__note">{JOURNEY_NOTE.text}</p>
       </section>
 

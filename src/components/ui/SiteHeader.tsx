@@ -118,7 +118,16 @@ export function SiteHeader() {
             address bar on mount, so a client-side navigation away from a
             filtered map would leave the filters in place. */}
         <a href="/" className="tlr-wordmark" aria-label={WORDMARK.expansion}>
-          <span className="tlr-wordmark__letters">{WORDMARK.letters}</span>
+          {WORDMARK.logo ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              className="tlr-wordmark__logo"
+              src={WORDMARK.logo.src}
+              alt={WORDMARK.logo.alt}
+            />
+          ) : (
+            <span className="tlr-wordmark__letters">{WORDMARK.letters}</span>
+          )}
           <span className="tlr-wordmark__expansion">{WORDMARK.expansion}</span>
         </a>
 

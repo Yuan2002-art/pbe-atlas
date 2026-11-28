@@ -16,6 +16,7 @@ import {
 import {
   ATLAS_STRIP,
   HERO_PLATE,
+  MASTHEAD,
   MODEL_PLATES,
   STUDIO_SHOT,
   pick,
@@ -87,7 +88,9 @@ export default async function CompanyProfile({
   const legacy = mapQuery(await searchParams);
   if (legacy) redirect(`/atlas?${legacy}`);
 
-  const hero = pick(...HERO_PLATE);
+  /* The owner's own masthead image when it arrives; a researched Atlas
+     plate, with its credit, until then. */
+  const hero = MASTHEAD ?? pick(...HERO_PLATE);
   const strip = plates(ATLAS_STRIP);
   /* The Studio's preview is the Studio, not a photograph of a building. */
   const researched = researchedCount();
@@ -132,9 +135,13 @@ export default async function CompanyProfile({
         {hero && (
           <figure className="tlr-hero__plate">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hero.src} alt={hero.caption} />
+            <img src={hero.src} alt={"caption" in hero ? hero.caption : hero.alt} />
             <figcaption>
-              <Credit plate={hero} />
+              {"caption" in hero ? (
+                <Credit plate={hero} />
+              ) : (
+                hero.credit ?? null
+              )}
             </figcaption>
           </figure>
         )}
@@ -207,6 +214,9 @@ export default async function CompanyProfile({
         <div className="tlr-shell">
           <div className="tlr-dark__head">
             <span className="tlr-dark__n">{AUDIT.number}</span>
+            {/* S-003's label is rendered as a title and its date rather
+                than as one string under a heading that already says the
+                first half of it. On screen it reads exactly as approved. */}
             <h2 className="tlr-dark__title">{AUDIT.title}</h2>
             <p className="tlr-dark__lede">{AUDIT.statement}</p>
           </div>

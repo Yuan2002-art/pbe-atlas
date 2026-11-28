@@ -19,6 +19,7 @@ import {
   PROOF_LEVEL_BY_OBJECTIVE,
   STRUCTURE_BY_COMMITMENT,
   STRUCTURE_BY_OBJECTIVE,
+  partialPredicateFor,
   primaryLayerFromTypical,
   stageNeedsRecurrence,
   type FormatFacts,
@@ -687,6 +688,14 @@ function deriveFormat(
       : null,
     notSpecified,
     matchedRule: matched.length ? matched.map((r) => r.configuration).join(" + ") : null,
+    /* A matched rule whose predicate cannot test every clause it states.
+       The candidates stand — what the rule set matches is a fact — but they
+       are unresolved, not recommended. */
+    unresolved: owner
+      ? null
+      : (matched
+          .map((r) => partialPredicateFor(r.configuration))
+          .find((p): p is NonNullable<typeof p> => !!p) ?? null),
     why: matched.length
       ? `The configuration above matches ${
           matched.length === 1 ? "the approved format rule" : "these approved format rules"

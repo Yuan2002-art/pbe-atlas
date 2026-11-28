@@ -69,6 +69,10 @@ export interface Item {
   sources?: string[];
   /** Sources an interpretation was formed from. */
   basis?: string[];
+  /** Sources that supply context for a claim without supporting it. Named,
+   *  never cited: a context source listed as a citation is a claim that it
+   *  states something it does not. */
+  context?: string[];
   /** What each cited source does and does not carry. */
   scope?: string;
   /** The qualification that travels with the statement. */
@@ -172,10 +176,14 @@ export const CONTEXT_ITEMS: Item[] = [
     kind: "sourced observation",
     text:
       "Nike Las Vegas store at Caesars Palace (named by Nike as a venue for the November 20, 2026 capsule).",
-    /* Integration correction: cite TLR-SRC-001 alone for the store
-       location. The base listed two; only the first carries it. */
+    /* v0.4.1a · S-001. The base listed two sources; only the first
+       carries the location. TLR-SRC-002 is capsule context and does not
+       support the specific Caesars Palace store, so it is named as context
+       rather than cited. */
     sources: ["TLR-SRC-001"],
-    scope: "Cited to TLR-SRC-001 alone.",
+    context: ["TLR-SRC-002"],
+    scope:
+      "TLR-SRC-001: the Caesars Palace store location (sole source). TLR-SRC-002: capsule context only; it does not support the specific location.",
   }),
   item({
     id: "OP-009",
@@ -259,13 +267,13 @@ export const INSIGHTS: Insight[] = [
       kind: "sourced observation",
       text:
         "The public sources reviewed as of November 27, 2026 did not document specific technical attributes of Nike's F1 products.",
-      /* The delta lists SRC-010 as well; the integration correction prefers
-         the two official sources, and SRC-010's own record says its
-         relationship is unresolved and its weight low. It stays in the
-         appendix rather than being cited here. */
+      /* v0.4.1a · S-002. The text is the owner's and is unchanged; only
+         the source list changes. TLR-SRC-010 does not directly establish
+         the absence of technical product attributes, so it is removed from
+         this claim. It was reviewed and stays in the appendix. */
       sources: ["TLR-SRC-001", "TLR-SRC-002"],
       scope:
-        "The official reviewed sources are preferred for this observation. TLR-SRC-010 was also reviewed and is listed in the appendix with its unresolved relationship stated.",
+        "TLR-SRC-010 was reviewed and is not cited here: it does not directly establish the absence of technical product attributes. It is listed in the appendix with its unresolved relationship stated.",
       note:
         "Owner sentence, used verbatim. It is a statement about the sources reviewed, not a universal absence claim.",
     }),
@@ -350,11 +358,43 @@ export const HYPOTHESES = {
   /** The short note that travels with the three on the board. */
   caption: "Illustrative design hypotheses, not documented Nike products.",
   items: [
-    { n: "01", name: "Movement", text: "Freedom of movement" },
-    { n: "02", name: "Comfort", text: "Thermal comfort" },
-    { n: "03", name: "Function", text: "Everyday functional utility" },
+    {
+      n: "01",
+      name: "Movement",
+      text: "Freedom of movement",
+      slot: { src: null } as Slot,
+    },
+    {
+      n: "02",
+      name: "Comfort",
+      text: "Thermal comfort",
+      slot: { src: null } as Slot,
+    },
+    {
+      n: "03",
+      name: "Function",
+      text: "Everyday functional utility",
+      slot: { src: null } as Slot,
+    },
   ],
 };
+
+/** The spatial illustrations, which sit with the journey. Two slots, one
+ *  frame each, both reserved. */
+export const SPATIAL: { id: string; name: string; note: string; slot: Slot }[] = [
+  {
+    id: "OP-048",
+    name: "Experience journey",
+    note: "Conceptual sequence, not a store plan.",
+    slot: { src: null },
+  },
+  {
+    id: "OP-049",
+    name: "Spatial adjacency",
+    note: "Adjacency only. No plan geometry, and not the actual store plan.",
+    slot: { src: null },
+  },
+];
 
 export const ASSUMPTIONS: Item[] = [
   item({
@@ -670,7 +710,41 @@ export const TERRITORIES = [
    base's, unchanged. The slots stay reserved until assets are supplied, and
    the specification lives here rather than inside the empty frame. */
 
+/* ---- Asset slots ----------------------------------------------------------
+   THE SLOTS ARE BUILT; ONLY THE FILES ARE MISSING.
+
+   Each slot below has its final box — the aspect ratio is on the frame, not
+   on the image — so dropping a file in changes what is inside the frame and
+   nothing about the layout around it. Set `src` and the picture renders;
+   leave it null and the reserved frame renders at exactly the same size.
+
+   `kind` is not decoration. A conceptual image must be labelled conceptual
+   wherever it appears, and the caption is assembled from this field rather
+   than written per slot, so an unlabelled conceptual image is not something
+   a later edit can produce by forgetting.
+   ------------------------------------------------------------------------ */
+
+export type AssetKind = "conceptual" | "documentary";
+
+export const ASSET_KIND_LABEL: Record<AssetKind, string> = {
+  conceptual: "Conceptual image — not a photograph of an existing activation",
+  documentary: "Documentary photograph",
+};
+
+export interface Slot {
+  /** Null until the owner supplies the file. */
+  src: string | null;
+  /** Required with `src`: what the picture shows, for a screen reader. */
+  alt?: string;
+  kind?: AssetKind;
+  /** Required with a documentary photograph. */
+  credit?: string;
+  sourceUrl?: string;
+}
+
 export const HERO = {
+  /** Drop the file at this path and set `src`; the frame is already sized. */
+  slot: { src: null } as Slot,
   spec: item({
     id: "D-020",
     replaces: "OP-041",

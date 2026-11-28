@@ -269,6 +269,48 @@ export const FORMAT_PREDICATES: Record<string, (f: FormatFacts) => boolean> = {
 };
 
 /* ---------------------------------------------------------------------------
+   KNOWN LIMITATION — a rule clause with no predicate
+
+   One approved format rule names a condition the system cannot test. Its
+   configuration string is "Proof at informational level; Participation
+   class-based", and the second clause has no corresponding value in the
+   package's own participation-structure vocabulary: the seven values are
+   open, recurring, progression-based, gated / membership,
+   activity-specific, identity-specific and one-time. None of them is
+   "class-based".
+
+   The predicate therefore tests the first clause only, and a configuration
+   can match it on proof level alone while the participation half is
+   unknown. That is not a rule to reinterpret and not a vocabulary value to
+   invent — both would be writing framework, which this layer may not do.
+   It is recorded here as a limitation and carried through the derivation,
+   so a format matched this way is offered as an UNRESOLVED CANDIDATE and
+   never as the answer.
+   ------------------------------------------------------------------------ */
+
+export interface PartialPredicate {
+  /** The rule's own configuration string. */
+  rule: string;
+  /** The clause the predicate does not test. */
+  untested: string;
+  why: string;
+}
+
+export const PARTIAL_PREDICATES: PartialPredicate[] = [
+  {
+    rule: "Proof at informational level; Participation class-based",
+    untested: "Participation class-based",
+    why:
+      "The approved participation-structure vocabulary has no value corresponding to \u201cclass-based\u201d, so this half of the rule cannot be tested. The rule is not reinterpreted and no vocabulary value is added; a format matched on the remaining clause is an unresolved candidate.",
+  },
+];
+
+export function partialPredicateFor(rule: string | null): PartialPredicate | null {
+  if (!rule) return null;
+  return PARTIAL_PREDICATES.find((p) => rule.includes(p.rule)) ?? null;
+}
+
+/* ---------------------------------------------------------------------------
    The formats a Brief must always argue against
    ------------------------------------------------------------------------ */
 

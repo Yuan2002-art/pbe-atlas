@@ -268,11 +268,53 @@ differently on purpose:
 No renderings, floor plans or material choices are in the package, and the
 zoning diagram is an adjacency diagram with no plan geometry.
 
+### `src/design/` — the shared presentation system
+
+Phase 2 added one directory for everything that draws rather than states.
+Nothing in it holds content; every component takes the case's own approved
+data and renders it, so a diagram can never be a second place a claim lives.
+
+- `translation.ts` + `TranslationMark.tsx` — the five Experience Translation
+  methods (product · behaviour · brand · context · social) and one SVG per
+  method, at two stroke weights. **They are design methods, not engine
+  inputs**: nothing derives a method from an objective, and a case carries
+  only the methods its approved handoff assigns. Every case is `awaiting`
+  today. `/scenarios/methods` is the vocabulary page.
+- `JourneyDiagram.tsx` — the journey, with the optional step drawn as a
+  branch that rejoins where the data says it rejoins. A row on a wide
+  screen, a column on a phone.
+- `AdjacencyMatrix.tsx` + `adjacency.ts` — **a matrix, never a plan.** Boxes
+  in space get measured; a matrix states which zones belong together and
+  which are kept apart and says nothing about where or how big. Sequence
+  relations are derived from the journey; anything else is read from the
+  approved programme and the basis line says which.
+- `StrategyToSpace.tsx` — objective → move → method → principle → programme.
+  **It shows its breaks**: the method and principle links are reserved on
+  every case, drawn as reserved boxes inside the chain.
+- `Awaiting.tsx` — one dashed, hatched, unfilled box for every gap on the
+  site, so a reader learns the mark once.
+
+`company/terms.ts` holds the public vocabulary — Research Atlas, Decision
+Tool, Strategy & Design, Design Brief, Evaluation Plan — and the three-step
+ladder (offered / enabled / intended). **Renaming is a surface change:
+`/studio` and `/scenarios` did not move**, and Methodology keeps the
+technical terms in full.
+
+The three model landing pages are `/scenarios/model-01` (five client
+flashcards, four of them reserved), `/scenarios/model-02` (the five-row
+expression comparison) and `/scenarios/model-03` (three named
+opportunities, twelve reserved fields).
+
 ### Project state
 
 - Research = complete · Framework = approved · KPI / Measurement = approved ·
   Experience Brief System = approved · Decision-Support System = built ·
   **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **Phase 2 presentation system = built** — terminology, the three model
+  landing pages, the five Experience Translation diagrams, the extended
+  Strategy Board and the reusable diagram components. Content for the seven
+  undeveloped cases, the brand-identity handoff, the method assignments and
+  every spatial principle are **awaiting handoffs and are not invented**.
 - **Final Presentation = not started. Final Renderings = not started.**
   No spatial design and no aesthetic direction.
 - **The Research UI is on HOLD.** Add linking only; do not redesign those

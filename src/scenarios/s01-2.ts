@@ -868,6 +868,75 @@ export const S01_2_CASE: DevelopedCase = {
   modelHref: "/scenarios#model-01",
   demoId: "s01-2",
 
+  /* ---- Phase 2 -----------------------------------------------------------
+     The three statements below are the same ones Layer B carries. They are
+     referenced, not retyped: a second copy of the client's question is a
+     second thing to keep in step with the handoff. */
+  frame: { client: CLIENT, question: QUESTION, objective: OBJECTIVE },
+
+  brandIdentity: {
+    status: "awaiting",
+    needs:
+      "The approved brand-identity handoff for Nike in this partnership. The case carries what the partnership announcement states and what the store is; how Nike's own identity should be expressed in the space is a separate judgement and no approved content supplies it.",
+  },
+
+  translation: {
+    status: "awaiting",
+    ids: [],
+    note:
+      "The Experience Translation vocabulary arrived with the Phase 2 brief, after this case's handoff was closed. Assigning methods now would be a reading of the proposal rather than a decision recorded in it.",
+  },
+
+  spatialPrinciples: null,
+
+  /* The approved concept statement, OP-022. S01-2 has no concept section on
+     the board — it has three design hypotheses instead — so the ladder
+     quotes the statement directly rather than repeating the strategy. */
+  offered: CONCEPT,
+
+  adjacency: {
+    relations: [
+      {
+        a: "01",
+        b: "02",
+        kind: "direct",
+        why: "Zone 2 is the wall facing the entrance (S01-2-021).",
+      },
+      {
+        a: "03",
+        b: "04",
+        kind: "direct",
+        why: "The session bay is the corner beside zone 3 (S01-2-023).",
+      },
+      {
+        a: "04",
+        b: "06",
+        kind: "apart",
+        why: "The session bay sits away from checkout (S01-2-023).",
+      },
+      {
+        a: "02",
+        b: "06",
+        kind: "apart",
+        why: "Merchandise is kept out of zones 2 and 3 (S01-2-025).",
+      },
+      {
+        a: "03",
+        b: "06",
+        kind: "apart",
+        why: "Merchandise is kept out of zones 2 and 3 (S01-2-025).",
+      },
+      {
+        a: "05",
+        b: "06",
+        kind: "direct",
+        why: "The exit check is on the path to the sales floor, never blocking the exit (S01-2-024).",
+      },
+    ],
+    basis:
+      "Sequence adjacency is derived from the approved journey (OP-025 … OP-030). The rest is read from the approved programme (S01-2-020 … S01-2-026), which states each relation in words. Sizes and adjacencies are planning assumptions, not a store plan — D-012.",
+  },
+
   hero: {
     slot: HERO.slot,
     waiting: "Hero image to come",

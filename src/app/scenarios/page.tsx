@@ -30,7 +30,7 @@ import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: "Scenarios",
+  title: "Strategy & Design",
   description:
     "Three models for how a TLR commission is framed: one partnership read from several desks, one event with several brands, and one client with several opportunities.",
 };
@@ -52,7 +52,7 @@ export default function Scenarios() {
     <div className="tlr sc-page">
       <header className="tlr-hero tlr-hero--text">
         <div className="tlr-hero__text">
-          <p className="tlr-mast__eyebrow">Client Scenario Portfolio</p>
+          <p className="tlr-mast__eyebrow">Strategy &amp; Design</p>
           <h1 className="tlr-hero__title">
             Three ways a
             <br />
@@ -93,6 +93,14 @@ export default function Scenarios() {
                   <h2 className="sc-chapter__pattern">{model.pattern}</h2>
                   <p className="sc-chapter__subject">{model.subject}</p>
                   <p className="sc-premise">{model.premise}</p>
+                  {/* Each model now has a landing page of its own — the
+                      flashcards, the comparison, the three opportunities —
+                      and this register is the way into all three. */}
+                  <p className="tlr-more">
+                    <Link href={`/scenarios/${model.id}`} className="tlr-link">
+                      Open {model.code} →
+                    </Link>
+                  </p>
                 </div>
 
                 {plate && (

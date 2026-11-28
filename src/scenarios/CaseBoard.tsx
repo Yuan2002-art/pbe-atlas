@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+import { AdjacencyMatrix } from "@/design/AdjacencyMatrix";
+import { Awaiting } from "@/design/Awaiting";
+import { JourneyDiagram } from "@/design/JourneyDiagram";
+import { StrategyToSpace } from "@/design/StrategyToSpace";
+import { TranslationRow } from "@/design/TranslationRow";
+import { LADDER } from "@/company/terms";
 import {
   ASSET_KIND_LABEL,
   KIND_MEANING,
@@ -7,7 +13,6 @@ import {
   type Item,
   type LayerBBlock,
   type NamedSlot,
-  type Node,
   type Slot as SlotType,
   type StatementKind,
 } from "@/scenarios/case-types";
@@ -163,37 +168,6 @@ function SlotRow({ slots, frame }: { slots: NamedSlot[]; frame: string }) {
   );
 }
 
-/* ---- The journey diagram --------------------------------------------------
-   Nodes on one path, and an optional node branching off it. Not six boxes
-   in a row: the optional step is a branch, and a diagram that does not show
-   the branch is not showing the design. */
-
-function Journey({ nodes }: { nodes: Node[] }) {
-  return (
-    <div className="jny">
-      <ol className="jny__path">
-        {nodes.map((n) => (
-          <li
-            key={n.n}
-            className={`jny__node${n.accent ? " jny__node--accent" : ""}${
-              n.optional ? " jny__node--opt" : ""
-            }`}
-          >
-            <span className="jny__n">{n.n}</span>
-            <span className="jny__name">{n.name}</span>
-            <span className="jny__detail">{n.detail}</span>
-            {n.optional && (
-              <span className="jny__flag">
-                optional{n.rejoinsAt ? ` · rejoins at ${n.rejoinsAt}` : ""}
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
 function Block({ b }: { b: LayerBBlock }) {
   return (
     <Disclose title={b.title}>
@@ -203,8 +177,11 @@ function Block({ b }: { b: LayerBBlock }) {
       ))}
       {b.list && (
         <dl className="s12b__prog">
-          {b.list.map((row) => (
-            <div key={row.label}>
+          {/* Keyed by position as well as label: a programme may legitimately
+              repeat a label — S01-2 lists seven coverage gaps all labelled
+              "Coverage gap" — and React drops the duplicates silently. */}
+          {b.list.map((row, i) => (
+            <div key={`${row.label}-${i}`}>
               <dt>{row.label}</dt>
               <dd>{row.value}</dd>
             </div>
@@ -269,6 +246,45 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       <h1 className="s12__title">{c.title.text}</h1>
       <p className="s12__subtitle">{c.subtitle.text}</p>
       <p className="s12__disclosure">{c.disclosure.text}</p>
+
+      {/* ---- 01 · The commission ---------------------------------------
+          The client, their question and the objective — quoted from the
+          case's own Layer B rather than restated, so there is one copy of
+          each sentence and the board cannot drift from the handoff. */}
+      {c.frame && (
+        <section className="s12__sec s12__sec--frame">
+          <p className="s12__label">The commission</p>
+          <dl className="s12__frame">
+            <div>
+              <dt>Client</dt>
+              <dd>{c.frame.client.text}</dd>
+            </div>
+            <div>
+              <dt>Business question</dt>
+              <dd className="s12__frame-q">{c.frame.question.text}</dd>
+            </div>
+            <div>
+              <dt>Strategic objective</dt>
+              <dd className="s12__frame-obj">{c.frame.objective.text}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
+
+      {/* ---- 03 · Brand identity and expression ------------------------- */}
+      {c.brandIdentity && (
+        <section className="s12__sec">
+          <p className="s12__label">Brand identity and expression</p>
+          {c.brandIdentity.status === "approved" && c.brandIdentity.item ? (
+            <p className="s12__lead">{c.brandIdentity.item.text}</p>
+          ) : (
+            <Awaiting
+              what="How this brand's own identity should be expressed in the experience."
+              needs={c.brandIdentity.needs}
+            />
+          )}
+        </section>
+      )}
 
       {/* ---- The opportunity ------------------------------------------- */}
       <section className="s12__sec">
@@ -343,14 +359,99 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
+      {/* ---- 06 · Experience Translation -------------------------------- */}
+      {c.translation && (
+        <section className="s12__sec">
+          <p className="s12__label">Experience Translation</p>
+          <p className="s12__lead">
+            Which design methods turn this recommendation into something
+            physical.
+          </p>
+          <TranslationRow selection={c.translation} />
+        </section>
+      )}
+
       {/* ---- The experience --------------------------------------------- */}
       <section className="s12__sec">
         <p className="s12__label">{c.journey.label}</p>
-        <Journey nodes={c.journey.nodes} />
+        <JourneyDiagram nodes={c.journey.nodes} />
         {c.journey.slots && (
           <SlotRow slots={c.journey.slots} frame="s12__spatial-plate" />
         )}
         <p className="s12__note">{c.journey.note.text}</p>
+      </section>
+
+      {/* ---- 07 · Strategy to space -------------------------------------
+          The major section of the board, because it is the only part that
+          shows the practice's own argument end to end — and because it is
+          where the two unsupplied links are, which a reader should see
+          rather than have to deduce. */}
+      {c.frame && (
+        <section className="s12__sec s12__sec--major">
+          <p className="s12__label">Strategy to space</p>
+          <p className="s12__lead">
+            How the objective becomes a programme — and where the chain is not
+            yet complete.
+          </p>
+          <StrategyToSpace
+            objective={c.frame.objective.text}
+            move={c.recommendation.head}
+            methods={
+              c.translation ?? {
+                status: "awaiting",
+                ids: [],
+                note: "No Experience Translation assignment has been supplied for this case.",
+              }
+            }
+            principles={c.spatialPrinciples ?? null}
+            nodes={c.journey.nodes}
+          />
+        </section>
+      )}
+
+      {/* ---- 07 · Adjacency --------------------------------------------- */}
+      {c.adjacency && (
+        <section className="s12__sec">
+          <p className="s12__label">Programme adjacency</p>
+          <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
+        </section>
+      )}
+
+      {/* ---- 08 · What the experience offers, enables and intends --------
+          Three different claims, and the third is the one that has to stay
+          separate: an intention is not a result, and nothing here has been
+          built, let alone measured. */}
+      <section className="s12__sec">
+        <p className="s12__label">What this proposes</p>
+        <ol className="s12__ladder">
+          <li className="s12__rung">
+            <p className="s12__rung-label">{LADDER.offered.label}</p>
+            <p className="s12__rung-meaning">{LADDER.offered.meaning}</p>
+            <p className="s12__rung-value">
+              {c.offered?.text ??
+                (c.concept ? c.concept.item.text : c.recommendation.head)}
+            </p>
+          </li>
+          <li className="s12__rung">
+            <p className="s12__rung-label">{LADDER.enabled.label}</p>
+            <p className="s12__rung-meaning">{LADDER.enabled.meaning}</p>
+            <p className="s12__rung-value">{c.recommendation.rest}</p>
+          </li>
+          <li className="s12__rung s12__rung--intent">
+            <p className="s12__rung-label">{LADDER.intended.label}</p>
+            <p className="s12__rung-meaning">{LADDER.intended.meaning}</p>
+            <p className="s12__rung-value">
+              {c.outcome.name} — {c.outcome.status}
+            </p>
+          </li>
+        </ol>
+        <p className="s12__note">
+          The three are not one claim in three sizes. The first two describe a
+          design; the third describes a change in what a visitor understands,
+          which no experience here has been built to produce, let alone measured
+          producing. The instrument that would measure it is in the evaluation
+          plan below.
+        </p>
       </section>
 
       {/* ---- The outcome ------------------------------------------------ */}

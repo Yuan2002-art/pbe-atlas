@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { TranslationMark } from "@/design/TranslationMark";
+import { METHODS } from "@/design/translation";
 import {
   APPLICATIONS,
+  ARC,
   AUDIT,
   COMPANY,
   FOUNDER,
@@ -146,6 +149,80 @@ export default async function CompanyProfile({
           </figure>
         )}
       </header>
+
+      {/* ---- The practice arc, unnumbered ---------------------------------
+          Phase 2 §10. The eight approved sections keep their numbers and
+          their wording; this is the line that runs through them, put where
+          a visitor meets it before the detail rather than assembling it
+          afterwards. The Decision Gap is stated as a gap — the thing the
+          practice is for, not a problem it claims to have solved — and
+          measurement is named as a capability under development, because
+          every KPI in this system is planned and none has been run. */}
+      <section className="tlr-band tlr-arc-band" id="practice">
+        <div className="tlr-shell">
+          <div className="tlr-band__head">
+            <span className="tlr-section__n">{ARC.eyebrow}</span>
+            <h2 className="tlr-arc__title">{ARC.title}</h2>
+            <p className="tlr-band__lede">{ARC.lede}</p>
+          </div>
+
+          <ol className="tlr-arc">
+            {ARC.stages.map((s) => (
+              <li key={s.n} className="tlr-arc__stage">
+                <span className="tlr-arc__n">{s.n}</span>
+                <span className="tlr-arc__name">{s.name}</span>
+                <span className="tlr-arc__role">{s.role}</span>
+                <span className="tlr-arc__body">{s.body}</span>
+                <span
+                  className={`tlr-arc__state${
+                    s.state === "built" ? " tlr-arc__state--on" : ""
+                  }`}
+                >
+                  {s.state}
+                </span>
+                <Link href={s.href} className="tlr-arc__cta">
+                  {s.cta} →
+                </Link>
+              </li>
+            ))}
+          </ol>
+
+          <div className="tlr-gap">
+            <div className="tlr-gap__main">
+              <p className="tlr-gap__label">{ARC.gap.label}</p>
+              <p className="tlr-gap__statement">{ARC.gap.statement}</p>
+            </div>
+            <div className="tlr-gap__side">
+              <p className="tlr-gap__label">{ARC.evaluation.label}</p>
+              <p className="tlr-gap__side-text">{ARC.evaluation.statement}</p>
+              <Link href={ARC.evaluation.href} className="tlr-link">
+                {ARC.evaluation.cta} →
+              </Link>
+            </div>
+          </div>
+
+          {/* The five methods, drawn, so "how a strategy becomes a space"
+              is shown rather than asserted. */}
+          <div className="tlr-arc__methods">
+            <p className="tlr-arc__methods-label">
+              How a strategy becomes a space — five design methods
+            </p>
+            <ul className="tlr-arc__marks">
+              {METHODS.map((m) => (
+                <li key={m.id}>
+                  <TranslationMark method={m.id} size="mark" />
+                  <span>{m.name}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="tlr-more">
+              <Link href="/scenarios/methods" className="tlr-link">
+                Experience Translation →
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
 
       <div className="tlr-shell tlr-sections">
         {/* ---- 01 Introduction ------------------------------------------ */}

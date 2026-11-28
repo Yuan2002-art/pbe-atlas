@@ -3,9 +3,11 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
+import { Compare } from "@/scenarios/model-02/Compare";
 import {
   COMPARISON,
   COMPARISON_TABLE,
+  EXPRESSION_ROWS,
   HELD_CONSTANT,
   M02,
   OPEN_ITEMS,
@@ -146,30 +148,24 @@ export default function Model02Page() {
           {/* ---- What converges, and what does not -------------------------- */}
           <section className="s12__sec">
             <p className="s12__label">Strategic comparison</p>
-            <p className="s12__lead">Same objective. Different access. Different experience.</p>
+            <p className="s12__lead">
+              Same event. Same objective. Different brand expressions.
+            </p>
 
-            <div className="m02__tree" role="img" aria-label="Product Understanding branches into three access positions and three interactions">
-              <p className="m02__tree-root">Product Understanding</p>
-              <div className="m02__tree-row">
-                {COMPARISON.map((c) => (
-                  <span
-                    key={c.id}
-                    className={`m02__tree-node${c.priority ? " m02__tree-node--on" : ""}`}
-                  >
-                    <b>{c.brand}</b>
-                    {c.access}
-                  </span>
-                ))}
-              </div>
-              <div className="m02__tree-row">
-                {COMPARISON.map((c) => (
-                  <span key={c.id} className="m02__tree-leaf">
-                    {c.concept.replace(/ .*/, "")}
-                  </span>
-                ))}
-              </div>
-              <p className="m02__tree-foot">Shared planned outcome: comprehension</p>
-            </div>
+            {/* The tree that used to sit here branched one objective into
+                three venues, which showed where each brand could build and
+                nothing about why the three experiences differ. Five rows
+                replace it, three of them reserved — see `model-02/index.ts`. */}
+            <Compare
+              columns={COMPARISON.map((c) => ({
+                id: c.id,
+                brand: c.brand,
+                code: c.code,
+                title: c.title,
+                href: c.href,
+              }))}
+              rows={EXPRESSION_ROWS}
+            />
 
             <div className="m02__findings">
               <div>

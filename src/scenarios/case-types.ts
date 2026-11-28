@@ -1,3 +1,6 @@
+import type { Adjacency } from "@/design/adjacency";
+import type { MethodSelection } from "@/design/translation";
+
 /* ===========================================================================
    The developed-case shape, shared by every scenario on the Strategy Board.
 
@@ -158,6 +161,39 @@ export interface LayerBBlock {
   note?: string;
 }
 
+/* ---- Phase 2 additions ----------------------------------------------------
+   The owner's Phase 2 brief extends the board to eight parts: the client
+   and the question, the objective, brand identity and expression, the
+   research insights, the recommendation and concept, the Experience
+   Translation methods, the visitor experience and spatial principles, and
+   the intended outcome with its conditions.
+
+   FIVE OF THE EIGHT WERE ALREADY HERE. The three that were not are below,
+   and every one of them is optional — a case renders what it has. That is
+   not laziness about types: three of these three are awaiting approved
+   content on every case today, and a required field would have to be
+   filled with something.
+   ------------------------------------------------------------------------ */
+
+/** Parts 1 and 2: who is asking, what they asked, and what it has to
+ *  achieve. Every one of these statements already exists in the case's
+ *  Layer B — the board quotes them rather than restating them, so there is
+ *  no second copy to keep in step. */
+export interface CaseFrame {
+  client: Item;
+  question: Item;
+  objective: Item;
+}
+
+/** Part 3. Awaiting on every case: the brand-identity handoff has not
+ *  arrived, and a brand's own expression is exactly the thing that cannot
+ *  be inferred from a research record about somebody else's activation. */
+export interface BrandIdentity {
+  status: "approved" | "awaiting";
+  item?: Item;
+  needs?: string;
+}
+
 /* ---- The whole case -------------------------------------------------------- */
 
 export interface DevelopedCase {
@@ -227,4 +263,24 @@ export interface DevelopedCase {
 
   /** The Studio brief this case was framed with, if one is registered. */
   demoId?: string;
+
+  /* ---- Phase 2 ---------------------------------------------------------- */
+
+  /** Parts 1–2: the client, the question and the objective, quoted. */
+  frame?: CaseFrame;
+  /** Part 3. */
+  brandIdentity?: BrandIdentity;
+  /** Part 6: which of the five design methods this case uses. */
+  translation?: MethodSelection;
+  /** Part 7: the rules the space has to obey. Null where none is approved —
+   *  and null is not the same as an empty list, which would say a decision
+   *  had been made and come out empty. */
+  spatialPrinciples?: { label: string; value: string }[] | null;
+  /** Part 7: which zones belong together and which are kept apart. */
+  adjacency?: Adjacency;
+  /** Part 8, first rung: what the brand puts in the room, where the case
+   *  states it as its own sentence rather than inside a concept section.
+   *  Always an existing approved statement — the ladder regroups wording,
+   *  it never adds any. */
+  offered?: Item;
 }

@@ -14,8 +14,16 @@ import { WORDMARK } from "@/company/public-copy";
 
      Company          who TLR is
      Research Atlas   the evidence — map, register, brands, events, research
-     Decision Studio  the method — guided consultation, framework, demo
-     Scenarios        worked client applications
+     Decision Tool    the method — guided consultation, framework, demo
+     Strategy & Design  worked client projects, from question to space
+
+   THE NAMES ARE THE PUBLIC ONES, AND THE ROUTES DID NOT MOVE.
+
+   "Decision Studio" became "Decision Tool" and "Scenarios" became
+   "Strategy & Design" because a visitor should know what a destination is
+   for before clicking it. `/studio` and `/scenarios` are unchanged, so
+   every existing link still works, and the Studio keeps its product name
+   inside the menu. See `company/terms.ts`.
 
    THE MAP IS NO LONGER THE FRONT DOOR. It was `/` for the whole life of the
    Atlas and is now one entry inside Research Atlas, at `/atlas`. Legacy
@@ -59,16 +67,31 @@ const NAV: NavGroup[] = [
   },
   {
     href: "/studio",
-    label: "Decision Studio",
+    label: "Decision Tool",
     owns: ["/studio", "/strategy"],
     links: [
-      { href: "/studio", label: "Start a consultation", note: "Guided, question by question" },
+      {
+        href: "/studio",
+        label: "Start a consultation",
+        note: "The Studio — guided, question by question",
+      },
       { href: "/strategy/demonstration", label: "Worked demonstration" },
       { href: "/strategy", label: "The framework" },
       { href: "/strategy/archetypes", label: "System tests" },
     ],
   },
-  { href: "/scenarios", label: "Scenarios", owns: ["/scenarios"] },
+  {
+    href: "/scenarios",
+    label: "Strategy & Design",
+    owns: ["/scenarios"],
+    links: [
+      { href: "/scenarios", label: "All projects", note: "Three ways a commission is framed" },
+      { href: "/scenarios/model-01", label: "Nike × Formula 1", note: "One partnership, five perspectives" },
+      { href: "/scenarios/model-02", label: "Chamonix 2027", note: "One event, three brands" },
+      { href: "/scenarios/model-03", label: "Arc'teryx", note: "One client, three opportunities" },
+      { href: "/scenarios/methods", label: "Experience Translation", note: "Five design methods" },
+    ],
+  },
 ];
 
 export function SiteHeader() {

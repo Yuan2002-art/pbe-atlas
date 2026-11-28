@@ -263,6 +263,34 @@ export const S02_3: DevelopedCase = {
   modelHref: M02.href,
   demoId: "s02-3",
 
+  /* ---- Phase 2 -----------------------------------------------------------
+     The commission, quoted from the statements Layer B already carries. The
+     question and the objective are the shared ones: that is the model's
+     control, and a per-case copy of either would be a place for them to
+     drift apart. */
+  frame: { client: CLIENT, question: SHARED_QUESTION, objective: SHARED_OBJECTIVE },
+
+  brandIdentity: {
+    status: "awaiting",
+    needs:
+      "The approved brand-identity handoff for HOKA. The case carries the partner position and the published product story; how HOKA's identity should be expressed at a partner site is a separate judgement, and no approved content supplies it.",
+  },
+
+  translation: {
+    status: "awaiting",
+    ids: [],
+    note:
+      "The Experience Translation vocabulary arrived with the Phase 2 brief, after this case's handoff was loaded. Assigning methods now would be a reading of the proposal rather than a decision recorded in it.",
+  },
+
+  spatialPrinciples: null,
+
+  adjacency: {
+    relations: [],
+    basis:
+      "Sequence adjacency is derived from the approved journey. No further relation is stated: the 2027 partner footprint allocation is unpublished, so adjacency beyond the sequence would be invented rather than read.",
+  },
+
   hero: {
     slot: { src: null },
     waiting: "Cinematic hero image to come",

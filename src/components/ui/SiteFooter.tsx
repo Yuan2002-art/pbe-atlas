@@ -60,14 +60,24 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="Decision Studio">
-          <p className="label mb-3">Decision Studio</p>
+        <nav aria-label="Decision Tool">
+          <p className="label mb-3">Decision Tool</p>
           <ul className="tlr-footer__links">
             <li><Link href="/studio">Start a consultation</Link></li>
             <li><Link href="/strategy/demonstration">Worked demonstration</Link></li>
             <li><Link href="/strategy">The framework</Link></li>
-            <li><Link href="/scenarios">Scenarios</Link></li>
             <li><Link href="/about">Method &amp; classification</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Strategy and Design">
+          <p className="label mb-3">Strategy &amp; Design</p>
+          <ul className="tlr-footer__links">
+            <li><Link href="/scenarios">All projects</Link></li>
+            <li><Link href="/scenarios/model-01">Nike × Formula 1</Link></li>
+            <li><Link href="/scenarios/model-02">Chamonix 2027</Link></li>
+            <li><Link href="/scenarios/model-03">Arc&rsquo;teryx opportunities</Link></li>
+            <li><Link href="/scenarios/methods">Experience Translation</Link></li>
           </ul>
         </nav>
       </div>

@@ -88,8 +88,14 @@ export function Describe({
       </header>
 
       <div className="sv-describe">
+        {/* The product is called the Studio; what a visitor needs to know
+            first is what it does. Phase 2 §2. */}
+        <p className="sv-eyebrow">The Decision Tool</p>
         <h1 className="sv-ask">What are you trying to achieve?</h1>
-        <p className="sv-sub">Start with a business question.</p>
+        <p className="sv-sub">
+          Start with a business question. The Studio turns it into a strategy,
+          a design brief and an evaluation plan.
+        </p>
 
         <form
           className="sv-input"

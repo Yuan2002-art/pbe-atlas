@@ -534,8 +534,8 @@ export default async function Discover({
           title: "The full analysis",
           body: (
             <p className="sb__para">
-              The diagnosis, the configuration, the measurement plan and the ten-block
-              Brief are unchanged and open in their own pages:{" "}
+              The diagnosis, the configuration, the evaluation plan and the ten-block
+              Design Brief are unchanged and open in their own pages:{" "}
               <Link href={`/strategy/diagnosis?${encodeInput(input)}`} className="sb__link">
                 diagnosis
               </Link>
@@ -551,11 +551,11 @@ export default async function Discover({
                 href={`/strategy/measurement?${encodeInput(input)}`}
                 className="sb__link"
               >
-                measurement
+                evaluation plan
               </Link>
               {" · "}
               <Link href={`/strategy/brief?${encodeInput(input)}`} className="sb__link">
-                Brief
+                Design Brief
               </Link>
             </p>
           ),

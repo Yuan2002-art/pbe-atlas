@@ -79,6 +79,89 @@ export const COMPARISON: ComparisonColumn[] = [
   },
 ];
 
+/* ===========================================================================
+   The expression comparison.
+
+   PHASE 2 ASKS THE DIAGRAM TO GROW
+
+   The first version branched one objective into three access positions and
+   three interactions. True, and too thin: it showed where each brand could
+   build and what each visitor would do, and nothing about why the three
+   experiences look different from one another.
+
+   So the comparison now runs five rows — the shared objective, each
+   brand's identity, its experience narrative, the Experience Translation
+   methods it uses and its spatial principle — and three of those five are
+   reserved. The brand-identity handoff has not arrived, no method
+   assignment exists and no spatial design content has been approved.
+   Reserved is what they are, and reserved is what they look like.
+
+   AND THE CAVEAT THE ROWS CANNOT CARRY ON THEIR OWN
+
+   Reading down a column invites "the brand explains the difference". It
+   does not. Access position, venue and each brand's published product story
+   vary too, and the convergence — all three arriving at a handling-based
+   explanation — is as much a finding as the divergence. The page says so
+   next to the diagram, not in a footnote under it.
+   ======================================================================== */
+
+export interface ExpressionRow {
+  key: string;
+  label: string;
+  meaning: string;
+  /** One per comparison column, in the same order. Null is reserved. */
+  values: (string | null)[];
+  /** What would fill the reserved cells. */
+  needs?: string;
+}
+
+export const EXPRESSION_ROWS: ExpressionRow[] = [
+  {
+    key: "access",
+    label: "Access position",
+    meaning: "What each brand is entitled to do at the event",
+    values: [
+      "No official partner relationship found; agreement status unknown. A private venue, taken for the week.",
+      "No official partner relationship found; agreement status unknown. A permanent store the brand already controls.",
+      "Title partner through 2028. A partner site, with the 2027 footprint allocation unpublished.",
+    ],
+  },
+  {
+    key: "identity",
+    label: "Brand identity",
+    meaning: "How each brand's own character should read in a space",
+    values: [null, null, null],
+    needs:
+      "The approved brand-identity handoff. Each case carries what its brand publishes about one shoe; how that brand's identity should be expressed in a space is a separate judgement, and none has been supplied.",
+  },
+  {
+    key: "narrative",
+    label: "Experience narrative",
+    meaning: "What the visitor is taken through",
+    values: [
+      "A shoe that has to shed water and hold terrain, shown doing both.",
+      "Three midsole layers and a plate, built up by hand until the descent makes sense.",
+      "One race shoe taken apart, layer by layer, and each part matched to what HOKA says it does.",
+    ],
+  },
+  {
+    key: "methods",
+    label: "Experience Translation",
+    meaning: "Which of the five design methods each case uses",
+    values: [null, null, null],
+    needs:
+      "An approved method assignment. The five-method vocabulary arrived with the Phase 2 brief, after these cases were written, so assigning methods now would be a reading of the proposals rather than a decision recorded in them.",
+  },
+  {
+    key: "principle",
+    label: "Spatial principle",
+    meaning: "The rule the space itself has to obey",
+    values: [null, null, null],
+    needs:
+      "Approved spatial design content. No renderings, plans, dimensions or spatial principles exist for any of the three, and none is derived from the objective here.",
+  },
+];
+
 /** The eight dimensions the owner asked the comparison to communicate,
  *  as the secondary register. Rows are in the order the brief lists them. */
 export const COMPARISON_TABLE = {

@@ -5695,7 +5695,7 @@ body {
   }
 
   @media (min-width: 1000px) {
-    .tlr-footer__grid { grid-template-columns: 2fr 1fr 1fr; }
+    .tlr-footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
   }
 
   .tlr-footer__wordmark {
@@ -9608,6 +9608,17 @@ body {
 
   @media (min-width: 768px) { .sv-describe { padding-inline: 2.5rem; } }
 
+  /* The product name sits above the question, small, so a first-time
+     visitor knows what this screen is before answering it. */
+  .sv-eyebrow {
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
   .sv-ask {
     font-family: var(--font-sans), sans-serif;
     font-size: clamp(1.875rem, 5.4vw, 3.25rem);
@@ -12125,6 +12136,1568 @@ body {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgba(241, 240, 235, 0.5);
+  }
+
+  /* =========================================================================
+     PHASE 2 — the shared design system.
+
+     Five groups, all of them reusable and none of them belonging to one
+     page: the Experience Translation marks, the awaiting state, the journey
+     diagram, the adjacency matrix and the Strategy-to-Space chain. A case
+     page, a model landing page and the method page all draw the same ones,
+     which is the point — a diagram that exists in two versions is two
+     diagrams that will disagree.
+
+     Architectural linework throughout: Carbon Black on Paper White, one
+     stroke weight per scale, and Signal Green used only where something is
+     selected, active or load-bearing. Never as decoration.
+     ====================================================================== */
+
+  /* ---- The five method marks ------------------------------------------
+     `color` is deliberately inherited: the same drawing has to work on
+     paper and inside a dark band, and a second copy in white is a second
+     copy to keep in step. */
+
+  .xm { display: block; height: auto; }
+  .xm .xm-fill { fill: var(--signal); }
+  .xm--mark { width: 32px; min-width: 32px; }
+  .xm--plate { width: 100%; max-width: 220px; }
+
+  /* ---- Awaiting ---------------------------------------------------------
+     Visibly reserved, visibly empty, and never styled to look like content:
+     dashed, hatched, and unfilled. */
+
+  .xa {
+    margin-top: 0.85rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--rule-strong);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .xa--compact { padding: 0.7rem 0.85rem; }
+
+  .xa__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .xa__what {
+    margin-top: 0.4rem;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .xa__needs {
+    margin-top: 0.4rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- The journey diagram ---------------------------------------------
+     A row of steps with an optional branch dropping below it. On a phone
+     the row becomes a column and the branch indents, because six columns
+     at 375px is six illegible columns. */
+
+  .jd { margin-top: 1rem; }
+
+  .jd__main,
+  .jd__branches {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .jd__branches { margin-top: 1.4rem; }
+
+  .jd__node {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.22rem;
+    padding: 0.75rem 0.85rem;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper-raised);
+  }
+
+  .jd__node--accent {
+    border-color: var(--ink);
+    background: var(--signal-sunk);
+  }
+
+  .jd__node--opt {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .jd__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--signal-deep);
+  }
+
+  .jd__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .jd__detail {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .jd__flag {
+    margin-top: 0.3rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* The connector. One glyph, rotated — not two. */
+  .jd__arrow {
+    position: absolute;
+    left: 50%;
+    bottom: -1.08rem;
+    transform: translateX(-50%) rotate(90deg);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--pencil);
+  }
+
+  .jd__branch { position: relative; padding-left: 1.6rem; }
+
+  .jd__drop {
+    position: absolute;
+    left: 0.7rem;
+    top: -1.4rem;
+    bottom: 50%;
+    border-left: 1px dashed var(--pencil);
+    border-bottom: 1px dashed var(--pencil);
+    width: 0.9rem;
+  }
+
+  @media (min-width: 860px) {
+    .jd__main,
+    .jd__branches {
+      grid-template-columns: repeat(var(--jd-cols, 6), minmax(0, 1fr));
+    }
+
+    .jd__branch {
+      grid-column: var(--jd-at, 1) / span 2;
+      padding-left: 0;
+      padding-top: 1.4rem;
+    }
+
+    .jd__drop {
+      left: 1.1rem;
+      top: -1.4rem;
+      bottom: auto;
+      height: 2.8rem;
+      width: 0;
+      border-bottom: 0;
+    }
+
+    .jd__arrow {
+      left: auto;
+      right: -1.02rem;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .jd__key {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .jd__key-main,
+  .jd__key-opt {
+    display: inline-block;
+    width: 20px;
+    height: 0;
+  }
+
+  .jd__key-main { border-top: 2px solid var(--ink); }
+  .jd__key-opt { border-top: 1px dashed var(--pencil); margin-left: 0.8rem; }
+
+  /* ---- The Experience Translation row ---------------------------------- */
+
+  .xt { margin-top: 0.9rem; }
+
+  .xt__status {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .xt__link { color: var(--signal-deep); text-decoration: underline; }
+
+  .xt__row {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  @media (min-width: 760px) {
+    .xt__row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+
+  .xt__m {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.8rem;
+    border: var(--hairline) solid var(--rule);
+    color: var(--pencil);
+  }
+
+  .xt__m--on {
+    border-color: var(--ink);
+    background: var(--paper-raised);
+    color: var(--ink);
+  }
+
+  .xt__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: inherit;
+  }
+
+  .xt__line {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .xt__m:not(.xt__m--on) .xt__line {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .xt__note {
+    margin-top: 0.7rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- The adjacency matrix --------------------------------------------
+     A matrix, so it can never be read as a plan. */
+
+  .ad { margin-top: 1rem; }
+  .ad__wrap { overflow-x: auto; }
+
+  .ad__m {
+    border-collapse: collapse;
+    min-width: 30rem;
+  }
+
+  .ad__cap {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.6rem;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .ad__colhead,
+  .ad__rowhead {
+    font-family: var(--font-mono), monospace;
+    font-weight: 400;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .ad__colhead {
+    padding: 0.3rem 0;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .ad__corner { border-bottom: 2px solid var(--ink); }
+
+  .ad__rowhead {
+    padding: 0.4rem 0.75rem 0.4rem 0;
+    white-space: nowrap;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .ad__rowhead-n {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--pencil);
+    margin-right: 0.5rem;
+  }
+
+  .ad__rowhead-name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .ad__cell,
+  .ad__void {
+    width: 2.4rem;
+    text-align: center;
+    border-bottom: var(--hairline) solid var(--rule);
+    border-left: var(--hairline) solid var(--rule);
+    font-size: 13px;
+    line-height: 2;
+    color: var(--pencil);
+  }
+
+  .ad__void { background: color-mix(in srgb, var(--ink) 2.5%, transparent); }
+  .ad__cell--direct { color: var(--ink); background: var(--signal-sunk); }
+  .ad__cell--near { color: var(--graphite); }
+  .ad__cell--apart { color: var(--red); }
+
+  .ad__key {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 12.5px;
+    color: var(--graphite);
+  }
+
+  .ad__key-item--unused { color: var(--pencil); }
+  .ad__key-off { font-style: italic; }
+
+  .ad__key-mark {
+    display: inline-block;
+    width: 1.4rem;
+    text-align: center;
+    margin-right: 0.4rem;
+  }
+
+  .ad__basis {
+    margin-top: 0.7rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Strategy to space ------------------------------------------------
+     The one diagram this practice is for, so it gets the page's strongest
+     rule and the most room. */
+
+  .s2s {
+    margin-top: 1.1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .s2s__chain { list-style: none; margin: 0; padding: 0; }
+
+  .s2s__step {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.2rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 860px) {
+    .s2s__step {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 1.6rem 0;
+    }
+  }
+
+  .s2s__head { display: grid; align-content: start; gap: 0.18rem; }
+
+  .s2s__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .s2s__label {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s2s__meaning {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .s2s__value {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
+    line-height: 1.22;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+  }
+
+  .s2s__value--strong {
+    font-size: clamp(1.25rem, 3.2vw, 1.875rem);
+    font-weight: 500;
+    letter-spacing: -0.032em;
+  }
+
+  .s2s__methods,
+  .s2s__prog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .s2s__method {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.1rem;
+  }
+
+  .s2s__method-name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s2s__method-line {
+    grid-column: 2;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .s2s__principles { display: grid; gap: 0.6rem; margin: 0; }
+  .s2s__principles dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+  .s2s__principles dd {
+    margin: 0.15rem 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .s2s__zone {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.6rem;
+    padding-bottom: 0.55rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .s2s__zone--opt { border-left: 1px dashed var(--pencil); padding-left: 0.6rem; }
+
+  .s2s__zone-n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--pencil);
+    padding-top: 0.2rem;
+  }
+
+  .s2s__zone-name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .s2s__zone-detail {
+    grid-column: 2;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .s2s__zone-flag {
+    grid-column: 2;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .s2s__foot {
+    margin-top: 0.9rem;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  /* =========================================================================
+     MODEL 01 — the client flashcards.
+
+     Both faces are absolutely positioned, so the card's height comes from
+     `.fc__inner` and not from whichever face happens to be showing. A card
+     that grew and shrank as it turned would move the three cards beside it.
+     ====================================================================== */
+
+  .fc-grid {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 680px) {
+    .fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1080px) {
+    .fc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .fc { perspective: 1400px; }
+
+  /* Both faces occupy one grid cell, so the card is as tall as its taller
+     face and no taller. A fixed height was the alternative and it is wrong
+     at both ends: too short at 375px, where the question wraps to five
+     lines and the concept fell off the bottom, and half empty on a wide
+     screen, where the front has four lines of text in a 32rem box. */
+  .fc__inner {
+    position: relative;
+    display: grid;
+    min-height: 22rem;
+    transform-style: preserve-3d;
+    transition: transform 550ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  .fc[data-flipped="true"] .fc__inner { transform: rotateY(180deg); }
+
+  /* The flip is the animation, not the interaction. Removing the transition
+     leaves the card turning at once, which is what a reader who asked for
+     less motion asked for. */
+  @media (prefers-reduced-motion: reduce) {
+    .fc__inner { transition: none; }
+  }
+
+  .fc__face {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper-raised);
+  }
+
+  .fc__back { transform: rotateY(180deg); padding: 1.1rem; }
+
+  .fc__turn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.1rem;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+
+  .fc__turn:hover { background: var(--paper); }
+
+  .fc__turn:focus-visible {
+    outline: 2px solid var(--signal-deep);
+    outline-offset: -3px;
+  }
+
+  .fc__portrait {
+    display: grid;
+    place-items: center;
+    height: 10rem;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+    border: 1px dashed var(--rule-strong);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .fc__portrait:has(img) { border-style: solid; background: none; }
+  .fc__portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+  .fc__portrait-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .fc__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .fc__name,
+  .fc__unnamed {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .fc__unnamed {
+    align-self: start;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    border: 1px dashed var(--rule-strong);
+    padding: 0.2rem 0.4rem;
+  }
+
+  .fc__role {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-top: 0.3rem;
+  }
+
+  .fc__where {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-top: 0.3rem;
+  }
+
+  .fc__resp {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+    margin-top: 0.55rem;
+  }
+
+  .fc__hint {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .fc__hint-glyph {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--signal);
+    font-size: 12px;
+  }
+
+  .fc__turn:hover .fc__hint-glyph { border-color: var(--ink); }
+
+  .fc__back-body { flex: 1; min-height: 0; }
+
+  .fc__back-who {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .fc__fields { display: grid; gap: 0.75rem; margin: 0.85rem 0 0; }
+
+  .fc__fields dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .fc__fields dd { margin: 0.2rem 0 0; }
+
+  .fc__q { font-size: 13px; line-height: 1.45; color: var(--ink); }
+
+  .fc__obj {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--signal-deep);
+  }
+
+  .fc__rec {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .fc__concept {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .fc__awaiting {
+    margin-top: 0.85rem;
+    padding: 0.85rem;
+    border: 1px dashed var(--rule-strong);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .fc__awaiting-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .fc__awaiting-what {
+    margin-top: 0.4rem;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .fc__awaiting-needs {
+    margin-top: 0.4rem;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .fc__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding-top: 0.5rem;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .fc__go {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    box-shadow: inset 0 -2px 0 var(--signal);
+  }
+
+  .fc__go--off { color: var(--pencil); box-shadow: inset 0 -2px 0 var(--rule); }
+
+  .fc__back-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fc__back-btn:hover { color: var(--ink); }
+
+  .fc__ids {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  /* =========================================================================
+     The Experience Translation method page.
+     ====================================================================== */
+
+  .xmp { margin-top: 1.75rem; }
+
+  .xmp__row {
+    display: grid;
+    gap: 1.25rem;
+    padding: 2rem 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+
+  @media (min-width: 760px) {
+    .xmp__row { grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; }
+  }
+
+  .xmp__plate { align-self: start; }
+
+  .xmp__figure {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .xmp__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .xmp__name {
+    margin-top: 0.3rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .xmp__line {
+    margin-top: 0.6rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    line-height: 1.35;
+    color: var(--graphite);
+  }
+
+  .xmp__detail { margin-top: 1.1rem; display: grid; gap: 0.7rem; }
+
+  .xmp__detail dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .xmp__detail dd {
+    margin: 0.2rem 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* =========================================================================
+     MODEL 03 — three opportunity cards.
+     ====================================================================== */
+
+  .m03__objective {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .m03__objective-value {
+    margin-top: 0.6rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+    color: var(--signal);
+  }
+
+  .m03__objective-value--off {
+    color: color-mix(in srgb, var(--paper) 45%, transparent);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .m03__objective-note {
+    margin-top: 0.6rem;
+    font-size: 13px;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--paper) 70%, transparent);
+  }
+
+  .m03__cards {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .m03__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .m03__card {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .m03__plate {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px dashed var(--rule-strong);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .m03__plate:has(img) { border-style: solid; background: none; }
+  .m03__plate img { width: 100%; height: 100%; object-fit: cover; }
+
+  .m03__plate-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .m03__n {
+    margin-top: 0.7rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .m03__name {
+    margin-top: 0.25rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .m03__where {
+    margin-top: 0.3rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .m03__fields { margin: 0.9rem 0 0; display: grid; gap: 0.5rem; }
+
+  .m03__field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .m03__field dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .m03__field dd { margin: 0; font-size: 13px; color: var(--ink); text-align: right; }
+
+  .m03__reserved {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    border: 1px dashed var(--rule-strong);
+    padding: 0.12rem 0.35rem;
+  }
+
+  .m03__atlas {
+    margin-top: 0.9rem;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.65rem 0.75rem;
+    background: var(--paper-sunk);
+  }
+
+  .m03__atlas a {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .m03__atlas span { font-size: 12px; line-height: 1.5; color: var(--graphite); }
+
+  .m03__proposal {
+    margin-top: 0.9rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .m03__proposal-state {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .m03__proposal--recon { border-left: 3px solid var(--red); padding-left: 0.65rem; }
+  .m03__proposal--recon .m03__proposal-state { color: var(--red); }
+
+  .m03__go {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .m03__go--off { color: var(--pencil); }
+
+  /* =========================================================================
+     THE STRATEGY BOARD — Phase 2 sections.
+
+     The commission at the top, the Strategy-to-Space chain as the board's
+     major component, and the three-step ladder that keeps an intention from
+     reading as a result.
+     ====================================================================== */
+
+  .s12__frame {
+    margin-top: 0.9rem;
+    display: grid;
+    gap: 1rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+  }
+
+  @media (min-width: 900px) {
+    .s12__frame { grid-template-columns: 1fr 1.6fr 1fr; gap: 2rem; }
+  }
+
+  .s12__frame dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .s12__frame dd {
+    margin: 0.35rem 0 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .s12__frame-q {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(0.9375rem, 1.8vw, 1.0625rem) !important;
+    line-height: 1.4 !important;
+    color: var(--ink) !important;
+  }
+
+  .s12__frame-obj {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 1.0625rem !important;
+    font-weight: 500;
+    line-height: 1.2 !important;
+    color: var(--signal-deep) !important;
+  }
+
+  /* The one section that gets its own ground. It is the only part of the
+     board that shows the practice's own argument end to end. */
+  .s12__sec--major {
+    margin-top: clamp(2rem, 5vw, 3.25rem);
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    background: var(--paper-sunk);
+  }
+
+  .s12__ladder {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 820px) {
+    .s12__ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  }
+
+  .s12__rung {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding-top: 0.7rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .s12__rung--intent { border-top-color: var(--signal-deep); }
+
+  .s12__rung-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .s12__rung--intent .s12__rung-label { color: var(--signal-deep); }
+
+  .s12__rung-meaning {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--pencil);
+  }
+
+  .s12__rung-value {
+    margin-top: 0.3rem;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* =========================================================================
+     THE PRACTICE ARC — Research → Strategy → Experience → Space.
+
+     Four stages across the page, each saying whether it is built or still
+     in progress, then the Decision Gap at display scale beside the
+     measurement caveat. The caveat is the smaller of the two on purpose:
+     it qualifies the claim, it is not a second claim.
+     ====================================================================== */
+
+  .tlr-arc-band { background: var(--paper-sunk); }
+
+  .tlr-arc__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    font-weight: 500;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .tlr-arc {
+    list-style: none;
+    margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .tlr-arc { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+  }
+
+  .tlr-arc__stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.8rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .tlr-arc__n {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .tlr-arc__name {
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .tlr-arc__role {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+    margin-top: 0.2rem;
+  }
+
+  .tlr-arc__body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin-top: 0.5rem;
+  }
+
+  .tlr-arc__state {
+    align-self: start;
+    margin-top: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border: 1px dashed var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .tlr-arc__state--on {
+    border-style: solid;
+    border-color: var(--signal-deep);
+    color: var(--signal-deep);
+  }
+
+  .tlr-arc__cta {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .tlr-arc__cta:hover { color: var(--signal-deep); }
+
+  .tlr-gap {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  @media (min-width: 900px) {
+    .tlr-gap { grid-template-columns: 1.8fr 1fr; gap: 3rem; }
+  }
+
+  .tlr-gap__label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .tlr-gap__statement {
+    margin-top: 0.6rem;
+    font-family: var(--font-sans), sans-serif;
+    font-size: clamp(1.125rem, 2.6vw, 1.625rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .tlr-gap__side-text {
+    margin-top: 0.6rem;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  .tlr-arc__methods {
+    margin-top: clamp(2rem, 5vw, 2.75rem);
+    padding-top: 1.25rem;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+
+  .tlr-arc__methods-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .tlr-arc__marks {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  }
+
+  .tlr-arc__marks li {
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
+  }
+
+  /* The one place the marks carry a section on their own rather than
+     labelling a row, so they get the larger size. */
+  .tlr-arc__marks .xm--mark { width: 44px; min-width: 44px; }
+
+  .tlr-arc__marks span {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* =========================================================================
+     MODEL 02 — the expression comparison.
+
+     Every row is its own grid with the same template, so a cell lines up
+     with the brand above it without the whole thing being one grid whose
+     children are three levels apart.
+
+     On a phone the row label sits above its three cells and each cell
+     names its own brand, because a column header six rows up is not a
+     header any more.
+     ====================================================================== */
+
+  .cmp { margin-top: 1.5rem; }
+
+  .cmp__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .cmp__tab {
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border: var(--hairline) solid var(--rule-strong);
+    background: none;
+    cursor: pointer;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .cmp__tab:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* `:hover` counts as a class, so `.cmp__tab:hover` outranks
+     `.cmp__tab--on` and a selected tab went black-on-black while the
+     pointer was still resting on the button that selected it. */
+  .cmp__tab--on,
+  .cmp__tab--on:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .cmp__heads { display: none; }
+
+  .cmp__row {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.1rem 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .cmp__rowhead { display: grid; gap: 0.15rem; align-content: start; }
+
+  .cmp__rowhead-label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .cmp__rowhead-meaning {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--pencil);
+  }
+
+  .cmp__rowhead-flag {
+    justify-self: start;
+    margin-top: 0.25rem;
+    padding: 0.1rem 0.35rem;
+    border: 1px dashed var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .cmp__cell { display: grid; gap: 0.25rem; align-content: start; }
+
+  .cmp__cell-brand {
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .cmp__value { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+
+  .cmp__reserved {
+    padding: 0.5rem 0.6rem;
+    border: 1px dashed var(--rule-strong);
+    background: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--ink) 3.5%, transparent) 0 1px,
+      transparent 1px 9px
+    );
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .cmp__needs {
+    grid-column: 1 / -1;
+    margin-top: 0.3rem;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* Focus: one column forward, the other two held as context. Opacity
+     alone would hide them; they stay readable, just quieter. */
+  .cmp--dim { opacity: 0.42; }
+  .cmp--on .cmp__value { color: var(--ink); }
+
+  @media (max-width: 759px) {
+    /* One brand at a time, when a brand is chosen. */
+    .cmp[data-focus]:not([data-focus="all"]) .cmp--dim { display: none; }
+  }
+
+  @media (min-width: 760px) {
+    .cmp__heads,
+    .cmp__row {
+      display: grid;
+      grid-template-columns: 11rem repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .cmp__heads { padding-bottom: 0.7rem; border-bottom: 2px solid var(--ink); }
+
+    .cmp__head { display: grid; gap: 0.15rem; align-content: start; }
+
+    .cmp__head-code {
+      font-family: var(--font-mono), monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--pencil);
+    }
+
+    .cmp__head-brand {
+      font-family: var(--font-sans), sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .cmp__head-title {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--graphite);
+    }
+
+    .cmp__cell-brand { display: none; }
+    .cmp__needs { grid-column: 2 / -1; }
   }
 
 }

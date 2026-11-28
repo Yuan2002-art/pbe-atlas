@@ -48,6 +48,89 @@ export const INTRODUCTION = {
     "We combine curated industry intelligence, structured decision-making and creative interpretation to develop evidence-led experience strategies.",
 } as const;
 
+/* ---- The practice arc ------------------------------------------------------
+   PHASE 2 §10 — the presentation-level narrative.
+
+   Unnumbered on purpose. The eight approved sections keep their numbers and
+   their wording; this is the line that runs through them, placed where a
+   visitor meets it before the detail rather than assembling it afterwards.
+
+   THE DECISION GAP IS THE THESIS, STATED AS A GAP
+
+   Research tells a brand what has been done. A design tells a client what a
+   space will look like. Between them sits the decision nobody has a method
+   for — what to build, where, and what it would have to prove — and that
+   gap is what this practice is about. Naming it as an opportunity rather
+   than as a solved problem is the honest version: the Decision Tool is
+   built, the evaluation capability is not.
+
+   AND MEASUREMENT IS A FUTURE CAPABILITY. Every KPI in this system is
+   planned. Nothing has been built, nobody has been surveyed, and no
+   commercial performance has been demonstrated. The arc says so at its own
+   fourth stage rather than leaving a reader to infer it from a badge.
+   ------------------------------------------------------------------------- */
+
+export const ARC = {
+  eyebrow: "The practice",
+  title: "Research → Strategy → Experience → Space",
+  lede:
+    "Four stages, and the handoff between each pair is where most of the work is lost. TLR is built around the two in the middle.",
+  stages: [
+    {
+      n: "01",
+      name: "Research",
+      role: "What has been done, and what the source actually says",
+      body:
+        "A register of built brand experiences, each record stating its evidence level and what it does not establish.",
+      href: "/atlas",
+      cta: "Research Atlas",
+      state: "built",
+    },
+    {
+      n: "02",
+      name: "Strategy",
+      role: "What to build, where, and what it has to prove",
+      body:
+        "An approved decision framework, applied question by question, showing the rule behind every answer and stopping where the framework does not reach.",
+      href: "/studio",
+      cta: "Decision Tool",
+      state: "built",
+    },
+    {
+      n: "03",
+      name: "Experience",
+      role: "How the strategy becomes something a visitor can do",
+      body:
+        "Five design methods turn a recommendation into an interaction, a sequence and a programme — and a case states which ones it used.",
+      href: "/scenarios/methods",
+      cta: "Experience Translation",
+      state: "built",
+    },
+    {
+      n: "04",
+      name: "Space",
+      role: "What the designer builds from",
+      body:
+        "Adjacency, sequence and spatial principle — the handoff a designer can work from. Spatial design content is not yet approved for any project, and none is invented in the meantime.",
+      href: "/scenarios",
+      cta: "Strategy & Design",
+      state: "in progress",
+    },
+  ],
+  gap: {
+    label: "The Decision Gap",
+    statement:
+      "Brands can research what others have built and they can commission a design. What they have no method for is the decision in between — what to build, where, and what it would have to prove. That gap is the thesis opportunity this practice is built on.",
+  },
+  evaluation: {
+    label: "Measurement",
+    statement:
+      "An evaluation capability under development, not a validated commercial-performance system. Every KPI in this system is planned: no experience here has been built, no visitor has been surveyed, and no commercial result has been demonstrated.",
+    href: "/strategy/measurement",
+    cta: "The evaluation plan",
+  },
+} as const;
+
 /* ---- 02 Our Perspective --------------------------------------------------- */
 
 export const PERSPECTIVE = {
@@ -320,24 +403,24 @@ export const APPLICATIONS = {
       pattern: "One Partnership, Multiple Perspectives",
       subject: "Nike × Formula 1",
       note: "One partnership read from five different decision-makers' desks.",
-      href: "/scenarios#model-01",
+      href: "/scenarios/model-01",
     },
     {
       code: "Model 02",
       pattern: "One Event, Multiple Brands",
       subject: "UTMB",
       note: "One race week, and the brands that build into it.",
-      href: "/scenarios#model-02",
+      href: "/scenarios/model-02",
     },
     {
       code: "Model 03",
       pattern: "One Client, Multiple Opportunities",
       subject: "Arc'teryx",
       note: "One brand, one director, several possible commissions.",
-      href: "/scenarios#model-03",
+      href: "/scenarios/model-03",
     },
   ],
-  cta: { href: "/scenarios", label: "The scenario portfolio" },
+  cta: { href: "/scenarios", label: "Strategy & Design" },
 } as const;
 
 /* ---- 08 Founder ------------------------------------------------------------

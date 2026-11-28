@@ -271,6 +271,34 @@ export const S02_2: DevelopedCase = {
   modelHref: M02.href,
   demoId: "s02-2",
 
+  /* ---- Phase 2 -----------------------------------------------------------
+     The commission, quoted from the statements Layer B already carries. The
+     question and the objective are the shared ones: that is the model's
+     control, and a per-case copy of either would be a place for them to
+     drift apart. */
+  frame: { client: CLIENT, question: SHARED_QUESTION, objective: SHARED_OBJECTIVE },
+
+  brandIdentity: {
+    status: "awaiting",
+    needs:
+      "The approved brand-identity handoff for Arc'teryx. The case carries the store, the product story and the access position; how the brand's identity should be expressed inside its own store is a separate judgement, and no approved content supplies it.",
+  },
+
+  translation: {
+    status: "awaiting",
+    ids: [],
+    note:
+      "The Experience Translation vocabulary arrived with the Phase 2 brief, after this case's handoff was loaded. Assigning methods now would be a reading of the proposal rather than a decision recorded in it.",
+  },
+
+  spatialPrinciples: null,
+
+  adjacency: {
+    relations: [],
+    basis:
+      "Sequence adjacency is derived from the approved journey. No further relation is stated: the store layout is a planning assumption and the plan is unknown, so nothing else is read.",
+  },
+
   hero: {
     slot: { src: null },
     waiting: "Hero image to come",

@@ -17,9 +17,9 @@ import type { SearchParams } from "@/strategy/engine/input";
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: "Studio",
+  title: "Decision Tool",
   description:
-    "Describe a business question and TLR guides the consultation that turns it into a structured experience strategy.",
+    "Describe a business question and the TLR Decision Tool guides the consultation that turns it into a strategy, a design brief and an evaluation plan.",
 };
 
 /* Approved demonstration briefs. The context itself lives in

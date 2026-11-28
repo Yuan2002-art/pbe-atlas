@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pick } from "@/company/imagery";
 import { getFramework } from "@/strategy/framework/package";
 import { Describe, type Example } from "@/studio/components/Describe";
+import type { SearchParams } from "@/strategy/engine/input";
 
 /* ===========================================================================
    STAGE 01 — DESCRIBE.
@@ -81,7 +82,13 @@ function examples(): Example[] {
   ];
 }
 
-export default function StudioDescribe() {
+export default async function StudioDescribe({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  const params = await searchParams;
+  const initialQuestion = typeof params.cq === "string" ? params.cq : "";
   const pkg = getFramework();
 
   if (pkg.state.kind === "absent") {
@@ -98,5 +105,5 @@ export default function StudioDescribe() {
     );
   }
 
-  return <Describe examples={examples()} />;
+  return <Describe examples={examples()} initialQuestion={initialQuestion} />;
 }

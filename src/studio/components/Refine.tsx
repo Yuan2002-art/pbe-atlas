@@ -66,12 +66,18 @@ export function Refine({
 }) {
   const router = useRouter();
   const [input, setInput] = useState<StrategyInput>(initial);
-  const [openPlain, setOpenPlain] = useState<string | null>(null);
+  /* Eleven chips each with its own help button was still eleven of each.
+     The common five show first, the rest are one control away, and the
+     explanation appears once — for whichever objective is selected. */
+  const [showAll, setShowAll] = useState(
+    () => !!initial.objective && !COMMON.includes(initial.objective),
+  );
 
   const set = <K extends keyof StrategyInput>(key: K, value: StrategyInput[K]) =>
     setInput((prev) => ({ ...prev, [key]: value }));
 
   const missing = missingFields(input);
+  const selected = objectives.find((o) => o.key === input.objective) ?? null;
   const askProof = needsTechnicalSubstance(input);
   const proofOutstanding = technicalSubstanceOutstanding(input);
 
@@ -86,7 +92,15 @@ export function Refine({
     <div className="sv-dark">
       <header className="sv-bar">
         <a href="/" className="sv-word">TLR.</a>
-        <span className="sv-bar__right">02 / Refine</span>
+        <span className="sv-bar__right">
+          <a
+            className="sv-back"
+            href={`/studio${clientQuestion ? `?cq=${encodeURIComponent(clientQuestion)}` : ""}`}
+          >
+            ← Describe
+          </a>
+          02 / Refine
+        </span>
       </header>
 
       <form className="sv-refine" onSubmit={submit}>
@@ -171,11 +185,12 @@ export function Refine({
             made the previous screen long. */}
         <p className="sv-qlabel">What should the experience achieve?</p>
         <div className="sv-chips">
-          {objectives.map((o) => {
-            const on = input.objective === o.key;
-            return (
-              <span key={o.key} className="sv-chipwrap">
+          {(showAll ? objectives : objectives.filter((o) => COMMON.includes(o.key))).map(
+            (o) => {
+              const on = input.objective === o.key;
+              return (
                 <button
+                  key={o.key}
                   type="button"
                   className={`sv-chip${on ? " sv-chip--on" : ""}`}
                   aria-pressed={on}
@@ -185,20 +200,31 @@ export function Refine({
                   {o.exploratory && <i className="sv-chip__flag">exploratory</i>}
                   {o.thinEvidence && <i className="sv-chip__flag">thin evidence</i>}
                 </button>
-                <button
-                  type="button"
-                  className="sv-why"
-                  aria-expanded={openPlain === o.key}
-                  aria-label={`What ${o.name} means`}
-                  onClick={() => setOpenPlain(openPlain === o.key ? null : o.key)}
-                >
-                  ?
-                </button>
-                {openPlain === o.key && <span className="sv-plain">{o.plain}</span>}
-              </span>
-            );
-          })}
+              );
+            },
+          )}
+          {!showAll && (
+            <button
+              type="button"
+              className="sv-chip sv-chip--more"
+              onClick={() => setShowAll(true)}
+            >
+              More objectives
+              <i className="sv-chip__flag">
+                +{objectives.length - objectives.filter((o) => COMMON.includes(o.key)).length}
+              </i>
+            </button>
+          )}
         </div>
+
+        {/* One explanation, for the objective actually chosen — rather than
+            eleven help buttons for eleven options nobody has picked yet. */}
+        {selected && (
+          <p className="sv-selected">
+            <span>{selected.name}</span>
+            {selected.plain}
+          </p>
+        )}
 
         {/* ---- The one conditional field ------------------------------- */}
         {askProof && (
@@ -362,3 +388,14 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
     </label>
   );
 }
+
+/* The five a consultant reaches for most. The other six stay one control
+   away — every supported objective remains selectable, which matters more
+   than the tidiness of the first row. */
+const COMMON = [
+  "OBJ-PRODUCT-UNDERSTANDING",
+  "OBJ-TECH-CREDIBILITY",
+  "OBJ-PARTICIPATION",
+  "OBJ-CULTURAL-RELEVANCE",
+  "OBJ-TRIAL",
+];

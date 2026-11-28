@@ -135,3 +135,61 @@ export function classify(args: {
   }
   return args.outstandingConditions > 0 ? "conditional" : "engine";
 }
+
+/* ---------------------------------------------------------------------------
+   THE UNSUPPORTED PROOF CONFIGURATION — withheld at this layer
+
+   WHAT THE PACKAGE SAYS, verbatim, in two records of
+   `framework-handoff/latest/decision-framework.jsonl`:
+
+     layer_rule · PROOF
+       "Primary if the objective is Trial, Product Understanding or
+        Technical Credibility AND the brand has substance to make operable"
+
+     input_field · Brand · if_unknown
+       "If proof capability or cultural role is not documented, record
+        unknown and DO NOT SELECT THAT LAYER AS PRIMARY ON ASSUMPTION."
+
+   WHAT THE ENGINE ACTUALLY DOES
+
+   It selects PROOF = Primary for those objectives even when
+   `proofCapability` is "unknown", attaches the `if_unknown` sentence to the
+   layer as a condition, and derives a format from the configuration. The
+   configuration page prints that sentence directly underneath a Proof layer
+   it has just made Primary.
+
+   So the research team's S01-2 walkthrough is right: undocumented technical
+   substance prevents a supported primary Proof configuration, and what the
+   interface was showing as a "conditional recommendation" was a
+   recommendation resting on exactly the assumption the package forbids.
+
+   WHY THIS IS FIXED HERE AND NOT IN THE ENGINE
+
+   The Framework and the engine are frozen and may not be changed without
+   separate approval. The instruction where no supported configuration
+   exists is to withhold it — which is a presentation decision, and this is
+   the presentation layer. Discover therefore declines to present a
+   direction and states the limitation, naming the rule and the missing
+   input. `derive()` is untouched, every other route renders exactly what it
+   rendered before, and the underlying defect is reported rather than
+   papered over.
+   ------------------------------------------------------------------------ */
+
+export const PROOF_RULE =
+  "Primary if the objective is Trial, Product Understanding or Technical Credibility and the brand has substance to make operable.";
+
+export const PROOF_IF_UNKNOWN =
+  "If proof capability or cultural role is not documented, record unknown and do not select that layer as primary on assumption.";
+
+/** True where the engine has made Proof primary on an assumption the
+ *  package forbids. The caller withholds the recommendation. */
+export function proofPrimaryOnAssumption(
+  input: StrategyInput,
+  proofRole: string | undefined,
+): boolean {
+  return (
+    needsTechnicalSubstance(input) &&
+    input.proofCapability === "unknown" &&
+    proofRole === "Primary"
+  );
+}

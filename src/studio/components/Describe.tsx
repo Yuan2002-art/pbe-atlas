@@ -36,9 +36,16 @@ export interface Example {
   reserved?: string;
 }
 
-export function Describe({ examples }: { examples: Example[] }) {
+export function Describe({
+  examples,
+  initialQuestion = "",
+}: {
+  examples: Example[];
+  /** Carried back from Refine, so stepping back does not lose the brief. */
+  initialQuestion?: string;
+}) {
   const router = useRouter();
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState(initialQuestion);
 
   const go = (q: string, preset?: Partial<StrategyInput>, from?: string) => {
     const params = new URLSearchParams(

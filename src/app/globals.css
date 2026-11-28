@@ -10398,6 +10398,66 @@ body {
     color: var(--graphite);
   }
 
+
+  /* ---- Refine v0.4b: fewer chips, one explanation ------------------------- */
+
+  .sv-chip--more { border-style: dashed; }
+
+  /* The explanation for the objective actually chosen, rather than eleven
+     help buttons for eleven options nobody has picked yet. */
+  .sv-selected {
+    display: grid;
+    gap: 0.25rem;
+    border-left: 3px solid var(--signal);
+    padding-left: 0.9rem;
+    margin-top: 0.875rem;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(241, 240, 235, 0.72);
+    max-width: 62ch;
+  }
+
+  .sv-selected span {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .sv-back {
+    color: inherit;
+    text-decoration: none;
+    margin-right: 1rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .sv-back:hover { color: var(--paper); }
+
+  /* ---- Describe: compact cards on a phone ---------------------------------
+     Three 4:3 plates stacked at 375px filled two screens before the first
+     one was readable. They now scroll sideways at a size that lets the
+     question stay on screen above them. */
+  @media (max-width: 639px) {
+    .sv-examples {
+      grid-auto-flow: column;
+      grid-auto-columns: 62%;
+      grid-template-columns: none;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 0.75rem;
+      padding-bottom: 0.5rem;
+      margin-inline: -16px;
+      padding-inline: 16px;
+    }
+
+    .sv-example { scroll-snap-align: start; }
+    .sv-example__plate { aspect-ratio: 16 / 10; }
+    .sv-example__label { font-size: 0.9375rem; }
+  }
+
 }
 
 /* --------------------------------------------------------------------------

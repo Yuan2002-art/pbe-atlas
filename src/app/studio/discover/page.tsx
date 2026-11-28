@@ -13,7 +13,13 @@ import {
   type StrategyInput,
 } from "@/strategy/engine/input";
 import { StrategyBoard } from "@/strategy/board/Board";
-import { classify, technicalSubstanceOutstanding } from "@/studio/v4";
+import { strategicStatement } from "@/studio/statement";
+import {
+  PROOF_IF_UNKNOWN,
+  PROOF_RULE,
+  classify,
+  proofPrimaryOnAssumption,
+} from "@/studio/v4";
 
 /* ===========================================================================
    STAGE 03 — DISCOVER.
@@ -211,8 +217,65 @@ export default async function Discover({
     );
   }
 
+  /* ---- Withheld: Proof made primary on a forbidden assumption ----------
+     The package permits a primary Proof layer only where the brand HAS
+     substance to make operable, and states that an undocumented capability
+     must not select the layer on assumption. The engine does it anyway, so
+     the recommendation is withheld here rather than presented as
+     conditional. See the long note in `v4.ts`. */
+  const proofRole = cfg.layers.find((l) => l.layer === "PROOF")?.role;
+  if (proofPrimaryOnAssumption(input, proofRole)) {
+    return shell(
+      <StrategyBoard
+        kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+        title="Further information required."
+        image={null}
+        client={{ label: "The client", lines: clientLines }}
+        objective={{
+          label: "The objective",
+          lines: [objectiveName(input.objective) ?? "—", input.market || "—"],
+        }}
+        question={cq || "No business question was recorded."}
+        intelligence={null}
+        recommendation={{
+          provenance: "incomplete",
+          headline:
+            "No supported configuration exists until the product's technical substance is documented.",
+          body: "This objective rests on the Proof layer, and the framework permits Proof as the primary layer only where the brand has substance that can be made operable. Without it there is no supported configuration to recommend, so none is shown.",
+        }}
+        experience={null}
+        measurement={null}
+        detail={[
+          {
+            title: "The rule this rests on",
+            body: (
+              <>
+                <p className="sb__para">
+                  <strong>Layer rule · Proof.</strong> {PROOF_RULE}
+                </p>
+                <p className="sb__para">
+                  <strong>Input field · Brand, if unknown.</strong> {PROOF_IF_UNKNOWN}
+                </p>
+                <p className="sb__para sb__para--quiet">
+                  Both are quoted from the approved decision framework. Supplying the
+                  technical substance, or choosing an objective that does not rest on
+                  Proof, resolves it.
+                </p>
+              </>
+            ),
+          },
+        ]}
+        footerRight={
+          <Link href={back(input, cq)} className="sb__link">
+            Supply the technical substance →
+          </Link>
+        }
+      />,
+    );
+  }
+
   /* ---- A derived recommendation ---------------------------------------- */
-  const proofOutstanding = technicalSubstanceOutstanding(input);
+  const proofOutstanding = false;
   const provenance = classify({
     ok: out.ok,
     hasFormat: true,
@@ -226,10 +289,15 @@ export default async function Discover({
   const kpis = out.measurement?.kpis ?? [];
   const primaryKpi = kpis.find((k) => k.slot === "primary");
 
+  /* The format is a classification; this turns it into a sentence using
+     only values the engine returned. Where it cannot be assembled the
+     classification stands unchanged — nothing is invented to fill it. */
+  const statement = strategicStatement(cfg, fmt, out.diagnosis?.proofNeed.value ?? null);
+
   return shell(
     <StrategyBoard
       kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
-      title={fmt.candidates[0] ?? "Recommended direction"}
+      title={statement ? statement.text : fmt.candidates[0] ?? "Recommended direction"}
       image={null}
       client={{
         label: "The client",
@@ -250,8 +318,8 @@ export default async function Discover({
       intelligence={null}
       recommendation={{
         provenance,
-        headline: fmt.candidates.join(" / "),
-        body: fmt.why,
+        headline: statement ? statement.text : fmt.candidates.join(" / "),
+        body: `${statement ? `Format: ${statement.classification}. ` : ""}${fmt.why}`,
         condition: proofOutstanding
           ? "Conditional on documented product substance, which has not been confirmed"
           : undefined,

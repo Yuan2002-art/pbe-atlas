@@ -1,6 +1,7 @@
 # Phase 2 — scale correction: asset and content-completeness report
 
-Branch: `feature/research-visualization-v0.1`
+Preview: <https://pbe-atlas-5055pro2k-yuan-66ba.vercel.app>
+Branch: `feature/research-visualization-v0.1` · commits `5f65110`, `eed66a5`
 `main` untouched · Production untouched · every earlier preview still live
 
 ---

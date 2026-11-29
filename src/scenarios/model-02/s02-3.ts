@@ -274,7 +274,7 @@ export const S02_3: DevelopedCase = {
 
   exploration: {
     href: "/scenarios/exploration/cutaway-lab",
-    label: "Three architectures for the Cutaway Lab",
+    label: "Three spatial proposals for the Cutaway Lab",
   },
 
   brandIdentity: {

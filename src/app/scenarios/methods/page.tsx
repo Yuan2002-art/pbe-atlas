@@ -111,10 +111,10 @@ export default function MethodsPage() {
               method differed. That exists, so it is shown rather than
               described. */}
           <section className="s12__sec s12__sec--major">
-            <p className="s12__label">One recommendation, three methods, three buildings</p>
+            <p className="s12__label">One recommendation, three methods, three installations</p>
             <p className="s12__lead">
               Same brand, same event, same approved recommendation, same six-step
-              journey. Change which method does the translating and the architecture
+              journey. Change which method does the translating and the installation
               changes with it.
             </p>
 
@@ -142,7 +142,7 @@ export default function MethodsPage() {
 
             <p className="s12__note">
               Nothing derived these. The methods were named by the owner for each
-              option and the buildings were designed against them — which is the only
+              option and the installations were designed against them — which is the only
               direction this works in. No engine maps an objective to a method, and no
               method produces a building on its own.
             </p>

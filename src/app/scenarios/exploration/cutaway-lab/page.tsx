@@ -8,7 +8,7 @@ import { Switcher } from "@/design/concepts/Switcher";
 import { BackLink } from "@/components/ui/BackLink";
 
 /* ===========================================================================
-   HOKA — three architectures for one approved recommendation.
+   HOKA — three installations for one approved recommendation.
 
    WHY THIS PAGE IS NOT ON THE CASE PAGE
 
@@ -21,9 +21,9 @@ import { BackLink } from "@/components/ui/BackLink";
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: "Cutaway Lab — three architectures",
+  title: "Cutaway Lab — three spatial proposals",
   description:
-    "Three conceptual spatial proposals for HOKA's Cutaway Lab at Chamonix race week: an exploded pavilion, a motion loop and a terrain.",
+    "Three conceptual installations for HOKA's Cutaway Lab at Chamonix race week, inside a venue the brand does not own: an exploded display, a motion loop and a kit of terrain modules.",
 };
 
 export default function CutawayLabExploration() {
@@ -62,8 +62,8 @@ export default function CutawayLabExploration() {
           <section className="s12__sec">
             <p className="s12__label">Three answers to one recommendation</p>
             <p className="s12__lead">
-              A stack, a loop and a terrain. Not three versions of one building: three
-              different ideas about how a person comes to understand a race shoe.
+              A display rig, a route and a kit of furniture. All three sit inside a venue
+              somebody else owns, and none of them is taller than the people using it.
             </p>
             <ul className="dx__strip">
               {CUTAWAY_LAB_OPTIONS.map((o) => (
@@ -79,16 +79,20 @@ export default function CutawayLabExploration() {
             </ul>
             <p className="s12__note">
               Each drawing is conceptual and carries no scale, no dimension and no site. The
-              three are drawn from one viewpoint at one projection so that they can be
-              compared; that is the only thing they have in common.
+              venue is drawn ghost in every view because it already exists and belongs to
+              somebody else — everything solid is what TLR would add to it.
             </p>
           </section>
 
           {/* ---- Each in full ------------------------------------------- */}
           <section className="s12__sec s12__sec--major">
             <p className="s12__label">Explore each proposal</p>
+            <p className="s12__lead">
+              Each is drawn twice — once to show how it goes together, once from standing
+              height to show what a visitor actually sees.
+            </p>
             <Switcher
-              label="Architectural option"
+              label="Spatial option"
               tone="lettered"
               items={CUTAWAY_LAB_OPTIONS.map((o) => ({
                 id: o.id,
@@ -103,33 +107,40 @@ export default function CutawayLabExploration() {
           <section className="s12__sec">
             <p className="s12__label">What the owner is deciding</p>
             <p className="s12__lead">
-              Which architectural ideas to develop — not which building to put up.
+              Which spatial ideas to develop — not which object to build.
             </p>
             <ul className="dx__decide">
               <li>
                 <span>The separation</span>
-                Layers pulled apart and read from below. Strongest product argument, hardest
-                access problem.
+                The shoe&rsquo;s layers pulled apart as open trays at hand height. Strongest
+                product argument; needs staffing and has nowhere to hide anything.
               </li>
               <li>
-                <span>The compression</span>
-                Attention produced by narrowing a path rather than by a sign. Strongest
-                behavioural argument, least visible from outside.
+                <span>The sequence</span>
+                Attention produced by the spacing of plinths rather than by a sign.
+                Cheapest to move; disappears in a crowd.
               </li>
               <li>
-                <span>The made ground</span>
-                A step that is a seat on one side and a display on the other. Strongest at a
-                race week, weakest at explaining a shoe.
+                <span>The furniture</span>
+                One module in three heights, grouped differently through the week.
+                Only one of the three a visitor would stay in; weakest at explaining a shoe.
               </li>
               <li>
                 <span>Any two of them</span>
-                The moves are separable. A terrain with one compressed, covered stretch is a
-                legitimate fourth option, and so is a stack set into a terrace.
+                The moves are separable. A rig standing in a cluster of modules is a
+                legitimate fourth option, and so is a route between three rigs.
               </li>
             </ul>
+            <div className="xa">
+              <p className="xa__label">Awaiting approved content</p>
+              <p className="xa__what">
+                The owner&rsquo;s final selected combination of A, B and C.
+              </p>
+              <p className="xa__needs">{CUTAWAY_LAB.combination.needs}</p>
+            </div>
             <p className="s12__note">
-              None of the three is recommended here. Selecting between architectural options is
-              a design decision and the framework does not make it — the engine fails closed on
+              None of the three is recommended here. Choosing between them is a design
+              decision and the framework does not make it — the engine fails closed on
               exactly this kind of question, and so does this page.
             </p>
           </section>

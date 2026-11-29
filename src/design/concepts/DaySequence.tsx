@@ -93,24 +93,31 @@ export function DaySequence({ days }: { days: DayView[] }) {
           <h4 className="dseq__title">{day.title}</h4>
           <p className="dseq__body">{day.body}</p>
 
+          {/* Illustrative design quantities, derived from the panel
+              coordinates. Labelled as quantities and not as counts of
+              anything that happened, because a number beside a drawing of
+              an event reads as a forecast unless it says otherwise. */}
           <dl className="dseq__tally">
             <div>
-              <dt>Installed modules</dt>
+              <dt>Prepared panels</dt>
               <dd>{day.tally.installed}</dd>
             </div>
             <div>
-              <dt>Contributed since day 01</dt>
+              <dt>Panels carrying cards</dt>
               <dd className="dseq__tally--on">{day.tally.added}</dd>
             </div>
             <div>
-              <dt>Installed modules moved</dt>
+              <dt>Prepared panels moved</dt>
               <dd>{day.tally.moved}</dd>
             </div>
             <div>
-              <dt>Panels in the space</dt>
+              <dt>Panels in the room</dt>
               <dd>{day.tally.total}</dd>
             </div>
           </dl>
+          <p className="dseq__caveat">
+            Illustrative design quantities, not an attendance or contribution forecast.
+          </p>
 
           <p className="dseq__clusters">
             {day.clusters.length > 0 ? (

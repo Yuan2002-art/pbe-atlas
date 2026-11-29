@@ -14969,6 +14969,326 @@ body {
     .mc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
+  /* ---- The eye-level view ------------------------------------------------
+     Shares the tone classes with the axonometric on purpose: the two views
+     of one installation are drawn in the same language, so a reader does
+     not have to learn a second one. */
+
+  .ey {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .ey path,
+  .ey circle {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ey__horizon {
+    fill: none;
+    stroke: rgba(23, 23, 22, 0.35);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+  }
+
+  .ey__horizon-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: rgba(23, 23, 22, 0.4);
+  }
+
+  .ey__label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    fill: var(--graphite);
+  }
+
+  .ey__wheel {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  /* ---- Two views side by side -------------------------------------------- */
+
+  .ob__views { display: grid; gap: 1rem; }
+
+  .ob__cap span {
+    display: block;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  /* ---- The kit ------------------------------------------------------------ */
+
+  .kit {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .kit__item {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.6rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .kit__name {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+
+  .kit__count {
+    margin: 0.1rem 0 0.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .kit__count span {
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .kit__count em {
+    font-style: normal;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-right: 0.5rem;
+  }
+
+  .kit__what { margin: 0; font-size: 0.88rem; line-height: 1.55; }
+
+  .kit__role {
+    margin: 0.15rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Surfaces and reach -------------------------------------------------- */
+
+  .sf { margin: 0 0 1rem; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+
+  .sf__item {
+    display: grid;
+    gap: 0.1rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.45rem;
+  }
+
+  .sf__h {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    justify-self: start;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--graphite);
+  }
+
+  .sf__h--both { border-color: var(--signal); background: var(--signal-sunk); color: var(--signal-deep); }
+
+  .sf__name { font-size: 0.94rem; font-weight: 600; }
+  .sf__what { font-size: 0.86rem; line-height: 1.55; color: var(--graphite); }
+
+  .ob__list--access li::before { content: "◇"; color: var(--signal-deep); font-size: 0.7rem; top: 0.2rem; }
+
+  /* ---- Light --------------------------------------------------------------- */
+
+  .ob__light {
+    margin: 0.9rem 0 0;
+    border-left: 3px solid var(--signal);
+    padding: 0.55rem 0.9rem;
+    background: var(--signal-sunk);
+  }
+
+  .ob__light-label {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .ob__light p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+
+  /* ---- The earlier study, closed ------------------------------------------- */
+
+  .ob__earlier {
+    margin-top: 2.2rem;
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 0.8rem;
+  }
+
+  .ob__earlier > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .ob__earlier > summary::-webkit-details-marker { display: none; }
+  .ob__earlier > summary:hover { color: var(--ink); }
+  .ob__earlier[open] > summary span { transform: rotate(45deg); }
+  .ob__earlier > summary span { display: inline-block; transition: transform 160ms ease; }
+
+  .ob__earlier-body { padding-top: 0.8rem; }
+
+  .ob__earlier .ax { opacity: 0.62; }
+
+  /* The two views stay stacked at every width. The option board sits in a
+     reading column, so side by side gives each drawing about 250px — at
+     which point a conceptual line drawing with figures in it is no longer
+     a drawing. Depth beats adjacency here. */
+
+  @media (min-width: 760px) {
+    .kit__item { grid-template-columns: 11rem 1fr; gap: 0.15rem 1.2rem; }
+    .kit__count { grid-row: 2; grid-column: 1; margin: 0; }
+    .kit__name { grid-column: 1; }
+    .kit__what { grid-column: 2; grid-row: 1; }
+    .kit__role { grid-column: 2; grid-row: 2; margin: 0; }
+    .sf__item { grid-template-columns: 9rem 1fr; gap: 0.15rem 1.2rem; align-items: start; }
+    .sf__h { grid-row: span 2; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ob__earlier > summary span { transition: none; }
+  }
+
+  /* ---- The scale, stated once -------------------------------------------- */
+
+  .sc-scale {
+    margin-top: 2.6rem;
+    margin-bottom: 1rem;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.1rem 0 1.4rem;
+  }
+
+  .sc-scale__label {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .sc-scale__statement {
+    margin: 0 0 1.3rem;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+
+  .sc-scale__cols { display: grid; gap: 1.2rem; }
+
+  .sc-scale__h {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sc-scale__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; }
+
+  .sc-scale__list li {
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .sc-scale__list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-mono), monospace;
+  }
+
+  .sc-scale__list--yes li::before { content: "+"; color: var(--signal-deep); }
+  .sc-scale__list--no li::before { content: "\2212"; color: var(--red); }
+  .sc-scale__list--yes + * { margin-top: 0; }
+
+  .sc-scale__test {
+    margin: 1.2rem 0 0;
+    border-left: 3px solid var(--signal);
+    padding: 0.55rem 0.9rem;
+    background: var(--signal-sunk);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 70ch;
+  }
+
+  /* ---- Scale briefs on the cards ----------------------------------------- */
+
+  .m03__scale {
+    margin: 0.7rem 0 0;
+    border-left: 2px solid var(--signal);
+    padding-left: 0.65rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .m03__scale span {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+    margin-bottom: 0.15rem;
+  }
+
+  .fc__scale {
+    margin: 0.45rem 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--graphite);
+    border-left: 2px solid var(--signal);
+    padding-left: 0.5rem;
+  }
+
+  .dseq__caveat {
+    margin: 0.5rem 0 0;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--graphite);
+    font-style: italic;
+  }
+
+  @media (min-width: 760px) {
+    .sc-scale__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  }
+
 }
 
 /* --------------------------------------------------------------------------

@@ -283,10 +283,34 @@ zoning diagram is an adjacency diagram with no plan geometry.
 Added in Phase 2 creative development. `projection.ts` holds one isometric
 projection and nothing else; `Axon.tsx` holds six primitives — ground plate,
 solid, standing panel, structural cage, figure, label on a leader — and
-`Section.tsx` and `Organisation.tsx` hold the other two drawing types. Every
-conceptual drawing on the site is made of those, authored in scene units and
-projected at one angle, so two options for one project can be compared because
-they are literally drawn from the same viewpoint.
+`Section.tsx`, `Organisation.tsx` and `Eye.tsx` hold the other drawing types.
+Every conceptual drawing on the site is made of those, authored in scene units
+and projected at one angle, so two options for one project can be compared
+because they are literally drawn from the same viewpoint.
+
+**The scale is installation scale, and it is written down in `scale.ts`
+because the first round got it wrong.** TLR designs what stands on a floor
+somebody else owns: installations, display systems, interaction points,
+furniture, the sequence between them, their material and their light. Not
+envelopes, roofs, structure or circulation between levels. The venue exists
+already and is drawn **ghost** in every view — that one mark carries the whole
+correction, and a proposal that needs a solid venue is a proposal that has
+drifted.
+
+Two things enforce it rather than merely stating it:
+
+- **`Figure` takes a height in scene units**, defaulting to 1.7. The first
+  version drew every figure at a fixed 13px whatever the drawing, so a person
+  was whatever fraction of the geometry the geometry happened to be — which is
+  exactly how a set of installation drawings came to read as buildings. A
+  figure is the only scale reference these drawings have, so it is the one
+  thing that must be measured.
+- **`Eye.tsx` is the second projection**: one-point perspective with the
+  horizon at standing eye height. An axonometric of a display rig and an
+  axonometric of a building look alike; an eye-level view of the two does not.
+  Every option is drawn both ways, and the drawing test is in `scale.ts` —
+  the people are taller than the proposal, or it is clearly furniture beside
+  them.
 
 Four tones carry the whole legend, the same four everywhere: carbon is fixed,
 outlined is movable, Signal Green is the element the concept turns on, dashed
@@ -303,9 +327,14 @@ Three rules the layer exists to keep:
    carries its conceptual stamp *inside the viewBox*, because a caption can be
    cropped out of a screenshot and a line in the picture cannot.
 2. **Options house the approved journey; they do not rewrite it.** The three
-   HOKA architectures import `S02_3.journey.nodes` and differ only in where
+   HOKA installations import `S02_3.journey.nodes` and differ only in where
    each approved step happens. That is what makes them comparable and what
-   stops an architectural idea becoming a strategy change.
+   stops a design idea becoming a strategy change.
+
+   Each option also carries the **building-scale study it was reduced from**,
+   in a closed disclosure at the foot of its board. The owner asked for those
+   to survive the correction; they are history, never the lead drawing, and
+   `OptionBoard` puts them last for that reason.
 3. **Counts are computed from the geometry.** The Field Notes day sequence
    derives how many panels were contributed and how many were moved from the
    panel coordinates themselves, so the page can never state a number the
@@ -353,6 +382,14 @@ opportunities, twelve reserved fields).
 - Research = complete · Framework = approved · KPI / Measurement = approved ·
   Experience Brief System = approved · Decision-Support System = built ·
   **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **Phase 2 scale correction = built** — the design explorations are
+  installations inside existing venues rather than buildings: a stepped
+  display rig, a route of plinths and a kit of modules for HOKA; a
+  worktable, review station and movable panels for Field Notes. Every
+  option gains an eye-level view, a modular kit with illustrative
+  quantities, the surfaces a visitor touches and how they are reached.
+  **The eleven-case integration is blocked**: the consolidated Phase 2
+  handoff has not arrived, and no case content is written from the brief.
 - **Phase 2 creative development = built** — the five named client
   flashcards with their concept titles and spatial principles, the
   visual-first Model 02 brand expressions, the four access routes on

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { box, d, d2, iso, panel, plate, type P2, type P3 } from "@/design/projection";
+import { box, d, d2, iso, K, panel, plate, type P2, type P3 } from "@/design/projection";
 
 /* ===========================================================================
    The axonometric primitives.
@@ -239,9 +239,29 @@ export function Cage({
    wherever it stands. An architectural drawing without people is a model
    photograph; with them it is a proposal about what somebody does there. */
 
-export function Figure({ at, flip, size = 1 }: { at: P3; flip?: boolean; size?: number }) {
+/** A standing person, 1.7 scene units tall unless told otherwise.
+ *
+ *  THE HEIGHT IS IN SCENE UNITS, AND THAT CHANGED FOR A REASON. The first
+ *  version drew every figure at a fixed 13px whatever the drawing, so a
+ *  person was whatever fraction of the geometry the geometry happened to be
+ *  — which is precisely how a set of installation drawings came to read as
+ *  buildings. A figure is the only scale reference these drawings have, so
+ *  it is the one thing that must be measured. `h` is a height in the same
+ *  units the scene is authored in. */
+export function Figure({
+  at,
+  flip,
+  size = 1,
+  h = 1.7,
+}: {
+  at: P3;
+  flip?: boolean;
+  size?: number;
+  h?: number;
+}) {
   const [sx, sy] = iso(at);
-  const s = 13 * size;
+  // Foot to crown is s * 1.76 in the geometry below.
+  const s = ((h * K) / 1.76) * size;
   const f = flip ? -1 : 1;
   return (
     <g className="ax__fig" transform={`translate(${round(sx)} ${round(sy)})`}>

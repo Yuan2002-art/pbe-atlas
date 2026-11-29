@@ -7,20 +7,32 @@ import { TranslationRow } from "@/design/TranslationRow";
 import type { SpatialOption } from "@/design/concepts/types";
 
 /* ===========================================================================
-   One architectural option, in full.
+   One spatial option, in full.
 
-   The order is the order an architect would present in, and it is the
-   same for every option so the three can be read against each other:
-   what it is → what it looks like → the moves → how it is organised →
-   what it does in section → how it houses the approved journey → what has
-   to be next to what → which design methods → material → size → what it
-   is good at and what it costs.
+   The order is the order a designer would present in, and it is the same
+   for every option so the three can be read against each other:
+
+     what it is  →  how it goes together  →  what you see standing in it  →
+     the moves  →  the kit it is made of  →  what you touch and how you
+     reach it  →  how it is organised  →  how it houses the approved
+     journey  →  what must be next to what  →  which design methods  →
+     material and light  →  size  →  what it is good at and what it costs.
 
    Every one of those is drawn from the option's own data. This file
    decides nothing.
+
+   THE EARLIER STUDY IS LAST AND CLOSED. Each option was reduced from a
+   building-scale study, and the owner asked for those to be kept. They sit
+   in a disclosure at the foot, labelled as history, so a reader meets the
+   proposal before they meet what it used to be.
    =========================================================================== */
 
 export function OptionBoard({ option }: { option: SpatialOption }) {
+  const kitTotal = option.kit.reduce(
+    (acc, k) => [acc[0] + k.count[0], acc[1] + k.count[1]] as [number, number],
+    [0, 0] as [number, number],
+  );
+
   return (
     <article className="ob">
       {/* ---- What it is ------------------------------------------------- */}
@@ -36,16 +48,36 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
 
       <p className="ob__concept">{option.concept}</p>
 
-      {/* ---- The drawing ------------------------------------------------ */}
-      <figure className="ob__fig ob__fig--axon">
-        <Axon view={option.axonView}>{option.axon}</Axon>
-        <figcaption className="ob__cap">{option.axonReading}</figcaption>
-      </figure>
-      <AxonKey />
+      {/* ---- The two drawings ------------------------------------------- */}
+      <div className="ob__views">
+        <figure className="ob__fig ob__fig--axon">
+          <Axon view={option.axonView}>{option.axon}</Axon>
+          <figcaption className="ob__cap">
+            <span>How it goes together</span>
+            {option.axonReading}
+          </figcaption>
+        </figure>
+
+        <figure className="ob__fig ob__fig--axon">
+          {option.eye}
+          <figcaption className="ob__cap">
+            <span>What a visitor sees</span>
+            {option.eyeReading}
+          </figcaption>
+        </figure>
+      </div>
+      <AxonKey
+        items={[
+          { tone: "base", label: "Structural element of the installation" },
+          { tone: "module", label: "Movable display module" },
+          { tone: "added", label: "The element the concept turns on" },
+          { tone: "ghost", label: "The existing venue — not designed here" },
+        ]}
+      />
 
       {/* ---- The moves --------------------------------------------------- */}
       <section className="ob__sec">
-        <p className="ob__label">The architectural moves</p>
+        <p className="ob__label">The design moves</p>
         <ol className="ob__moves">
           {option.moves.map((m, i) => (
             <li key={m.label}>
@@ -57,9 +89,55 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
         </ol>
       </section>
 
-      {/* ---- Organisation and section, side by side on a wide screen ---- */}
+      {/* ---- The kit ------------------------------------------------------ */}
+      <section className="ob__sec ob__sec--major">
+        <p className="ob__label">The kit it is made of</p>
+        <p className="ob__note">
+          Every part is repeated. Counts are illustrative design quantities for a compact
+          and an expanded arrangement — {kitTotal[0]} parts and {kitTotal[1]} — not an
+          order, a budget or a forecast of anything.
+        </p>
+        <ul className="kit">
+          {option.kit.map((k) => (
+            <li key={k.name} className="kit__item">
+              <p className="kit__name">{k.name}</p>
+              <p className="kit__count">
+                <span>{k.count[0]}</span>
+                <em>compact</em>
+                <span>{k.count[1]}</span>
+                <em>expanded</em>
+              </p>
+              <p className="kit__what">{k.what}</p>
+              <p className="kit__role">{k.role}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---- Touch and reach ---------------------------------------------- */}
       <section className="ob__sec">
-        <p className="ob__label">Spatial organisation and section</p>
+        <p className="ob__label">What a visitor touches, and how they reach it</p>
+        <ul className="sf">
+          {option.surfaces.map((s) => (
+            <li key={s.name} className="sf__item">
+              <span className={`sf__h sf__h--${s.height}`}>
+                {s.height === "both" ? "seated + standing" : s.height}
+              </span>
+              <span className="sf__name">{s.name}</span>
+              <span className="sf__what">{s.what}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="ob__list ob__list--access">
+          {option.access.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---- Organisation and section ------------------------------------ */}
+      <section className="ob__sec">
+        <p className="ob__label">Arrangement and section</p>
         <div className="ob__pair">
           <div>
             <Organisation spec={option.organisation} />
@@ -105,9 +183,9 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
         <TranslationRow selection={option.methods} />
       </section>
 
-      {/* ---- Material and atmosphere -------------------------------------- */}
+      {/* ---- Material and light -------------------------------------------- */}
       <section className="ob__sec">
-        <p className="ob__label">Material and atmospheric direction</p>
+        <p className="ob__label">Material and light</p>
         <dl className="ob__material">
           {option.material.map((m) => (
             <div key={m.label}>
@@ -116,6 +194,10 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
             </div>
           ))}
         </dl>
+        <div className="ob__light">
+          <p className="ob__light-label">Lighting</p>
+          <p>{option.lighting}</p>
+        </div>
         <p className="ob__atmos">{option.atmosphere}</p>
       </section>
 
@@ -123,8 +205,8 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
       <section className="ob__sec">
         <p className="ob__label">Compact and expanded</p>
         <p className="ob__note">
-          The same programme at two sizes. No footprint is proposed: what is shown is which
-          relationships survive when there is less room, and what is added when there is more.
+          The same programme at two sizes, made from the same parts. No footprint is
+          proposed: what is shown is which relationships survive when there is less room.
         </p>
         <Footprints options={option.footprints} />
       </section>
@@ -150,6 +232,24 @@ export function OptionBoard({ option }: { option: SpatialOption }) {
           </div>
         </div>
       </section>
+
+      {/* ---- Where it came from ---------------------------------------------- */}
+      {option.earlier && (
+        <details className="ob__earlier">
+          <summary>
+            Earlier building-scale study — {option.earlier.name}
+            <span aria-hidden>+</span>
+          </summary>
+          <div className="ob__earlier-body">
+            <p className="ob__note">{option.earlier.note}</p>
+            <figure className="ob__fig ob__fig--axon">
+              <Axon view={option.earlier.view} label="Earlier exploration / building scale / superseded">
+                {option.earlier.node}
+              </Axon>
+            </figure>
+          </div>
+        </details>
+      )}
     </article>
   );
 }

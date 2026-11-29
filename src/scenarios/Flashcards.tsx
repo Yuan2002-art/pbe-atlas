@@ -182,6 +182,7 @@ function Card({ p }: { p: Perspective }) {
                 <PrincipleMark id={p.principle} />
                 {principle.label}
               </p>
+              {p.scale && <p className="fc__scale">{p.scale}</p>}
             </div>
           </div>
 

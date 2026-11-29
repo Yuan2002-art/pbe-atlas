@@ -1,3 +1,4 @@
+import { SCALE_BRIEFS } from "@/design/scale";
 import type { Slot } from "@/scenarios/case-types";
 
 /* ===========================================================================
@@ -56,6 +57,9 @@ export interface Opportunity {
   fields: { label: string; value: string | null }[];
   /** What the research team still owes this opportunity. */
   pending: string;
+  /** The owner's one-line scale brief: what kind of spatial intervention
+   *  this is. Not a proposal — see `SCALE_BRIEF_NOTE`. */
+  scale?: string;
   /** The status line under the card's action. */
   proposal: { status: "none" | "reconsidering" | "exploring"; note: string };
   /** A design exploration that exists for this opportunity. */
@@ -79,6 +83,7 @@ export const OPPORTUNITIES: Opportunity[] = [
     plate: { src: null },
     atlas: null,
     fields: EMPTY_FIELDS(),
+    scale: SCALE_BRIEFS["wall-to-rock"].text,
     pending:
       "Updated evidence on Los Angeles climbing stores, the brand's existing infrastructure in the city, athlete relationships and the rights position around a Games period.",
     proposal: {
@@ -95,6 +100,7 @@ export const OPPORTUNITIES: Opportunity[] = [
     plate: { src: null },
     atlas: null,
     fields: EMPTY_FIELDS(),
+    scale: SCALE_BRIEFS["care-and-conditions"].text,
     pending:
       "The local market rationale: why Innsbruck, what the city already has, and what a visiting brand would add rather than duplicate.",
     proposal: {
@@ -115,6 +121,7 @@ export const OPPORTUNITIES: Opportunity[] = [
       note: "A researched record of Arc'teryx installations at the 2026 Climb Academy. Evidence about what the brand has done — not a proposal for 2027, and not the concept below.",
     },
     fields: EMPTY_FIELDS(),
+    scale: SCALE_BRIEFS["field-notes"].text,
     pending:
       "The research handoff for the 2027 edition. The spatial exploration below is design work against the owner's creative brief, not a strategy proposal.",
     proposal: {
@@ -123,7 +130,7 @@ export const OPPORTUNITIES: Opportunity[] = [
     },
     exploration: {
       href: "/scenarios/exploration/field-notes",
-      label: "An architecture that accumulates",
+      label: "An installation that accumulates",
     },
   },
 ];

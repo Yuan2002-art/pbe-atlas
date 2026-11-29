@@ -171,6 +171,10 @@ export default function Model02Page() {
 
                   <dl className="xp__rows">
                     <div>
+                      <dt>What is built</dt>
+                      <dd>{e.scale}</dd>
+                    </div>
+                    <div>
                       <dt>What the visitor does</dt>
                       <dd>{e.behaviour}</dd>
                     </div>
@@ -200,7 +204,7 @@ export default function Model02Page() {
                     </Link>
                     {e.id === "s02-3" && (
                       <Link href="/scenarios/exploration/cutaway-lab" className="tlr-link">
-                        Three architectures for this case →
+                        Three spatial proposals for this case →
                       </Link>
                     )}
                   </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Axon, AxonKey } from "@/design/Axon";
+import { Organisation, OrganisationKey } from "@/design/Organisation";
 import { DaySequence } from "@/design/concepts/DaySequence";
 import {
   dayTally,
@@ -9,12 +10,15 @@ import {
   FN_APPROACHES,
   FN_COMBINATION,
   FN_DAYS,
+  FN_EYE,
+  FN_EYE_READING,
+  FN_MAP,
 } from "@/design/concepts/field-notes";
 import { Switcher } from "@/design/concepts/Switcher";
 import { BackLink } from "@/components/ui/BackLink";
 
 /* ===========================================================================
-   Field Notes — an architecture that accumulates.
+   Field Notes — an installation that accumulates.
 
    The three approaches are compared, two are carried forward, and the
    combination is drawn as a three-day sequence whose geometry actually
@@ -24,16 +28,16 @@ import { BackLink } from "@/components/ui/BackLink";
    =========================================================================== */
 
 export const metadata: Metadata = {
-  title: "Field Notes — an architecture that accumulates",
+  title: "Field Notes — an installation that accumulates",
   description:
-    "Three spatial approaches to a participant-built exhibition at the Arc'teryx Climb Academy in Squamish, and a three-day sequence showing what physically changes.",
+    "A worktable, a review station and movable panels inside a space the client already has — three approaches and a three-day sequence showing what physically changes.",
 };
 
 const TONE_KEY = [
-  { tone: "base" as const, label: "Fixed: shelter, deck, table" },
-  { tone: "module" as const, label: "Installed module — can be moved" },
-  { tone: "added" as const, label: "Contributed during the event" },
-  { tone: "ghost" as const, label: "Footprint — not a boundary" },
+  { tone: "base" as const, label: "TLR's fixtures: worktable, review station" },
+  { tone: "module" as const, label: "Prepared panel — movable" },
+  { tone: "added" as const, label: "Panel carrying contributed cards" },
+  { tone: "ghost" as const, label: "The venue — existing, not designed here" },
 ];
 
 export default function FieldNotesExploration() {
@@ -67,7 +71,7 @@ export default function FieldNotesExploration() {
             <p className="s12__label">The design problem</p>
             <p className="s12__lead">
               An exhibition that grows as participants contribute is easy to describe and easy
-              to get wrong: more paper on a wall each day is a noticeboard, not architecture.
+              to get wrong: more paper on a wall each day is a noticeboard, not a design.
             </p>
             <p className="dx__para">
               So the test every approach below has to pass is whether the <em>arrangement</em> is
@@ -75,6 +79,14 @@ export default function FieldNotesExploration() {
               reads and the places people stand have changed, and not only how much is on
               display. Two of the three pass. One does not, and it is kept here because why it
               fails is the clearest statement of what the other two are for.
+            </p>
+            <p className="dx__para">
+              What is designed here is what stands on the floor: a worktable, a review
+              station, a set of movable panels and the Read the Wear station. The shelter,
+              the floor, the power and the weather cover are the venue&rsquo;s or the
+              client&rsquo;s, they already exist, and they are drawn dashed in every view
+              below — subject to confirmation, because nothing about the 2027 venue has been
+              supplied.
             </p>
           </section>
 
@@ -142,9 +154,9 @@ export default function FieldNotesExploration() {
 
           {/* ---- The day sequence ---------------------------------------- */}
           <section className="s12__sec s12__sec--major">
-            <p className="s12__label">Three days, one structure</p>
+            <p className="s12__label">Three days, one room</p>
             <p className="s12__lead">
-              Same shelter, same deck, same table. A different room.
+              Same venue, same table, same panels. A different arrangement.
             </p>
             <DaySequence
               days={FN_DAYS.map((d) => ({
@@ -160,8 +172,32 @@ export default function FieldNotesExploration() {
             <AxonKey items={TONE_KEY} />
             <p className="s12__note">
               The three days are illustrative of a mechanism, not a schedule. The 2027 Climb
-              Academy programme is not published and none is assumed here.
+              Academy programme is not published and none is assumed here. {FIELD_NOTES.counts}
             </p>
+          </section>
+
+          {/* ---- What it looks like from the floor ------------------- */}
+          <section className="s12__sec">
+            <p className="s12__label">Day three, from standing height</p>
+            <figure className="ob__fig ob__fig--axon">
+              {FN_EYE}
+              <figcaption className="ob__cap">
+                <span>What a visitor sees</span>
+                {FN_EYE_READING}
+              </figcaption>
+            </figure>
+            <AxonKey items={TONE_KEY} />
+          </section>
+
+          {/* ---- The knowledge map ----------------------------------- */}
+          <section className="s12__sec">
+            <p className="s12__label">The knowledge map, as a relation</p>
+            <p className="s12__lead">
+              Four subjects around one table. Which cards land in which edge is decided at the
+              review station during the event, not drawn here.
+            </p>
+            <Organisation spec={FN_MAP} />
+            <OrganisationKey />
           </section>
 
           {/* ---- Safety and access --------------------------------------- */}

@@ -20,7 +20,7 @@ import type { BrandIdentity, Node } from "@/scenarios/case-types";
      03 behaviour        what the visitor is therefore meant to do
      04 programme        the zones that behaviour requires
      05 principle        the rule the space has to obey
-     06 exploration      an architect's answer, drawn
+     06 exploration      a designer's answer, drawn
 
    THE ORDER MATTERS AND IT CHANGED
 
@@ -232,8 +232,8 @@ export function StrategyToSpace({
 
         <Step
           n="06"
-          label="Architectural exploration"
-          meaning="An architect's answer to the chain above"
+          label="Spatial exploration"
+          meaning="A designer's answer to the chain above"
           major
         >
           {exploration ? (
@@ -249,7 +249,7 @@ export function StrategyToSpace({
           ) : (
             <Awaiting
               compact
-              what="An architectural exploration for this case."
+              what="A spatial exploration for this case."
               needs="None has been drawn. Where one exists it is linked here and is clearly marked as design work rather than as framework output."
             />
           )}
@@ -261,7 +261,8 @@ export function StrategyToSpace({
         produced by a method, which serves the objective — and nothing further down
         ever changes what the research found. The last link is the exception that
         proves it: an architect answers the chain, and the answer is not derived from
-        it. Sizes, dimensions and layout are not part of the chain at all.
+        it. Sizes, dimensions and layout are not part of the chain at all, and the
+        designer's answer is an installation inside a venue that already exists.
       </p>
     </div>
   );

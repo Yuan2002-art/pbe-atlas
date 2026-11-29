@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { pick, MODEL_PLATES } from "@/company/imagery";
+import { SPATIAL_SCALE } from "@/design/scale";
 import { getAtlas } from "@/lib/queries";
 import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@/scenarios/models";
 
@@ -69,6 +70,34 @@ export default function Scenarios() {
           </p>
         </div>
       </header>
+
+      {/* ---- The scale, stated once --------------------------------------
+          Written down because the first round of design exploration
+          produced buildings, and the reason it produced buildings is that
+          nobody had said what size a TLR proposal is. */}
+      <section className="tlr-shell sc-scale">
+        <p className="sc-scale__label">{SPATIAL_SCALE.label}</p>
+        <p className="sc-scale__statement">{SPATIAL_SCALE.statement}</p>
+        <div className="sc-scale__cols">
+          <div>
+            <p className="sc-scale__h">What a proposal designs</p>
+            <ul className="sc-scale__list sc-scale__list--yes">
+              {SPATIAL_SCALE.designs.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="sc-scale__h">What it does not</p>
+            <ul className="sc-scale__list sc-scale__list--no">
+              {SPATIAL_SCALE.doesNot.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="sc-scale__test">{SPATIAL_SCALE.drawingTest}</p>
+      </section>
 
       {MODELS.map((model, i) => {
         const brandCounts = model.atlasBrands.map((b) => ({ ...b, count: casesFor(b.slug) }));

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { Awaiting } from "@/design/Awaiting";
+import { SCALE_BRIEF_NOTE } from "@/design/scale";
 import { ACCESS_ROUTES, M03, OPPORTUNITIES, ROUTES_CAVEAT } from "@/scenarios/model-03";
 
 /* ===========================================================================
@@ -125,6 +126,13 @@ export default function Model03Page() {
                     {o.proposal.note}
                   </p>
 
+                  {o.scale && (
+                    <p className="m03__scale">
+                      <span>Spatial scale</span>
+                      {o.scale}
+                    </p>
+                  )}
+
                   <p className="m03__pending">
                     <span>Research still owed</span>
                     {o.pending}
@@ -191,6 +199,7 @@ export default function Model03Page() {
             </ol>
 
             <p className="ar__caveat">{ROUTES_CAVEAT}</p>
+            <p className="s12__note">{SCALE_BRIEF_NOTE}</p>
 
             <Awaiting
               what="Which access route applies to each of the three opportunities."

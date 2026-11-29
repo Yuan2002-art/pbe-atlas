@@ -1,4 +1,5 @@
 import type { PrincipleId } from "@/design/PrincipleMark";
+import { SCALE_BRIEFS } from "@/design/scale";
 import type { Slot } from "@/scenarios/case-types";
 import {
   OBJECTIVE,
@@ -70,6 +71,8 @@ export interface Perspective {
    *  proposal behind it. */
   concept: string;
   principle: PrincipleId;
+  /** The owner's one-line scale brief, where one has been given. */
+  scale?: string;
   back: DevelopedBack | AwaitingBack;
 }
 
@@ -141,6 +144,7 @@ export const PERSPECTIVES: Perspective[] = [
     portrait: { src: null },
     concept: "Season One.",
     principle: "home-base",
+    scale: SCALE_BRIEFS["season-one"].text,
     back: { status: "awaiting", stage: "refining", needs: REFINING },
   },
   {

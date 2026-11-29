@@ -14354,6 +14354,17 @@ body {
     color: var(--graphite);
   }
 
+  /* On a phone the four cluster labels inside the day-three drawing collide
+     with each other and with the panels they point at. They are dropped
+     rather than shrunk, because the chips directly underneath already name
+     all four — nothing is lost, and a drawing with four illegible words on
+     it is worse than one with none. */
+  @media (max-width: 759px) {
+    .dseq__stage .ax__note text,
+    .dseq__stage .ax__lead,
+    .dseq__stage .ax__dot { display: none; }
+  }
+
   /* ---- The design-exploration pages -------------------------------------- */
 
   .dx__stamp {

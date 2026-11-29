@@ -305,7 +305,7 @@ export const FN_EYE = (
     <Seated x={0.9} y={2.2} flip />
 
     {/* Read the Wear, one station among several. */}
-    <Vol at={[-4.3, 1.8, 0]} size={[0.9, 0.9, 0.78]} tone="module" />
+    <Vol at={[-4.4, 3.4, 0]} size={[0.9, 0.9, 0.78]} tone="module" label="read the wear" />
   </EyeView>
 );
 

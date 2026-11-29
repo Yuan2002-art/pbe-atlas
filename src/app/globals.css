@@ -15001,11 +15001,18 @@ body {
     fill: rgba(23, 23, 22, 0.4);
   }
 
+  /* Labels sit on the top edge of whatever they name, which may be a
+     carbon-filled block. The halo is a stroke painted under the fill, so
+     one rule covers every tone instead of a label colour per tone. */
   .ey__label {
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 10.5px;
     letter-spacing: 0.05em;
     fill: var(--graphite);
+    paint-order: stroke;
+    stroke: var(--paper-sunk);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
   }
 
   .ey__wheel {

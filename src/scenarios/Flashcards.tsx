@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { PrincipleMark, principleById } from "@/design/PrincipleMark";
 import type { Perspective } from "@/scenarios/model-01";
 
 /* ===========================================================================
@@ -17,6 +18,21 @@ import type { Perspective } from "@/scenarios/model-01";
    "Turn back". Clicking the back's body does nothing, deliberately — a
    reader half-way through the question should not lose it by resting a
    click on the text.
+
+   WHAT THE FRONT IS FOR
+
+   A character card, not a document card: a dominant portrait, a name, a
+   role and one line of responsibility. Every card is the same proportion
+   and the portrait is the same proportion in all five, so the set reads as
+   a cast rather than as five layouts.
+
+   WHAT THE BACK MAY AND MAY NOT HOLD
+
+   The concept title is on every back, because the owner named all five.
+   The business question, the objective and the recommendation are on one,
+   because one is all that has been approved — the other four carry the
+   reserved block in their place. A title is not a proposal and the two are
+   drawn differently so they cannot be read as the same thing.
 
    WHAT HOLDS THE HIDDEN FACE SHUT
 
@@ -53,6 +69,7 @@ function Face({
 function Card({ p }: { p: Perspective }) {
   const [flipped, setFlipped] = useState(false);
   const titleId = `fc-${p.id}-title`;
+  const principle = principleById(p.principle);
 
   /* The face that turns away goes inert, which means the control the
      reader just pressed stops existing for the keyboard. Focus has to
@@ -89,21 +106,18 @@ function Card({ p }: { p: Perspective }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.portrait.src} alt={p.portrait.alt ?? ""} />
               ) : (
-                <span className="fc__portrait-label">Portrait slot</span>
+                <span className="fc__portrait-label">
+                  Portrait slot
+                  <span>fictional persona · image to come</span>
+                </span>
               )}
             </span>
 
             <span className="fc__n">{p.n}</span>
 
-            {p.name ? (
-              <span className="fc__name" id={titleId}>
-                {p.name}
-              </span>
-            ) : (
-              <span className="fc__unnamed" id={titleId}>
-                Persona not yet named
-              </span>
-            )}
+            <span className="fc__name" id={titleId}>
+              {p.name}
+            </span>
 
             <span className="fc__role">{p.role}</span>
             <span className="fc__where">
@@ -125,8 +139,7 @@ function Card({ p }: { p: Perspective }) {
         <Face hidden={!flipped} className="fc__face fc__back">
           <div className="fc__back-body" id={`fc-${p.id}-back`}>
             <p className="fc__back-who">
-              {p.name ?? p.role}
-              {p.name ? ` · ${p.role}` : ""}
+              {p.name} · {p.role}
             </p>
 
             {p.back.status === "developed" ? (
@@ -143,21 +156,33 @@ function Card({ p }: { p: Perspective }) {
                   <dt>Recommendation</dt>
                   <dd className="fc__rec">{p.back.recommendation}</dd>
                 </div>
-                <div>
-                  <dt>Creative concept</dt>
-                  <dd className="fc__concept">{p.back.concept}</dd>
-                </div>
               </dl>
             ) : (
               <div className="fc__awaiting">
-                <p className="fc__awaiting-label">Awaiting approved content</p>
+                <p className="fc__awaiting-label">
+                  {p.back.stage === "refining"
+                    ? "Under refinement"
+                    : "Awaiting approved content"}
+                </p>
                 <p className="fc__awaiting-what">
-                  No business question, objective, recommendation or concept has
-                  been approved for this desk.
+                  No business question, objective or recommendation has been approved for
+                  this desk.
                 </p>
                 <p className="fc__awaiting-needs">{p.back.needs}</p>
               </div>
             )}
+
+            {/* The concept title sits on every back, and is drawn as a
+                title rather than as a field, because for four of the five
+                it is all there is. */}
+            <div className="fc__concept-block">
+              <p className="fc__concept-label">Creative concept</p>
+              <p className="fc__concept">{p.concept}</p>
+              <p className="fc__principle">
+                <PrincipleMark id={p.principle} />
+                {principle.label}
+              </p>
+            </div>
           </div>
 
           <div className="fc__actions">
@@ -167,7 +192,11 @@ function Card({ p }: { p: Perspective }) {
                 <span aria-hidden> →</span>
               </Link>
             ) : (
-              <span className="fc__go fc__go--off">Proposal not yet developed</span>
+              <span className="fc__go fc__go--off">
+                {p.back.stage === "refining"
+                  ? "Proposal under refinement"
+                  : "Proposal not yet developed"}
+              </span>
             )}
             <button
               ref={backRef}

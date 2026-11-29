@@ -55,14 +55,20 @@ export const INTRODUCTION = {
    their wording; this is the line that runs through them, placed where a
    visitor meets it before the detail rather than assembling it afterwards.
 
-   THE DECISION GAP IS THE THESIS, STATED AS A GAP
+   THE DECISION GAP IS THE THESIS, AND ITS WORDING WAS CORRECTED
 
-   Research tells a brand what has been done. A design tells a client what a
-   space will look like. Between them sits the decision nobody has a method
-   for — what to build, where, and what it would have to prove — and that
-   gap is what this practice is about. Naming it as an opportunity rather
-   than as a solved problem is the honest version: the Decision Tool is
-   built, the evaluation capability is not.
+   The first version asserted two things this practice cannot evidence:
+   that most work is lost in the handoffs between stages, and that brands
+   have no method for the decision in between. Both are claims about how
+   every brand in the industry works, made from a register of published
+   activations — which is exactly the kind of claim rule 1 exists to stop,
+   applied to the practice's own positioning rather than to a case.
+
+   The approved replacement says only what the research can support: what
+   gets published is the result, the reasoning behind it is usually not
+   visible, and TLR explores whether making it visible is useful. That is a
+   weaker claim and a true one. The Decision Tool is built; the evaluation
+   capability is not.
 
    AND MEASUREMENT IS A FUTURE CAPABILITY. Every KPI in this system is
    planned. Nothing has been built, nobody has been surveyed, and no
@@ -74,7 +80,7 @@ export const ARC = {
   eyebrow: "The practice",
   title: "Research → Strategy → Experience → Space",
   lede:
-    "Four stages, and the handoff between each pair is where most of the work is lost. TLR is built around the two in the middle.",
+    "TLR connects research and strategic decision-making with the design of physical brand experiences. Its proposed methodology makes the reasoning behind experience recommendations explicit and translates it into actionable design principles.",
   stages: [
     {
       n: "01",
@@ -120,7 +126,7 @@ export const ARC = {
   gap: {
     label: "The Decision Gap",
     statement:
-      "Brands can research what others have built and they can commission a design. What they have no method for is the decision in between — what to build, where, and what it would have to prove. That gap is the thesis opportunity this practice is built on.",
+      "Publicly documented brand experiences often show what was created, while the reasoning behind strategic choices is less visible. TLR explores how a structured, research-informed approach can make those decisions more transparent and useful to designers.",
   },
   evaluation: {
     label: "Measurement",

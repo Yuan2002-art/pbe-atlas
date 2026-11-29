@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { Awaiting } from "@/design/Awaiting";
-import { M03, OPPORTUNITIES } from "@/scenarios/model-03";
+import { ACCESS_ROUTES, M03, OPPORTUNITIES, ROUTES_CAVEAT } from "@/scenarios/model-03";
 
 /* ===========================================================================
    Model 03 — one client, three opportunities.
@@ -85,6 +85,7 @@ export default function Model03Page() {
 
                   <p className="m03__n">{o.n}</p>
                   <h2 className="m03__name">{o.name}</h2>
+                  <p className="m03__event">{o.event}</p>
                   <p className="m03__where">{o.where}</p>
 
                   <dl className="m03__fields">
@@ -124,9 +125,21 @@ export default function Model03Page() {
                     {o.proposal.note}
                   </p>
 
-                  <span className="m03__go m03__go--off" aria-disabled="true">
-                    View proposal — not yet published
-                  </span>
+                  <p className="m03__pending">
+                    <span>Research still owed</span>
+                    {o.pending}
+                  </p>
+
+                  {o.exploration ? (
+                    <Link href={o.exploration.href} className="m03__go">
+                      Design exploration: {o.exploration.label}
+                      <span aria-hidden> →</span>
+                    </Link>
+                  ) : (
+                    <span className="m03__go m03__go--off" aria-disabled="true">
+                      View proposal — not yet published
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -134,6 +147,54 @@ export default function Model03Page() {
             <Awaiting
               what="Event context, brand access position, strategic opportunity and experience concept for all three opportunities."
               needs="The approved Model 03 research handoff. Twelve fields are reserved; none has been filled with a provisional reading, because a provisional reading on a card like this is indistinguishable from a researched one."
+            />
+          </section>
+
+          {/* ---- Four routes in, not one ------------------------------- */}
+          <section className="s12__sec s12__sec--major">
+            <p className="s12__label">Four ways in, not one</p>
+            <p className="s12__lead">
+              Official event partnership is one route to an audience at an event. It is
+              the most visible, the most expensive, and the one most often assumed to be
+              the only one.
+            </p>
+            <p className="ar__intro">
+              Each of the four below grants something different and forbids something
+              different, and each makes a different kind of experience possible. Asking
+              which routes are even available is a question that comes before the design
+              — and it is a question none of the three opportunities has been researched
+              against yet.
+            </p>
+
+            <ol className="ar">
+              {ACCESS_ROUTES.map((r) => (
+                <li key={r.id} className="ar__item">
+                  <p className="ar__n">{r.n}</p>
+                  <h3 className="ar__name">{r.name}</h3>
+                  <p className="ar__what">{r.what}</p>
+                  <dl className="ar__grid">
+                    <div className="ar__opens">
+                      <dt>Opens</dt>
+                      <dd>{r.opens}</dd>
+                    </div>
+                    <div className="ar__closes">
+                      <dt>Closes</dt>
+                      <dd>{r.closes}</dd>
+                    </div>
+                    <div className="ar__exp">
+                      <dt>The experience it suits</dt>
+                      <dd>{r.experience}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ol>
+
+            <p className="ar__caveat">{ROUTES_CAVEAT}</p>
+
+            <Awaiting
+              what="Which access route applies to each of the three opportunities."
+              needs="Updated evidence from the research team on Los Angeles climbing stores and brand infrastructure, athlete relationships, federation positions and the applicable rights at each event."
             />
           </section>
 

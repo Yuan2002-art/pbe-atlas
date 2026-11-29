@@ -268,6 +268,15 @@ export interface DevelopedCase {
 
   /** Parts 1–2: the client, the question and the objective, quoted. */
   frame?: CaseFrame;
+
+  /** The situation the commission sits in — the event, the access position,
+   *  the moment. Quoted from Layer B rather than retyped; used as the third
+   *  input of the Strategy-to-Space chain. */
+  situation?: Item;
+
+  /** A conceptual design exploration that answers this case. Design work,
+   *  never framework output, and always on its own page. */
+  exploration?: { href: string; label: string };
   /** Part 3. */
   brandIdentity?: BrandIdentity;
   /** Part 6: which of the five design methods this case uses. */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { PrincipleMark, principleById } from "@/design/PrincipleMark";
 import { Flashcards } from "@/scenarios/Flashcards";
 import { M01, PERSPECTIVES } from "@/scenarios/model-01";
 
@@ -63,12 +64,43 @@ export default function Model01Page() {
             <Flashcards perspectives={PERSPECTIVES} />
 
             <p className="s12__note">
-              Four of the five carry a role and a responsibility and nothing else.
-              No business question, objective, recommendation or concept has been
-              approved for them, and none has been written in the meantime — the
-              cards exist so that the model can be read as a set, not so that the
-              set can be made to look complete.
+              All five clients are fictional personas, invented for this demonstration.
+              None is a real Nike employee and no portrait of any real person is used.
+              Four of the five carry a name, a role, a concept title and a spatial
+              principle — and a reserved block where the commission goes. A concept
+              title is not a proposal, and no business question, objective or
+              recommendation has been written in the meantime.
             </p>
+          </section>
+
+          {/* ---- The five principles, compared ------------------------- */}
+          <section className="s12__sec s12__sec--major">
+            <p className="s12__label">Five desks, five spatial principles</p>
+            <p className="s12__lead">
+              One rule each — the constraint the space would have to obey. Read across,
+              the five are the clearest statement of how far apart these commissions are.
+            </p>
+
+            <ul className="pr-row">
+              {PERSPECTIVES.map((p) => {
+                const pr = principleById(p.principle);
+                return (
+                  <li key={p.id} className="pr-row__item">
+                    <span className="pr-row__mark">
+                      <PrincipleMark id={p.principle} size="plate" />
+                    </span>
+                    <p className="pr-row__label">{pr.label}</p>
+                    <p className="pr-row__who">
+                      {p.n} · {p.name}
+                    </p>
+                    <p className="pr-row__concept">{p.concept}</p>
+                    <p className="pr-row__test">{pr.test}</p>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="s12__note">{M01.principleNote}</p>
           </section>
 
           <section className="s12__sec">

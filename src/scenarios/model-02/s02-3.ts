@@ -270,6 +270,13 @@ export const S02_3: DevelopedCase = {
      drift apart. */
   frame: { client: CLIENT, question: SHARED_QUESTION, objective: SHARED_OBJECTIVE },
 
+  situation: CONTEXT_COPY,
+
+  exploration: {
+    href: "/scenarios/exploration/cutaway-lab",
+    label: "Three architectures for the Cutaway Lab",
+  },
+
   brandIdentity: {
     status: "awaiting",
     needs:

@@ -170,6 +170,16 @@ layers, never merged, and the link between them runs one way only.
 | **Scenario Input** | what a user typed | the query string |
 | **Generated Brief** | the framework applied to that input | derived per request, stored nowhere |
 | **Final Demonstration** | one approved worked example of the method | `src/strategy/demonstration` |
+| **Design Exploration** | what an architect proposes, having read the brief | `src/design/concepts` |
+
+The sixth layer is the one that is neither research nor framework output: a
+designer answering an approved recommendation with drawings. Nothing in it is
+derived, nothing is approved, and **nothing upstream may ever be changed to
+agree with it.** It lives on its own routes (`/scenarios/exploration/*`), it
+carries a visible `dx__stamp` saying so, and a case links out to it rather
+than containing it. An exploration may rearrange an approved programme; it may
+not rewrite one, which is why every option under `design/concepts` imports the
+case journey instead of retyping it.
 
 A Brief may cite evidence for context. Evidence never changes because of a
 Brief, and **Strategy work must never modify canonical Research Core.** Record
@@ -268,6 +278,39 @@ differently on purpose:
 No renderings, floor plans or material choices are in the package, and the
 zoning diagram is an adjacency diagram with no plan geometry.
 
+### `src/design/concepts/` — the design-exploration layer
+
+Added in Phase 2 creative development. `projection.ts` holds one isometric
+projection and nothing else; `Axon.tsx` holds six primitives — ground plate,
+solid, standing panel, structural cage, figure, label on a leader — and
+`Section.tsx` and `Organisation.tsx` hold the other two drawing types. Every
+conceptual drawing on the site is made of those, authored in scene units and
+projected at one angle, so two options for one project can be compared because
+they are literally drawn from the same viewpoint.
+
+Four tones carry the whole legend, the same four everywhere: carbon is fixed,
+outlined is movable, Signal Green is the element the concept turns on, dashed
+and unfilled is absent. **A tone class goes on a wrapping `<g>`, never on the
+same element as the mark class** — every tone rule is a descendant selector,
+and a descendant selector does not match an element against itself, which once
+filled a dashed, unfilled footprint solid black.
+
+Three rules the layer exists to keep:
+
+1. **A matrix states adjacency; a drawing never states a dimension.** The
+   organisation diagram has no boundary, no footprint and no scale — zones are
+   circles and what is drawn between them is the relationship. Every drawing
+   carries its conceptual stamp *inside the viewBox*, because a caption can be
+   cropped out of a screenshot and a line in the picture cannot.
+2. **Options house the approved journey; they do not rewrite it.** The three
+   HOKA architectures import `S02_3.journey.nodes` and differ only in where
+   each approved step happens. That is what makes them comparable and what
+   stops an architectural idea becoming a strategy change.
+3. **Counts are computed from the geometry.** The Field Notes day sequence
+   derives how many panels were contributed and how many were moved from the
+   panel coordinates themselves, so the page can never state a number the
+   drawing contradicts. Rule 10's corollary, applied to a drawing.
+
 ### `src/design/` — the shared presentation system
 
 Phase 2 added one directory for everything that draws rather than states.
@@ -310,6 +353,13 @@ opportunities, twelve reserved fields).
 - Research = complete · Framework = approved · KPI / Measurement = approved ·
   Experience Brief System = approved · Decision-Support System = built ·
   **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **Phase 2 creative development = built** — the five named client
+  flashcards with their concept titles and spatial principles, the
+  visual-first Model 02 brand expressions, the four access routes on
+  Model 03, the seven-stage Strategy-to-Space chain, and the two design
+  explorations (three HOKA architectures; Field Notes with a three-day
+  sequence whose geometry actually changes). The corrected company copy
+  for the practice arc and the Decision Gap is applied.
 - **Phase 2 presentation system = built** — terminology, the three model
   landing pages, the five Experience Translation diagrams, the extended
   Strategy Board and the reusable diagram components. Content for the seven

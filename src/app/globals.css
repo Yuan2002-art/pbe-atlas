@@ -13700,6 +13700,1264 @@ body {
     .cmp__needs { grid-column: 2 / -1; }
   }
 
+
+  /* ========================================================================
+     THE ARCHITECTURAL DRAWING SYSTEM
+     Phase 2 creative development. Everything that draws a conceptual
+     building: the axonometric, the section, the organisation diagram, the
+     option board and the two switchers.
+
+     All of it lives inside @layer components with the rest. Outside the
+     layer it would beat every Tailwind utility on the same element, which
+     is the bug that put white text on a light card once already.
+     ===================================================================== */
+
+  /* ---- Axonometric ---------------------------------------------------- */
+
+  .ax {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .ax path,
+  .ax circle {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ax__f {
+    stroke: var(--ink);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+
+  /* Carbon solids. The three faces are one colour at three values, which is
+     what makes a box read as a box without a light source being drawn. */
+  .ax-base .ax__f--top    { fill: #2e2e2c; }
+  .ax-base .ax__f--right  { fill: #1c1c1b; }
+  .ax-base .ax__f--left   { fill: #121211; }
+  .ax-base .ax__f--panel  { fill: #232322; }
+
+  /* Movable modules: paper, outlined. */
+  .ax-module .ax__f--top   { fill: var(--paper-raised); }
+  .ax-module .ax__f--right { fill: #ddddd6; }
+  .ax-module .ax__f--left  { fill: #cdcdc5; }
+  .ax-module .ax__f--panel { fill: #f6f5f1; }
+
+  /* The element the concept turns on. */
+  .ax-added .ax__f--top   { fill: var(--signal); }
+  .ax-added .ax__f--right { fill: #a2d93a; }
+  .ax-added .ax__f--left  { fill: #8cbd31; }
+  .ax-added .ax__f--panel { fill: #c3f55c; }
+
+  .ax-ground .ax__f { fill: rgba(23, 23, 22, 0.07); stroke: rgba(23, 23, 22, 0.3); }
+
+  /* A canopy you can read the design through. Opacity, not a lighter fill,
+     because what is underneath has to stay visible. */
+  .ax--glass .ax__f { fill-opacity: 0.4; }
+
+  .ax-ghost .ax__f {
+    fill: none;
+    stroke: rgba(23, 23, 22, 0.45);
+    stroke-dasharray: 5 4;
+  }
+
+  .ax__edge {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ax-added .ax__edge { stroke: var(--signal-deep); stroke-width: 1.4; }
+  .ax-ghost .ax__edge { stroke: rgba(23, 23, 22, 0.42); }
+  .ax__edge--dash { stroke-dasharray: 6 5; }
+
+  .ax__rule {
+    fill: none;
+    stroke: rgba(23, 23, 22, 0.42);
+    stroke-width: 0.9;
+  }
+
+  .ax-added .ax__rule { stroke: rgba(23, 23, 22, 0.5); }
+
+  .ax__fig circle { fill: var(--ink); stroke: none; }
+  .ax__fig path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.1;
+    stroke-linecap: round;
+  }
+
+  .ax__lead {
+    fill: none;
+    stroke: rgba(23, 23, 22, 0.55);
+    stroke-width: 0.9;
+  }
+
+  .ax__dot { fill: rgba(23, 23, 22, 0.55); stroke: none; }
+
+  .ax__note text {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    fill: var(--graphite);
+    dominant-baseline: middle;
+  }
+
+  .ax__note--on text { fill: var(--signal-deep); font-weight: 600; }
+  .ax__note--on .ax__lead { stroke: var(--signal-deep); }
+  .ax__note--on .ax__dot { fill: var(--signal-deep); }
+
+  .ax__stamp {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: rgba(23, 23, 22, 0.45);
+  }
+
+  /* The thumbnail in a comparison strip. Labels are dropped there by the
+     caller, because at this size a leader line is noise. */
+  .ax--thumb { max-height: 15rem; }
+  .ax--thumb .ax__note text { display: none; }
+  .ax--thumb .ax__lead,
+  .ax--thumb .ax__dot { display: none; }
+
+  .ax-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .ax-key li { display: flex; align-items: center; gap: 0.4rem; }
+
+  .ax-key__sw {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid var(--ink);
+    flex: none;
+  }
+
+  .ax-key__sw--base   { background: #232322; }
+  .ax-key__sw--module { background: var(--paper-raised); }
+  .ax-key__sw--added  { background: var(--signal); }
+  .ax-key__sw--ground { background: rgba(23, 23, 22, 0.1); }
+  .ax-key__sw--ghost  { background: none; border-style: dashed; }
+
+  /* ---- Section --------------------------------------------------------- */
+
+  .sx { margin: 0; }
+
+  .sx__svg { display: block; width: 100%; height: auto; }
+  .sx__svg path { vector-effect: non-scaling-stroke; }
+
+  .sx__ground { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+  .sx__earth { stroke: rgba(23, 23, 22, 0.3); stroke-width: 0.9; fill: none; }
+
+  .sx__mass { stroke: var(--ink); stroke-width: 1.1; }
+  .sx-base .sx__mass   { fill: #232322; }
+  .sx-module .sx__mass { fill: var(--paper-raised); }
+  .sx-added .sx__mass  { fill: var(--signal); }
+  .sx-ground .sx__mass { fill: rgba(23, 23, 22, 0.08); }
+  .sx-ghost .sx__mass  { fill: none; stroke-dasharray: 5 4; stroke: rgba(23, 23, 22, 0.45); }
+
+  .sx__plane { stroke: var(--ink); stroke-width: 3.4; fill: none; stroke-linecap: square; }
+  .sx-module .sx__plane { stroke: #9a9a92; }
+  .sx-added .sx__plane  { stroke: var(--signal-deep); }
+  .sx-ghost .sx__plane  { stroke: rgba(23, 23, 22, 0.4); stroke-width: 1.6; stroke-dasharray: 5 4; }
+
+  .sx__label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    fill: var(--graphite);
+  }
+
+  .sx-added .sx__label { fill: var(--signal-deep); }
+
+  .sx__fig circle { fill: var(--ink); }
+  .sx__fig path { fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; }
+
+  .sx__stamp {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    fill: rgba(23, 23, 22, 0.45);
+  }
+
+  .sx__reading {
+    margin: 0.6rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Organisation ----------------------------------------------------- */
+
+  .og { margin: 0; }
+  .og__svg { display: block; width: 100%; height: auto; }
+  .og__svg path, .og__svg circle { vector-effect: non-scaling-stroke; }
+
+  .og__link path { fill: none; stroke: var(--ink); stroke-width: 1.3; }
+  .og__link--sight path { stroke: rgba(23, 23, 22, 0.5); stroke-dasharray: 2 4; }
+  .og__link--apart path { stroke: rgba(23, 23, 22, 0.32); stroke-dasharray: 7 5; }
+  .og__cross path { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: none; }
+
+  .og__zone circle {
+    fill: var(--paper-raised);
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+
+  .og__zone--on circle { fill: var(--signal); }
+  .og__zone--ghost circle { fill: none; stroke-dasharray: 4 3; stroke: rgba(23,23,22,0.45); }
+
+  .og__n {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .og__zone--ghost .og__n { fill: var(--graphite); }
+
+  .og__name {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    fill: var(--graphite);
+  }
+
+  .og__stamp {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    fill: rgba(23, 23, 22, 0.42);
+  }
+
+  .og__reading {
+    margin: 0.6rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .og-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    color: var(--graphite);
+  }
+
+  .og-key li { display: flex; align-items: center; gap: 0.4rem; }
+  .og-key__sw { width: 1.75rem; height: 0.625rem; flex: none; }
+
+  .fp {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .fp__label {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .fp__note {
+    margin: 0.4rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .og--compact .og__stamp { display: none; }
+  .og--compact .og__reading {
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ---- The option board -------------------------------------------------- */
+
+  .ob { margin: 0; }
+
+  .ob__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 0 0 0.9rem;
+  }
+
+  .ob__letter {
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .ob__name {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .ob__driver {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .ob__concept {
+    margin: 0 0 1.4rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+
+  .ob__fig { margin: 0; }
+
+  .ob__fig--axon {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 0.8rem 0.8rem 0.4rem;
+  }
+
+  .ob__cap {
+    margin: 0.5rem 0 0.2rem;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .ob__sec { margin-top: 2.2rem; }
+
+  .ob__sec--major {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 1.2rem;
+  }
+
+  .ob__label {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .ob__note {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 66ch;
+  }
+
+  .ob__moves {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .ob__moves li {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.1rem 0.7rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.7rem;
+  }
+
+  .ob__move-n {
+    grid-row: span 2;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--signal-deep);
+  }
+
+  .ob__move-label { font-weight: 600; font-size: 0.98rem; }
+  .ob__move-body { font-size: 0.9rem; line-height: 1.6; color: var(--graphite); }
+
+  .ob__pair { display: grid; gap: 1.6rem; }
+
+  .ob__housing {
+    margin: 1.1rem 0 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .ob__housing div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.5rem;
+  }
+
+  .ob__housing dt {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .ob__housing-n { color: var(--signal-deep); }
+
+  .ob__housing dd {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .ob__material { margin: 0; display: grid; gap: 0.6rem; }
+
+  .ob__material div {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.5rem;
+  }
+
+  .ob__material dt {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ob__material dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  .ob__atmos {
+    margin: 1rem 0 0;
+    padding: 0.85rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .ob__judge { display: grid; gap: 1.3rem; }
+
+  .ob__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+
+  .ob__list li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .ob__list li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .ob__list--up li::before { content: "+"; color: var(--signal-deep); }
+  .ob__list--down li::before { content: "\2212"; color: var(--red); }
+
+  /* ---- Switcher ---------------------------------------------------------- */
+
+  .sw__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1.2rem;
+  }
+
+  .sw__tab {
+    display: grid;
+    gap: 0.1rem;
+    text-align: left;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--graphite);
+    cursor: pointer;
+  }
+
+  .sw__tab-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+
+  .sw__tab-sub {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .sw__tab:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* --on is listed with --on:hover for the same reason .cmp__tab--on is:
+     :hover is two classes and would otherwise win while the pointer rests
+     on the selected tab, repainting it as unselected. */
+  .sw__tab--on,
+  .sw__tab--on:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .sw__panel:focus-visible { outline: 2px solid var(--signal-deep); outline-offset: 4px; }
+
+  /* ---- Day sequence ------------------------------------------------------ */
+
+  .dseq__tabs { display: flex; gap: 0.4rem; margin: 0 0 1rem; }
+
+  .dseq__tab {
+    padding: 0.45rem 1.1rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--graphite);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .dseq__tab:hover { border-color: var(--ink); color: var(--ink); }
+
+  .dseq__tab--on,
+  .dseq__tab--on:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .dseq__panel { display: grid; gap: 1.4rem; }
+
+  .dseq__stage {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 0.8rem;
+    animation: dseq-in 220ms ease-out;
+  }
+
+  @keyframes dseq-in {
+    from { opacity: 0.35; }
+    to   { opacity: 1; }
+  }
+
+  .dseq__n {
+    margin: 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .dseq__title { margin: 0.25rem 0 0.5rem; font-size: 1.25rem; line-height: 1.2; }
+  .dseq__body { margin: 0; font-size: 0.95rem; line-height: 1.65; max-width: 60ch; }
+
+  .dseq__tally {
+    margin: 1.1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .dseq__tally div { border-top: 1px solid var(--rule); padding-top: 0.4rem; }
+
+  .dseq__tally dt {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .dseq__tally dd {
+    margin: 0.1rem 0 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dseq__tally--on { color: var(--signal-deep); }
+
+  .dseq__clusters {
+    margin: 1.1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dseq__clusters-label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-right: 0.2rem;
+  }
+
+  .dseq__chip {
+    padding: 0.2rem 0.55rem;
+    background: var(--signal-sunk);
+    border: 1px solid var(--signal);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .dseq__clusters-none {
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--graphite);
+  }
+
+  /* ---- The design-exploration pages -------------------------------------- */
+
+  .dx__stamp {
+    margin: 1.4rem 0 2rem;
+    border: 1px solid var(--ink);
+    border-left-width: 4px;
+    padding: 0.9rem 1.1rem;
+    background: var(--paper-raised);
+  }
+
+  .dx__stamp-label {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .dx__stamp-body {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  .dx__stamp-link { margin: 0.2rem 0 0; font-size: 0.88rem; }
+
+  .dx__strip {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .dx__strip-item {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 0.7rem 0.8rem 1rem;
+  }
+
+  .dx__strip-letter {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--signal-deep);
+  }
+
+  .dx__strip-name { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 600; }
+
+  .dx__strip-driver {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .dx__decide { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+
+  .dx__decide li {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.55rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  .dx__decide span {
+    display: block;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  .dx__para { margin: 0.8rem 0 0; font-size: 0.98rem; line-height: 1.7; max-width: 66ch; }
+
+  .fn-app__idea { margin: 0 0 1rem; font-size: 1.02rem; line-height: 1.65; max-width: 62ch; }
+
+  .fn-app__verdict {
+    margin: 1.2rem 0 0;
+    padding: 0.6rem 0.9rem;
+    background: var(--signal-sunk);
+    border-left: 3px solid var(--signal);
+    font-size: 0.92rem;
+  }
+
+  .fn-app__verdict--no {
+    background: var(--paper-sunk);
+    border-left-color: var(--graphite);
+  }
+
+  .fn-comb { margin: 1rem 0 0; display: grid; gap: 0.8rem; }
+
+  .fn-comb div { border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+
+  .fn-comb dt {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .fn-comb dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--graphite);
+    max-width: 68ch;
+  }
+
+  .fn-safe { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+
+  .fn-safe li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .fn-safe li::before {
+    content: "\25A0";
+    position: absolute;
+    left: 0;
+    font-size: 0.6rem;
+    top: 0.35rem;
+    color: var(--signal-deep);
+  }
+
+  .fn-rtw {
+    border: 1px dashed var(--graphite);
+    padding: 0.9rem 1.1rem;
+    background: transparent;
+  }
+
+  .fn-rtw p { margin: 0; font-size: 0.92rem; line-height: 1.65; color: var(--graphite); }
+
+  @media (min-width: 760px) {
+    .fp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dseq__panel { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+    .ob__housing div { grid-template-columns: 15rem 1fr; gap: 0.2rem 1rem; }
+    .ob__material div { display: grid; grid-template-columns: 9rem 1fr; gap: 0.2rem 1rem; }
+    .ob__judge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1000px) {
+    .ob__pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .dx__strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dseq__tally { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  /* The only animation in this system is the day cross-fade, and it is the
+     only thing removed here. The day still changes; it changes at once. */
+  @media (prefers-reduced-motion: reduce) {
+    .dseq__stage { animation: none; }
+  }
+
+  /* ---- Spatial principle marks ------------------------------------------- */
+
+  .pm {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink);
+  }
+
+  .pm--mark { width: 1.9rem; flex: none; }
+  .pm .pm-fill { fill: var(--signal); }
+
+  .pr-row {
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .pr-row__item {
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper-raised);
+    padding: 0.9rem 0.95rem 1rem;
+  }
+
+  .pr-row__mark {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.8rem;
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    margin-bottom: 0.7rem;
+  }
+
+  .pr-row__label {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .pr-row__who {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .pr-row__concept {
+    margin: 0.1rem 0 0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--graphite);
+  }
+
+  .pr-row__test {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Flashcard: the portrait leads ------------------------------------- */
+
+  .fc__portrait {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .fc__portrait-label {
+    display: grid;
+    gap: 0.35rem;
+    text-align: center;
+    padding: 0 0.6rem;
+  }
+
+  .fc__portrait-label span {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    text-transform: none;
+    color: var(--pencil);
+    opacity: 0.85;
+  }
+
+  .fc__concept-block {
+    margin-top: 0.9rem;
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 0.6rem;
+  }
+
+  .fc__concept-label {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .fc__principle {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.45rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--signal-deep);
+  }
+
+  /* Names arrived with the Phase 2 creative brief. Until they did, the
+     role was the only thing a card could lead with and it carried the
+     display size; now it is the subtitle and the person is the headline.
+     Later in the same layer, so the earlier rules are simply superseded
+     rather than duplicated with a louder selector. */
+  .fc__name {
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-top: 0.15rem;
+  }
+
+  .fc__role {
+    font-family: var(--font-mono), monospace;
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.45;
+    color: var(--graphite);
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 680px) {
+    .pr-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1080px) {
+    .pr-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+
+  /* ---- Model 02: the three expressions ----------------------------------- */
+
+  .xp { display: grid; gap: 2.2rem; margin: 1.4rem 0 1rem; }
+
+  .xp__item {
+    border-top: 2px solid var(--ink);
+    padding-top: 0.9rem;
+  }
+
+  .xp__brand {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .xp__direction {
+    margin: 0.2rem 0 0.8rem;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .xp__fig {
+    margin: 0 0 0.9rem;
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 0.6rem;
+  }
+
+  .xp__idea {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .xp__rows { margin: 0 0 1rem; display: grid; gap: 0.65rem; }
+
+  .xp__rows div { border-top: 1px solid var(--rule); padding-top: 0.45rem; }
+
+  .xp__rows dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .xp__rows dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .xp__mat-label {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .xp__mat { margin: 0 0 0.9rem; display: grid; gap: 0.4rem; }
+
+  .xp__mat dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .xp__mat dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .xp__go { margin: 0; display: grid; gap: 0.25rem; font-size: 0.86rem; }
+
+  /* ---- Model 03: the four access routes ---------------------------------- */
+
+  .ar__intro {
+    margin: 0.7rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--graphite);
+    max-width: 68ch;
+  }
+
+  .ar {
+    margin: 1.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .ar__item {
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper-raised);
+    padding: 0.95rem 1.05rem 1.05rem;
+  }
+
+  .ar__n {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--signal-deep);
+  }
+
+  .ar__name {
+    margin: 0.15rem 0 0.4rem;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  .ar__what {
+    margin: 0 0 0.8rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .ar__grid { margin: 0; display: grid; gap: 0.6rem; }
+
+  .ar__grid div { border-top: 1px solid var(--rule); padding-top: 0.45rem; }
+
+  .ar__grid dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .ar__opens dt { color: var(--signal-deep); }
+  .ar__closes dt { color: var(--red); }
+  .ar__exp dt { color: var(--graphite); }
+
+  .ar__grid dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .ar__caveat {
+    margin: 1.1rem 0 1.2rem;
+    border-left: 3px solid var(--ink);
+    padding: 0.6rem 0.9rem;
+    background: var(--paper-sunk);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .m03__event {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .m03__pending {
+    margin: 0.7rem 0 0.8rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  .m03__pending span {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+
+  @media (min-width: 900px) {
+    .xp__rows div,
+    .ar__grid div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.2rem 1rem; }
+    .xp__mat div { display: grid; grid-template-columns: 8rem 1fr; gap: 0.15rem 1rem; }
+    .xp__go { display: flex; gap: 1.6rem; }
+  }
+
+  @media (min-width: 1080px) {
+    .ar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* ---- Strategy to space: the three inputs ------------------------------- */
+
+  .s2s__inputs {
+    border: 1px solid var(--ink);
+    border-bottom-width: 3px;
+    padding: 0.85rem 1rem 1rem;
+    margin-bottom: 1.2rem;
+    background: var(--paper-raised);
+  }
+
+  .s2s__inputs-label {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .s2s__inputs-row { display: grid; gap: 0.8rem; }
+
+  .s2s__input { border-top: 1px solid var(--rule); padding-top: 0.45rem; }
+
+  .s2s__input-label {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .s2s__input-value {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .s2s__input-value--off {
+    color: var(--graphite);
+    font-style: italic;
+  }
+
+  .s2s__step--major .s2s__label { color: var(--ink); }
+
+  .s2s__explore { margin: 0; display: grid; gap: 0.3rem; font-size: 0.92rem; }
+
+  .s2s__explore span {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Methods: one recommendation, three buildings ---------------------- */
+
+  .mc {
+    margin: 1.3rem 0 1rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .mc__item {
+    background: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    padding: 0.7rem 0.85rem 1rem;
+  }
+
+  .mc__methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    margin: 0.5rem 0 0.4rem;
+  }
+
+  .mc__m {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .mc__name { margin: 0.2rem 0 0.3rem; font-size: 1.02rem; font-weight: 600; }
+
+  .mc__read { margin: 0; font-size: 0.84rem; line-height: 1.55; color: var(--graphite); }
+
+  @media (min-width: 860px) {
+    .s2s__inputs-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1000px) {
+    .mc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
 }
 
 /* --------------------------------------------------------------------------

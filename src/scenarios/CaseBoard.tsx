@@ -172,8 +172,12 @@ function Block({ b }: { b: LayerBBlock }) {
   return (
     <Disclose title={b.title}>
       {b.intro && <p className="s12b__quiet">{b.intro}</p>}
-      {b.items?.map((i) => (
-        <Statement key={i.id} s={i} />
+      {/* Position is part of the key here too: a block may legitimately
+          quote the same approved statement twice — the shared objective
+          appears in both the commission and the assessment — and an id
+          alone would make React drop the second one. */}
+      {b.items?.map((i, n) => (
+        <Statement key={`${i.id}-${n}`} s={i} />
       ))}
       {b.list && (
         <dl className="s12b__prog">
@@ -403,8 +407,12 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
                 note: "No Experience Translation assignment has been supplied for this case.",
               }
             }
+            identity={c.brandIdentity}
+            context={c.situation?.text ?? null}
+            behaviour={null}
             principles={c.spatialPrinciples ?? null}
             nodes={c.journey.nodes}
+            exploration={c.exploration ?? null}
           />
         </section>
       )}
@@ -475,8 +483,8 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <p className="s12b__title">{c.layerB.title}</p>
         <p className="s12b__intro">{c.layerB.intro}</p>
 
-        {c.layerB.blocks.map((b) => (
-          <Block key={b.title} b={b} />
+        {c.layerB.blocks.map((b, n) => (
+          <Block key={`${b.title}-${n}`} b={b} />
         ))}
 
         <Disclose title={`${c.layerB.sourcesTitle} (${c.layerB.sources.length})`}>

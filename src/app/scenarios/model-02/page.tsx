@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { Axon, AxonKey } from "@/design/Axon";
+import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
 import { Compare } from "@/scenarios/model-02/Compare";
 import {
@@ -145,11 +147,82 @@ export default function Model02Page() {
             </div>
           </section>
 
+          {/* ---- The three expressions, drawn ------------------------------- */}
+          <section className="s12__sec s12__sec--major">
+            <p className="s12__label">Same event. Same objective. Different brand expressions.</p>
+            <p className="s12__lead">
+              Three brands arrive at the same objective and would not build the same
+              thing. Here is what each one would build.
+            </p>
+
+            <div className="xp">
+              {BRAND_EXPRESSIONS.map((e) => (
+                <article key={e.id} className="xp__item">
+                  <header className="xp__head">
+                    <p className="xp__brand">{e.brand}</p>
+                    <h3 className="xp__direction">{e.direction}</h3>
+                  </header>
+
+                  <figure className="xp__fig">
+                    <Axon view={e.view}>{e.scene}</Axon>
+                  </figure>
+
+                  <p className="xp__idea">{e.idea}</p>
+
+                  <dl className="xp__rows">
+                    <div>
+                      <dt>What the visitor does</dt>
+                      <dd>{e.behaviour}</dd>
+                    </div>
+                    <div>
+                      <dt>Experience narrative</dt>
+                      <dd>{e.narrative}</dd>
+                    </div>
+                    <div>
+                      <dt>Why this is the brand, not a style</dt>
+                      <dd>{e.identity}</dd>
+                    </div>
+                  </dl>
+
+                  <p className="xp__mat-label">Material direction</p>
+                  <dl className="xp__mat">
+                    {e.material.map((m) => (
+                      <div key={m.label}>
+                        <dt>{m.label}</dt>
+                        <dd>{m.body}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="xp__go">
+                    <Link href={e.href} className="tlr-link">
+                      {e.code} — the approved case →
+                    </Link>
+                    {e.id === "s02-3" && (
+                      <Link href="/scenarios/exploration/cutaway-lab" className="tlr-link">
+                        Three architectures for this case →
+                      </Link>
+                    )}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <AxonKey />
+            <p className="s12__note">{EXPRESSIONS_NOTE}</p>
+            <p className="s12__note">
+              Every drawing above uses the same four tones and the same projection. No
+              brand palette, no mark, no logo: what differs is organisation, enclosure
+              and what a body is asked to do, because that is what a brand becomes once
+              it is built.
+            </p>
+          </section>
+
           {/* ---- What converges, and what does not -------------------------- */}
           <section className="s12__sec">
             <p className="s12__label">Strategic comparison</p>
             <p className="s12__lead">
-              Same event. Same objective. Different brand expressions.
+              The same five rows, read across. Two are filled; three are reserved.
             </p>
 
             {/* The tree that used to sit here branched one objective into

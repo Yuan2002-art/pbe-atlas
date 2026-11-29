@@ -91,14 +91,18 @@ export function methodById(id: MethodId): TranslationMethod {
    Three states, and the difference between them is the point:
 
      approved    the handoff assigns these methods
+     design      the owner named them in a creative brief, for a design
+                 exploration rather than for a case
      proposed    a reading of approved content, marked as a reading
      awaiting    no assignment has been supplied, and none is invented
 
-   `awaiting` is the default for everything on the site today. The
-   Experience Translation vocabulary arrived with the Phase 2 brief and the
-   research handoffs that would assign it have not. */
+   `awaiting` is the default for every *case* on the site. The Experience
+   Translation vocabulary arrived with the Phase 2 brief and the research
+   handoffs that would assign it to a case have not. The design
+   explorations under `design/concepts/` are the exception, and only
+   because the owner's brief names their methods itself. */
 
-export type SelectionStatus = "approved" | "proposed" | "awaiting";
+export type SelectionStatus = "approved" | "design" | "proposed" | "awaiting";
 
 export interface MethodSelection {
   status: SelectionStatus;
@@ -110,6 +114,7 @@ export interface MethodSelection {
 
 export const SELECTION_LABEL: Record<SelectionStatus, string> = {
   approved: "Assigned by the approved handoff",
+  design: "Named in the owner's creative brief — a design exploration",
   proposed: "Proposed reading — not yet approved",
   awaiting: "Awaiting the approved handoff",
 };

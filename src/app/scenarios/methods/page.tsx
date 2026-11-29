@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { Axon } from "@/design/Axon";
+import { CUTAWAY_LAB_OPTIONS } from "@/design/concepts/cutaway-lab";
 import { TranslationMark } from "@/design/TranslationMark";
-import { METHODS } from "@/design/translation";
+import { METHODS, methodById } from "@/design/translation";
 
 /* ===========================================================================
    Experience Translation — the five methods, in one place.
@@ -99,6 +101,54 @@ export default function MethodsPage() {
             <p className="tlr-more">
               <Link href="/scenarios" className="tlr-link">
                 The projects →
+              </Link>
+            </p>
+          </section>
+
+          {/* ---- The demonstration ------------------------------------
+              The strongest argument that a method is a real choice rather
+              than a label is three buildings that differ only because the
+              method differed. That exists, so it is shown rather than
+              described. */}
+          <section className="s12__sec s12__sec--major">
+            <p className="s12__label">One recommendation, three methods, three buildings</p>
+            <p className="s12__lead">
+              Same brand, same event, same approved recommendation, same six-step
+              journey. Change which method does the translating and the architecture
+              changes with it.
+            </p>
+
+            <ul className="mc">
+              {CUTAWAY_LAB_OPTIONS.map((o) => (
+                <li key={o.id} className="mc__item">
+                  <Axon view={o.axonView} label={null} className="ax--thumb">
+                    {o.axon}
+                  </Axon>
+                  <p className="mc__methods">
+                    {o.methods.ids.map((id) => (
+                      <span key={id} className="mc__m">
+                        <TranslationMark method={id} size="mark" />
+                        {methodById(id).name}
+                      </span>
+                    ))}
+                  </p>
+                  <p className="mc__name">
+                    {o.letter} · {o.name}
+                  </p>
+                  <p className="mc__read">{o.axonReading}</p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="s12__note">
+              Nothing derived these. The methods were named by the owner for each
+              option and the buildings were designed against them — which is the only
+              direction this works in. No engine maps an objective to a method, and no
+              method produces a building on its own.
+            </p>
+            <p className="tlr-more">
+              <Link href="/scenarios/exploration/cutaway-lab" className="tlr-link">
+                The three in full →
               </Link>
             </p>
           </section>

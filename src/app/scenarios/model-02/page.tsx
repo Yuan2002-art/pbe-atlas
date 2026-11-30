@@ -18,7 +18,6 @@ import {
   CONVERGENCE,
   DIVERGENCE,
   PORTFOLIO_PRIORITY,
-  SHARED_OBJECTIVE,
   SHARED_QUESTION,
   STRONGEST_CASE,
 } from "@/scenarios/model-02/shared";
@@ -118,7 +117,15 @@ export default function Model02Page() {
           <section className="m02__objective">
             <p className="s12__label s12__label--onink">Shared strategic objective</p>
             <p className="m02__objective-value">Product Understanding.</p>
-            <p className="m02__objective-note">{SHARED_OBJECTIVE.text}</p>
+            {/* The approved wording is "Product Understanding → Understood
+                (the clients' stated objective)" — the arrow is the KPI
+                chain's notation and means nothing to a brand client. It is
+                printed in full in each case's Layer B. */}
+            <p className="m02__objective-note">
+              Help visitors understand the design and function of one trail-running
+              shoe. The same objective for all three clients; the same question,
+              the same edition, and three different answers.
+            </p>
           </section>
 
           {/* ---- The three, side by side ----------------------------------- */}

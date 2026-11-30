@@ -51,7 +51,7 @@ export const COMPARISON: ComparisonColumn[] = [
     brand: "Nike ACG",
     access: "Private venue",
     title: "Built to Drain.",
-    concept: "Drainage Workshop",
+    concept: "Conditions Room",
     interaction: "Water & terrain",
     product: { src: null },
   },
@@ -62,7 +62,7 @@ export const COMPARISON: ComparisonColumn[] = [
     brand: "Arc'teryx",
     access: "Own store",
     title: "Three Layers, One Descent.",
-    concept: "Build-Up Table",
+    concept: "Decision Room",
     interaction: "Stability & construction",
     product: { src: null },
   },
@@ -211,11 +211,11 @@ export const COMPARISON_TABLE = {
     ],
     [
       "Strategic recommendation",
-      "Run a temporary drainage workshop in a private town venue",
-      "Make the store a build-up table",
-      "Turn the race-week site into a cutaway lab",
+      "Built to Drain: a Conditions Room inside a private Chamonix town venue, crossed from street to Wet to Rough to a dry Base Camp",
+      "Three Layers, One Descent: a corner of the existing store becomes a Decision Room, read down a wall-mounted reading wall and ending in conversation",
+      "Open the Race Shoe: the Cutaway Lab as a modular installation — Exploded Displays on a curved Motion Loop, closing on low Terrain Modules",
     ],
-    ["Experience concept", "Drainage Workshop", "Build-Up Table", "Cutaway Lab"],
+    ["Experience concept", "Conditions Room", "Decision Room", "Cutaway Lab"],
     [
       "Primary measurement",
       "Immediate comprehension — planned, not yet measurable",
@@ -245,7 +245,11 @@ export const HELD_CONSTANT = [
     value:
       "How can our brand use the race-week opportunity in Chamonix to help visitors better understand the design and function of our trail-running products?",
   },
-  { label: "Objective", value: "Product Understanding → Understood" },
+  {
+    label: "Objective",
+    value:
+      "Product Understanding — help visitors understand the design and function of one trail-running shoe",
+  },
   {
     label: "Primary KPI",
     value:

@@ -66,14 +66,20 @@ export default function CutawayLabExploration() {
 
           {/* ---- The three, side by side ------------------------------- */}
           <section className="s12__sec">
-            <p className="s12__label">Three answers to one recommendation</p>
-            <p className="s12__lead">
-              A display rig, a route and a kit of furniture. All three sit inside a venue
-              somebody else owns, and none of them is taller than the people using it.
-            </p>
+            <p className="s12__label">The selected direction</p>
+            <p className="s12__lead">{CUTAWAY_LAB.combination.statement}</p>
             <ul className="dx__strip">
               {CUTAWAY_LAB_OPTIONS.map((o) => (
-                <li key={o.id} className="dx__strip-item">
+                <li
+                  key={o.id}
+                  className="dx__strip-item"
+                  data-role={
+                    CUTAWAY_LAB.combination.lead.includes(o.id) ? "lead" : "supporting"
+                  }
+                >
+                  <p className="dx__role">
+                    {CUTAWAY_LAB.combination.lead.includes(o.id) ? "Leads" : "Supports"}
+                  </p>
                   <Axon view={o.axonView} label={null} className="ax--thumb">
                     {o.axon}
                   </Axon>
@@ -92,7 +98,7 @@ export default function CutawayLabExploration() {
 
           {/* ---- Each in full ------------------------------------------- */}
           <section className="s12__sec s12__sec--major">
-            <p className="s12__label">Explore each proposal</p>
+            <p className="s12__label">The three studies, in full</p>
             <p className="s12__lead">
               Each is drawn twice — once to show how it goes together, once from standing
               height to show what a visitor actually sees.
@@ -117,10 +123,8 @@ export default function CutawayLabExploration() {
 
           {/* ---- What is being decided ---------------------------------- */}
           <section className="s12__sec">
-            <p className="s12__label">What the owner is deciding</p>
-            <p className="s12__lead">
-              Which spatial ideas to develop — not which object to build.
-            </p>
+            <p className="s12__label">What was decided, and what each move does</p>
+            <p className="s12__lead">{CUTAWAY_LAB.combination.reading}</p>
             <ul className="dx__decide">
               <li>
                 <span>The separation</span>
@@ -137,23 +141,18 @@ export default function CutawayLabExploration() {
                 One module in three heights, grouped differently through the week.
                 Only one of the three a visitor would stay in; weakest at explaining a shoe.
               </li>
-              <li>
-                <span>Any two of them</span>
-                The moves are separable. A rig standing in a cluster of modules is a
-                legitimate fourth option, and so is a route between three rigs.
+              <li data-chosen="true">
+                <span>Two of them, and the third as furniture</span>
+                The moves are separable, which is what made the combination possible: a
+                route between rigs, closing on a cluster of modules. That is the
+                selected direction.
               </li>
             </ul>
-            <div className="xa">
-              <p className="xa__label">Awaiting approved content</p>
-              <p className="xa__what">
-                The owner&rsquo;s final selected combination of A, B and C.
-              </p>
-              <p className="xa__needs">{CUTAWAY_LAB.combination.needs}</p>
-            </div>
             <p className="s12__note">
-              None of the three is recommended here. Choosing between them is a design
-              decision and the framework does not make it — the engine fails closed on
-              exactly this kind of question, and so does this page.
+              {CUTAWAY_LAB.combination.decided}. Choosing between spatial ideas is a
+              design decision and the framework does not make it — the engine fails
+              closed on exactly this kind of question. This one was made by the owner,
+              and the three studies stay published because the reasoning is in them.
             </p>
           </section>
 

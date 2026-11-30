@@ -60,6 +60,23 @@ export interface Opportunity {
   exploration?: { href: string; label: string };
 }
 
+/** The approved spatial-principle drawing for a case, where one exists. */
+function principleDrawing(stem: string): Slot | null {
+  const e = entryFor(stem);
+  const svgs = (e?.renderedDiagrams ?? []).filter((f) => f.toLowerCase().endsWith(".svg"));
+  /* The principle drawing where there is one; Field Notes has none, and
+     its day-three drawing is the arrangement the whole case is about. */
+  const file =
+    svgs.find((f) => /principle/i.test(f)) ?? svgs.find((f) => /day3/i.test(f)) ?? svgs[0];
+  return file
+    ? {
+        src: `/images/portfolio/${stem}/${file}`,
+        alt: `Approved spatial-principle diagram for ${stem}`,
+        kind: "conceptual",
+      }
+    : null;
+}
+
 function sec(stem: string, n: number): string {
   const e = entryFor(stem);
   return e ? plain(e.sections.find((x) => x.n === n)?.body ?? "") : "";
@@ -81,14 +98,19 @@ function opportunity(
     name: title,
     event,
     where,
-    plate: { src: null },
+    /* The card's picture is the case's own approved principle drawing,
+       where the handoff supplied one. A reserved "image slot" beside a
+       published drawing two clicks away was the one place on this site
+       where approved content existed and was not shown. */
+    plate: principleDrawing(e.stem) ?? { src: null },
     atlas: null,
     href: `/scenarios/${e.caseId}`,
+    /* The question and the objective are the model's control and are
+       stated once, at the top. Repeating them inside all three cards
+       printed the same two paragraphs six times. */
     fields: [
-      { label: "The question", value: questionFor(e) },
-      { label: "Brand access position", value: accessOf(stem) },
-      { label: "Strategic objective", value: sec(stem, 2) },
       { label: "Experience concept", value: conceptOf(stem) },
+      { label: "Brand access position", value: accessOf(stem) },
     ],
     ...extras,
   };

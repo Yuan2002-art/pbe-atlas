@@ -113,8 +113,18 @@ function layerASections(md: string): Section[] {
   return found.map((f, i) => ({
     n: f.n,
     title: f.title,
-    body: clean(text.slice(f.end, i + 1 < found.length ? found[i + 1].start : undefined)),
+    body: dropWordCount(
+      clean(text.slice(f.end, i + 1 < found.length ? found[i + 1].start : undefined)),
+    ),
   }));
+}
+
+/** Three Layer A files end with the author's own word count —
+ *  `_Layer A body words (excluding citations): 374._` It is a note the
+ *  writer left for the reviewer, not a sentence of the proposal, and it
+ *  was printing under the last section on three case pages. */
+function dropWordCount(body: string): string {
+  return clean(body.replace(/_?Layer A body words[^_\n]*_?\s*$/i, ""));
 }
 
 /** The preamble above section 1 — status, scale, disclosures. */

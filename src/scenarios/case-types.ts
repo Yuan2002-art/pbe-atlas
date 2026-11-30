@@ -221,6 +221,12 @@ export interface DevelopedCase {
      *  to make a title. */
     head: string;
     rest: string;
+    /** Where the approved section writes the strands as a bullet list, they
+     *  stay a list. Flattening them into the paragraph produced a run-on
+     *  sentence with dashes in it on the three cases that use them. */
+    points?: string[];
+    /** The paragraph that follows the strands, where there is one. */
+    after?: string;
     /** The one-line provenance and condition tag on the panel. */
     tag: string;
   };

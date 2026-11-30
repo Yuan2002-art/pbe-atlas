@@ -10937,6 +10937,36 @@ body {
     max-width: 52ch;
   }
 
+  /* The strands of a recommendation that names them. The approved section
+     writes them as a bullet list and they stay one; folded into the
+     paragraph they read as a run-on sentence with dashes in it. */
+  .s12__strands {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 56ch;
+  }
+
+  .s12__strands li {
+    position: relative;
+    padding-left: 1.05rem;
+    font-size: clamp(0.875rem, 1.7vw, 0.9375rem);
+    line-height: 1.5;
+  }
+
+  .s12__strands li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
   .s12__strategy-tag {
     margin-top: 1.25rem;
     padding-top: 0.75rem;
@@ -12423,7 +12453,11 @@ body {
      A matrix, so it can never be read as a plan. */
 
   .ad { margin-top: 1rem; }
-  .ad__wrap { overflow-x: auto; }
+  /* The matrix has a 30rem floor, so the scroller it sits in has to be
+     allowed to be narrower than its content. Without the two resets a
+     grid or flex parent sizes to the table and the whole page scrolls
+     sideways on a phone instead of the matrix alone. */
+  .ad__wrap { overflow-x: auto; max-width: 100%; min-width: 0; }
 
   .ad__m {
     border-collapse: collapse;
@@ -13259,6 +13293,60 @@ body {
      major component, and the three-step ladder that keeps an intention from
      reading as a result.
      ====================================================================== */
+
+  /* ---- The spatial principle, beside the concept -----------------------
+     The one rule the space has to obey, lifted out of the chain and the
+     spatial section so a client reads it as the design idea it is. */
+
+  .s12__principle {
+    margin: 0.9rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+    border-left: 3px solid var(--signal, var(--ink));
+    padding-left: 1.1rem;
+  }
+
+  .s12__principle dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .s12__principle dd {
+    margin: 0.3rem 0 0;
+    font-size: clamp(0.9375rem, 1.6vw, 1.0625rem);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ---- The turn into the second reading --------------------------------
+     Everything above it is the proposal; everything below is the reasoning
+     under it. The band is the only thing that says which is which. */
+
+  .s12__turn {
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.2rem;
+  }
+
+  .s12__turn-label {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .s12__turn-lead {
+    margin: 0.5rem 0 0;
+    max-width: 52ch;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+  }
 
   .s12__frame {
     margin-top: 0.9rem;
@@ -14408,6 +14496,120 @@ body {
     background: var(--paper-sunk);
     border: 1px solid var(--rule);
     padding: 0.7rem 0.8rem 1rem;
+  }
+
+  /* The owner's decision, drawn rather than only written: the two that
+     lead are solid and bordered in signal, the one that supports is
+     quieter. A resolved decision shown as three equal tiles reads as an
+     open question. */
+  .dx__strip-item[data-role="lead"] {
+    border-color: var(--signal-deep);
+    border-width: 2px;
+  }
+
+  .dx__strip-item[data-role="supporting"] {
+    opacity: 0.82;
+  }
+
+  .dx__role {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .dx__strip-item[data-role="lead"] .dx__role {
+    color: var(--signal-deep);
+  }
+
+  .dx__decide li[data-chosen="true"] {
+    border-left: 3px solid var(--signal-deep);
+    padding-left: 0.8rem;
+  }
+
+  /* A reference whose picture may not be republished. The card keeps its
+     title, its credit and its link; the frame says plainly why there is no
+     image in it. */
+  .vr__withheld {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1px dashed var(--rule);
+    background: var(--paper-sunk);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+    text-align: center;
+  }
+
+  .vr__withheld span {
+    display: block;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* A reference set in which nothing may be republished: a list, not a
+     grid of empty frames. */
+  .vr__none {
+    margin: 0.9rem 0 1.2rem;
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--pencil);
+  }
+
+  .vr-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+    counter-reset: vrl;
+  }
+
+  @media (min-width: 760px) {
+    .vr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2rem; }
+  }
+
+  .vr-list > li {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+
+  .vr__shows,
+  .vr__credit {
+    margin: 0.35rem 0 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--pencil);
+  }
+
+  .vr__credit {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+  }
+
+  .fr__step--future {
+    opacity: 0.75;
+  }
+
+  .fr__future {
+    margin: 0.4rem 0 0.9rem;
+    max-width: 62ch;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+    border-left: 2px dashed var(--rule);
+    padding-left: 0.75rem;
   }
 
   .dx__strip-letter {

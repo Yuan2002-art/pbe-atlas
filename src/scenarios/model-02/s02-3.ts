@@ -433,12 +433,6 @@ export const S02_3: DevelopedCase = {
         slot: { src: null },
       },
       {
-        id: "s02-3-pavilion",
-        name: "Temporary event pavilion concept",
-        note: "Conceptual. The 2027 footprint allocation is unpublished.",
-        slot: { src: null },
-      },
-      {
         id: "s02-3-views",
         name: "Key experience perspectives",
         note: "Conceptual views, not renderings of an existing build.",
@@ -596,12 +590,12 @@ export const S02_3: DevelopedCase = {
       {
         title: "Visual and diagram specifications (4)",
         intro:
-          "The slots on this page stay reserved until the owner supplies the files. The owner's spatial design brief for this case is supplied separately, and no final spatial design, product specification or event dimension is invented here.",
+          "What each reserved picture would have to show. The approved spatial drawings the package did supply are published further up the page; these are the ones it specifies and does not supply, and no final spatial design, product specification or event dimension is invented to fill them.",
         list: [
           {
             label: "V1 · illustrative",
             value:
-              "Sectioned trail shoe on a workbench; no event marks unless the partner agreement allows them [M02-126]",
+              "One race shoe laid out part by part along the display line; no event marks unless the partner agreement allows them [M02-126]",
           },
           {
             label: "V2 · documentary if licensed; otherwise illustrative",

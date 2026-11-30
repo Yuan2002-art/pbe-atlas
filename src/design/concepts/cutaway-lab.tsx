@@ -1086,16 +1086,26 @@ export const CUTAWAY_LAB = {
   case: { id: "s02-3", code: "S02-3", href: "/scenarios/s02-3", brand: "HOKA" },
   title: "Open the Race Shoe.",
   concept: "Cutaway Lab",
-  headline: "One recommendation. Three installations.",
+  headline: "One recommendation. One selected direction.",
   lede:
-    "The strategy is approved and it does not change here: turn HOKA's race-week site into a cutaway lab, where visitors take one race shoe apart and match each part to what HOKA says it does. What follows is three ways to build that inside a venue the brand does not own — a display rig, a route, and a kit of furniture.",
+    "The strategy is approved and it does not change here: the Cutaway Lab, built as a modular installation — Exploded Displays lay the shoe’s named parts out in order, a curved display line carries visitors past them, and low Terrain Modules at the end give a place to sit and gather. Three ways of building that inside a venue the brand does not own were studied; the owner selected two of them to lead and the third to support, and that is the proposal below.",
   constraint:
     "All three are conceptual design explorations at installation scale. The venue is drawn ghost because it already exists and belongs to somebody else. No venue, footprint, dimension or engineering is proposed, no UTMB allocation is assumed, and nothing here is approved content. HOKA's 2027 footprint and the scope of its title rights are unpublished.",
-  /* The owner's brief says to apply the final selected combination. No
-     combination has been recorded, so none is applied and the gap is
-     printed rather than guessed — see the reserved block on the page. */
+  /* THE DECISION IS MADE, AND THE PAGE SAYS SO.
+
+     This block held a reserved state for months because no combination
+     had been recorded. One has: owner decision t168u item 8, 30 November
+     2026 — "A+B 為主，C 作聚集家具輔". A resolved decision shown as an open
+     question is as misleading as an unresolved one shown as settled, so
+     the three options are now a selected pair and a supporting third,
+     and the studies behind them stay as studies. */
   combination: {
-    needs:
-      "The owner's final selected combination of A, B and C. The brief asks for it to be applied; which parts of which option it takes has not been supplied, and the three options are therefore still shown as three.",
+    decided: "Owner decision, 30 November 2026",
+    lead: ["cl-a", "cl-b"],
+    supporting: "cl-c",
+    statement:
+      "A and B lead — the Exploded Display and the Motion Loop together are the experience. C supports them: the Terrain Modules are gathering furniture at the end of the line, not a third alternative.",
+    reading:
+      "The two leading moves are separable, which is why they combine: the rig is what a visitor reads and the loop is how a visitor is carried past it. The modules close the sequence with somewhere to sit, which is the one thing neither of the other two offers.",
   },
 };

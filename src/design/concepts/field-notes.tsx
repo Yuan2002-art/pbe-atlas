@@ -480,13 +480,13 @@ export const FIELD_NOTES = {
   lede:
     "A worktable, a review station and a set of movable panels inside a space the client already has — rearranged across an event until the room is a map of what the week has learned.",
   status:
-    "A working proposal under targeted development, not a finalised recommendation. No research handoff for the 2027 Squamish opportunity has arrived.",
+    "A design exploration answering an approved case, not a finalised recommendation. The approved Phase 2 v2 handoff for this opportunity has arrived and the case it answers is published at /scenarios/m03-c3 — the owner’s selected combination, the Growing Landscape with the Living Map, is the one developed here.",
   constraint:
     "Conceptual design exploration at installation scale. The shelter, floor and services are treated as existing or client-provided and are subject to confirmation — none has been specified and nothing about the 2027 venue has been supplied. No footprint, dimension or engineering is proposed, and the three-day sequence is illustrative of a mechanism, not a schedule.",
   counts:
     "Panel counts are illustrative design quantities — how many panels an arrangement uses. They are not an attendance forecast, a contribution forecast or a target.",
   readTheWear:
-    "“Read the Wear” is an earlier proposal, under creative reconsideration by the owner. It is not the approved concept for this opportunity. In this exploration it is one station beside the worktable — a supporting educational programme, not the experience.",
+    "“Read the Wear” is a supporting module in the approved case, not the experience itself: the handoff lists it among the fixed elements, marked supporting, beside the worktable and the review station. This exploration draws it that way — one station a participant visits to check their own equipment, inside a room whose subject is the week’s accumulated notes.",
   safety: [
     "Participants contribute cards, not structures. No participant-built element is proposed.",
     "The shelter, floor, power and lighting are the venue's or the client's, existing before the event and subject to confirmation.",

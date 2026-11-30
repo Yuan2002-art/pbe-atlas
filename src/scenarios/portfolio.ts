@@ -2,6 +2,7 @@ import data from "@/data/portfolio-v2.json";
 
 import { type Adjacency, type AdjacencyRelation, type Relation } from "@/design/adjacency";
 import type { MethodId, MethodSelection } from "@/design/translation";
+import { CLIENT_OBJECTIVE, clientRead, type Gloss } from "@/scenarios/client-language";
 import type {
   Classification,
   DevelopedCase,
@@ -186,13 +187,100 @@ function bullets(md: string): string[] {
   return md
     .split("\n")
     .map((l) => l.trim())
-    .filter((l) => /^[-*\d]/.test(l))
+    /* A real list marker only. `/^[-*\d]/` also matched a line that opens
+       with bold — `**Culture is the door...**` — so section 5's headline
+       was read as its own first strand and printed again, with its
+       asterisks mangled, under the recommendation. */
+    .filter((l) => /^(?:[-*+]\s|\d+[.)]\s)/.test(l))
     .map((l) => plain(l.replace(/^[-*]\s*/, "").replace(/^\d+\.\s*/, "")))
     .filter(Boolean);
 }
 
 function sectionOf(e: PortfolioEntry, n: number): string {
   return e.sections.find((s) => s.n === n)?.body ?? "";
+}
+
+/* ---- The client reading ----------------------------------------------------
+   Layer A prints what a brand client can read; Layer B prints the approved
+   sentence itself. `client-language.ts` holds every substitution and the
+   reason for it, and the block below reproduces the approved wording on
+   any case where one fired. Nothing is dropped except a cross-reference to
+   a document the client does not have. */
+
+const cr = (s: string): string => clientRead(s).text;
+
+/* ---- The name the case is known by ----------------------------------------
+   Three families of file, three places the concept title lives: the M02
+   files head the page with `## Built to Drain.`, the M01 files put it in
+   quotes on the `#` line and also in the persona card, and the M03 files
+   carry it in the case name. Read in that order, so a page is never
+   headlined with its own file stem. */
+
+function conceptHeading(e: PortfolioEntry): { title: string; tagline: string } {
+  const head = e.head;
+  const h2 = head.match(/^##\s+(.+?)\s*$/m);
+  const quoted = head.match(/“([^”]+)”|"([^"]+)"/);
+  const afterH2 = h2
+    ? head.slice(head.indexOf(h2[0]) + h2[0].length).match(/^\s*\*([^*\n]+)\*\s*$/m)
+    : null;
+  const title =
+    e.persona?.concept_title ??
+    (h2 ? plain(h2[1]) : null) ??
+    (quoted ? plain(quoted[1] ?? quoted[2]) : null) ??
+    firstItalic(sectionOf(e, 5)) ??
+    e.code;
+  return { title, tagline: afterH2 ? plain(afterH2[1]) : "" };
+}
+
+export function approvedWordingBlock(e: PortfolioEntry): LayerBBlock | null {
+  const objective = CLIENT_OBJECTIVE[e.stem];
+  const changed = e.sections
+    /* Where the objective is restated wholesale, section 2 is reproduced
+       under that heading rather than twice. */
+    .filter((s) => !(objective && s.n === 2))
+    .map((s) => ({ s, read: clientRead(plain(s.body)) }))
+    .filter((x) => x.read.glossed);
+
+  if (!changed.length && !objective) return null;
+
+  const items: Item[] = [];
+  const reasons = new Map<string, Gloss>();
+
+  if (objective) {
+    items.push(
+      item(
+        e,
+        "approved-A2",
+        "hypothetical client input",
+        "hypothetical input",
+        plain(sectionOf(e, 2)),
+        {
+          scope: "Section 2 — strategic objective, as approved.",
+          note: `Layer A states this as: “${objective.read}” ${objective.source}`,
+        },
+      ),
+    );
+  }
+
+  for (const { s, read } of changed) {
+    for (const g of read.applied) reasons.set(g.find, g);
+    items.push(
+      item(e, `approved-A${s.n}`, "research", "sourced observation", plain(s.body), {
+        scope: `Section ${s.n} — ${s.title}, as approved.`,
+      }),
+    );
+  }
+
+  return {
+    title: "Approved wording, as written",
+    intro:
+      "Layer A above states this case in the words a brand client can read. Where that differs from the approved handoff, the approved sentence is reproduced here in full, with the reason for each change. Nothing is removed but a reference to a document the client does not hold.",
+    items,
+    list: [...reasons.values()].map((g) => ({
+      label: g.find.trim() || "(removed)",
+      value: g.why,
+    })),
+  };
 }
 
 /* ---- Statements ------------------------------------------------------------
@@ -240,7 +328,9 @@ export function methodSelection(e: PortfolioEntry): MethodSelection {
   return {
     status: "approved",
     ids,
-    note: `${e.spatial.methodsNote || "A proposed design toolkit, not Engine rules."} ${roles}`.trim(),
+    note: cr(
+      `${e.spatial.methodsNote || "A proposed design toolkit, not a rule of the Decision Tool."} ${roles}`.trim(),
+    ),
   };
 }
 
@@ -355,14 +445,14 @@ export function v2Fields(stem: string): V2Fields | null {
     spatialPrinciples: [
       {
         label: principleName,
-        value: e.spatial.principleText || plain(sectionOf(e, 7)),
+        value: cr(e.spatial.principleText || plain(sectionOf(e, 7))),
       },
-      { label: "Design scale", value: e.spatial.scale },
+      { label: "Design scale", value: cr(e.spatial.scale) },
     ].filter((p) => p.value),
     adjacency: adjacencyFor(e),
     journey: journeyNodes(e),
     behaviour: e.spatial.behaviour.length ? e.spatial.behaviour.join("; ") : null,
-    scale: e.spatial.scale,
+    scale: cr(e.spatial.scale),
   };
 }
 
@@ -426,24 +516,49 @@ function clientAndQuestion(e: PortfolioEntry): { client: string; question: strin
   return { client, question };
 }
 
+/** Every v2 section-4 bullet ends with its own bracketed citation —
+ *  `[TLR-SRC-003, TLR-SRC-014; Atlas case]`. Those ids belong beside the
+ *  statement as references, not inside the sentence a client reads, and
+ *  they belong to *that* bullet: attaching the case's first four source
+ *  ids to all three insights, as this did, cites each statement with
+ *  sources it does not rest on. */
+function splitCitation(bullet: string): { text: string; sources: string[] } {
+  const m = bullet.match(/\[([^\]]+)\]\s*$/);
+  if (!m) return { text: bullet.trim(), sources: [] };
+  const sources = m[1]
+    .split(/[,;]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return { text: bullet.slice(0, m.index).trim().replace(/[\s.]+$/, "."), sources };
+}
+
 function insightsFor(e: PortfolioEntry): Insight[] {
   const raw = bullets(sectionOf(e, 4));
   return raw.slice(0, 4).map((b, i) => {
-    const m = b.match(/^([^.:—]{2,40})[.:—]\s*(.*)$/);
+    const { text: body, sources } = splitCitation(b);
+    const m = body.match(/^([^.:—]{2,40})[.:—]\s*(.*)$/);
     const head = m ? m[1].trim() : `Insight ${i + 1}`;
-    const rest = m ? m[2].trim() : b;
+    const rest = m ? m[2].trim() : body;
     return {
       head,
       sub: "",
-      item: item(e, `A4-${i + 1}`, "research", "sourced observation", rest || b, {
-        sources: e.spatial.sourceIds.slice(0, 4),
+      item: item(e, `A4-${i + 1}`, "research", "sourced observation", cr(rest || body), {
+        sources: sources.length ? sources : undefined,
       }),
     };
   });
 }
 
 function offeredEnabled(e: PortfolioEntry): { offered: string; enabled: string; intended: string } {
-  const body = sectionOf(e, 8);
+  /* The three sentences are written under section 8 in the Model 01 and
+     Model 03 files and under section 7 in the Model 02 files. Reading only
+     section 8 left the Model 02 cases with no Experience Offered, and the
+     concept block fell back to repeating the recommendation. */
+  const s7 = sectionOf(e, 7);
+  const s8 = sectionOf(e, 8);
+  const body = /Experience Offered/i.test(s8) ? s8 : `${s8}
+
+${s7}`;
   const grab = (label: string): string => {
     const re = new RegExp(`${label}[:：]\\*{0,2}\\s*([^*]+?)(?=\\s*\\*{0,2}(?:Experience Enabled|Intended [Oo]utcome|Conditions?|$))`, "s");
     const m = body.replace(/\*/g, "").match(new RegExp(`${label}:\\s*([\\s\\S]*?)(?=(?:Experience Enabled|Intended Outcome|Intended outcome|Conditions|Condition)\\b|$)`));
@@ -466,9 +581,9 @@ function offeredEnabled(e: PortfolioEntry): { offered: string; enabled: string; 
       .replace(/([^.!?])$/, "$1.");
 
   return {
-    offered: tidy(grab("Experience Offered")),
-    enabled: tidy(grab("Experience Enabled")),
-    intended: tidy(grab("Intended [Oo]utcome")),
+    offered: cr(tidy(grab("Experience Offered"))),
+    enabled: cr(tidy(grab("Experience Enabled"))),
+    intended: cr(tidy(grab("Intended [Oo]utcome"))),
   };
 }
 
@@ -486,7 +601,16 @@ function conditionsText(e: PortfolioEntry): string {
  *  headline. So the sentences that are a disclosure are taken and the rest
  *  is left where it is. */
 function disclosureOf(e: PortfolioEntry): string {
-  const head = plain(e.head.replace(/^#.*$/m, ""));
+  /* The Model 02 files write the disclosure as an underscore-italic run
+     under the title; the others write it as prose ending on "not
+     published" or "not an Engine output". Reading only the second shape
+     put the file's own "Complete current Layer A (full text, not a diff)"
+     under three headlines — provenance, printed as a disclosure. */
+  const raw = e.head.replace(/^#.*$/m, "");
+  const italic = raw.match(/_\s*(Hypothetical project\.[^_]*)_/i);
+  if (italic) return plain(italic[1]).trim();
+
+  const head = plain(raw);
   const m = head.match(/Hypothetical project\.[\s\S]*?(?:Engine output|not published|Not published)\.?/i);
   if (m) return m[0].trim();
   return e.persona?.label ?? head.split(" Supersedes")[0].trim();
@@ -494,14 +618,42 @@ function disclosureOf(e: PortfolioEntry): string {
 
 export function buildCase(e: PortfolioEntry): DevelopedCase {
   const { client, question } = clientAndQuestion(e);
-  const objective = plain(sectionOf(e, 2));
+  /* The objective a client reads. Two cases state their objective with
+     their own methodology inside it; `client-language.ts` holds the
+     restatement and the approved text is reproduced in Layer B. */
+  const objective = CLIENT_OBJECTIVE[e.stem]?.read ?? cr(plain(sectionOf(e, 2)));
   const rec = sectionOf(e, 5);
-  const recHead = recommendationHead(rec);
-  const conceptTitle = e.persona?.concept_title ?? firstItalic(rec) ?? "";
+  const recHead = cr(recommendationHead(rec));
+  const heading = conceptHeading(e);
+  const conceptTitle = heading.title;
   /* The rest of section 5 after the recommendation sentence: the concept
      and why it follows. Kept whole for Layer B; the ladder uses the
      handoff's own Experience Enabled sentence instead. */
-  const recRest = plain(rec).replace(recHead, "").replace(/^[\s.·—-]+/, "").trim();
+  /* Section 5's bullet strands stay a list. `plain()` folds every newline
+     away, so the bullets are taken out of the markdown first and the
+     paragraph is what is left. */
+  const recBullets = bullets(rec).map(cr);
+  const recLines = rec.split(/\n/);
+  const isBullet = (l: string) => /^\s*(?:[-*+]\s|\d+[.)]\s)/.test(l);
+  const firstBullet = recLines.findIndex(isBullet);
+  const lastBullet = recLines.map(isBullet).lastIndexOf(true);
+  /* The strands sit between a lead-in that ends on a colon and a closing
+     paragraph. Joining everything that is not a bullet left the colon
+     dangling straight into the closing sentence. */
+  const recBody =
+    firstBullet === -1 ? recLines.join(" ") : recLines.slice(0, firstBullet).join(" ");
+  const recAfter =
+    lastBullet === -1 ? "" : cr(plain(recLines.slice(lastBullet + 1).join(" ")));
+  const recRest = cr(
+    plain(recBody)
+      .replace(recommendationHead(rec), "")
+      /* Section 5 closes with the concept title in italics, which is also
+         the page's headline two lines above. */
+      .replace(heading.title, "")
+      .replace(/^[\s.·—-]+/, "")
+      .replace(/\s{2,}/g, " ")
+      .trim(),
+  );
   const oe = offeredEnabled(e);
 
   const clientItem = item(e, "A1-client", "hypothetical client input", "hypothetical input", client);
@@ -523,18 +675,26 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
     },
     kicker: item(e, "kicker", "consultant proposal", "consultant proposal", `${e.brand} · ${e.series}`, {}),
     title: item(e, "title", "consultant proposal", "consultant proposal", conceptTitle || e.code),
-    subtitle: item(e, "subtitle", "consultant proposal", "consultant proposal", recHead),
+    subtitle: item(
+      e,
+      "subtitle",
+      "consultant proposal",
+      "consultant proposal",
+      heading.tagline || recHead,
+    ),
     disclosure: item(
       e,
       "disclosure",
       "hypothetical client input",
       "hypothetical input",
-      disclosureOf(e),
+      cr(disclosureOf(e)),
     ),
 
     opportunity: {
       label: "Three key research insights",
-      lead: objective,
+      /* This was the objective, which the commission states three lines
+         above. The section's own lead is its bullets. */
+      lead: "",
       insights: insightsFor(e),
     },
 
@@ -542,10 +702,18 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
       item: recItem,
       head: recHead,
       rest: recRest,
-      tag: "Consultant-led proposal · not an Engine output",
+      points: recBullets.length ? recBullets : undefined,
+      after: recAfter || undefined,
+      tag: "A proposal from the practice · developed by hand, not produced by the Decision Tool",
     },
     why: item(e, "A5-why", "consultant proposal", "consultant proposal", recRest || recHead),
-    condition: item(e, "A8-cond", "consultant proposal", "consultant proposal", conditionsText(e)),
+    condition: item(
+      e,
+      "A8-cond",
+      "consultant proposal",
+      "consultant proposal",
+      cr(conditionsText(e)).replace(/^./, (ch) => ch.toUpperCase()),
+    ),
 
     concept: {
       label: "The experience concept",
@@ -584,7 +752,9 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
       title: "Explore research, programme & methodology",
       intro:
         "The approved Layer B dossier for this case, as supplied in the Phase 2 v2 handoff: evidence and sources, assumptions and uncertainties, strategic reasoning, alternatives, access and operational constraints, and the optional evaluation plan.",
-      blocks: layerBBlocks(e),
+      blocks: [...layerBBlocks(e), approvedWordingBlock(e)].filter(
+        (b): b is LayerBBlock => b !== null,
+      ),
       sourcesTitle: "Source identifiers",
       sourcesIntro:
         "The source ids this case's spatial record cites. The full registers are in the handoff package's own source index; they are listed here so a statement can be traced.",
@@ -607,12 +777,12 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
        commission sits in. For these cases the handoff states it as the
        design scale — what kind of space, inside what that already exists. */
     situation: e.spatial.scale
-      ? item(e, "scale", "consultant proposal", "consultant proposal", e.spatial.scale)
+      ? item(e, "scale", "consultant proposal", "consultant proposal", cr(e.spatial.scale))
       : undefined,
 
     brandIdentity: {
       status: "approved",
-      item: item(e, "A3", "research", "consultant interpretation", plain(sectionOf(e, 3))),
+      item: item(e, "A3", "research", "consultant interpretation", cr(plain(sectionOf(e, 3)))),
     },
 
     translation: methodSelection(e),
@@ -620,9 +790,9 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
     spatialPrinciples: [
       {
         label: e.spatial.principleName || "Spatial principle",
-        value: e.spatial.principleText || plain(sectionOf(e, 7)),
+        value: cr(e.spatial.principleText || plain(sectionOf(e, 7))),
       },
-      { label: "Design scale", value: e.spatial.scale },
+      { label: "Design scale", value: cr(e.spatial.scale) },
     ].filter((p) => p.value),
 
     adjacency: adjacencyFor(e),
@@ -671,7 +841,7 @@ export function spatialSection(e: PortfolioEntry): DevelopedCase["spatial"] {
 
   return {
     label: "Spatial exploration",
-    scale: e.spatial.scale,
+    scale: cr(e.spatial.scale),
     note:
       (drawings.length > 0
         ? "Drawings supplied with the approved handoff. They were drawn by script rather than by a renderer, so box positions are drawing layout only — never site positions, and never dimensions."
@@ -791,27 +961,51 @@ export function listingTitle(e: PortfolioEntry): string {
    approved programme wording, which is a better source than a generic
    sequence. A case with no relations takes the package's. */
 
-export function applyV2(c: DevelopedCase, stem: string): DevelopedCase {
+export function reconcileV2(c: DevelopedCase, stem: string): DevelopedCase {
   const e = entryFor(stem);
-  const v = v2Fields(stem);
-  if (!e || !v) return c;
+  if (!e) return c;
+  const v2 = buildCase(e);
 
+  /* The hand-authored module keeps its own adjacency where it states real
+     relations; the package's is derived from the journey alone. */
   const hasOwnAdjacency = (c.adjacency?.relations.length ?? 0) > 0;
 
+  /* The approved wording reproduced beside the richer dossier, and the
+     stale provenance replaced: these four were written before the package
+     and their footers still said a delta was expected. */
+  const approved = approvedWordingBlock(e);
+
   return {
-    ...c,
-    brandIdentity: v.brandIdentity,
-    translation: v.translation,
-    spatialPrinciples: v.spatialPrinciples,
-    adjacency: hasOwnAdjacency ? c.adjacency : v.adjacency,
-    behaviour: v.behaviour
-      ? item(e, "behaviour", "consultant proposal", "consultant proposal", sentenceList(e.spatial.behaviour))
-      : c.behaviour,
-    spatial: c.spatial ?? spatialSection(e),
-    exploration:
-      c.exploration ??
-      (e.spatial.diagramSpecs.length
-        ? { href: "#spatial-exploration", label: "The approved diagram specifications" }
-        : undefined),
+    ...v2,
+
+    /* Identity and routing are the site's, not the package's. */
+    id: c.id,
+    code: c.code,
+    series: c.series,
+    model: c.model,
+    modelHref: c.modelHref,
+    demoId: c.demoId,
+
+    /* Pictures, reference sets and the link out to a spatial exploration
+       are site work. The package names no image files for these four. */
+    hero: c.hero,
+    references: c.references,
+    exploration: c.exploration ?? v2.exploration,
+    hypotheses: c.hypotheses,
+    concept:
+      v2.concept && c.concept ? { ...v2.concept, slots: c.concept.slots } : v2.concept,
+    journey: { ...v2.journey, slots: c.journey.slots },
+    outcome: { ...v2.outcome, side: c.outcome.side },
+    adjacency: hasOwnAdjacency ? c.adjacency : v2.adjacency,
+
+    /* The dossier these four exist for, kept whole, with the approved
+       Layer A wording added where the client reading differs. */
+    layerB: {
+      ...c.layerB,
+      blocks: approved ? [...c.layerB.blocks, approved] : c.layerB.blocks,
+      provenance: v2.layerB.provenance,
+      provenanceNote:
+        "Layer A above is reconciled against the approved Phase 2 v2 handoff: the recommendation, concept, journey, principle and conditions are the package's current wording. The dossier below is this case's own, kept because it is fuller than the package's, and checked against v2 for conflicts.",
+    },
   };
 }

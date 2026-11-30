@@ -76,6 +76,11 @@ export default function Model03Page() {
           {/* ---- The three opportunities ------------------------------ */}
           <section className="s12__sec">
             <p className="s12__label">Three opportunities</p>
+            <p className="s12__lead">
+              The question and the objective above are the same for all three. What
+              changes is the setting, what the brand is allowed to do in it, and
+              therefore what it builds.
+            </p>
             <ul className="m03__cards">
               {OPPORTUNITIES.map((o) => (
                 <li key={o.id} className="m03__card">
@@ -150,9 +155,10 @@ export default function Model03Page() {
             <p className="ar__intro">
               Each of the four below grants something different and forbids something
               different, and each makes a different kind of experience possible. Asking
-              which routes are even available is a question that comes before the design
-              — and it is a question none of the three opportunities has been researched
-              against yet.
+              which routes are even available is a question that comes before the design.
+              Each of the three cases now states its own position against it, below —
+              what is still unresearched is whether any route beyond the independent one
+              could be obtained.
             </p>
 
             <ol className="ar">

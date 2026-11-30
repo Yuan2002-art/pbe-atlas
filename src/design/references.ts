@@ -77,6 +77,8 @@ export interface ResolvedReference extends VisualReference {
   caseHref: string;
   /** Derived from the credit, never typed per reference. */
   usage: string;
+  /** Whether the picture may be reproduced here. Derived the same way. */
+  cleared: boolean;
 }
 
 const COMMONS_USAGE =
@@ -88,9 +90,23 @@ const RESEARCH_USAGE =
 /** What may be done with a picture, read off the credit the Atlas records.
  *  One rule, so a reference cannot claim a licence the record does not. */
 export function usageFor(credit: string): string {
-  return /creative commons|\bCC[ -]|wikimedia/i.test(credit)
-    ? COMMONS_USAGE
-    : RESEARCH_USAGE;
+  return clearedForDisplay(credit) ? COMMONS_USAGE : RESEARCH_USAGE;
+}
+
+/** Whether the picture itself may be shown on a client-facing page.
+ *
+ *  THE RULE THE OWNER SET, 30 NOVEMBER 2026: do not publicly display
+ *  images without appropriate usage rights. Brand-, organiser- and
+ *  agency-published pictures are held here as research references and
+ *  carry no licence, so the reference is kept and the picture is not
+ *  reproduced — the card says what it shows, who published it, and links
+ *  to the Atlas record where it sits in its research context.
+ *
+ *  Read off the credit for the same reason `usageFor` is: a per-reference
+ *  flag is a place for a picture to claim a clearance its record does not
+ *  have. */
+export function clearedForDisplay(credit: string): boolean {
+  return /creative commons|\bCC[ -]|wikimedia/i.test(credit);
 }
 
 /** Resolve a reference against the Atlas. Returns null where the record or
@@ -110,6 +126,7 @@ export function resolveReference(ref: VisualReference): ResolvedReference | null
     caseTitle: c.title,
     caseHref: `/cases/${c.slug}`,
     usage: usageFor(img.credit),
+    cleared: clearedForDisplay(img.credit),
   };
 }
 

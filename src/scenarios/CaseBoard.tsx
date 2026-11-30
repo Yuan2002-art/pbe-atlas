@@ -220,6 +220,14 @@ function Block({ b }: { b: LayerBBlock }) {
   );
 }
 
+/** The approved text is written as a clause inside a longer sentence —
+ *  "a route through a section, made of furniture". Printed on its own as
+ *  a client-facing line it reads as a typo, so the first letter is
+ *  capitalised and nothing else is touched. */
+function sentence(s: string): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
 /* ---- The page ------------------------------------------------------------ */
 
 export function CaseBoard({ c }: { c: DevelopedCase }) {
@@ -276,58 +284,31 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
-      {/* ---- 03 · Brand identity and expression ------------------------- */}
-      {c.brandIdentity && (
-        <section className="s12__sec">
-          <p className="s12__label">Brand identity and expression</p>
-          {c.brandIdentity.status === "approved" && c.brandIdentity.item ? (
-            <p className="s12__lead">{c.brandIdentity.item.text}</p>
-          ) : (
-            <Awaiting
-              what="How this brand's own identity should be expressed in the experience."
-              needs={c.brandIdentity.needs}
-            />
-          )}
-        </section>
-      )}
-
-      {/* ---- The opportunity ------------------------------------------- */}
-      <section className="s12__sec">
-        <p className="s12__label">{c.opportunity.label}</p>
-        <p className="s12__lead">{c.opportunity.lead}</p>
-
-        <div className="s12__cols">
-          {c.opportunity.insights.map((i) => (
-            <div key={i.head} className="s12__col">
-              <p className="s12__col-head">{i.head}</p>
-              <p className="s12__col-sub">{i.sub}</p>
-              <p className="s12__col-text">
-                {i.item.text}
-                <Ref s={i.item} />
-              </p>
-              {i.also && (
-                <p className="s12__col-text s12__col-text--second">
-                  {i.also.text}
-                  <Ref s={i.also} />
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {c.opportunity.note && <p className="s12__note">{c.opportunity.note.text}</p>}
-      </section>
-
       {/* ---- The strategy ----------------------------------------------- */}
       <section className="s12__strategy">
         <p className="s12__label s12__label--on">The strategy</p>
         <p className="s12__strategy-head">{c.recommendation.head}</p>
         <p className="s12__strategy-rest">{c.recommendation.rest}</p>
+        {c.recommendation.points && (
+          <ul className="s12__strands">
+            {c.recommendation.points.map((pt) => (
+              <li key={pt}>{pt}</li>
+            ))}
+          </ul>
+        )}
+        {c.recommendation.after && (
+          <p className="s12__strategy-rest">{c.recommendation.after}</p>
+        )}
         <p className="s12__strategy-tag">{c.recommendation.tag}</p>
       </section>
 
       <div className="s12__after-strategy">
-        <p className="s12__why">{c.why.text}</p>
+        {/* The generated cases take both the recommendation's second half
+            and `why` from the same run of section 5, so printing both
+            prints one sentence twice. */}
+        {c.why.text !== c.recommendation.rest && (
+          <p className="s12__why">{c.why.text}</p>
+        )}
         {/* The approval condition is not a footnote to the recommendation:
             without it the recommendation becomes a different one. */}
         <p className="s12__condition">{c.condition.text}</p>
@@ -337,7 +318,9 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.concept && (
         <section className="s12__sec">
           <p className="s12__label">{c.concept.label}</p>
-          <p className="s12__lead">{c.concept.item.text}</p>
+          {c.concept.item.text !== c.recommendation.rest && (
+            <p className="s12__lead">{sentence(c.concept.item.text)}</p>
+          )}
           <SlotRow slots={c.concept.slots} frame="s12__spatial-plate" />
           {c.concept.caption && <p className="s12__caption">{c.concept.caption}</p>}
         </section>
@@ -364,6 +347,55 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
+      {/* ---- The approved drawings ----------------------------------------
+          Where the handoff supplied drawings, they are the proposal's own
+          pictures and they belong with it — not under the research, where
+          a reader meets three reserved frames first and the real drawings
+          two screens later. Conceptual: box positions are drawing layout,
+          because the package says so and a reader cannot be expected to
+          know it. */}
+      {c.spatial && c.spatial.drawings.length > 0 && (
+        <section className="s12__sec s12__sec--major" id="spatial-exploration">
+          <p className="s12__label">{c.spatial.label}</p>
+          <p className="s12__lead">{sentence(c.spatial.scale)}</p>
+          <ul className="sx-grid">
+            {c.spatial.drawings.map((d) => (
+              <li key={d.src}>
+                <figure>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={d.src} alt={d.label} loading="lazy" />
+                  <figcaption>{d.label}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="s12__note">{c.spatial.note}</p>
+        </section>
+      )}
+
+      {/* ---- The spatial principle ------------------------------------
+          The one rule the space has to obey. It was buried in the chain
+          and in the spatial section; a client reads it as the design idea
+          and it belongs beside the concept. */}
+      {c.spatialPrinciples && c.spatialPrinciples.length > 0 && (
+        <section className="s12__sec">
+          <p className="s12__label">Spatial principle</p>
+          <dl className="s12__principle">
+            {c.spatialPrinciples.map((pr) => (
+              <div key={pr.label}>
+                {/* Where the handoff names no principle the fallback label
+                    is the section's own heading, and printing it twice
+                    reads as a mistake. */}
+                {pr.label.toLowerCase() !== "spatial principle" && (
+                  <dt>{pr.label}</dt>
+                )}
+                <dd>{sentence(pr.value)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* ---- 06 · Experience Translation -------------------------------- */}
       {c.translation && (
         <section className="s12__sec">
@@ -386,89 +418,80 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <p className="s12__note">{c.journey.note.text}</p>
       </section>
 
-      {/* ---- 07 · Strategy to space -------------------------------------
-          The major section of the board, because it is the only part that
-          shows the practice's own argument end to end — and because it is
-          where the two unsupplied links are, which a reader should see
-          rather than have to deduce. */}
-      {c.frame && (
-        <section className="s12__sec s12__sec--major">
-          <p className="s12__label">Strategy to space</p>
-          <p className="s12__lead">
-            How the objective becomes a programme — and where the chain is not
-            yet complete.
-          </p>
-          <StrategyToSpace
-            objective={c.frame.objective.text}
-            move={c.recommendation.head}
-            methods={
-              c.translation ?? {
-                status: "awaiting",
-                ids: [],
-                note: "No Experience Translation assignment has been supplied for this case.",
-              }
-            }
-            identity={c.brandIdentity}
-            context={c.situation?.text ?? null}
-            behaviour={c.behaviour?.text ?? null}
-            principles={c.spatialPrinciples ?? null}
-            nodes={c.journey.nodes}
-            exploration={c.exploration ?? null}
-          />
-        </section>
-      )}
+      {/* ---- The outcome ------------------------------------------------ */}
+      <section className="s12__outcome">
+        <div className="s12__outcome-main">
+          <p className="s12__label">{c.outcome.label}</p>
+          <p className="s12__outcome-name">{c.outcome.name}</p>
+          <p className="s12__outcome-status">{c.outcome.status}</p>
+        </div>
+        {c.outcome.side && (
+          <div className="s12__outcome-side">
+            <p className="s12__outcome-value">{c.outcome.side.value}</p>
+            <p className="s12__outcome-unit">{c.outcome.side.unit}</p>
+          </div>
+        )}
+      </section>
 
-      {/* ---- The spatial exploration -------------------------------------
-          The handoff's own diagram specifications, and the drawings it
-          supplied where it supplied any. Conceptual: the note on the
-          section says box positions are drawing layout, because the
-          package says so and a reader cannot be expected to know it. */}
-      {c.spatial && (
-        <section className="s12__sec s12__sec--major" id="spatial-exploration">
-          <p className="s12__label">{c.spatial.label}</p>
-          <p className="s12__lead">{c.spatial.scale}</p>
-          <p className="s12__note">{c.spatial.note}</p>
 
-          {c.spatial.drawings.length > 0 && (
-            <ul className="sx-grid">
-              {c.spatial.drawings.map((d) => (
-                <li key={d.src}>
-                  <figure>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={d.src} alt={d.label} loading="lazy" />
-                    <figcaption>{d.label}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          )}
+      {/* ---- The second reading ------------------------------------------
+          Everything above is the proposal. Everything below is why it is
+          that proposal: the brand reading it rests on, the research, the
+          chain from objective to programme, the drawing specifications and
+          the references. A client reads the first band; a reviewer reads
+          both. The divider is the only thing that tells them which is
+          which, so it is a heading and not a rule. */}
+      <section className="s12__sec s12__turn">
+        <p className="s12__turn-label">The research and the method behind it</p>
+        <p className="s12__turn-lead">
+          The proposal above is the first reading. What follows is the
+          reasoning under it — the brand it is read from, the research it
+          rests on, the chain from objective to programme, and the drawings
+          the handoff specifies.
+        </p>
+      </section>
 
-          <dl className="sx-specs">
-            {c.spatial.specs.map((sp) => (
-              <div key={sp.label}>
-                <dt>{sp.label}</dt>
-                <dd>{sp.spec}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {/* ---- Visual references ------------------------------------------
-          Pictures of things that exist, each labelled with what kind of
-          claim it is. Optional: a case without an approved set shows
-          nothing rather than a grid of plausible imagery. */}
-      {c.references && (
-        <VisualReferences refs={c.references.items} intro={c.references.intro} />
-      )}
-
-      {/* ---- 07 · Adjacency --------------------------------------------- */}
-      {c.adjacency && (
+      {/* ---- 03 · Brand identity and expression ------------------------- */}
+      {c.brandIdentity && (
         <section className="s12__sec">
-          <p className="s12__label">Programme adjacency</p>
-          <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
+          <p className="s12__label">Brand identity and expression</p>
+          {c.brandIdentity.status === "approved" && c.brandIdentity.item ? (
+            <p className="s12__lead">{c.brandIdentity.item.text}</p>
+          ) : (
+            <Awaiting
+              what="How this brand's own identity should be expressed in the experience."
+              needs={c.brandIdentity.needs}
+            />
+          )}
         </section>
       )}
+
+      {/* ---- The opportunity ------------------------------------------- */}
+      <section className="s12__sec">
+        <p className="s12__label">{c.opportunity.label}</p>
+        {c.opportunity.lead && <p className="s12__lead">{c.opportunity.lead}</p>}
+
+        <div className="s12__cols">
+          {c.opportunity.insights.map((i) => (
+            <div key={i.head} className="s12__col">
+              <p className="s12__col-head">{i.head}</p>
+              <p className="s12__col-sub">{i.sub}</p>
+              <p className="s12__col-text">
+                {i.item.text}
+                <Ref s={i.item} />
+              </p>
+              {i.also && (
+                <p className="s12__col-text s12__col-text--second">
+                  {i.also.text}
+                  <Ref s={i.also} />
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {c.opportunity.note && <p className="s12__note">{c.opportunity.note.text}</p>}
+      </section>
 
       {/* ---- 08 · What the experience offers, enables and intends --------
           Three different claims, and the third is the one that has to stay
@@ -513,21 +536,73 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </p>
       </section>
 
-      {/* ---- The outcome ------------------------------------------------ */}
-      <section className="s12__outcome">
-        <div className="s12__outcome-main">
-          <p className="s12__label">{c.outcome.label}</p>
-          <p className="s12__outcome-name">{c.outcome.name}</p>
-          <p className="s12__outcome-status">{c.outcome.status}</p>
-        </div>
-        {c.outcome.side && (
-          <div className="s12__outcome-side">
-            <p className="s12__outcome-value">{c.outcome.side.value}</p>
-            <p className="s12__outcome-unit">{c.outcome.side.unit}</p>
-          </div>
-        )}
-      </section>
-      <p className="s12__note s12__note--wide">{c.outcome.supporting.text}</p>
+      {/* ---- 07 · Strategy to space -------------------------------------
+          The major section of the board, because it is the only part that
+          shows the practice's own argument end to end — and because it is
+          where the two unsupplied links are, which a reader should see
+          rather than have to deduce. */}
+      {c.frame && (
+        <section className="s12__sec s12__sec--major">
+          <p className="s12__label">Strategy to space</p>
+          <p className="s12__lead">
+            How the objective becomes a programme — and where the chain is not
+            yet complete.
+          </p>
+          <StrategyToSpace
+            objective={c.frame.objective.text}
+            move={c.recommendation.head}
+            methods={
+              c.translation ?? {
+                status: "awaiting",
+                ids: [],
+                note: "No Experience Translation assignment has been supplied for this case.",
+              }
+            }
+            identity={c.brandIdentity}
+            context={c.situation?.text ?? null}
+            behaviour={c.behaviour?.text ?? null}
+            principles={c.spatialPrinciples ?? null}
+            nodes={c.journey.nodes}
+            exploration={c.exploration ?? null}
+          />
+        </section>
+      )}
+
+      {/* ---- The drawing specifications ----------------------------------
+          What the handoff says each drawing has to show. The drawings it
+          actually supplied are published with the proposal above; these
+          are the written specifications behind them, and behind the ones
+          no drawing exists for. */}
+      {c.spatial && c.spatial.specs.length > 0 && (
+        <section className="s12__sec" id="spatial-specifications">
+          <p className="s12__label">Drawing specifications</p>
+          <p className="s12__note">{c.spatial.note}</p>
+          <dl className="sx-specs">
+            {c.spatial.specs.map((sp) => (
+              <div key={sp.label}>
+                <dt>{sp.label}</dt>
+                <dd>{sp.spec}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {/* ---- Visual references ------------------------------------------
+          Pictures of things that exist, each labelled with what kind of
+          claim it is. Optional: a case without an approved set shows
+          nothing rather than a grid of plausible imagery. */}
+      {c.references && (
+        <VisualReferences refs={c.references.items} intro={c.references.intro} />
+      )}
+
+      {/* ---- 07 · Adjacency --------------------------------------------- */}
+      {c.adjacency && (
+        <section className="s12__sec">
+          <p className="s12__label">Programme adjacency</p>
+          <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
+        </section>
+      )}
 
       {/* ---- Layer B ----------------------------------------------------- */}
       <section className="s12b" aria-label="Research, programme and methodology">

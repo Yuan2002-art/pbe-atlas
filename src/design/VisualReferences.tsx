@@ -42,6 +42,12 @@ export function VisualReferences({
 }) {
   const items = resolveReferences(refs);
   const kinds = Array.from(new Set(items.map((i) => i.kind)));
+  /* Where nothing in the set may be reproduced, a grid of empty frames is
+     worse than no grid: it is four dashed boxes saying the same thing four
+     times. The set becomes a list instead, and the page's own approved
+     conceptual drawings carry the visual argument — which is what the
+     owner asked for when licensed photography is unavailable. */
+  const anyCleared = items.some((i) => i.cleared);
 
   return (
     <section className="s12__sec s12__sec--major vr-sec">
@@ -59,15 +65,62 @@ export function VisualReferences({
             mean what it appears to mean.
           </p>
         </div>
+      ) : !anyCleared ? (
+        <>
+          <p className="vr__none">
+            None of the pictures in this set carries publication rights, so none is
+            reproduced here. The references themselves stand — each one is an existing
+            space or object, named below and linked to the Atlas record that holds the
+            picture, its credit and its source. The approved conceptual drawings on this
+            page are what shows the proposal.
+          </p>
+          <ol className="vr-list">
+            {items.map((r) => (
+              <li key={r.id}>
+                <p className={`vr__kind vr__kind--${r.kind}`}>{REF_KIND_LABEL[r.kind]}</p>
+                <h4 className="vr__title">{r.title}</h4>
+                <p className="vr__why">{r.relevance}</p>
+                <p className="vr__shows">{r.caption}</p>
+                <p className="vr__credit">{r.credit}</p>
+                <p className="vr__links">
+                  <Link href={r.caseHref} className="tlr-link">
+                    {r.caseTitle} — in the Research Atlas →
+                  </Link>
+                  {r.sourceUrl && (
+                    <a
+                      href={r.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="tlr-link"
+                    >
+                      Original source →
+                    </a>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </>
       ) : (
         <>
           <ul className="vr">
             {items.map((r) => (
               <li key={r.id} className={`vr__item vr__item--${r.kind}`}>
-                <figure className="vr__fig">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.src} alt={r.caption} loading="lazy" />
-                </figure>
+                {/* The picture is reproduced only where its credit clears
+                    it. Everything else about the reference stays — what it
+                    shows, who published it, and the Atlas record it belongs
+                    to, where it can be seen in its research context. */}
+                {r.cleared ? (
+                  <figure className="vr__fig">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.src} alt={r.caption} loading="lazy" />
+                  </figure>
+                ) : (
+                  <p className="vr__withheld">
+                    <span>Picture not reproduced</span>
+                    No publication rights. It is on the Atlas record linked below.
+                  </p>
+                )}
 
                 <p className={`vr__kind vr__kind--${r.kind}`}>{REF_KIND_LABEL[r.kind]}</p>
                 <h4 className="vr__title">{r.title}</h4>

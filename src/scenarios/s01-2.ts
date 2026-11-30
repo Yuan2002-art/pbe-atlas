@@ -325,7 +325,7 @@ export const HYPOTHESES = {
     cls: "hypothetical client input",
     kind: "hypothetical input",
     text:
-      "The three HCPB-1 directions (freedom of movement, thermal comfort, everyday functional utility) are approved hypothetical design directions for conceptual design. They are not documented Nike product attributes. Samples stay “[SAMPLE n — CLIENT TO SUPPLY]”.",
+      "The three directions in the hypothetical product brief — freedom of movement, thermal comfort, everyday functional utility — are approved hypothetical design directions for conceptual design. They are not documented Nike product attributes, and the samples stay placeholders for the client to supply.",
   }),
   /** The short note that travels with the three on the board. */
   caption: "Illustrative design hypotheses, not documented Nike products.",

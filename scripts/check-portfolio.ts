@@ -19,6 +19,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { glossNeedles } from "../src/scenarios/client-language";
+
 const ROOT = process.cwd();
 const PKG = path.join(ROOT, "phase2-handoff");
 const EXPORT = path.join(ROOT, "src", "data", "portfolio-v2.json");
@@ -52,6 +54,20 @@ interface Case {
   };
   persona: unknown;
   renderedDiagrams: string[];
+}
+
+/** Every Markdown and JSON file in the package, as one string. */
+function readAll(dir: string): string {
+  const out: string[] = [];
+  const walk = (d: string) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (/\.(md|json|jsonl)$/i.test(entry.name)) out.push(fs.readFileSync(p, "utf8"));
+    }
+  };
+  walk(dir);
+  return out.join("\n");
 }
 
 function newestUnder(dir: string): number {
@@ -110,6 +126,21 @@ function main() {
     if (!c.spatial.scale) problems.push(`${c.stem}: no design scale`);
   }
 
+  /* Every client gloss has to still match something in the package. A
+     reworded sentence upstream would otherwise go on being glossed under
+     its old reading, which is the failure the engine's framework bindings
+     guard against too. */
+  if (fs.existsSync(PKG)) {
+    const corpus = readAll(PKG);
+    for (const needle of glossNeedles()) {
+      if (!corpus.includes(needle)) {
+        problems.push(
+          `client-language.ts glosses "${needle.slice(0, 48)}…" but no package file contains it`,
+        );
+      }
+    }
+  }
+
   const personas = data.cases.filter((c) => c.persona).length;
   if (personas !== 5) problems.push(`${personas} persona cards resolved, expected 5`);
 
@@ -130,7 +161,12 @@ function main() {
     console.log("      phase2-handoff/ not installed — export used as-is");
   }
 
-  const drawings = data.cases.reduce((n, c) => n + c.renderedDiagrams.length, 0);
+  /* Each supplied drawing ships as a PNG and an SVG and the page renders
+     the SVG, so counting files reported twice as many drawings as exist. */
+  const drawings = data.cases.reduce(
+    (n, c) => n + c.renderedDiagrams.filter((f) => f.toLowerCase().endsWith(".svg")).length,
+    0,
+  );
   console.log(`      ${data.cases.length} cases · ${personas} persona cards · ${drawings} supplied drawings`);
   console.log(`      package: ${data.package}`);
 

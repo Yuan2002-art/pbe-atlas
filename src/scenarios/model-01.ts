@@ -1,6 +1,7 @@
 import type { PrincipleId } from "@/design/PrincipleMark";
 import { SCALE_BRIEFS } from "@/design/scale";
 import type { Slot } from "@/scenarios/case-types";
+import { CLIENT_OBJECTIVE, clientRead } from "@/scenarios/client-language";
 import { entryFor, plain } from "@/scenarios/portfolio";
 
 /* ===========================================================================
@@ -108,7 +109,12 @@ function perspective(stem: string, n: string): Perspective {
       code: e.code,
       href: `/scenarios/${e.caseId}`,
       question: card.business_question,
-      objective: plain(e.sections.find((x) => x.n === 2)?.body ?? ""),
+      /* The same client reading the case board prints. The card was
+         showing the approved sentence with its owner-decision id and its
+         Engine distinction inside it. */
+      objective:
+        CLIENT_OBJECTIVE[e.stem]?.read ??
+        clientRead(plain(e.sections.find((x) => x.n === 2)?.body ?? "")).text,
       recommendation: card.one_sentence_recommendation,
       source: `${e.stem} persona card v2 · Layer A v2 §2`,
     },

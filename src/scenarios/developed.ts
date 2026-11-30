@@ -1,6 +1,6 @@
 import type { DevelopedCase } from "@/scenarios/case-types";
 
-import { applyV2, GENERATED_CASES } from "@/scenarios/portfolio";
+import { GENERATED_CASES, reconcileV2 } from "@/scenarios/portfolio";
 import { S01_2_CASE } from "@/scenarios/s01-2";
 import { MODEL_02_CASES } from "@/scenarios/model-02";
 
@@ -39,7 +39,7 @@ const HAND_AUTHORED: [DevelopedCase, string][] = [
 
 const BY_ID = new Map(
   [
-    ...HAND_AUTHORED.map(([c, stem]) => applyV2(c, stem)),
+    ...HAND_AUTHORED.map(([c, stem]) => reconcileV2(c, stem)),
     ...GENERATED_CASES,
   ].map((c) => [c.id, c]),
 );

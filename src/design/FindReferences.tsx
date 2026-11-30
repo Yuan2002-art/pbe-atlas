@@ -106,6 +106,23 @@ export function FindReferences({ keywords }: { keywords: string[] }) {
             {query || "—"}
           </p>
 
+          {/* Named, because the brief asks for it to be named rather than
+              quietly absent: searching the Atlas's own pictures first is
+              not built. It would be the one retrieval step that needs no
+              provider, no credential and no licence check, since every
+              picture in it is already credited and rights-recorded. */}
+          <p className="fr__step fr__step--future">
+            <span>03</span> Search the Atlas&rsquo;s own pictures first — a future
+            feature, not built
+          </p>
+          <p className="fr__future">
+            Local-first retrieval would look through the researched cases&rsquo; own
+            images before sending anything outside, and every one of those already
+            carries a credit, a source and a usage status. It is not implemented. Until
+            it is, references are chosen by hand from the Atlas and the control above
+            hands a query to an external provider.
+          </p>
+
           <p className="fr__limit">
             Retrieval, relevance scoring and rights filtering are not built. This opens the
             provider&rsquo;s own search in a new tab; nothing is fetched on TLR&rsquo;s

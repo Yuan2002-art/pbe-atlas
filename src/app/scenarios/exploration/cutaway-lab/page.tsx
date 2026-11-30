@@ -3,6 +3,12 @@ import Link from "next/link";
 
 import { Axon } from "@/design/Axon";
 import { CUTAWAY_LAB, CUTAWAY_LAB_OPTIONS } from "@/design/concepts/cutaway-lab";
+import {
+  CUTAWAY_LAB_KEYWORDS,
+  CUTAWAY_LAB_REF_INTRO,
+  CUTAWAY_LAB_REFERENCES,
+} from "@/design/concepts/cutaway-lab-references";
+import { VisualReferences } from "@/design/VisualReferences";
 import { OptionBoard } from "@/design/concepts/OptionBoard";
 import { Switcher } from "@/design/concepts/Switcher";
 import { BackLink } from "@/components/ui/BackLink";
@@ -102,6 +108,12 @@ export default function CutawayLabExploration() {
               }))}
             />
           </section>
+
+          <VisualReferences
+            refs={CUTAWAY_LAB_REFERENCES}
+            intro={CUTAWAY_LAB_REF_INTRO}
+            keywords={CUTAWAY_LAB_KEYWORDS}
+          />
 
           {/* ---- What is being decided ---------------------------------- */}
           <section className="s12__sec">

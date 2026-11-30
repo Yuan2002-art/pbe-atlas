@@ -1,4 +1,5 @@
 import type { Adjacency } from "@/design/adjacency";
+import type { VisualReference } from "@/design/references";
 import type { MethodSelection } from "@/design/translation";
 
 /* ===========================================================================
@@ -277,6 +278,11 @@ export interface DevelopedCase {
   /** A conceptual design exploration that answers this case. Design work,
    *  never framework output, and always on its own page. */
   exploration?: { href: string; label: string };
+
+  /** Pictures of things that exist, each with what it has to do with the
+   *  recommendation. Inspiration and evidence are classed apart on every
+   *  card; see `design/references.ts`. */
+  references?: { intro: string; items: VisualReference[] };
   /** Part 3. */
   brandIdentity?: BrandIdentity;
   /** Part 6: which of the five design methods this case uses. */

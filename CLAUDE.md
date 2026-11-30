@@ -347,8 +347,12 @@ Nothing in it holds content; every component takes the case's own approved
 data and renders it, so a diagram can never be a second place a claim lives.
 
 - `translation.ts` + `TranslationMark.tsx` — the five Experience Translation
-  methods (product · behaviour · brand · context · social) and one SVG per
-  method, at two stroke weights. **They are design methods, not engine
+  methods and one SVG per method, at two stroke weights. Each carries a
+  **plain name and the question it asks** (The Product — what makes it
+  different?) and keeps its methodological label (`Product-driven`)
+  underneath. Both are kept on purpose: the plain name is what a client
+  reads, the label is what a case, a handoff and Methodology cite, and
+  `id` never changes either way. **They are design methods, not engine
   inputs**: nothing derives a method from an objective, and a case carries
   only the methods its approved handoff assigns. Every case is `awaiting`
   today. `/scenarios/methods` is the vocabulary page.
@@ -365,6 +369,19 @@ data and renders it, so a diagram can never be a second place a claim lives.
   every case, drawn as reserved boxes inside the chain.
 - `Awaiting.tsx` — one dashed, hatched, unfilled box for every gap on the
   site, so a reader learns the mark once.
+- `references.ts` + `VisualReferences.tsx` — pictures of things that
+  exist, each classed **documentary · inspiration · conceptual** and
+  labelled on its own card. A reference points at an Atlas record and an
+  image index; the caption, credit and source come from the Atlas at
+  render time and the usage status is derived from the credit, so this
+  layer cannot claim a licence the record does not. The standing caveat —
+  *none of these photographs shows a TLR proposal* — is printed above
+  every grid, because that is the one misreading an image grid invites.
+- `visual-search.ts` is split from `references.ts` for a mechanical
+  reason worth remembering: `references.ts` reaches `queries.ts` and
+  therefore `node:fs`, and the "Find visual references" control is a
+  client component. A browser bundle that transitively reaches `node:fs`
+  does not build.
 
 `company/terms.ts` holds the public vocabulary — Research Atlas, Decision
 Tool, Strategy & Design, Design Brief, Evaluation Plan — and the three-step
@@ -382,6 +399,17 @@ opportunities, twelve reserved fields).
 - Research = complete · Framework = approved · KPI / Measurement = approved ·
   Experience Brief System = approved · Decision-Support System = built ·
   **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **Plain language, welcome hero and visual references = built** — the
+  five Experience Translation methods lead with plain names and the
+  question each asks (The Product · The Person · The Brand · The Setting ·
+  The Connection), keeping the `-driven` labels underneath for handoffs;
+  the split masthead is a full-bleed hero on a CC BY-SA Commons
+  photograph; and `design/references.ts` + `VisualReferences.tsx` draw
+  curated reference grids that class every picture as documentary,
+  inspiration or conceptual. **Automatic image retrieval is not built** —
+  see `VISUAL-REFERENCE-FEASIBILITY.md` for the provider dependencies and
+  the hotlinking conflict; what exists is a user-triggered keyword
+  derivation that opens the provider's own search.
 - **Phase 2 scale correction = built** — the design explorations are
   installations inside existing venues rather than buildings: a stepped
   display rig, a route of plinths and a kit of modules for HOKA; a

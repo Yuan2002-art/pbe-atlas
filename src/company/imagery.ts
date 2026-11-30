@@ -111,7 +111,41 @@ export const MODEL_PLATES: Record<string, [string, number]> = {
    brand in TLR's largest frame. Set `src` here and the plate is replaced;
    the frame, the asymmetric grid and the crop are unchanged, so nothing
    else on the page moves. */
-export const MASTHEAD: { src: string; alt: string; credit?: string } | null = null;
+/* ---- The welcome hero ------------------------------------------------------
+   A full-bleed photograph behind the company introduction.
+
+   WHY THIS PICTURE AND NOT A BRAND'S OWN
+
+   The masthead used to carry an Atlas plate of one brand's store, which
+   made that brand the first thing a visitor met on TLR's own front page.
+   The owner's instruction is that no external brand should dominate TLR's
+   identity, so the hero is now a mass-participation race photograph:
+   human movement, several brands, none of them the subject, desaturated
+   in CSS so the picture sets atmosphere and the type stays readable.
+
+   AND WHY THIS LICENCE
+
+   CC BY-SA 4.0 from Wikimedia Commons, which is the only class of image on
+   this site that can be published without a rights conversation. The
+   credit is printed on the hero itself, not tucked into a colophon,
+   because BY-SA requires attribution and because an uncredited photograph
+   is the same problem as an unsourced claim. If the owner supplies her own
+   photograph, replacing this constant is the whole change. */
+export const MASTHEAD: {
+  src: string;
+  alt: string;
+  credit: string;
+  licence: string;
+  sourceUrl: string;
+} | null = {
+  src: "/images/events/new-york-city-marathon-2026/hero.jpg",
+  alt:
+    "A lead pack of six marathon runners on a New York street, photographers and spectators behind them.",
+  credit: "Nrbelex",
+  licence: "CC BY-SA 4.0 · Wikimedia Commons",
+  sourceUrl:
+    "https://commons.wikimedia.org/wiki/File:2024_New_York_City_Marathon_Elite_Men_Leaders.jpg",
+};
 
 export const STUDIO_SHOT = {
   src: "/images/product/studio-describe.jpg",

@@ -1,5 +1,9 @@
 import type { DevelopedCase, Item } from "@/scenarios/case-types";
 
+import {
+  CUTAWAY_LAB_REF_INTRO,
+  CUTAWAY_LAB_REFERENCES,
+} from "@/design/concepts/cutaway-lab-references";
 import { sourcesFor } from "@/scenarios/model-02/sources";
 import {
   CONDITIONAL_RECOMMENDATION,
@@ -275,6 +279,11 @@ export const S02_3: DevelopedCase = {
   exploration: {
     href: "/scenarios/exploration/cutaway-lab",
     label: "Three spatial proposals for the Cutaway Lab",
+  },
+
+  references: {
+    intro: CUTAWAY_LAB_REF_INTRO,
+    items: CUTAWAY_LAB_REFERENCES,
   },
 
   brandIdentity: {

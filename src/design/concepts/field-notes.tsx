@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Crowd, Edge, Note, Panel, Plate, Slab } from "@/design/Axon";
 import { EyeView, Existing, Person, Seated, Sheet, Vol } from "@/design/Eye";
 import type { OrgSpec } from "@/design/Organisation";
+import type { VisualReference } from "@/design/references";
 import type { P3 } from "@/design/projection";
 
 /* ===========================================================================
@@ -492,4 +493,64 @@ export const FIELD_NOTES = {
     "Panels stand on weighted feet, are a two-person lift, and are never fixed to the venue.",
     "At least two sides of the arrangement stay open at all times, and the step-free route reaches every panel and both stations.",
   ],
+};
+
+/* ---------------------------------------------------------------------------
+   Visual references.
+
+   Four categories, and deliberately a mix of classes: two photographs of
+   things that were built, two pages from a brand's own journal that are
+   references for a mechanism rather than evidence of a space. The
+   difference is on the cards, because it is the difference between "this
+   exists" and "this is an idea we are borrowing".
+   ------------------------------------------------------------------------ */
+
+export const FIELD_NOTES_REFERENCES: VisualReference[] = [
+  {
+    id: "fn-ref-archive",
+    title: "Modular archive",
+    relevance:
+      "An open grid of cells, each holding one different thing, readable all at once — the form the accumulated cards would take on a panel.",
+    kind: "documentary",
+    atlas: { caseSlug: "hoka-outpost-coffeebar-2025", image: 0 },
+  },
+  {
+    id: "fn-ref-contributions",
+    title: "Field contributions",
+    relevance:
+      "Named contributors set out as equals on one spread: the proposal's position that a contribution carries the name of whoever made it.",
+    kind: "inspiration",
+    atlas: { caseSlug: "arcteryx-echoes", image: 2 },
+  },
+  {
+    id: "fn-ref-map",
+    title: "Knowledge map",
+    relevance:
+      "Four named themes placed around a centre rather than listed in order — the same move the third day makes when the cards stop being chronological.",
+    kind: "inspiration",
+    atlas: { caseSlug: "arcteryx-echoes", image: 0 },
+  },
+  {
+    id: "fn-ref-worktable",
+    title: "Shared worktable",
+    relevance:
+      "People standing around one plywood table covered in the work itself, with nobody at the head of it: the social shape the worktable is for.",
+    kind: "documentary",
+    atlas: { caseSlug: "i-run-home-of-mountains", image: 1 },
+  },
+];
+
+export const FIELD_NOTES_REF_INTRO =
+  "Four things this installation has to do, each answered by something that exists — two built spaces, and two pages from Arc'teryx's own journal that are references for a mechanism rather than evidence of a space.";
+
+export const FIELD_NOTES_KEYWORDS = {
+  concept:
+    "A worktable, a review station and movable panels that accumulate contributed cards",
+  elements: [
+    "shared worktable",
+    "movable exhibition panel",
+    "pinned index cards",
+    "open shelving grid",
+  ],
+  setting: ["workshop interior", "community exhibition"],
 };

@@ -13,7 +13,11 @@ import {
   FN_EYE,
   FN_EYE_READING,
   FN_MAP,
+  FIELD_NOTES_KEYWORDS,
+  FIELD_NOTES_REF_INTRO,
+  FIELD_NOTES_REFERENCES,
 } from "@/design/concepts/field-notes";
+import { VisualReferences } from "@/design/VisualReferences";
 import { Switcher } from "@/design/concepts/Switcher";
 import { BackLink } from "@/components/ui/BackLink";
 
@@ -199,6 +203,12 @@ export default function FieldNotesExploration() {
             <Organisation spec={FN_MAP} />
             <OrganisationKey />
           </section>
+
+          <VisualReferences
+            refs={FIELD_NOTES_REFERENCES}
+            intro={FIELD_NOTES_REF_INTRO}
+            keywords={FIELD_NOTES_KEYWORDS}
+          />
 
           {/* ---- Safety and access --------------------------------------- */}
           <section className="s12__sec">

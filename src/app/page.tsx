@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { TranslationMark } from "@/design/TranslationMark";
-import { METHODS } from "@/design/translation";
+import { METHODS, METHODS_HEADING } from "@/design/translation";
 import {
   APPLICATIONS,
   ARC,
@@ -100,53 +100,66 @@ export default async function CompanyProfile({
 
   return (
     <div className="tlr">
-      {/* ---- Masthead ----------------------------------------------------
-          Asymmetric: the statement on the left, a built space on the right,
-          the photograph running to the edge of the viewport. No tagline —
-          the owner has not decided one, and a stand-in line under a wordmark
-          is the most quoted thing on a company site. */}
-      <header className="tlr-hero">
-        <div className="tlr-hero__text">
-          <p className="tlr-mast__eyebrow">
+      {/* ---- Welcome hero -------------------------------------------------
+          Full width, full bleed, left aligned. The split-screen masthead it
+          replaces put one brand's store beside TLR's own name, which made
+          that brand the first thing a visitor met on this page.
+
+          Three things hold the text legible over a photograph and they are
+          separate on purpose: the picture is desaturated, a gradient scrim
+          darkens the left where the type sits, and the type itself carries
+          no transparency. Lose any one of them and a bright frame in a
+          replacement photograph takes the headline with it.
+
+          The credit is on the hero, not in a colophon. The licence is
+          CC BY-SA 4.0 and attribution is a condition of it. */}
+      <header className="mast">
+        {hero && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="mast__bg" src={hero.src} alt="" aria-hidden />
+            <span className="mast__scrim" aria-hidden />
+          </>
+        )}
+
+        <div className="mast__inner">
+          <p className="mast__eyebrow">
             Independent research &amp; strategy consultancy
           </p>
-          <h1 className="tlr-hero__title">
+          <h1 className="mast__title">
             Technical Luxury
             <br />
             Research
           </h1>
-          <span className="tlr-mast__rule" aria-hidden />
+          <span className="mast__rule" aria-hidden />
+
           {/* The approved opening, in full and in order. */}
-          <p className="tlr-hero__lede">{INTRODUCTION.lede}</p>
-          <p className="tlr-hero__helps">{INTRODUCTION.helps}</p>
-          <p className="tlr-mast__links">
-            <Link href={TOOLS.items[0].href} className="tlr-btn">
+          <p className="mast__lede">{INTRODUCTION.lede}</p>
+          <p className="mast__helps">{INTRODUCTION.helps}</p>
+
+          <nav className="mast__links" aria-label="Main">
+            <Link href="/atlas" className="mast__btn">
               Research Atlas
             </Link>
-            <Link href={TOOLS.items[1].href} className="tlr-btn tlr-btn--quiet">
-              Decision Studio
+            <Link href="/studio" className="mast__btn mast__btn--quiet">
+              Decision Tool
             </Link>
-            <Link href={APPLICATIONS.cta.href} className="tlr-btn tlr-btn--quiet">
-              Scenario Portfolio
+            <Link href="/scenarios" className="mast__btn mast__btn--quiet">
+              Strategy &amp; Design
             </Link>
-          </p>
+          </nav>
+
           {/* Stated, not implied. A company page that stays silent on this
               lets a reader assume a trading business with clients. */}
-          <p className="tlr-standing">{INTRODUCTION.standing}</p>
+          <p className="mast__standing">{INTRODUCTION.standing}</p>
         </div>
 
-        {hero && (
-          <figure className="tlr-hero__plate">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={hero.src} alt={"caption" in hero ? hero.caption : hero.alt} />
-            <figcaption>
-              {"caption" in hero ? (
-                <Credit plate={hero} />
-              ) : (
-                hero.credit ?? null
-              )}
-            </figcaption>
-          </figure>
+        {hero && "licence" in hero && (
+          <p className="mast__credit">
+            <a href={hero.sourceUrl} target="_blank" rel="noreferrer noopener">
+              {hero.credit} · {hero.licence}
+            </a>
+          </p>
         )}
       </header>
 
@@ -204,14 +217,13 @@ export default async function CompanyProfile({
           {/* The five methods, drawn, so "how a strategy becomes a space"
               is shown rather than asserted. */}
           <div className="tlr-arc__methods">
-            <p className="tlr-arc__methods-label">
-              How a strategy becomes a space — five design methods
-            </p>
+            <p className="tlr-arc__methods-label">{METHODS_HEADING}</p>
             <ul className="tlr-arc__marks">
               {METHODS.map((m) => (
                 <li key={m.id}>
                   <TranslationMark method={m.id} size="mark" />
-                  <span>{m.name}</span>
+                  <span>{m.plain}</span>
+                  <em>{m.question}</em>
                 </li>
               ))}
             </ul>

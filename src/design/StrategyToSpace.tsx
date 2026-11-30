@@ -160,7 +160,7 @@ export function StrategyToSpace({
               {selected.map((m) => (
                 <li key={m.id} className="s2s__method">
                   <TranslationMark method={m.id} size="mark" />
-                  <span className="s2s__method-name">{m.name}</span>
+                  <span className="s2s__method-name">{m.plain}</span>
                   <span className="s2s__method-line">{m.line}</span>
                 </li>
               ))}

@@ -44,7 +44,8 @@ export function TranslationRow({ selection }: { selection: MethodSelection }) {
           return (
             <li key={m.id} className={`xt__m${on ? " xt__m--on" : ""}`}>
               <TranslationMark method={m.id} size="mark" />
-              <span className="xt__name">{m.name}</span>
+              <span className="xt__name">{m.plain}</span>
+              <span className="xt__alt">{m.name}</span>
               <span className="xt__line">{on ? m.line : "not used here"}</span>
             </li>
           );

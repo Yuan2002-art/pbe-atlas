@@ -5,6 +5,7 @@ import { Awaiting } from "@/design/Awaiting";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
+import { VisualReferences } from "@/design/VisualReferences";
 import { LADDER } from "@/company/terms";
 import {
   ASSET_KIND_LABEL,
@@ -415,6 +416,14 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
             exploration={c.exploration ?? null}
           />
         </section>
+      )}
+
+      {/* ---- Visual references ------------------------------------------
+          Pictures of things that exist, each labelled with what kind of
+          claim it is. Optional: a case without an approved set shows
+          nothing rather than a grid of plausible imagery. */}
+      {c.references && (
+        <VisualReferences refs={c.references.items} intro={c.references.intro} />
       )}
 
       {/* ---- 07 · Adjacency --------------------------------------------- */}

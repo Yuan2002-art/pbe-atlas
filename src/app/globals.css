@@ -15296,6 +15296,464 @@ body {
     .sc-scale__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   }
 
+  /* ========================================================================
+     THE WELCOME HERO
+     Full width, full bleed, left aligned, one photograph behind everything.
+
+     Legibility rests on three separate things, and they are separate so a
+     replacement photograph cannot take the headline with it: the picture is
+     desaturated and darkened, a gradient scrim weights the left where the
+     type sits, and the type carries no transparency of its own.
+     ===================================================================== */
+
+  .mast {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: min(84vh, 680px);
+    padding-block: clamp(4rem, 12vw, 7rem) clamp(3.5rem, 8vw, 5.5rem);
+    background: var(--ink);
+    border-bottom: var(--hairline) solid var(--ink);
+    overflow: hidden;
+  }
+
+  .mast__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 42%;
+    /* Atmosphere, not subject. The grade also pulls the colour out of the
+       several brands visible in the picture, which is the point: none of
+       them is TLR's. */
+    filter: grayscale(100%) contrast(1.06) brightness(0.74);
+  }
+
+  .mast__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        100deg,
+        rgba(10, 10, 9, 0.92) 0%,
+        rgba(10, 10, 9, 0.8) 34%,
+        rgba(10, 10, 9, 0.42) 62%,
+        rgba(10, 10, 9, 0.3) 100%
+      ),
+      linear-gradient(to top, rgba(10, 10, 9, 0.72) 0%, rgba(10, 10, 9, 0) 42%);
+  }
+
+  .mast__inner {
+    width: 100%;
+    max-width: var(--tlr-max);
+    margin-inline: auto;
+    padding-inline: var(--tlr-gutter);
+    color: var(--paper-raised);
+  }
+
+  .mast__eyebrow {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .mast__title {
+    margin: 0;
+    font-size: clamp(2.6rem, 8.5vw, 5.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    color: var(--paper-raised);
+    text-wrap: balance;
+  }
+
+  .mast__rule {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin: 1.5rem 0 1.4rem;
+    background: var(--signal);
+  }
+
+  .mast__lede,
+  .mast__helps {
+    margin: 0 0 0.7rem;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    line-height: 1.55;
+    color: var(--paper-raised);
+  }
+
+  .mast__helps { color: rgba(247, 246, 242, 0.84); }
+
+  .mast__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 1.7rem 0 1.5rem;
+  }
+
+  .mast__btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--signal);
+    background: var(--signal);
+    color: var(--ink);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .mast__btn:hover { background: transparent; color: var(--signal); }
+
+  .mast__btn--quiet {
+    background: transparent;
+    border-color: rgba(247, 246, 242, 0.55);
+    color: var(--paper-raised);
+  }
+
+  .mast__btn--quiet:hover {
+    border-color: var(--paper-raised);
+    background: rgba(247, 246, 242, 0.1);
+    color: var(--paper-raised);
+  }
+
+  .mast__btn:focus-visible {
+    outline: 2px solid var(--paper-raised);
+    outline-offset: 3px;
+  }
+
+  .mast__standing {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(247, 246, 242, 0.66);
+  }
+
+  .mast__credit {
+    position: absolute;
+    right: var(--tlr-gutter);
+    bottom: 0.7rem;
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mast__credit a {
+    color: rgba(247, 246, 242, 0.55);
+    text-decoration: none;
+  }
+
+  .mast__credit a:hover {
+    color: var(--paper-raised);
+    text-decoration: underline;
+  }
+
+  /* On a phone the picture is mostly scrim: a 375px-wide crop of a lead
+     pack is four knees, and the type matters more than the atmosphere. */
+
+  /* ---- Plain-language method names ---------------------------------------
+     The public name leads and the methodological label sits under it. Both
+     are kept: one is what a client reads, the other is what a handoff
+     cites. */
+
+  .xmp__q {
+    margin: 0.2rem 0 0.6rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.3;
+    color: var(--signal-deep);
+  }
+
+  .xmp__label {
+    margin: 0.6rem 0 0.8rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .xmp__eg { font-style: italic; }
+
+  .xt__alt {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+
+  /* ---- Visual references -------------------------------------------------
+     An editorial grid: picture first, then the class of claim it makes,
+     then why it is here, then its provenance. */
+
+  .vr__caveat {
+    margin: 0.8rem 0 0;
+    border-left: 3px solid var(--ink);
+    padding: 0.55rem 0.9rem;
+    background: var(--paper-raised);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+
+  .vr {
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  .vr__item {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .vr__fig {
+    margin: 0 0 0.5rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--paper-sunk);
+    border: var(--hairline) solid var(--rule-strong);
+  }
+
+  .vr__fig img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vr__kind {
+    margin: 0;
+    justify-self: start;
+    padding: 0.14rem 0.45rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule-strong);
+    color: var(--graphite);
+  }
+
+  .vr__kind--documentary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .vr__kind--inspiration {
+    border-color: var(--signal);
+    background: var(--signal-sunk);
+    color: var(--signal-deep);
+  }
+
+  .vr__kind--conceptual {
+    border-style: dashed;
+    border-color: var(--graphite);
+  }
+
+  .vr__title { margin: 0.25rem 0 0; font-size: 1.05rem; line-height: 1.2; }
+
+  .vr__why {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .vr__meta { margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
+
+  .vr__meta div { border-top: 1px solid var(--rule); padding-top: 0.35rem; }
+
+  .vr__meta dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .vr__meta dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .vr__links { margin: 0.7rem 0 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
+
+  .vr-key {
+    margin: 1.4rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.7rem;
+  }
+
+  .vr-key div { display: grid; gap: 0.2rem; }
+  .vr-key dt { justify-self: start; }
+  .vr-key dd {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* ---- Find visual references — the prototype ---------------------------- */
+
+  .fr { margin: 1.6rem 0 0; border-top: 1px solid var(--rule-strong); padding-top: 1rem; }
+
+  .fr__open {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .fr__open:hover { background: var(--ink); color: var(--paper); }
+
+  .fr__panel {
+    margin-top: 1rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-raised);
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .fr__step {
+    margin: 0 0 0.55rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .fr__step span { color: var(--signal-deep); }
+  .fr__step + .fr__step { margin-top: 1.2rem; }
+
+  .fr__chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .fr__chip {
+    padding: 0.28rem 0.6rem;
+    border: 1px dashed var(--rule-strong);
+    background: transparent;
+    color: var(--graphite);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+
+  .fr__chip--on,
+  .fr__chip--on:hover {
+    border-style: solid;
+    border-color: var(--signal);
+    background: var(--signal-sunk);
+    color: var(--signal-deep);
+  }
+
+  .fr__chip:hover { border-color: var(--ink); color: var(--ink); }
+
+  .fr__providers { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+
+  .fr__providers li { display: grid; gap: 0.15rem; }
+
+  .fr__go {
+    justify-self: start;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .fr__note { font-size: 0.78rem; color: var(--graphite); }
+
+  .fr__empty { margin: 0; font-size: 0.84rem; font-style: italic; color: var(--graphite); }
+
+  .fr__query {
+    margin: 1rem 0 0;
+    padding: 0.45rem 0.7rem;
+    background: var(--paper-sunk);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.76rem;
+  }
+
+  .fr__query span {
+    display: block;
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    margin-bottom: 0.15rem;
+  }
+
+  .fr__limit {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  @media (min-width: 680px) {
+    .vr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vr-key div { grid-template-columns: 13rem 1fr; gap: 0.2rem 1rem; align-items: baseline; }
+  }
+
+  @media (min-width: 1100px) {
+    .vr { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+  }
+
+  .tlr-arc__marks em {
+    display: block;
+    font-style: normal;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--graphite);
+    margin-top: 0.1rem;
+  }
+
+  @media (max-width: 659px) {
+    .mast { min-height: auto; }
+    .mast__bg { object-position: 55% 40%; filter: grayscale(100%) brightness(0.56); }
+    .mast__scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(10, 10, 9, 0.84) 0%,
+        rgba(10, 10, 9, 0.9) 100%
+      );
+    }
+    .mast__credit {
+      position: static;
+      padding-inline: var(--tlr-gutter);
+      margin-top: 1.6rem;
+      text-align: left;
+    }
+  }
+
 }
 
 /* --------------------------------------------------------------------------

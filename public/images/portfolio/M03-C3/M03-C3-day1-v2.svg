@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1436" height="788" viewBox="0 0 1436 788" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0,0 10,4 0,8" fill="#333"/></marker></defs>
+<rect width="1436" height="788" fill="#ffffff"/>
+<text x="40" y="34" font-size="20" font-weight="bold">Squamish Field Notes: Day 1 (illustrative): fixed elements and seed state</text>
+<text x="40" y="58" font-size="12" fill="#8a1c1c">ILLUSTRATIVE: conceptual only. Not a confirmed event schedule. The 2027 dates, hub, site, allocation and permits are unknown. Not a plan: no dimensions; box positions in the diagram are drawing layout, not site positions; no structural elements are</text>
+<text x="40" y="73" font-size="12" fill="#8a1c1c">designed.</text>
+<text x="40" y="138" font-size="12" font-weight="bold" fill="#444">Before the hub opens (staff)</text>
+<text x="40" y="306" font-size="12" font-weight="bold" fill="#444">Open hours, morning</text>
+<text x="40" y="474" font-size="12" font-weight="bold" fill="#444">Afternoon and evening</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="310,206 402,206"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="537,262 537,290 175,290 175,318"/>
+<text x="356" y="286" font-size="11" text-anchor="middle" fill="#222">hub opens</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="310,374 402,374"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="672,374 764,374"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="1034,374 1126,374"/>
+<text x="1080" y="368" font-size="11" text-anchor="middle" fill="#222">depart</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="1261,430 1261,458 175,458 175,486"/>
+<text x="718" y="454" font-size="11" text-anchor="middle" fill="#222">return</text>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="310,542 402,542"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="672,542 764,542"/>
+<polyline fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#ar)" points="1034,542 1126,542"/>
+<text x="1080" y="536" font-size="11" text-anchor="middle" fill="#222">overnight</text>
+<text x="1080" y="523" font-size="11" text-anchor="middle" fill="#222">box stays closed</text>
+<rect x="40" y="150" width="270" height="112" rx="8" fill="#d9d9d9" stroke="#555555" stroke-width="2"/>
+<text x="50" y="174" font-size="14" fill="#111">Fixed elements set in the existing hub:</text>
+<text x="50" y="191" font-size="14" fill="#111">worktable, review station with closed</text>
+<text x="50" y="208" font-size="14" fill="#111">drop box, Read the Wear module.</text>
+<text x="50" y="225" font-size="14" fill="#111">Accessible route marked. Seed panels</text>
+<text x="50" y="242" font-size="14" fill="#111">only.</text>
+<rect x="402" y="150" width="270" height="112" rx="8" fill="#cfe8cf" stroke="#3a7a3a" stroke-width="2"/>
+<text x="412" y="174" font-size="14" fill="#111">Seed panels: the brand's own published</text>
+<text x="412" y="191" font-size="14" fill="#111">words, if the client approves; otherwise</text>
+<text x="412" y="208" font-size="14" fill="#111">left empty</text>
+<rect x="40" y="318" width="270" height="112" rx="8" fill="#fff2b3" stroke="#a08400" stroke-width="2"/>
+<text x="50" y="342" font-size="14" fill="#111">Arrival and check-in</text>
+<rect x="402" y="318" width="270" height="112" rx="8" fill="#d9d9d9" stroke="#555555" stroke-width="2"/>
+<text x="412" y="342" font-size="14" fill="#111">Worktable: a guide explains how they</text>
+<text x="412" y="359" font-size="14" fill="#111">plan the day, in their own words</text>
+<rect x="764" y="318" width="270" height="112" rx="8" fill="#d9d9d9" stroke="#555555" stroke-width="2"/>
+<text x="774" y="342" font-size="14" fill="#111">Read the Wear module (supporting):</text>
+<text x="774" y="359" font-size="14" fill="#111">check your own harness with the</text>
+<text x="774" y="376" font-size="14" fill="#111">published method</text>
+<rect x="1126" y="318" width="270" height="112" rx="8" fill="#ffffff" stroke="#777777" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1136" y="342" font-size="14" fill="#111">Clinic at the crag: unchanged; qualified</text>
+<text x="1136" y="359" font-size="14" fill="#111">guides lead</text>
+<rect x="40" y="486" width="270" height="112" rx="8" fill="#fff2b3" stroke="#a08400" stroke-width="2"/>
+<text x="50" y="510" font-size="14" fill="#111">Return: debrief seating, guides and</text>
+<text x="50" y="527" font-size="14" fill="#111">participants talk through the day</text>
+<rect x="402" y="486" width="270" height="112" rx="8" fill="#fff2b3" stroke="#a08400" stroke-width="2"/>
+<text x="412" y="510" font-size="14" fill="#111">Participants and guides write note cards</text>
+<text x="412" y="527" font-size="14" fill="#111">(observation or question); no name</text>
+<text x="412" y="544" font-size="14" fill="#111">needed</text>
+<rect x="764" y="486" width="270" height="112" rx="8" fill="#f6c9c9" stroke="#aa3333" stroke-width="2"/>
+<text x="774" y="510" font-size="14" fill="#111">Closed drop box at the review station.</text>
+<text x="774" y="527" font-size="14" fill="#111">Nothing is displayed. Not advice.</text>
+<rect x="1126" y="486" width="270" height="112" rx="8" fill="#cfe0f6" stroke="#2d5d9b" stroke-width="2"/>
+<text x="1136" y="510" font-size="14" fill="#111">Evening session: content is a client</text>
+<text x="1136" y="527" font-size="14" fill="#111">decision; no reviewed notes exist yet to</text>
+<text x="1136" y="544" font-size="14" fill="#111">answer</text>
+<rect x="40" y="616" width="1356" height="30" rx="6" fill="#e7dcf3" stroke="#6b4a9a" stroke-width="2"/><text x="50" y="636" font-size="13">Accessible circulation route: continuous and kept clear of panels, link cards and furniture throughout the day.</text>
+<text x="40" y="676" font-size="12" font-weight="bold">Legend</text>
+<rect x="40" y="688" width="26" height="14" rx="3" fill="#d9d9d9" stroke="#555555" stroke-width="2"/><text x="74" y="700" font-size="12">fixed element (furniture-scale, inside the existing hub)</text>
+<rect x="718" y="688" width="26" height="14" rx="3" fill="#cfe8cf" stroke="#3a7a3a" stroke-width="2"/><text x="752" y="700" font-size="12">exhibition panels, clusters, connections (rearranged or added by trained staff)</text>
+<rect x="40" y="710" width="26" height="14" rx="3" fill="#fff2b3" stroke="#a08400" stroke-width="2"/><text x="74" y="722" font-size="12">visitor action</text>
+<rect x="718" y="710" width="26" height="14" rx="3" fill="#f6c9c9" stroke="#aa3333" stroke-width="2"/><text x="752" y="722" font-size="12">review gate (qualified reviewer)</text>
+<rect x="40" y="732" width="26" height="14" rx="3" fill="#cfe0f6" stroke="#2d5d9b" stroke-width="2"/><text x="74" y="744" font-size="12">professional response</text>
+<rect x="718" y="732" width="26" height="14" rx="3" fill="#ffffff" stroke="#777777" stroke-width="2"/><text x="752" y="744" font-size="12">outside the installation (unchanged Academy activity)</text>
+<rect x="40" y="754" width="26" height="14" rx="3" fill="#e7dcf3" stroke="#6b4a9a" stroke-width="2"/><text x="74" y="766" font-size="12">accessible circulation route</text>
+</svg>

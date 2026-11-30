@@ -31,6 +31,13 @@ framework-handoff/
 # for the demonstration, never merged into canonical Evidence. Not committed.
 demonstration-handoff/
 
+# Owner-approved Phase 2 v2 portfolio handoff (eleven cases: Layer A/B,
+# personas, brand profiles, overviews, spatial data, diagrams, provenance).
+# Same rule as the other four imports: a read-only package from a separate
+# workstream, never merged into canonical Evidence. The site renders from
+# the committed export in src/data/portfolio-v2.json, not from this folder.
+phase2-handoff/
+
 .vercel
 .env*
 

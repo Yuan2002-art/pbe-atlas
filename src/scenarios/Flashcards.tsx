@@ -26,13 +26,14 @@ import type { Perspective } from "@/scenarios/model-01";
    and the portrait is the same proportion in all five, so the set reads as
    a cast rather than as five layouts.
 
-   WHAT THE BACK MAY AND MAY NOT HOLD
+   WHAT THE BACK HOLDS, AND WHERE IT COMES FROM
 
-   The concept title is on every back, because the owner named all five.
-   The business question, the objective and the recommendation are on one,
-   because one is all that has been approved — the other four carry the
-   reserved block in their place. A title is not a proposal and the two are
-   drawn differently so they cannot be read as the same thing.
+   All five backs are complete since the Phase 2 v2 package arrived. The
+   business question and the one-sentence recommendation are quoted from
+   the approved persona card, the strategic objective from that case's
+   Layer A section 2, and the concept title from the card. Not one line is
+   written here, and the provenance is printed under the card so a reader
+   can check it.
 
    WHAT HOLDS THE HIDDEN FACE SHUT
 
@@ -142,39 +143,24 @@ function Card({ p }: { p: Perspective }) {
               {p.name} · {p.role}
             </p>
 
-            {p.back.status === "developed" ? (
-              <dl className="fc__fields">
-                <div>
-                  <dt>Business question</dt>
-                  <dd className="fc__q">{p.back.question}</dd>
-                </div>
-                <div>
-                  <dt>Strategic objective</dt>
-                  <dd className="fc__obj">{p.back.objective}</dd>
-                </div>
-                <div>
-                  <dt>Recommendation</dt>
-                  <dd className="fc__rec">{p.back.recommendation}</dd>
-                </div>
-              </dl>
-            ) : (
-              <div className="fc__awaiting">
-                <p className="fc__awaiting-label">
-                  {p.back.stage === "refining"
-                    ? "Under refinement"
-                    : "Awaiting approved content"}
-                </p>
-                <p className="fc__awaiting-what">
-                  No business question, objective or recommendation has been approved for
-                  this desk.
-                </p>
-                <p className="fc__awaiting-needs">{p.back.needs}</p>
+            <dl className="fc__fields">
+              <div>
+                <dt>Business question</dt>
+                <dd className="fc__q">{p.back.question}</dd>
               </div>
-            )}
+              <div>
+                <dt>Strategic objective</dt>
+                <dd className="fc__obj">{p.back.objective}</dd>
+              </div>
+              <div>
+                <dt>Recommendation</dt>
+                <dd className="fc__rec">{p.back.recommendation}</dd>
+              </div>
+            </dl>
 
-            {/* The concept title sits on every back, and is drawn as a
-                title rather than as a field, because for four of the five
-                it is all there is. */}
+            {/* The concept title is drawn as a title rather than as a
+                field: it is the name the commission is known by, not one
+                more attribute of it. */}
             <div className="fc__concept-block">
               <p className="fc__concept-label">Creative concept</p>
               <p className="fc__concept">{p.concept}</p>
@@ -187,18 +173,10 @@ function Card({ p }: { p: Perspective }) {
           </div>
 
           <div className="fc__actions">
-            {p.back.status === "developed" ? (
-              <Link href={p.back.href} className="fc__go">
-                View proposal
-                <span aria-hidden> →</span>
-              </Link>
-            ) : (
-              <span className="fc__go fc__go--off">
-                {p.back.stage === "refining"
-                  ? "Proposal under refinement"
-                  : "Proposal not yet developed"}
-              </span>
-            )}
+            <Link href={p.back.href} className="fc__go">
+              View proposal
+              <span aria-hidden> →</span>
+            </Link>
             <button
               ref={backRef}
               type="button"
@@ -210,11 +188,7 @@ function Card({ p }: { p: Perspective }) {
             </button>
           </div>
 
-          {p.back.status === "developed" && (
-            <p className="fc__ids">
-              Quoted from the approved handoff · {p.back.ids}
-            </p>
-          )}
+          <p className="fc__ids">Quoted from the approved handoff · {p.back.source}</p>
         </Face>
       </div>
     </li>

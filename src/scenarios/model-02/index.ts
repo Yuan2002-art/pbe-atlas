@@ -1,4 +1,5 @@
 import type { DevelopedCase, Slot } from "@/scenarios/case-types";
+import { entryFor, plain, type PortfolioEntry } from "@/scenarios/portfolio";
 
 import { S02_1 } from "@/scenarios/model-02/s02-1";
 import { S02_2 } from "@/scenarios/model-02/s02-2";
@@ -89,12 +90,11 @@ export const COMPARISON: ComparisonColumn[] = [
    build and what each visitor would do, and nothing about why the three
    experiences look different from one another.
 
-   So the comparison now runs five rows — the shared objective, each
-   brand's identity, its experience narrative, the Experience Translation
-   methods it uses and its spatial principle — and three of those five are
-   reserved. The brand-identity handoff has not arrived, no method
-   assignment exists and no spatial design content has been approved.
-   Reserved is what they are, and reserved is what they look like.
+   So the comparison runs six rows — access, brand identity, experience
+   narrative, the Experience Translation methods, the spatial principle and
+   the design scale. Three of them used to be reserved; the Phase 2 v2
+   handoff supplies all three, and they are read from the export rather
+   than retyped here, so this table cannot drift from the case pages.
 
    AND THE CAVEAT THE ROWS CANNOT CARRY ON THEIR OWN
 
@@ -115,6 +115,19 @@ export interface ExpressionRow {
   needs?: string;
 }
 
+const STEMS = ["M02-ACG", "M02-ARCTERYX", "M02-HOKA"] as const;
+
+function across(read: (e: PortfolioEntry) => string): (string | null)[] {
+  return STEMS.map((stem) => {
+    const e = entryFor(stem);
+    return e ? read(e) || null : null;
+  });
+}
+
+function section(e: PortfolioEntry, n: number): string {
+  return plain(e.sections.find((s) => s.n === n)?.body ?? "");
+}
+
 export const EXPRESSION_ROWS: ExpressionRow[] = [
   {
     key: "access",
@@ -130,9 +143,7 @@ export const EXPRESSION_ROWS: ExpressionRow[] = [
     key: "identity",
     label: "Brand identity",
     meaning: "How each brand's own character should read in a space",
-    values: [null, null, null],
-    needs:
-      "The approved brand-identity handoff. Each case carries what its brand publishes about one shoe; how that brand's identity should be expressed in a space is a separate judgement, and none has been supplied.",
+    values: across((e) => section(e, 3)),
   },
   {
     key: "narrative",
@@ -148,17 +159,24 @@ export const EXPRESSION_ROWS: ExpressionRow[] = [
     key: "methods",
     label: "Experience Translation",
     meaning: "Which of the five design methods each case uses",
-    values: [null, null, null],
-    needs:
-      "An approved method assignment. The five-method vocabulary arrived with the Phase 2 brief, after these cases were written, so assigning methods now would be a reading of the proposals rather than a decision recorded in them.",
+    values: across((e) =>
+      e.spatial.methods
+        .filter((m) => m.role && !/not selected|not needed|not the focus/i.test(m.role))
+        .map((m) => `${m.key}: ${m.role}`)
+        .join(" · "),
+    ),
   },
   {
     key: "principle",
     label: "Spatial principle",
     meaning: "The rule the space itself has to obey",
-    values: [null, null, null],
-    needs:
-      "Approved spatial design content. No renderings, plans, dimensions or spatial principles exist for any of the three, and none is derived from the objective here.",
+    values: across((e) => e.spatial.principleText || e.spatial.principleName),
+  },
+  {
+    key: "scale",
+    label: "Design scale",
+    meaning: "What is actually built, and inside what",
+    values: across((e) => e.spatial.scale),
   },
 ];
 

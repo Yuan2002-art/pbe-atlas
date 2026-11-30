@@ -17,9 +17,9 @@ import { M01, PERSPECTIVES } from "@/scenarios/model-01";
    the client on one side and the commission on the other puts the whole
    claim on one screen.
 
-   FOUR CARDS ARE EMPTY AND THE PAGE SAYS SO TWICE — once in the opening,
-   once on each card. The structures exist; the content is a research
-   handoff that has not arrived.
+   ALL FIVE ARE DEVELOPED. Until the Phase 2 v2 package arrived, four of
+   the five carried a reserved block where the commission goes; the package
+   supplies all five, and every line on a card is quoted from it.
    =========================================================================== */
 
 export const metadata: Metadata = {
@@ -29,8 +29,6 @@ export const metadata: Metadata = {
 };
 
 export default function Model01Page() {
-  const developed = PERSPECTIVES.filter((p) => p.back.status === "developed").length;
-
   return (
     <div className="tlr s12-page">
       <div className="s12-shell">
@@ -54,7 +52,7 @@ export default function Model01Page() {
 
           <section className="s12__sec">
             <p className="s12__label">
-              Five decision-makers · {developed} of {PERSPECTIVES.length} developed
+              Five decision-makers · all {PERSPECTIVES.length} developed
             </p>
             <p className="s12__lead">
               Turn a card over to see what that desk is asking, and what TLR
@@ -66,10 +64,9 @@ export default function Model01Page() {
             <p className="s12__note">
               All five clients are fictional personas, invented for this demonstration.
               None is a real Nike employee and no portrait of any real person is used.
-              Four of the five carry a name, a role, a concept title and a spatial
-              principle — and a reserved block where the commission goes. A concept
-              title is not a proposal, and no business question, objective or
-              recommendation has been written in the meantime.
+              Every back is quoted from the approved Phase 2 v2 handoff — the business
+              question and the recommendation from that desk&rsquo;s persona card, the
+              objective from its Layer A — and the provenance is printed on the card.
             </p>
           </section>
 

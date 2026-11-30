@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1000" height="640" fill="#fbfaf7"/>
+<text x="30" y="40" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="bold" text-anchor="start" fill="#222">S01-4 Season One — A home base, not a showroom</text>
+<text x="30" y="64" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">Conceptual spatial principle (S014-D4 v2). Modular intervention in an existing room. Not a plan; no dimensions; room to be selected by the client.</text>
+<text x="320.0" y="90" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">ROUND MODE</text>
+<rect x="40" y="100" width="560" height="440" rx="14" fill="#ffffff" stroke="#888" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="52" y="122" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#888">existing room (client to select)</text>
+<line x1="80" y1="540" x2="150" y2="540" stroke="#fbfaf7" stroke-width="6"/>
+<text x="115" y="560" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#222">one welcoming door</text>
+<line x1="115" y1="580" x2="115" y2="510" stroke="#444" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="60" y="350" width="120" height="140" rx="8" fill="#eef3e6" stroke="#444" stroke-width="1.5"/>
+<text x="120" y="375" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">Season archive</text>
+<text x="120" y="393" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">grows each round</text>
+<rect x="78" y="410" width="24" height="24" rx="3" fill="#B8F344" stroke="#666" stroke-width="1"/>
+<rect x="110" y="410" width="24" height="24" rx="3" fill="#B8F344" stroke="#666" stroke-width="1"/>
+<rect x="142" y="410" width="24" height="24" rx="3" fill="#B8F344" stroke="#666" stroke-width="1"/>
+<rect x="78" y="444" width="24" height="24" rx="3" fill="#B8F344" stroke="#666" stroke-width="1"/>
+<rect x="110" y="444" width="24" height="24" rx="3" fill="#ffffff" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="142" y="444" width="24" height="24" rx="3" fill="#ffffff" stroke="#666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="120" y="485" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">R1 … Rn</text>
+<ellipse cx="340" cy="330" rx="110" ry="62" fill="#B8F344" stroke="#444" stroke-width="1.5"/>
+<text x="340" y="326" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">Social table</text>
+<text x="340" y="346" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#222">C · Her Race Culture (lead)</text>
+<circle cx="475" cy="330" r="9" fill="#fff" stroke="#666"/>
+<circle cx="449" cy="378" r="9" fill="#fff" stroke="#666"/>
+<circle cx="382" cy="408" r="9" fill="#fff" stroke="#666"/>
+<circle cx="298" cy="408" r="9" fill="#fff" stroke="#666"/>
+<circle cx="231" cy="378" r="9" fill="#fff" stroke="#666"/>
+<circle cx="205" cy="330" r="9" fill="#fff" stroke="#666"/>
+<circle cx="231" cy="282" r="9" fill="#fff" stroke="#666"/>
+<circle cx="298" cy="252" r="9" fill="#fff" stroke="#666"/>
+<circle cx="382" cy="252" r="9" fill="#fff" stroke="#666"/>
+<circle cx="449" cy="282" r="9" fill="#fff" stroke="#666"/>
+<rect x="210" y="140" width="260" height="56" rx="8" fill="#e8eef7" stroke="#444" stroke-width="1.5"/>
+<text x="340" y="163" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#222">Role-and-kit wall</text>
+<text x="340" y="182" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#222">B · Beyond the Driver (lead) · Nike lens: body + kit</text>
+<rect x="490" y="140" width="90" height="56" rx="8" fill="#fff" stroke="#666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="535" y="163" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">Screen</text>
+<text x="535" y="180" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">only if rights</text>
+<rect x="470" y="400" width="115" height="110" rx="8" fill="#fff" stroke="#666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="527" y="440" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">Movement mat</text>
+<text x="527" y="458" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">A · optional,</text>
+<text x="527" y="472" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">opt-in</text>
+<rect x="210" y="480" width="150" height="40" rx="8" fill="#f2f2f2" stroke="#444" stroke-width="1.5"/>
+<text x="285" y="505" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#222">Storage (modules)</text>
+<rect x="600" y="570" width="0" height="0" rx="8" fill="#fff" stroke="#444" stroke-width="1.5"/>
+<rect x="370" y="568" width="230" height="36" rx="8" fill="#f0f0f0" stroke="#aaa" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="485" y="591" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#777">Retail: outside the room, not on the route</text>
+<text x="805.0" y="90" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">BETWEEN ROUNDS</text>
+<rect x="650" y="100" width="310" height="300" rx="14" fill="#ffffff" stroke="#888" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="662" y="122" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#888">same room, normal use resumes</text>
+<rect x="670" y="290" width="90" height="90" rx="8" fill="#eef3e6" stroke="#444" stroke-width="1.5"/>
+<text x="715" y="325" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">Archive</text>
+<text x="715" y="342" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">kept</text>
+<rect x="800" y="290" width="140" height="90" rx="8" fill="#f2f2f2" stroke="#444" stroke-width="1.5"/>
+<text x="870" y="318" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#222">Packed modules</text>
+<text x="870" y="336" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">table · wall panels</text>
+<text x="870" y="350" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="normal" text-anchor="middle" fill="#555">mat · seating</text>
+<text x="805.0" y="210" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#555">room free for its usual use</text>
+<path d="M608,300 C630,280 620,250 644,250" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="624" y="250" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">pack</text>
+<path d="M644,350 C620,360 630,400 608,390" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="622" y="418" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">next</text>
+<text x="650" y="430" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#222">Legend</text>
+<rect x="650" y="442" width="18" height="14" rx="3" fill="#B8F344" stroke="#444" stroke-width="1"/>
+<text x="676" y="454" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#222">lead strand / filled archive round</text>
+<rect x="650" y="466" width="18" height="14" rx="3" fill="#fff" stroke="#666" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="676" y="478" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#222">optional or rights-dependent</text>
+<line x1="650" y1="498" x2="668" y2="498" stroke="#888" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="676" y="502" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#222">existing room outline (not designed here)</text>
+<text x="650" y="530" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#555">Programme themes are proposed, not confirmed Nike activities.</text>
+<text x="650" y="546" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#555">No driver participation, event access or screening rights assumed.</text>
+<text x="650" y="562" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#555">Hypothetical project. Fictional client, not a Nike commission.</text>
+</svg>

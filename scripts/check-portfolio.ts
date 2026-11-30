@@ -1,0 +1,147 @@
+/* ===========================================================================
+   Check the eleven-case portfolio export.
+
+   The site renders from `src/data/portfolio-v2.json`, which is committed;
+   `phase2-handoff/` is not. So two things can go wrong silently and this
+   catches both:
+
+   1. The export drifts from the package — someone edits a handoff file and
+      forgets `npm run build-portfolio`. Checked by comparing modification
+      times, the same way the public-runtime check does.
+   2. A case loses content. Eleven cases, eight Layer A sections each, a
+      journey, five method assignments and a spatial principle: if any of
+      those comes out empty, a page that used to say something now says
+      nothing, and nothing else would notice.
+
+   Run as part of `npm run validate`.
+   =========================================================================== */
+
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const PKG = path.join(ROOT, "phase2-handoff");
+const EXPORT = path.join(ROOT, "src", "data", "portfolio-v2.json");
+
+const EXPECTED_STEMS = [
+  "S01-1",
+  "S01-2",
+  "S01-3",
+  "S01-4",
+  "S01-5",
+  "M02-ACG",
+  "M02-ARCTERYX",
+  "M02-HOKA",
+  "M03-C1",
+  "M03-C2",
+  "M03-C3",
+];
+
+interface Case {
+  stem: string;
+  caseId: string;
+  sections: { n: number; body: string }[];
+  layerB: unknown[];
+  spatial: {
+    methods: { key: string; role: string }[];
+    nodes: unknown[];
+    principleName: string;
+    principleText: string;
+    behaviour: string[];
+    scale: string;
+  };
+  persona: unknown;
+  renderedDiagrams: string[];
+}
+
+function newestUnder(dir: string): number {
+  let newest = 0;
+  const walk = (d: string) => {
+    for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else newest = Math.max(newest, fs.statSync(p).mtimeMs);
+    }
+  };
+  walk(dir);
+  return newest;
+}
+
+function main() {
+  console.log("\n  Eleven-case portfolio\n");
+
+  if (!fs.existsSync(EXPORT)) {
+    console.error("  ! src/data/portfolio-v2.json is missing. Run: npm run build-portfolio");
+    process.exit(1);
+  }
+
+  const data = JSON.parse(fs.readFileSync(EXPORT, "utf8")) as {
+    builtAt: string;
+    package: string;
+    cases: Case[];
+  };
+
+  const problems: string[] = [];
+
+  const found = data.cases.map((c) => c.stem);
+  for (const stem of EXPECTED_STEMS) {
+    if (!found.includes(stem)) problems.push(`${stem} is missing from the export`);
+  }
+  if (data.cases.length !== EXPECTED_STEMS.length) {
+    problems.push(`export holds ${data.cases.length} cases, expected ${EXPECTED_STEMS.length}`);
+  }
+
+  for (const c of data.cases) {
+    const ns = c.sections.map((s) => s.n).sort((a, b) => a - b);
+    if (ns.join(",") !== "1,2,3,4,5,6,7,8") {
+      problems.push(`${c.stem}: Layer A sections are ${ns.join(",") || "none"}, expected 1–8`);
+    }
+    for (const s of c.sections) {
+      if (!s.body.trim()) problems.push(`${c.stem}: Layer A section ${s.n} is empty`);
+    }
+    if (!c.layerB.length) problems.push(`${c.stem}: no Layer B blocks`);
+    if (!c.spatial.nodes.length) problems.push(`${c.stem}: no journey nodes`);
+    if (c.spatial.methods.length !== 5) {
+      problems.push(`${c.stem}: ${c.spatial.methods.length} Experience Translation methods, expected 5`);
+    }
+    if (!c.spatial.principleName && !c.spatial.principleText) {
+      problems.push(`${c.stem}: no spatial principle`);
+    }
+    if (!c.spatial.scale) problems.push(`${c.stem}: no design scale`);
+  }
+
+  const personas = data.cases.filter((c) => c.persona).length;
+  if (personas !== 5) problems.push(`${personas} persona cards resolved, expected 5`);
+
+  /* Freshness. Only checkable where the package is installed — a deployed
+     build has the export and nothing to compare it to, which is the point
+     of committing it. */
+  if (fs.existsSync(PKG)) {
+    const pkgNewest = newestUnder(PKG);
+    const exportTime = fs.statSync(EXPORT).mtimeMs;
+    if (pkgNewest > exportTime) {
+      problems.push(
+        "phase2-handoff/ is newer than the export. Run: npm run build-portfolio",
+      );
+    } else {
+      console.log("      export is newer than the installed package  ok");
+    }
+  } else {
+    console.log("      phase2-handoff/ not installed — export used as-is");
+  }
+
+  const drawings = data.cases.reduce((n, c) => n + c.renderedDiagrams.length, 0);
+  console.log(`      ${data.cases.length} cases · ${personas} persona cards · ${drawings} supplied drawings`);
+  console.log(`      package: ${data.package}`);
+
+  if (problems.length) {
+    console.error("\n  Problems:\n");
+    for (const p of problems) console.error(`      ! ${p}`);
+    console.error("");
+    process.exit(1);
+  }
+
+  console.log("\n  Eleven-case portfolio: all checks pass.\n");
+}
+
+main();

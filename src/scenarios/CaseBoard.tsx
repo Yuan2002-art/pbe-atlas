@@ -410,11 +410,47 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
             }
             identity={c.brandIdentity}
             context={c.situation?.text ?? null}
-            behaviour={null}
+            behaviour={c.behaviour?.text ?? null}
             principles={c.spatialPrinciples ?? null}
             nodes={c.journey.nodes}
             exploration={c.exploration ?? null}
           />
+        </section>
+      )}
+
+      {/* ---- The spatial exploration -------------------------------------
+          The handoff's own diagram specifications, and the drawings it
+          supplied where it supplied any. Conceptual: the note on the
+          section says box positions are drawing layout, because the
+          package says so and a reader cannot be expected to know it. */}
+      {c.spatial && (
+        <section className="s12__sec s12__sec--major" id="spatial-exploration">
+          <p className="s12__label">{c.spatial.label}</p>
+          <p className="s12__lead">{c.spatial.scale}</p>
+          <p className="s12__note">{c.spatial.note}</p>
+
+          {c.spatial.drawings.length > 0 && (
+            <ul className="sx-grid">
+              {c.spatial.drawings.map((d) => (
+                <li key={d.src}>
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={d.src} alt={d.label} loading="lazy" />
+                    <figcaption>{d.label}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <dl className="sx-specs">
+            {c.spatial.specs.map((sp) => (
+              <div key={sp.label}>
+                <dt>{sp.label}</dt>
+                <dd>{sp.spec}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 
@@ -452,7 +488,13 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           <li className="s12__rung">
             <p className="s12__rung-label">{LADDER.enabled.label}</p>
             <p className="s12__rung-meaning">{LADDER.enabled.meaning}</p>
-            <p className="s12__rung-value">{c.recommendation.rest}</p>
+            {/* The handoff states Experience Enabled as its own sentence in
+                section 8. Where a case carries it, that is the rung; the
+                four hand-authored cases predate the field and use the rest
+                of the recommendation sentence, as they always have. */}
+            <p className="s12__rung-value">
+              {c.outcome.supporting.text || c.recommendation.rest}
+            </p>
           </li>
           <li className="s12__rung s12__rung--intent">
             <p className="s12__rung-label">{LADDER.intended.label}</p>

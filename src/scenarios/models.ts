@@ -1,3 +1,10 @@
+import {
+  entryFor,
+  listingTitle,
+  personaFor,
+  questionFor,
+} from "@/scenarios/portfolio";
+
 /* ===========================================================================
    The Client Scenario Portfolio.
 
@@ -129,6 +136,32 @@ export interface Block {
   rows?: { label: string; value: string; provenance?: Provenance }[];
   /** What is still needed before this block can be written. */
   needs?: string;
+}
+
+/* ---- Cases that come from the Phase 2 v2 package ---------------------------
+   Seven of the eleven are generated from the handoff rather than written
+   here. `fromPortfolio` builds their listing entry from the same export the
+   case page renders, so the register and the page cannot disagree about a
+   title, a question or a persona. */
+
+function fromPortfolio(stem: string, modelId: string): ScenarioCase {
+  const e = entryFor(stem);
+  if (!e) throw new Error(`models.ts: no portfolio entry for ${stem}`);
+  return {
+    id: e.caseId,
+    model: modelId,
+    code: e.code,
+    title: listingTitle(e),
+    question: questionFor(e),
+    persona: personaFor(e),
+    studio: null,
+    /* Every case in this portfolio is consultant-led. The engine was not
+       run to produce any of them, and the page says so. */
+    recommendationIsConsultantLed: true,
+    /* The content lives in the generated `DevelopedCase`, rendered on the
+       shared board. The eight-block template is not used for these. */
+    blocks: {},
+  };
 }
 
 export interface Persona {
@@ -334,7 +367,13 @@ export const MODELS: Model[] = [
         focus: "What travels to a region and what has to be built there",
       },
     ],
-    cases: [S01_2],
+    cases: [
+      fromPortfolio("S01-1", "model-01"),
+      S01_2,
+      fromPortfolio("S01-3", "model-01"),
+      fromPortfolio("S01-4", "model-01"),
+      fromPortfolio("S01-5", "model-01"),
+    ],
     status: null,
   },
 
@@ -378,9 +417,12 @@ export const MODELS: Model[] = [
         focus: "The same director across several climbing-related event opportunities",
       },
     ],
-    cases: [],
-    status:
-      "The specific opportunities are being researched separately. The approved worked demonstration for Arc'teryx is already published under the Decision Studio and is linked below.",
+    cases: [
+      fromPortfolio("M03-C1", "model-03"),
+      fromPortfolio("M03-C2", "model-03"),
+      fromPortfolio("M03-C3", "model-03"),
+    ],
+    status: null,
   },
 ];
 

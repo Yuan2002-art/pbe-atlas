@@ -278,6 +278,44 @@ differently on purpose:
 No renderings, floor plans or material choices are in the package, and the
 zoning diagram is an adjacency diagram with no plan geometry.
 
+### The eleven-case portfolio, and the one split inside it
+
+`scripts/build-portfolio.ts` turns `phase2-handoff/` into one committed
+JSON export; `src/scenarios/portfolio.ts` reads that export and maps the
+eight approved Layer A sections onto `DevelopedCase`. It is **imported, not
+read from disk**, for the same reason the public-runtime export is.
+
+**Seven cases are generated; four are not, and the split is deliberate.**
+S01-2, S02-1, S02-2 and S02-3 were hand-authored before the package
+arrived, with Layer B dossiers richer than the package's own — generating
+over them would lose that. So they keep their modules and `applyV2()` fills
+only the fields that used to render reserved. `developed.ts` holds the
+split and the portfolio order; nothing else needs to know.
+
+Three rules this layer keeps:
+
+1. **Nothing is summarised.** Section text is copied verbatim out of the
+   handoff. The recommendation is the sentence the handoff put in bold, the
+   concept is the one it put in italics, the insights are its own bullets.
+   Markdown emphasis is read first, where it means something, and only then
+   stripped.
+2. **The required activation sentence is a condition, not a headline.**
+   Several cases open section 5 with *"Official event activation is not
+   recommended under the currently documented access conditions."* Reading
+   the first bold run naively made that the recommendation on three pages
+   at once. It is set aside before the recommendation is read, and still
+   printed in full where it belongs.
+3. **Four worker shapes, one normaliser.** The v2 spatial files were
+   written by four workers to four slightly different shapes. Where a shape
+   carries no value for a field, the field comes out empty — never borrowed
+   from a neighbour. `npm run validate` checks all eleven for eight
+   sections, a journey, five method assignments, a principle and a scale,
+   and fails if the package is newer than the export.
+
+Supplied drawings live in `public/images/portfolio/<stem>/`. They were
+drawn by script rather than by a renderer, so **box positions are drawing
+layout and never site positions** — the section says so on its face.
+
 ### `src/design/concepts/` — the design-exploration layer
 
 Added in Phase 2 creative development. `projection.ts` holds one isometric
@@ -390,15 +428,27 @@ ladder (offered / enabled / intended). **Renaming is a surface change:
 technical terms in full.
 
 The three model landing pages are `/scenarios/model-01` (five client
-flashcards, four of them reserved), `/scenarios/model-02` (the five-row
-expression comparison) and `/scenarios/model-03` (three named
-opportunities, twelve reserved fields).
+flashcards, **all five complete**), `/scenarios/model-02` (the six-row
+expression comparison, **no reserved rows**) and `/scenarios/model-03`
+(**three developed proposals** with each one's access-route position).
+Every value on all three is read from the portfolio export, so a landing
+page cannot drift from the case page it links to.
 
 ### Project state
 
 - Research = complete · Framework = approved · KPI / Measurement = approved ·
   Experience Brief System = approved · Decision-Support System = built ·
   **Final Demonstration v0.1 = approved and integrated under Strategy**.
+- **The eleven-case portfolio = integrated.** The Phase 2 v2 handoff
+  (`tlr-phase2-v2-claude-handoff`, 2026-11-30, 304/304 checksums verified)
+  is installed as `phase2-handoff/` and is **not committed**, like the
+  other four packages. `npm run build-portfolio` reads it once and writes
+  `src/data/portfolio-v2.json`, which **is** committed and is what the site
+  renders. All eleven cases are reachable at `/scenarios/<id>`:
+  `s01-1`…`s01-5`, `s02-1`…`s02-3`, `m03-c1`…`m03-c3`. **No case shows a
+  reserved block any more** — the package supplies brand identity,
+  Experience Translation, visitor behaviour, spatial principle, journey and
+  adjacency for every one of them.
 - **Plain language, welcome hero and visual references = built** — the
   five Experience Translation methods lead with plain names and the
   question each asks (The Product · The Person · The Brand · The Setting ·

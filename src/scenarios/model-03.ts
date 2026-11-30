@@ -1,5 +1,5 @@
-import { SCALE_BRIEFS } from "@/design/scale";
 import type { Slot } from "@/scenarios/case-types";
+import { entryFor, listingTitle, plain, questionFor } from "@/scenarios/portfolio";
 
 /* ===========================================================================
    Model 03 — one client, three opportunities.
@@ -43,96 +43,105 @@ import type { Slot } from "@/scenarios/case-types";
 export interface Opportunity {
   id: string;
   n: string;
-  /** The project name, as the owner names it. */
+  /** The project name, as the handoff names it. */
   name: string;
   /** The event or occasion it responds to. */
   event: string;
-  /** Where and roughly when, where the owner's own naming states it. */
   where: string;
   plate: Slot;
   /** A researched Atlas record that bears on this opportunity, if one
    *  exists. Evidence, never a proposal. */
   atlas: { slug: string; label: string; note: string } | null;
-  /** The four client-facing fields, each either approved or reserved. */
+  /** The four client-facing fields, now supplied by the v2 handoff. */
   fields: { label: string; value: string | null }[];
-  /** What the research team still owes this opportunity. */
-  pending: string;
-  /** The owner's one-line scale brief: what kind of spatial intervention
-   *  this is. Not a proposal — see `SCALE_BRIEF_NOTE`. */
-  scale?: string;
-  /** The status line under the card's action. */
-  proposal: { status: "none" | "reconsidering" | "exploring"; note: string };
+  /** The route to the case page. */
+  href: string;
   /** A design exploration that exists for this opportunity. */
   exploration?: { href: string; label: string };
 }
 
-const EMPTY_FIELDS = (): { label: string; value: string | null }[] => [
-  { label: "Event context", value: null },
-  { label: "Brand access position", value: null },
-  { label: "Strategic opportunity", value: null },
-  { label: "Experience concept", value: null },
-];
+function sec(stem: string, n: number): string {
+  const e = entryFor(stem);
+  return e ? plain(e.sections.find((x) => x.n === n)?.body ?? "") : "";
+}
+
+function opportunity(
+  stem: string,
+  n: string,
+  event: string,
+  where: string,
+  extras: Partial<Opportunity> = {},
+): Opportunity {
+  const e = entryFor(stem);
+  if (!e) throw new Error(`model-03.ts: no portfolio entry for ${stem}`);
+  const title = listingTitle(e).split(" — ")[0];
+  return {
+    id: e.caseId,
+    n,
+    name: title,
+    event,
+    where,
+    plate: { src: null },
+    atlas: null,
+    href: `/scenarios/${e.caseId}`,
+    fields: [
+      { label: "The question", value: questionFor(e) },
+      { label: "Brand access position", value: accessOf(stem) },
+      { label: "Strategic objective", value: sec(stem, 2) },
+      { label: "Experience concept", value: conceptOf(stem) },
+    ],
+    ...extras,
+  };
+}
+
+/** The concept, in the case's own words: the recommendation sentence the
+ *  handoff set in bold, which is the shortest true summary of it. */
+function conceptOf(stem: string): string {
+  const e = entryFor(stem);
+  if (!e) return "";
+  const raw = e.sections.find((x) => x.n === 5)?.body ?? "";
+  /* The required activation sentence is a standing condition, not this
+     case's concept, and three of these cases put it first. */
+  const body = raw
+    .replace(
+      "Official event activation is not recommended under the currently documented access conditions.",
+      "",
+    )
+    .trim();
+  const bold = body.match(/\*\*(.+?)\*\*/s);
+  const italic = body.match(/(?<!\*)\*(?!\*)([^*]+?)(?<!\*)\*(?!\*)/s);
+  const name = italic ? plain(italic[1]) : "";
+  const line = bold ? plain(bold[1]) : plain(body).split(/\.\s/)[0] + ".";
+  return name && !line.startsWith(name) ? `${name} — ${line}` : line;
+}
+
+/** The access position each case states in its own section 5 or 8 — the
+ *  sentence that says what the brand may and may not do there. */
+function accessOf(stem: string): string {
+  const e = entryFor(stem);
+  if (!e) return "";
+  const s5 = plain(e.sections.find((x) => x.n === 5)?.body ?? "");
+  const required =
+    "Official event activation is not recommended under the currently documented access conditions.";
+  if (s5.includes(required)) return required;
+  const s8 = plain(e.sections.find((x) => x.n === 8)?.body ?? "");
+  return s8.includes(required) ? required : "Stated in the case's own conditions.";
+}
 
 export const OPPORTUNITIES: Opportunity[] = [
-  {
-    id: "m03-la28",
-    n: "01",
-    name: "Wall to Rock",
-    event: "LA28 Olympic climbing",
-    where: "Los Angeles · 2028",
-    plate: { src: null },
-    atlas: null,
-    fields: EMPTY_FIELDS(),
-    scale: SCALE_BRIEFS["wall-to-rock"].text,
-    pending:
-      "Updated evidence on Los Angeles climbing stores, the brand's existing infrastructure in the city, athlete relationships and the rights position around a Games period.",
-    proposal: {
-      status: "none",
-      note: "No proposal developed. A strategy proposal is planned for this opportunity.",
-    },
-  },
-  {
-    id: "m03-innsbruck",
-    n: "02",
-    name: "Care & Conditions",
-    event: "World Climbing Series",
-    where: "Innsbruck · 2027",
-    plate: { src: null },
-    atlas: null,
-    fields: EMPTY_FIELDS(),
-    scale: SCALE_BRIEFS["care-and-conditions"].text,
-    pending:
-      "The local market rationale: why Innsbruck, what the city already has, and what a visiting brand would add rather than duplicate.",
-    proposal: {
-      status: "none",
-      note: "No proposal developed. A strategy proposal is planned for this opportunity.",
-    },
-  },
-  {
-    id: "m03-squamish",
-    n: "03",
-    name: "Field Notes",
-    event: "Arc'teryx Climb Academy",
-    where: "Squamish, British Columbia · 2027",
-    plate: { src: null },
+  opportunity("M03-C1", "01", "LA28 Olympic climbing", "Los Angeles · 2028"),
+  opportunity("M03-C2", "02", "World Climbing Series", "Innsbruck · 2027"),
+  opportunity("M03-C3", "03", "Arc'teryx Climb Academy", "Squamish, British Columbia · 2027", {
     atlas: {
       slug: "arcteryx-echoes",
       label: "Arc'teryx Echoes",
-      note: "A researched record of Arc'teryx installations at the 2026 Climb Academy. Evidence about what the brand has done — not a proposal for 2027, and not the concept below.",
-    },
-    fields: EMPTY_FIELDS(),
-    scale: SCALE_BRIEFS["field-notes"].text,
-    pending:
-      "The research handoff for the 2027 edition. The spatial exploration below is design work against the owner's creative brief, not a strategy proposal.",
-    proposal: {
-      status: "reconsidering",
-      note: "An earlier proposal — “Read the Wear” — exists and is under creative reconsideration by the owner. It is not the approved concept for this opportunity and is not reproduced here; in the exploration below it appears only as one supporting programme.",
+      note: "A researched record of Arc'teryx installations at the 2026 Climb Academy. Evidence about what the brand has done — not a proposal for 2027.",
     },
     exploration: {
       href: "/scenarios/exploration/field-notes",
       label: "An installation that accumulates",
     },
-  },
+  }),
 ];
 
 /* ---- The four access routes ----------------------------------------------
@@ -195,6 +204,33 @@ export const ACCESS_ROUTES: AccessRoute[] = [
   },
 ];
 
+/* ---- Where each case stands on those four routes ---------------------------
+   This used to be reserved. The v2 handoff states a position for each case
+   — Wall to Rock by the owner's own decision (A as the base, B and C as
+   conditional extensions), the other two by the required sentence that
+   applies wherever no organiser partnership is documented. */
+
+export const ROUTE_POSITIONS = [
+  {
+    id: "m03-c1",
+    name: "Wall to Rock — Los Angeles",
+    position:
+      "Route A, independent brand and community activation, is the base: year-round climbing education inside the documented Abbot Kinney store and, by agreement, the Long Beach Rising residency. B (city-based sessions) and C (athlete-led sessions) are conditional extensions; D is not available. Official event activation is not recommended under the currently documented access conditions.",
+  },
+  {
+    id: "m03-c2",
+    name: "Care & Conditions — Innsbruck",
+    position:
+      "Route A only. The federation owns event rights, apparel is an exclusive category and no authorisation is documented, so the programme stays independent and is scheduled away from the Series week. Official event activation is not recommended under the currently documented access conditions.",
+  },
+  {
+    id: "m03-c3",
+    name: "Field Notes — Squamish",
+    position:
+      "None of the four applies: the Climb Academy is the brand's own event, so the question is permissions rather than access — 2027 dates, hub and park permits, qualified supervision, and the Sḵwx̱wú7mesh Nation's own referral process, sought first.",
+  },
+];
+
 export const ROUTES_CAVEAT =
   "A structure, not a finding. Which of these four is available to Arc'teryx at any of the three opportunities is unresearched: no agreement, athlete participation, federation relationship, Olympic affiliation or authorisation is asserted here. Any independent activity during an event period is subject to legal, venue and marketing-rights review in its own jurisdiction.";
 
@@ -211,15 +247,14 @@ export const M03 = {
   },
   objective: {
     label: "Shared strategic objective",
-    /** Null until a handoff states it. The three objectives may well differ
-     *  — that would itself be a finding — and writing one in now would
-     *  decide that question by accident. */
-    value: null as string | null,
-    needs:
-      "No shared strategic objective has been approved for Model 03. Whether the three opportunities share one is part of what the model is meant to show, so it is not assumed here.",
+    /* The handoff answers the question this field was reserved for: all
+       three cases state the same objective, held constant on purpose. That
+       is the model's finding, not an assumption. */
+    value: "Technical Credibility — held constant across all three opportunities." as string | null,
+    needs: "",
   },
   realWorld:
     "Arc'teryx is a real brand and the Atlas holds researched records of its activations, including the 2026 Climb Academy in Squamish. The director, the commissions and any strategy built on them are hypothetical.",
   disclosure:
-    "Three opportunities named by the owner, all three under targeted development. The research handoffs that would fill them have not arrived, so every strategic field below is reserved rather than written.",
+    "Three developed proposals for one hypothetical client. Every field below is quoted from the approved Phase 2 v2 handoff; the client, the commissions and the strategy built on them remain hypothetical.",
 };

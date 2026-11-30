@@ -13168,12 +13168,14 @@ body {
 
   .m03__fields { margin: 0.9rem 0 0; display: grid; gap: 0.5rem; }
 
+  /* The values were one-word reservations once and are paragraphs now, so
+     the label sits above the value rather than beside it. Two columns with
+     a right-aligned paragraph is how a label ends up printed over its own
+     text. */
   .m03__field {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding-bottom: 0.4rem;
+    gap: 0.15rem;
+    padding-bottom: 0.5rem;
     border-bottom: var(--hairline) solid var(--rule);
   }
 
@@ -13185,7 +13187,7 @@ body {
     color: var(--graphite);
   }
 
-  .m03__field dd { margin: 0; font-size: 13px; color: var(--ink); text-align: right; }
+  .m03__field dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
 
   .m03__reserved {
     font-family: var(--font-mono), monospace;
@@ -15257,6 +15259,33 @@ body {
 
   /* ---- Scale briefs on the cards ----------------------------------------- */
 
+
+  .ar-pos { margin: 1.2rem 0 0; display: grid; gap: 0.7rem; }
+
+  .ar-pos div {
+    border-left: 3px solid var(--signal);
+    padding: 0.4rem 0 0.4rem 0.8rem;
+  }
+
+  .ar-pos dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .ar-pos dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--graphite);
+    max-width: 72ch;
+  }
+
+  .m03__go-row { margin: 0.8rem 0 0; display: grid; gap: 0.3rem; }
+  .m03__go--second { color: var(--graphite); }
+
   .m03__scale {
     margin: 0.7rem 0 0;
     border-left: 2px solid var(--signal);
@@ -15497,6 +15526,68 @@ body {
     color: var(--pencil);
   }
 
+
+
+  /* ---- The approved spatial exploration ----------------------------------
+     The handoff's own drawings and diagram specifications. The drawings
+     were produced by script rather than by a renderer, so they are shown
+     on paper-coloured ground with the caveat beside them rather than
+     presented as finished plates. */
+
+  .sx-grid {
+    margin: 1.2rem 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .sx-grid figure {
+    margin: 0;
+    border: var(--hairline) solid var(--rule-strong);
+    background: var(--paper-raised);
+    padding: 0.5rem;
+  }
+
+  .sx-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sx-grid figcaption {
+    margin-top: 0.45rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .sx-specs { margin: 0; display: grid; gap: 0.6rem; }
+
+  .sx-specs div { border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+
+  .sx-specs dt {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .sx-specs dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  /* One column at every width: the supplied schematics are 1436px wide and
+     two of them in a reading column is two unreadable drawings. */
+  @media (min-width: 900px) {
+    .sx-specs div { display: grid; grid-template-columns: 13rem 1fr; gap: 0.2rem 1.2rem; }
+  }
 
   /* ---- Visual references -------------------------------------------------
      An editorial grid: picture first, then the class of claim it makes,

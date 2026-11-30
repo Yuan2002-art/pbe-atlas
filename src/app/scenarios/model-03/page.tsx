@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
-import { Awaiting } from "@/design/Awaiting";
-import { SCALE_BRIEF_NOTE } from "@/design/scale";
-import { ACCESS_ROUTES, M03, OPPORTUNITIES, ROUTES_CAVEAT } from "@/scenarios/model-03";
+import {
+  ACCESS_ROUTES,
+  M03,
+  OPPORTUNITIES,
+  ROUTE_POSITIONS,
+  ROUTES_CAVEAT,
+} from "@/scenarios/model-03";
 
 /* ===========================================================================
    Model 03 — one client, three opportunities.
@@ -111,51 +115,28 @@ export default function Model03Page() {
                     </p>
                   )}
 
-                  <p
-                    className={`m03__proposal${
-                      o.proposal.status === "reconsidering"
-                        ? " m03__proposal--recon"
-                        : ""
-                    }`}
-                  >
-                    <span className="m03__proposal-state">
-                      {o.proposal.status === "reconsidering"
-                        ? "Earlier proposal under reconsideration"
-                        : "Proposal not yet developed"}
-                    </span>
-                    {o.proposal.note}
-                  </p>
-
-                  {o.scale && (
-                    <p className="m03__scale">
-                      <span>Spatial scale</span>
-                      {o.scale}
-                    </p>
-                  )}
-
-                  <p className="m03__pending">
-                    <span>Research still owed</span>
-                    {o.pending}
-                  </p>
-
-                  {o.exploration ? (
-                    <Link href={o.exploration.href} className="m03__go">
-                      Design exploration: {o.exploration.label}
-                      <span aria-hidden> →</span>
+                  <p className="m03__go-row">
+                    <Link href={o.href} className="m03__go">
+                      Read the proposal
+                      <span aria-hidden> &rarr;</span>
                     </Link>
-                  ) : (
-                    <span className="m03__go m03__go--off" aria-disabled="true">
-                      View proposal — not yet published
-                    </span>
-                  )}
+                    {o.exploration && (
+                      <Link href={o.exploration.href} className="m03__go m03__go--second">
+                        Spatial exploration: {o.exploration.label}
+                        <span aria-hidden> &rarr;</span>
+                      </Link>
+                    )}
+                  </p>
+
                 </li>
               ))}
             </ul>
 
-            <Awaiting
-              what="Event context, brand access position, strategic opportunity and experience concept for all three opportunities."
-              needs="The approved Model 03 research handoff. Twelve fields are reserved; none has been filled with a provisional reading, because a provisional reading on a card like this is indistinguishable from a researched one."
-            />
+            <p className="s12__note">
+              All three are developed proposals from the approved Phase 2 v2 handoff.
+              The client, the commissions and the strategy are hypothetical; the brand,
+              the events and the cited facts are real and sourced on each case page.
+            </p>
           </section>
 
           {/* ---- Four routes in, not one ------------------------------- */}
@@ -198,13 +179,19 @@ export default function Model03Page() {
               ))}
             </ol>
 
-            <p className="ar__caveat">{ROUTES_CAVEAT}</p>
-            <p className="s12__note">{SCALE_BRIEF_NOTE}</p>
+            {/* The handoff answers the question this block used to reserve.
+                Each case's own section 5 states its position, and the
+                owner's decision 4 sets Wall to Rock's. Both are quoted. */}
+            <dl className="ar-pos">
+              {ROUTE_POSITIONS.map((r) => (
+                <div key={r.id}>
+                  <dt>{r.name}</dt>
+                  <dd>{r.position}</dd>
+                </div>
+              ))}
+            </dl>
 
-            <Awaiting
-              what="Which access route applies to each of the three opportunities."
-              needs="Updated evidence from the research team on Los Angeles climbing stores and brand infrastructure, athlete relationships, federation positions and the applicable rights at each event."
-            />
+            <p className="ar__caveat">{ROUTES_CAVEAT}</p>
           </section>
 
           <section className="s12__sec">

@@ -293,6 +293,23 @@ export interface DevelopedCase {
   spatialPrinciples?: { label: string; value: string }[] | null;
   /** Part 7: which zones belong together and which are kept apart. */
   adjacency?: Adjacency;
+  /** Part 7, and the link the Strategy-to-Space chain used to print as
+   *  reserved: what the visitor is meant to do. The handoff states it as
+   *  its own list; it is never read off the journey. */
+  behaviour?: Item;
+
+  /** The approved spatial exploration for this case: the diagram
+   *  specifications the handoff wrote, and the drawings it supplied where
+   *  it supplied any. Conceptual — box positions are drawing layout and
+   *  never site positions, which the section says on its face. */
+  spatial?: {
+    label: string;
+    note: string;
+    scale: string;
+    specs: { label: string; spec: string }[];
+    drawings: { src: string; label: string }[];
+  };
+
   /** Part 8, first rung: what the brand puts in the room, where the case
    *  states it as its own sentence rather than inside a concept section.
    *  Always an existing approved statement — the ladder regroups wording,

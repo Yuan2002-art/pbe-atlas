@@ -664,7 +664,7 @@ export function spatialSection(e: PortfolioEntry): DevelopedCase["spatial"] {
     .filter((f) => f.toLowerCase().endsWith(".svg"))
     .map((f) => ({
       src: `/images/portfolio/${e.stem}/${f}`,
-      label: prettyDiagram(f),
+      label: prettyDiagram(f, e.stem),
     }));
 
   if (!e.spatial.diagramSpecs.length && !drawings.length) return undefined;
@@ -698,9 +698,15 @@ const DIAGRAM_LABEL: Record<string, string> = {
   "spatial-principle": "Spatial principle",
 };
 
-function prettyDiagram(file: string): string {
-  const stem = file.replace(/\.(svg|png)$/i, "").replace(/-v2$/, "");
-  const tail = stem.replace(/^[A-Z0-9-]+?-(?:diagram-)?/, "");
+/** Strip the case stem the handoff prefixes every file with, so the
+ *  caption is the drawing's name and not its filename. The stem is passed
+ *  in rather than guessed: "M03-C1-diagram-adjacency" has two hyphenated
+ *  parts before the name, and a pattern that guesses gets one of them. */
+function prettyDiagram(file: string, stem: string): string {
+  const base = file.replace(/\.(svg|png)$/i, "").replace(/-v2$/, "");
+  const tail = base
+    .replace(new RegExp(`^${stem}-`, "i"), "")
+    .replace(/^diagram-/, "");
   return DIAGRAM_LABEL[tail] ?? tail.replace(/-/g, " ");
 }
 

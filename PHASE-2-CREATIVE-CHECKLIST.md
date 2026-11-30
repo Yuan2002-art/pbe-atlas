@@ -1,7 +1,7 @@
 # Phase 2 — scale correction: asset and content-completeness report
 
-Preview: <https://pbe-atlas-5055pro2k-yuan-66ba.vercel.app>
-Branch: `feature/research-visualization-v0.1` · commits `5f65110`, `eed66a5`
+Preview: <https://pbe-atlas-i45lpxw8k-yuan-66ba.vercel.app>
+Branch: `feature/research-visualization-v0.1` · latest commit `44a6e26`
 `main` untouched · Production untouched · every earlier preview still live
 
 ---
@@ -213,3 +213,85 @@ is drawn so that it survives any answer:
   bug as the dashed footprints, same fix — the tone goes on a wrapper.
 - The two views were briefly side by side, which gave each drawing about
   250px in a reading column. They are stacked at every width instead.
+
+
+---
+
+## 7 · Plain language, welcome hero and visual references (30 November)
+
+### Against the priorities
+
+| | | State |
+|---|---|---|
+| **P0** | Eleven-case integration | **Blocked.** The consolidated package still has not arrived; see §1. Nothing changed. |
+| **P1** | Full-width Welcome Hero | **Built.** |
+| **P2** | Plain-language Experience Translation | **Built.** |
+| **P3** | Curated Visual References | **Built** — eight references across two projects, plus the section on the shared CaseBoard. |
+| **P4** | Automatic image retrieval | **Assessed, and half-prototyped.** Keyword derivation is real; retrieval is not built and the dependencies are reported rather than assumed. |
+
+### The hero
+
+`/images/events/new-york-city-marathon-2026/hero.jpg` — Nrbelex,
+**CC BY-SA 4.0, Wikimedia Commons**, credited on the hero itself because
+attribution is a condition of the licence. Chosen because it is human
+movement with several brands in it and none of them the subject: the
+masthead it replaces led with one brand's store beside TLR's own name.
+
+Replacing it is one constant: `MASTHEAD` in `src/company/imagery.ts`.
+
+### The five methods
+
+Plain name and question lead; `-driven` label retained underneath; one
+simple sentence, one concrete design example and one diagram each. The
+examples are design illustrations written for this page — they are not
+proposals for any case and not records of anything built.
+
+### Visual references — the eight, and what each one is
+
+| Project | Category | Class | From |
+|---|---|---|---|
+| Cutaway Lab | Layered product display | Documentary | HOKA Base Camp, UTMB 2024 |
+| Cutaway Lab | Product interaction | Documentary | HOKA Base Camp, UTMB 2024 |
+| Cutaway Lab | Movement-oriented circulation | Documentary | HOKA Base Camp, UTMB 2024 |
+| Cutaway Lab | Modular gathering furniture | Documentary | lululemon Record Shop, Sydney |
+| Field Notes | Modular archive | Documentary | HOKA Outpost Coffeebar, 2025 |
+| Field Notes | Field contributions | Inspiration | Arc'teryx Echoes |
+| Field Notes | Knowledge map | Inspiration | Arc'teryx Echoes |
+| Field Notes | Shared worktable | Documentary | i-Run Home of Mountains |
+
+Every one was looked at before it was captioned. All eight come from
+researched Atlas records, so caption, credit and source are read from the
+Atlas at render time and the usage status is derived from the credit —
+this layer cannot claim a licence a record does not.
+
+The Cutaway Lab set also renders on the **S02-3 case page**, through the
+shared CaseBoard, which is what makes the section reusable rather than
+page-specific.
+
+### Image rights — the dependency that matters
+
+Seven of the eight are brand-, organiser- or agency-published material
+held as a **research reference**. No licence is granted and none is
+cleared for republication. That is stated on every card. If any of these
+is to appear in a printed or distributed deck, each needs its own
+permission — this is the single largest image-rights item outstanding.
+
+The hero is the only image on the site currently cleared for publication,
+because it is Creative Commons.
+
+### P4 — reported dependencies
+
+Full note in `VISUAL-REFERENCE-FEASIBILITY.md`, read from both providers'
+current documentation on 30 November. The four decisions needed before
+retrieval could be implemented:
+
+1. **Hotlinking versus local storage.** Unsplash requires all uses to
+   hotlink its CDN urls. This project's picture rule requires files to be
+   stored locally, always. The two cannot both be satisfied.
+2. **A contact string** to publish in the Wikimedia User-Agent — required,
+   or an IP block without notice. It should not default to a personal
+   address.
+3. **Whether a server route and a secret store** are acceptable; Unsplash
+   keys must stay confidential, so a client-side call needs a proxy.
+4. **Confirmation that search stays user-triggered**, which is what both
+   providers' terms point toward and what the prototype already does.

@@ -1,6 +1,8 @@
 # Phase 2 — content reconciliation and client-facing polish
 
-**Branch:** `feature/research-visualization-v0.1` · `main` untouched · Production untouched
+**Preview:** <https://pbe-atlas-qq696ooo2-yuan-66ba.vercel.app>
+**Branch:** `feature/research-visualization-v0.1` · commit `7389a43`
+`main` untouched · Production untouched · every earlier preview still live
 For the one-on-one with Michael, 2 December 2026, 1–2 PM.
 
 This is the reconciliation report the brief asks for. It covers what was

@@ -3,6 +3,9 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { Axon, AxonKey } from "@/design/Axon";
+import { Plan } from "@/design/Plan";
+import { SceneAxon } from "@/design/SceneAxon";
+import { sceneFor } from "@/design/scenes";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
 import { Compare } from "@/scenarios/model-02/Compare";
@@ -170,8 +173,21 @@ export default function Model02Page() {
                     <h3 className="xp__direction">{e.direction}</h3>
                   </header>
 
-                  <figure className="xp__fig">
-                    <Axon view={e.view}>{e.scene}</Axon>
+                  {/* THE SAME PROJECTION AND THE SAME GRAPHIC SCALE ON
+                      ALL THREE, which is what makes them comparable: the
+                      plan and the axonometric are drawn from each case's
+                      own conceptual scene, at the one angle and the one
+                      scene-unit size the whole site uses. The earlier
+                      hand-drawn expression study is kept below, as a
+                      study — the same way an option board keeps the
+                      building-scale drawings it was reduced from. */}
+                  <figure className="xp__fig xp__fig--pair">
+                    {sceneFor(e.id) && (
+                      <>
+                        <Plan scene={sceneFor(e.id)!} compact />
+                        <SceneAxon scene={sceneFor(e.id)!} compact label={null} />
+                      </>
+                    )}
                   </figure>
 
                   <p className="xp__idea">{e.idea}</p>
@@ -205,6 +221,18 @@ export default function Model02Page() {
                     ))}
                   </dl>
 
+                  <details className="xp__study">
+                    <summary>The first expression study for this brand</summary>
+                    <figure className="xp__fig">
+                      <Axon view={e.view}>{e.scene}</Axon>
+                    </figure>
+                    <p>
+                      Drawn before the three cases shared one conceptual scene. It is
+                      kept because it is where the brand reading came from, not
+                      because it is the current proposal.
+                    </p>
+                  </details>
+
                   <p className="xp__go">
                     <Link href={e.href} className="tlr-link">
                       {e.code} — the approved case →
@@ -222,6 +250,11 @@ export default function Model02Page() {
             <AxonKey />
             <p className="s12__note">{EXPRESSIONS_NOTE}</p>
             <p className="s12__note">
+              Each pair is that case&rsquo;s conceptual plan and its axonometric, drawn
+              at one angle and one scene-unit size so the three can be read against
+              each other. Proposed conceptual layouts, not measured plans.
+            </p>
+            <p className="s12__note">
               Every drawing above uses the same four tones and the same projection. No
               brand palette, no mark, no logo: what differs is organisation, enclosure
               and what a body is asked to do, because that is what a brand becomes once
@@ -233,7 +266,8 @@ export default function Model02Page() {
           <section className="s12__sec">
             <p className="s12__label">Strategic comparison</p>
             <p className="s12__lead">
-              The same five rows, read across. Two are filled; three are reserved.
+              The same {EXPRESSION_ROWS.length} rows, read across. Every row is
+              filled from the approved handoff.
             </p>
 
             {/* The tree that used to sit here branched one objective into

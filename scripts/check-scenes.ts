@@ -1,0 +1,151 @@
+import { SCENES } from "../src/design/scenes";
+import { DEVELOPED } from "../src/scenarios/developed";
+import {
+  baseOf,
+  clusterPieces,
+  formOf,
+  heightOf,
+  keyOf,
+  nodesOf,
+  toneOf,
+  type Scene,
+} from "../src/design/scene";
+
+/* ===========================================================================
+   The conceptual-scene check.
+
+   WHAT IT IS FOR
+
+   Eleven cases must each carry a plan, an axonometric and an illustrated
+   journey, and all three are drawn from one scene. So the thing worth
+   checking is the scene: that one exists for every case, that the steps it
+   claims to house are steps the approved journey actually has, and that
+   the drawings keep the rules the design layer was written to keep.
+
+   THE SCALE TEST IS CHECKED, NOT ASSERTED
+
+   `scale.ts` says it in one line: the people are taller than the proposal,
+   or the proposal is clearly furniture beside them. A drawing can break
+   that without looking broken, so it is measured here — against proposed
+   elements only, because a venue drawn ghost is the venue being honest
+   rather than TLR designing a building.
+
+   THE CEILING IS 2.6 SCENE UNITS. Above that a thing stops being
+   furniture or a display and starts being structure. Two exceptions are
+   allowed and both are named: an element drawn ghost (the venue's own),
+   and a light gantry, which is a frame over furniture rather than a thing
+   somebody stands in.
+   =========================================================================== */
+
+const MAX_PROPOSED = 2.6;
+
+function problemsFor(scene: Scene, id: string): string[] {
+  const out: string[] = [];
+  const c = DEVELOPED.find((d) => d.id === id);
+  if (!c) {
+    out.push(`${id}: a scene exists but no developed case does`);
+    return out;
+  }
+
+  /* Every node a scene claims must be a node the approved journey has.
+     A mistyped id would otherwise show as a missing picture, which looks
+     like a gap in the handoff rather than a typo in this repository. */
+  const journeyIds = new Set(c.journey.nodes.map((n) => n.id));
+  for (const el of scene.elements) {
+    for (const n of nodesOf(el)) {
+      const full = `${scene.stem}-${n}`;
+      if (!journeyIds.has(full)) {
+        out.push(`${id}: element "${el.name || "(unnamed)"}" names step ${full}, which the approved journey does not have`);
+      }
+    }
+  }
+
+  if (scene.caseId !== id) out.push(`${id}: scene.caseId is "${scene.caseId}"`);
+  if (scene.rooms.length === 0) out.push(`${id}: no room — every proposal stands in a space that already exists`);
+  if (scene.people.length < 2) out.push(`${id}: ${scene.people.length} figures; a drawing with no people has no scale`);
+  if (keyOf(scene.elements).length < 4) out.push(`${id}: only ${keyOf(scene.elements).length} named elements`);
+  if (!scene.principle) out.push(`${id}: no spatial principle`);
+
+  /* The scale test. */
+  for (const el of scene.elements) {
+    const top = baseOf(el) + heightOf(el);
+    if (toneOf(el) === "ghost") continue;
+    if (formOf(el) === "cage") continue;
+    if (top > MAX_PROPOSED) {
+      out.push(
+        `${id}: "${el.name || "(unnamed)"}" is ${top} units tall — over ${MAX_PROPOSED}, which stops being installation scale`,
+      );
+    }
+  }
+
+  /* A ribbon with no path draws nothing, silently. */
+  for (const el of scene.elements) {
+    if (formOf(el) === "ribbon" && (!el.path || el.path.length < 2)) {
+      out.push(`${id}: ribbon "${el.name}" has no path`);
+    }
+    if (formOf(el) === "cluster" && clusterPieces(el).length === 0) {
+      out.push(`${id}: cluster "${el.name}" has no pieces`);
+    }
+  }
+
+  /* Signal Green marks the element a concept turns on. Six of them marks
+     nothing — the same drift the activation-logic vocabulary was written
+     to stop, in a drawing. */
+  const accents = new Set(scene.elements.filter((e) => e.accent && e.name).map((e) => e.name));
+  if (accents.size === 0) out.push(`${id}: nothing is marked as the element the concept turns on`);
+  if (accents.size > 3) out.push(`${id}: ${accents.size} accented elements; Signal Green on everything marks nothing`);
+
+  /* Arrangements share a room, so they must share its frame too. */
+  for (const a of scene.arrangements ?? []) {
+    if (a.elements.length === 0) out.push(`${id}: arrangement "${a.label}" is empty`);
+  }
+
+  return out;
+}
+
+function main(): void {
+  console.log("\n  Conceptual scenes\n");
+  const problems: string[] = [];
+
+  for (const c of DEVELOPED) {
+    if (!SCENES[c.id]) {
+      problems.push(`${c.id}: no conceptual scene. Every case carries a plan, an axonometric and an illustrated journey.`);
+    }
+  }
+
+  for (const [id, scene] of Object.entries(SCENES)) {
+    problems.push(...problemsFor(scene, id));
+  }
+
+  /* What the eleven actually hold, printed rather than written down —
+     this file would otherwise become another count that can rot. */
+  for (const c of DEVELOPED) {
+    const s = SCENES[c.id];
+    if (!s) continue;
+    const housed = new Set(
+      s.elements.flatMap((e) => nodesOf(e).map((n) => `${s.stem}-${n}`)),
+    );
+    const steps = c.journey.nodes.length;
+    const drawn = c.journey.nodes.filter((n) => housed.has(n.id)).length;
+    const tallest = Math.max(
+      0,
+      ...s.elements.filter((e) => toneOf(e) !== "ghost").map((e) => baseOf(e) + heightOf(e)),
+    );
+    console.log(
+      `      ${c.id.padEnd(7)} ${String(keyOf(s.elements).length).padStart(2)} elements · ` +
+        `${drawn}/${steps} steps drawn · ${(s.arrangements?.length ?? 1)} arrangement(s) · ` +
+        `tallest ${(tallest / 1.7).toFixed(1)} figures`,
+    );
+  }
+
+  if (problems.length) {
+    console.error("\n  Problems:\n");
+    for (const p of problems) console.error(`      ! ${p}`);
+    console.error("");
+    process.exit(1);
+  }
+
+  console.log(`\n  ${Object.keys(SCENES).length} conceptual scenes: all checks pass.\n`);
+}
+
+main();

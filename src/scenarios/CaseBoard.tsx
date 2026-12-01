@@ -3,6 +3,9 @@ import Link from "next/link";
 import { AdjacencyMatrix } from "@/design/AdjacencyMatrix";
 import { Awaiting } from "@/design/Awaiting";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
+import { JourneyScenes } from "@/design/JourneyScenes";
+import { SpatialSet } from "@/design/SpatialSet";
+import { sceneFor } from "@/design/scenes";
 import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
 import { VisualReferences } from "@/design/VisualReferences";
@@ -237,6 +240,11 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
   const demo = c.demoId ? demoById(c.demoId) : null;
   const studioHref = demo ? briefHref(demo) : "/studio";
 
+  /* The conceptual scene this case is drawn from. One per case, and the
+     plan, the axonometric and the journey vignettes all come out of it —
+     see `design/scene.ts` for why that is one object and not three. */
+  const scene = sceneFor(c.id);
+
   return (
     <article className="s12">
       <header className="s12__bar">
@@ -347,32 +355,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
-      {/* ---- The approved drawings ----------------------------------------
-          Where the handoff supplied drawings, they are the proposal's own
-          pictures and they belong with it — not under the research, where
-          a reader meets three reserved frames first and the real drawings
-          two screens later. Conceptual: box positions are drawing layout,
-          because the package says so and a reader cannot be expected to
-          know it. */}
-      {c.spatial && c.spatial.drawings.length > 0 && (
-        <section className="s12__sec s12__sec--major" id="spatial-exploration">
-          <p className="s12__label">{c.spatial.label}</p>
-          <p className="s12__lead">{sentence(c.spatial.scale)}</p>
-          <ul className="sx-grid">
-            {c.spatial.drawings.map((d) => (
-              <li key={d.src}>
-                <figure>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={d.src} alt={d.label} loading="lazy" />
-                  <figcaption>{d.label}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-          <p className="s12__note">{c.spatial.note}</p>
-        </section>
-      )}
-
       {/* ---- The spatial principle ------------------------------------
           The one rule the space has to obey. It was buried in the chain
           and in the spatial section; a client reads it as the design idea
@@ -396,6 +378,41 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
+      {/* ---- Spatial Layout ---------------------------------------------
+          The plan and the axonometric, drawn from the case's own scene.
+          This is the proposal's primary spatial illustration, which is
+          what the owner's brief asks for: a conceptual arrangement a
+          client can read, not a relationship diagram.
+
+          THE SUPPLIED DIAGRAMS FOLLOW IT RATHER THAN LEADING IT. Several
+          handoffs supplied programme-adjacency flowcharts; they are
+          approved content and they stay, but a flowchart is a statement
+          about relationships and a client asked to look at a proposal
+          should be looking at the space. */}
+      {scene && <SpatialSet scene={scene} />}
+
+      {c.spatial && c.spatial.drawings.length > 0 && (
+        <details className="s12__supplied" id="spatial-exploration">
+          <summary>
+            The diagrams supplied with the approved handoff (
+            {c.spatial.drawings.length})
+          </summary>
+          <p className="s12__note">{sentence(c.spatial.scale)}</p>
+          <ul className="sx-grid">
+            {c.spatial.drawings.map((d) => (
+              <li key={d.src}>
+                <figure>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={d.src} alt={d.label} loading="lazy" />
+                  <figcaption>{d.label}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className="s12__note">{c.spatial.note}</p>
+        </details>
+      )}
+
       {/* ---- 06 · Experience Translation -------------------------------- */}
       {c.translation && (
         <section className="s12__sec">
@@ -411,7 +428,20 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {/* ---- The experience --------------------------------------------- */}
       <section className="s12__sec">
         <p className="s12__label">{c.journey.label}</p>
-        <JourneyDiagram nodes={c.journey.nodes} />
+        {/* Illustrated where the case has a scene: each approved step is
+            drawn at the element it happens at, with a figure for scale.
+            The sequence is the approved programme — this adds pictures to
+            it and never a step. Where no scene exists the diagram stands,
+            so a case is never left without its journey. */}
+        {scene ? (
+          <JourneyScenes
+            scene={scene}
+            nodes={c.journey.nodes}
+            note="Each scene is drawn from the same conceptual arrangement as the plan above. The steps, their order and their optional branches are the approved programme's own."
+          />
+        ) : (
+          <JourneyDiagram nodes={c.journey.nodes} />
+        )}
         {c.journey.slots && (
           <SlotRow slots={c.journey.slots} frame="s12__spatial-plate" />
         )}
@@ -600,6 +630,11 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.adjacency && (
         <section className="s12__sec">
           <p className="s12__label">Programme adjacency</p>
+          <p className="s12__note">
+            The relations the Spatial Layout above is arranged from, stated as a
+            matrix. A matrix says which zones belong together and which are kept
+            apart and nothing about where or how big; the plan says where.
+          </p>
           <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
         </section>
       )}

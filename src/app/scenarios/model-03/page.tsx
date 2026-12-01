@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { Plan } from "@/design/Plan";
+import { sceneFor } from "@/design/scenes";
 import {
   ACCESS_ROUTES,
   M03,
@@ -84,8 +86,15 @@ export default function Model03Page() {
             <ul className="m03__cards">
               {OPPORTUNITIES.map((o) => (
                 <li key={o.id} className="m03__card">
+                  {/* THE CARD LEADS WITH THE PLAN, not with the supplied
+                      principle diagram. The owner's instruction is that
+                      the handoff's relationship diagrams must not be the
+                      primary spatial illustration; they stay on the case
+                      page, under the proposal. */}
                   <span className="m03__plate">
-                    {o.plate.src ? (
+                    {sceneFor(o.id) ? (
+                      <Plan scene={sceneFor(o.id)!} compact />
+                    ) : o.plate.src ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={o.plate.src} alt={o.plate.alt ?? ""} />
                     ) : (

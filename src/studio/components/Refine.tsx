@@ -50,10 +50,20 @@ export interface ObjectiveChip {
   thinEvidence: boolean;
 }
 
+export interface ExampleBrief {
+  label: string;
+  sub: string;
+  /** Exactly the values the brief set. */
+  values: Partial<StrategyInput>;
+  /** Whether a developed proposal exists for it. */
+  hasCase: boolean;
+}
+
 export function Refine({
   initial,
   clientQuestion,
   demo,
+  example,
   objectives,
   brands,
 }: {
@@ -61,6 +71,9 @@ export function Refine({
   clientQuestion: string;
   /** Set when an approved demonstration brief was loaded. */
   demo: string | null;
+  /** The brief itself, where one was loaded, so this screen can tell what
+   *  is still the approved example and what has become a custom brief. */
+  example?: ExampleBrief | null;
   objectives: ObjectiveChip[];
   brands: { slug: string; name: string }[];
 }) {
@@ -77,6 +90,21 @@ export function Refine({
     setInput((prev) => ({ ...prev, [key]: value }));
 
   const missing = missingFields(input);
+
+  /* WHICH PATHWAY THIS BUTTON OPENS, RECOMPUTED ON EVERY KEYSTROKE.
+
+     A developed consultancy example answers the question its brief asked.
+     Change a value that brief set and it stops answering the question on
+     screen, so the button stops promising it: it becomes a custom
+     analysis, and the Decision Tool runs on what was actually supplied.
+     Put the value back and the example pathway returns — which falls out
+     of comparing rather than out of remembering what was pressed. */
+  const changed = example
+    ? (Object.keys(example.values) as (keyof StrategyInput)[]).filter(
+        (k) => input[k] !== example.values[k],
+      )
+    : [];
+  const onExample = !!example && example.hasCase && changed.length === 0;
   const selected = objectives.find((o) => o.key === input.objective) ?? null;
   const askProof = needsTechnicalSubstance(input);
   const proofOutstanding = technicalSubstanceOutstanding(input);
@@ -112,11 +140,38 @@ export function Refine({
         <p className="sv-sub">Confirm the essential context before analysis.</p>
 
         {/* A loaded brief is shown for confirmation, not treated as fact. */}
-        {demo && (
-          <p className="sv-demo">
-            Context preloaded from an approved demonstration brief. Confirm or change
-            anything below — nothing is treated as confirmed until you continue.
-          </p>
+        {example && (
+          <div className={`sv-demo${onExample ? " sv-demo--example" : " sv-demo--custom"}`}>
+            {onExample ? (
+              <>
+                <strong>A developed example — {example.label}.</strong> These fields are
+                the approved brief for a proposal the practice has already developed.
+                Review them, then open that proposal. Change any of them and this
+                becomes a custom brief that the Decision Tool will analyse itself.
+              </>
+            ) : example.hasCase ? (
+              <>
+                <strong>A custom brief.</strong> You changed{" "}
+                {changed.map((k) => FIELD_NAME[k] ?? String(k)).join(", ")} from the{" "}
+                {example.label} example, so the Decision Tool will analyse what you have
+                supplied. The developed proposal was written for the original context
+                and is not the answer to this one.
+                <button
+                  type="button"
+                  className="sv-demo__restore"
+                  onClick={() => setInput((p) => ({ ...p, ...example.values }))}
+                >
+                  Restore the example
+                </button>
+              </>
+            ) : (
+              <>
+                Context preloaded from an approved demonstration brief. Confirm or
+                change anything below — nothing is treated as confirmed until you
+                continue.
+              </>
+            )}
+          </div>
         )}
 
         {clientQuestion && (
@@ -378,13 +433,34 @@ export function Refine({
         )}
 
         <button type="submit" className="sv-go" disabled={!input.objective}>
-          Review &amp; analyse
+          {onExample ? "Review & analyse example" : "Review & analyse"}
           <span aria-hidden>→</span>
         </button>
       </form>
     </div>
   );
 }
+
+/** The fields a brief sets, named the way the form names them. Kept here
+ *  rather than imported, because `assessment.ts` reaches the framework
+ *  package and therefore `node:fs`, which a client bundle cannot. The same
+ *  reason `visual-search.ts` is split from `references.ts`. */
+const FIELD_NAME: Partial<Record<keyof StrategyInput, string>> = {
+  brand: "the brand",
+  brandFromAtlas: "the brand source",
+  activity: "the activity",
+  commitment: "the audience commitment",
+  market: "the market",
+  marketNote: "the market note",
+  objective: "the objective",
+  objectiveSecondary: "the secondary objective",
+  proofCapability: "documented technical substance",
+  price: "the price position",
+  paid: "paid or free",
+  premiumIntent: "the premium intent",
+  brandRole: "the brand's role",
+  culturalRole: "the cultural role",
+};
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (

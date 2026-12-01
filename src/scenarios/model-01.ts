@@ -29,6 +29,8 @@ import { entryFor, plain } from "@/scenarios/portfolio";
 
 export interface Back {
   code: string;
+  /** The developed case's id — what the scene register is keyed by. */
+  caseId: string;
   href: string;
   question: string;
   objective: string;
@@ -107,6 +109,7 @@ function perspective(stem: string, n: string): Perspective {
     scale: desk.scale,
     back: {
       code: e.code,
+      caseId: e.caseId,
       href: `/scenarios/${e.caseId}`,
       question: card.business_question,
       /* The same client reading the case board prints. The card was

@@ -406,18 +406,6 @@ export const S02_2: DevelopedCase = {
     ],
     note: JOURNEY_NOTE,
     slots: [
-      {
-        id: "s02-2-journey",
-        name: "Journey diagram",
-        note: "Conceptual sequence, not a store plan.",
-        slot: { src: null },
-      },
-      {
-        id: "s02-2-store",
-        name: "Store-based experience concept",
-        note: "The real store plan is not sourced and is not used.",
-        slot: { src: null },
-      },
     ],
   },
 

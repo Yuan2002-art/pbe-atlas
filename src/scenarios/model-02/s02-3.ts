@@ -421,18 +421,6 @@ export const S02_3: DevelopedCase = {
     note: JOURNEY_NOTE,
     slots: [
       {
-        id: "s02-3-journey",
-        name: "Experience journey",
-        note: "Conceptual sequence, not a site plan.",
-        slot: { src: null },
-      },
-      {
-        id: "s02-3-adjacency",
-        name: "Spatial adjacency",
-        note: "Adjacency only. No plan geometry and no event dimensions.",
-        slot: { src: null },
-      },
-      {
         id: "s02-3-views",
         name: "Key experience perspectives",
         note: "Conceptual views, not renderings of an existing build.",

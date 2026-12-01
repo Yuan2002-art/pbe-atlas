@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
+import { SCENE_CARD_NOTE, SceneCard } from "@/design/SceneCard";
 import { Flashcards } from "@/scenarios/Flashcards";
 import { M01, PERSPECTIVES } from "@/scenarios/model-01";
 
@@ -68,6 +69,35 @@ export default function Model01Page() {
               question and the recommendation from that desk&rsquo;s persona card, the
               objective from its Layer A — and the provenance is printed on the card.
             </p>
+          </section>
+
+          {/* ---- The five spatial explorations -------------------------
+              Visual first, in the owner's words: five conceptual plans,
+              one per desk, each linking to its own proposal. Drawn from
+              the cases' own scenes, so this row cannot show an
+              arrangement a case page does not. */}
+          <section className="s12__sec s12__sec--major">
+            <p className="s12__label">Five desks, five spatial explorations</p>
+            <p className="s12__lead">
+              What each commission would put on a floor. Read across, the five plans
+              are the clearest statement of how differently one partnership can be
+              built.
+            </p>
+
+            <ul className="sc-row sc-row--five">
+              {PERSPECTIVES.map((p) => (
+                <SceneCard
+                  key={p.id}
+                  caseId={p.back.caseId}
+                  href={p.back.href}
+                  title={p.concept}
+                  sub={`${p.n} · ${p.name}`}
+                  principle={principleById(p.principle).label}
+                />
+              ))}
+            </ul>
+
+            <p className="s12__note">{SCENE_CARD_NOTE}</p>
           </section>
 
           {/* ---- The five principles, compared ------------------------- */}

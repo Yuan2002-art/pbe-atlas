@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getAtlas } from "@/lib/queries";
 import { getFramework } from "@/strategy/framework/package";
 import { decodeInput, type SearchParams } from "@/strategy/engine/input";
+import { demoById } from "@/studio/demos";
 import { Refine } from "@/studio/components/Refine";
 import { plainFor } from "@/studio/v4";
 
@@ -28,6 +29,11 @@ export default async function StudioRefine({
   const input = decodeInput(params);
   const clientQuestion = typeof params.cq === "string" ? params.cq : "";
   const demo = typeof params.demo === "string" ? params.demo : null;
+  /* The brief's own values travel with it, so the form can tell — on every
+     keystroke — whether what is on screen is still the approved example or
+     has become a custom brief. The two pathways are decided by comparison,
+     not by remembering which button was pressed. */
+  const brief = demoById(demo);
   const pkg = getFramework();
 
   if (pkg.state.kind === "absent") {
@@ -47,6 +53,16 @@ export default async function StudioRefine({
       initial={input}
       clientQuestion={clientQuestion}
       demo={demo}
+      example={
+        brief
+          ? {
+              label: brief.label,
+              sub: brief.sub,
+              values: brief.input,
+              hasCase: !!brief.caseHref,
+            }
+          : null
+      }
       objectives={pkg.objectives.map((o) => ({
         key: o.key,
         name: o.name,

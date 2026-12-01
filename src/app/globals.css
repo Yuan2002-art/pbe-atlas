@@ -16047,6 +16047,712 @@ body {
     }
   }
 
+
+  /* =====================================================================
+     SPATIAL LAYOUT — the conceptual plan, and the illustrated journey.
+
+     Inside @layer components with everything else. Outside the layer these
+     rules would beat every Tailwind utility on the same element, which is
+     the bug that put white text on a light card once already.
+
+     The plan shares the axonometric vocabulary deliberately: the same four
+     tones, the same dashed-ghost existing, the same Signal Green on the
+     element a concept turns on. A plan with its own colour code would be a
+     second language on the same page.
+     ===================================================================== */
+
+  .pl {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pl path,
+  .pl rect,
+  .pl circle {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* The existing venue. Dashed, unfilled, never solid — the one mark that
+     carries the whole scale correction. */
+  .pl__room {
+    fill: rgba(23, 23, 22, 0.035);
+    stroke: rgba(23, 23, 22, 0.42);
+    stroke-width: 1.2;
+    stroke-dasharray: 7 5;
+  }
+
+  .pl__room-name {
+    font: 600 10px ui-monospace, monospace;
+    fill: rgba(23, 23, 22, 0.62);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pl__room-note {
+    font: 400 9.5px ui-monospace, monospace;
+    fill: rgba(23, 23, 22, 0.44);
+  }
+
+  .pl__entry path { stroke: rgba(23, 23, 22, 0.6); stroke-width: 1.3; fill: none; }
+  .pl__entry circle { fill: rgba(23, 23, 22, 0.6); stroke: none; }
+
+  /* Solids. Tone classes are on a wrapping <g>, and every rule below is a
+     descendant selector — a descendant selector does not match an element
+     against itself, which once filled a dashed, unfilled footprint solid
+     black. */
+  .pl__block,
+  .pl__piece,
+  .pl__plate,
+  .pl__cage {
+    stroke: var(--ink);
+    stroke-width: 1.1;
+    fill: var(--paper-raised);
+  }
+
+  .pl-base .pl__block,
+  .pl-base .pl__piece { fill: #232322; }
+  .pl-base .pl__panel { stroke: #232322; }
+
+  .pl-module .pl__block,
+  .pl-module .pl__piece { fill: var(--paper-raised); }
+
+  .pl-added .pl__block,
+  .pl-added .pl__piece,
+  .pl-added .pl__plate { fill: var(--signal); stroke: var(--signal-deep); }
+  .pl-added .pl__panel,
+  .pl-added .pl__ribbon { stroke: var(--signal-deep); }
+
+  .pl-ground .pl__plate,
+  .pl-ground .pl__block {
+    fill: rgba(23, 23, 22, 0.06);
+    stroke: rgba(23, 23, 22, 0.3);
+  }
+
+  .pl-ghost .pl__block,
+  .pl-ghost .pl__piece,
+  .pl-ghost .pl__plate,
+  .pl-ghost .pl__cage {
+    fill: none;
+    stroke: rgba(23, 23, 22, 0.42);
+    stroke-dasharray: 6 4;
+  }
+  .pl-ghost .pl__panel { stroke: rgba(23, 23, 22, 0.42); stroke-dasharray: 6 4; }
+
+  /* A panel seen from above is a line, not a box. Drawing a 40mm board as
+     a rectangle is how a display panel starts reading as a wall. */
+  .pl__panel {
+    stroke: var(--ink);
+    stroke-width: 4.2;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  .pl__cage { fill: none; stroke-dasharray: 3 4; }
+  .pl__tick { stroke: var(--ink); stroke-width: 1.8; fill: none; }
+
+  .pl__ribbon {
+    stroke: var(--signal);
+    fill: none;
+    opacity: 0.55;
+  }
+  .pl-module .pl__ribbon { stroke: rgba(23, 23, 22, 0.14); opacity: 1; }
+
+  /* Circulation. */
+  .pl__path {
+    stroke: var(--signal-deep);
+    stroke-width: 1.6;
+    fill: none;
+    stroke-linejoin: round;
+  }
+  .pl__head { fill: var(--signal-deep); stroke: none; }
+  .pl__start { fill: var(--signal-deep); stroke: none; }
+  .pl__route--opt .pl__path { stroke-dasharray: 5 4; stroke: rgba(23, 23, 22, 0.5); }
+  .pl__route--opt .pl__head { fill: rgba(23, 23, 22, 0.5); }
+
+  .pl__route-label {
+    font: 600 9.5px ui-monospace, monospace;
+    fill: var(--signal-deep);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* People, from above: a head and a pair of shoulders, at a measured
+     0.46 scene units across. */
+  .pl__fig circle { fill: var(--ink); stroke: none; }
+  .pl__fig path {
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .pl__lead { stroke: rgba(23, 23, 22, 0.42); stroke-width: 0.9; fill: none; }
+  .pl__dot { fill: rgba(23, 23, 22, 0.55); stroke: none; }
+  .pl__note text {
+    font: 500 10px system-ui, sans-serif;
+    fill: rgba(23, 23, 22, 0.78);
+  }
+  .pl__note--on text { fill: var(--signal-deep); font-weight: 650; }
+  .pl__note--on .pl__lead { stroke: var(--signal-deep); }
+  .pl__note--on .pl__dot { fill: var(--signal-deep); }
+
+  .pl__stamp {
+    font: 500 9px ui-monospace, monospace;
+    fill: rgba(23, 23, 22, 0.42);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pl--thumb .pl__stamp { font-size: 11px; }
+
+  /* ---- The section --------------------------------------------------- */
+
+  .sp__principle {
+    font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+    line-height: 1.42;
+    max-width: 44ch;
+    margin: 0.4rem 0 1.6rem;
+    color: var(--ink);
+  }
+
+  .sp__pair {
+    display: grid;
+    gap: 1.6rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 60rem) {
+    .sp__pair { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+
+  .sp__fig {
+    margin: 0;
+    background: var(--paper-raised);
+    border: 1px solid rgba(23, 23, 22, 0.14);
+    border-radius: 10px;
+    padding: 1rem 1rem 0.9rem;
+    min-width: 0;
+  }
+
+  .sp__fig figcaption {
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(23, 23, 22, 0.68);
+  }
+  .sp__fig figcaption strong { color: var(--ink); font-weight: 650; }
+
+  .sp__arr { margin-top: 1.8rem; }
+
+  .sp__arr-label {
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.55);
+    margin-bottom: 0.8rem;
+  }
+
+  .sp__arr-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .sp__arr-row { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  }
+
+  .sp__arr-row > li {
+    background: var(--paper-sunk);
+    border-radius: 10px;
+    padding: 0.8rem 0.9rem 0.9rem;
+    min-width: 0;
+  }
+  .sp__arr-row h4 {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  .sp__arr-row p {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: rgba(23, 23, 22, 0.66);
+  }
+
+  .sp__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: flex-start;
+    margin-top: 1.4rem;
+  }
+
+  .sp__scale {
+    flex: 1 1 22rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: rgba(23, 23, 22, 0.68);
+    margin: 0;
+  }
+  .sp__scale strong { color: var(--ink); font-weight: 650; }
+
+  .sp__basis {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: rgba(23, 23, 22, 0.6);
+    max-width: 68ch;
+  }
+  .sp__basis--case { margin-top: 0.5rem; }
+
+  .sp__cond {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+  }
+  .sp__cond summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: rgba(23, 23, 22, 0.72);
+  }
+  .sp__cond ul {
+    margin: 0.7rem 0 0;
+    padding-left: 1.1rem;
+    color: rgba(23, 23, 22, 0.7);
+    line-height: 1.55;
+  }
+  .sp__cond li { margin-bottom: 0.35rem; }
+
+  /* ---- The illustrated journey ---------------------------------------- */
+
+  .jsc__row {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .jsc__step {
+    background: var(--paper-raised);
+    border: 1px solid rgba(23, 23, 22, 0.14);
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem 0.9rem;
+    min-width: 0;
+  }
+
+  .jsc__step--opt {
+    background: none;
+    border-style: dashed;
+  }
+
+  .jsc__step--on { border-color: var(--signal-deep); }
+
+  /* The vignette plate. A fixed height so every step across every case is
+     the same size and the figures in them are comparable, which is the
+     only reason to draw a figure in each one. */
+  .jsc__plate {
+    height: 6.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-sunk);
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 0.3rem;
+  }
+
+  .jsc__plate .vg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .vg path, .vg circle { vector-effect: non-scaling-stroke; }
+
+  .jsc__none {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    text-align: center;
+    color: rgba(23, 23, 22, 0.5);
+    padding: 0 0.6rem;
+  }
+  .jsc__none span { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+
+  .jsc__n {
+    margin: 0.65rem 0 0.15rem;
+    font: 600 0.7rem ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    color: rgba(23, 23, 22, 0.5);
+  }
+
+  .jsc__name {
+    margin: 0 0 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .jsc__does {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: rgba(23, 23, 22, 0.68);
+  }
+
+  .jsc__flag {
+    margin: 0.45rem 0 0;
+    font: 500 0.68rem ui-monospace, monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.5);
+  }
+
+  .jsc__key,
+  .jsc__note {
+    margin: 1rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(23, 23, 22, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .jsc__note { display: block; max-width: 68ch; }
+
+  .jsc__key-fig {
+    display: inline-block;
+    width: 0.42rem;
+    height: 1rem;
+    border-radius: 2px;
+    background: rgba(23, 23, 22, 0.75);
+    flex: none;
+  }
+
+  /* ---- The supplied diagrams, demoted ---------------------------------- */
+
+  .s12__supplied {
+    margin: 1.6rem 0 0;
+    border-top: 1px solid rgba(23, 23, 22, 0.14);
+    padding-top: 0.9rem;
+  }
+  .s12__supplied summary {
+    cursor: pointer;
+    font: 600 0.78rem ui-monospace, monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.6);
+  }
+  .s12__supplied .sx-grid { margin-top: 1rem; }
+
+  /* ---- Scene cards on the model landing pages ------------------------- */
+
+  .sc-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 70rem) {
+    .sc-row--five { grid-template-columns: repeat(5, 1fr); }
+  }
+
+  .sc__link {
+    display: block;
+    background: var(--paper-raised);
+    border: 1px solid rgba(23, 23, 22, 0.14);
+    border-radius: 10px;
+    padding: 0.7rem 0.8rem 0.9rem;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    transition: border-color 120ms ease;
+  }
+  .sc__link:hover { border-color: var(--signal-deep); }
+
+  .sc__plate {
+    display: block;
+    background: var(--paper-sunk);
+    border-radius: 6px;
+    padding: 0.35rem;
+    overflow: hidden;
+  }
+  .sc__plate .pl,
+  .sc__plate .ax { max-height: 9rem; }
+
+  .sc__plates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .sc__title {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .sc__sub {
+    display: block;
+    margin-top: 0.2rem;
+    font: 500 0.7rem ui-monospace, monospace;
+    letter-spacing: 0.04em;
+    color: rgba(23, 23, 22, 0.5);
+  }
+  .sc__principle {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: rgba(23, 23, 22, 0.68);
+  }
+  .sc__go {
+    display: block;
+    margin-top: 0.6rem;
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.05em;
+    color: var(--signal-deep);
+  }
+
+  /* ---- Model 02: the pair, at one scale ------------------------------- */
+
+  .xp__fig--pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .xp__fig--pair .pl,
+  .xp__fig--pair .ax { max-height: 11rem; }
+
+  .xp__study {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: rgba(23, 23, 22, 0.6);
+  }
+  .xp__study summary {
+    cursor: pointer;
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .xp__study .ax { opacity: 0.62; max-height: 12rem; }
+  .xp__study p { margin-top: 0.6rem; line-height: 1.5; }
+
+  /* ---- Model 03: the plan as the card plate --------------------------- */
+
+  /* The plan is a drawing, not a photograph: it fits inside the plate
+     rather than filling it, or the top of every plan is cropped off. The
+     dashed hatch belongs to the reserved state, so a plate holding a
+     drawing drops it the same way one holding a photograph does. */
+  .m03__plate:has(.pl) {
+    border-style: solid;
+    background: var(--paper-sunk);
+    padding: 0.5rem;
+    aspect-ratio: auto;
+  }
+  .m03__plate .pl { max-height: 10rem; width: 100%; }
+
+  /* =====================================================================
+     THE TWO DECISION-TOOL PATHWAYS.
+
+     Path A opens a developed consultancy example on the same board the
+     Strategy & Design route uses; Path B runs the engine and says so.
+     The banner is the only thing that tells a user which one they are on,
+     so it is stated rather than implied.
+     ===================================================================== */
+
+  .sx-example { background: var(--paper); }
+
+  .sx-example__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem var(--tlr-gutter, 1.5rem);
+    border-bottom: 1px solid rgba(23, 23, 22, 0.14);
+    font: 600 0.74rem ui-monospace, monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .sx-example__bar a { text-decoration: none; color: inherit; }
+  .sx-example__stage { color: rgba(23, 23, 22, 0.5); }
+
+  .sx-example__flag {
+    border: 1px solid var(--signal-deep);
+    border-radius: 10px;
+    background: var(--signal-sunk);
+    padding: 1.1rem 1.2rem;
+    margin: 1.4rem 0 2rem;
+  }
+
+  .sx-example__label {
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--signal-deep);
+    margin: 0 0 0.5rem;
+  }
+
+  .sx-example__body {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    max-width: 62ch;
+  }
+
+  .sx-example__brief {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem 1.4rem;
+    margin: 1rem 0 0;
+  }
+  .sx-example__brief dt {
+    font: 600 0.66rem ui-monospace, monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.52);
+  }
+  .sx-example__brief dd { margin: 0.1rem 0 0; font-size: 0.9rem; font-weight: 600; }
+
+  .sx-example__q {
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    max-width: 58ch;
+  }
+
+  .sx-example__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin: 1rem 0 0;
+    font-size: 0.84rem;
+  }
+
+  .sx-example__engine {
+    border-top: 1px solid rgba(23, 23, 22, 0.14);
+    margin-top: 2.4rem;
+    padding: 1.4rem 0 3rem;
+  }
+  .sx-example__headline {
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    line-height: 1.35;
+    margin: 0 0 0.6rem;
+    max-width: 44ch;
+  }
+  .sx-example__missing,
+  .sx-example__rule {
+    margin: 0.8rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(23, 23, 22, 0.7);
+  }
+  .sx-example__missing span,
+  .sx-example__rule span {
+    display: block;
+    font: 600 0.66rem ui-monospace, monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.5);
+  }
+  .sx-example__note {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: rgba(23, 23, 22, 0.6);
+    max-width: 66ch;
+  }
+
+  /* The Refine banner. Dark stage, so the two states are told apart by
+     border and weight rather than by a light wash that would not read. */
+  .sv-demo--example { border-left: 3px solid var(--signal); }
+  .sv-demo--custom { border-left: 3px solid rgba(255, 255, 255, 0.4); }
+  .sv-demo strong { font-weight: 650; }
+
+  .sv-demo__restore {
+    display: inline-block;
+    margin-left: 0.5rem;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font: inherit;
+    font-size: 0.78rem;
+    color: inherit;
+    cursor: pointer;
+  }
+
+
+
+  .pl__num circle,
+  .ax__num circle {
+    fill: var(--paper-raised);
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+  .pl__num text,
+  .ax__num text {
+    font: 650 9.5px ui-monospace, monospace;
+    fill: var(--ink);
+  }
+  .pl__num--on circle,
+  .ax__num--on circle { fill: var(--signal); stroke: var(--signal-deep); }
+  .pl__num--on text,
+  .ax__num--on text { fill: #2c3c08; }
+
+
+  .pl__num-lead,
+  .ax__num-lead {
+    stroke: rgba(23, 23, 22, 0.35);
+    stroke-width: 0.9;
+    fill: none;
+  }
+  .pl__num--on .pl__num-lead,
+  .ax__num--on .ax__num-lead { stroke: var(--signal-deep); }
+
+  /* The key. One list, numbered in the drawing order, shared by the plan
+     and the axonometric. */
+  .sp__key {
+    list-style: none;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem 1.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: rgba(23, 23, 22, 0.74);
+  }
+  .sp__key li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    align-items: baseline;
+  }
+  .sp__key span {
+    font: 650 0.7rem ui-monospace, monospace;
+    color: rgba(23, 23, 22, 0.5);
+  }
+  .sp__key--on { color: var(--ink); font-weight: 600; }
+  .sp__key--on span { color: var(--signal-deep); }
+
+  /* A thumbnail is a shape, not a document: no stamp, no numbers. The
+     full drawing above it carries both. */
+  .pl--thumb .pl__stamp,
+  .pl--thumb .pl__num,
+  .pl--thumb .pl__room-name,
+  .pl--thumb .pl__room-note { display: none; }
+
+
 }
 
 /* --------------------------------------------------------------------------

@@ -409,18 +409,6 @@ export const S02_1: DevelopedCase = {
     ],
     note: JOURNEY_NOTE,
     slots: [
-      {
-        id: "s02-1-journey",
-        name: "Journey diagram",
-        note: "Conceptual sequence, not a site plan.",
-        slot: { src: null },
-      },
-      {
-        id: "s02-1-venue",
-        name: "Temporary venue concept",
-        note: "A private town venue. No actual site is used and none is assumed.",
-        slot: { src: null },
-      },
     ],
   },
 

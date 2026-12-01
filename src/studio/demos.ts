@@ -71,8 +71,12 @@ export const DEMOS: Demo[] = [
     id: "s01-2",
     label: "Nike × F1",
     sub: "Race-week retail, Las Vegas",
+    /* THE APPROVED v2 WORDING, not the earlier draft this card carried.
+       `npm run validate` compares it against the package, so a reworded
+       question upstream cannot leave a superseded one on the example
+       card — the same guard the engine's framework bindings use. */
     question:
-      "Following the launch of the Nike × F1 partnership, how can Nike turn its Las Vegas retail presence into an experience that communicates the relationship between sport, speed and product innovation, rather than simply selling race-weekend merchandise?",
+      "How can Nike's Las Vegas store help race-week visitors understand how Nike designs for the people behind Formula 1, not just sell merchandise?",
     input: {
       brand: "Nike",
       activity: "Formula 1 race-week retail",

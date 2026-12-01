@@ -351,22 +351,15 @@ export const HYPOTHESES = {
   ],
 };
 
-/** The spatial illustrations, which sit with the journey. Two slots, one
- *  frame each, both reserved. */
-export const SPATIAL: { id: string; name: string; note: string; slot: Slot }[] = [
-  {
-    id: "OP-048",
-    name: "Experience journey",
-    note: "Conceptual sequence, not a store plan.",
-    slot: { src: null },
-  },
-  {
-    id: "OP-049",
-    name: "Spatial adjacency",
-    note: "Adjacency only. No plan geometry, and not the actual store plan.",
-    slot: { src: null },
-  },
-];
+/** The spatial illustrations that sit with the journey.
+ *
+ *  BOTH ARE NOW DRAWN. The journey is illustrated step by step from the
+ *  case's own conceptual scene and the adjacency is stated as a matrix in
+ *  Layer B and as an arrangement in the Spatial Layout, so the two
+ *  reserved frames that stood here have been removed rather than left to
+ *  report a gap that has closed. The asset register in Layer B still
+ *  records OP-048 and OP-049 as the slots they were. */
+export const SPATIAL: { id: string; name: string; note: string; slot: Slot }[] = [];
 
 export const ASSUMPTIONS: Item[] = [
   item({

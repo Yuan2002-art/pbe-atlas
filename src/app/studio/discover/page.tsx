@@ -14,7 +14,10 @@ import {
   type StrategyInput,
 } from "@/strategy/engine/input";
 import { StrategyBoard } from "@/strategy/board/Board";
-import { demoById, matchesBrief } from "@/studio/demos";
+import { CaseBoard } from "@/scenarios/CaseBoard";
+import { developedById } from "@/scenarios/developed";
+import { assess, changedFrom } from "@/studio/assessment";
+import { briefHref, demoById, matchesBrief } from "@/studio/demos";
 import { strategicStatement } from "@/studio/statement";
 import { PROOF_RULE, classify } from "@/studio/v4";
 
@@ -65,15 +68,41 @@ export default async function Discover({
   const cq = typeof params.cq === "string" ? params.cq : "";
   const pkg = getFramework();
 
-  /* ---- The developed consultancy case, offered only where it applies ----
-     An approved brief may have a consultant-authored case written for it.
-     It is offered ONLY while every value that brief set is unchanged: a
-     fixed authored recommendation attached to an edited context would be
-     answering a question nobody asked. The engine's own answer below is
-     unaffected either way — the two are shown as two things. */
+  /* ---- TWO PATHWAYS, AND WHICH ONE IS OPEN IS DECIDED HERE -------------
+
+     PATH A — EXPLORE A DEVELOPED EXAMPLE. The user picked an existing
+     scenario, reviewed its pre-filled brief and pressed Review & analyse
+     example. They expected the developed proposal, and until now they got
+     "Further information required" with the proposal tucked into an
+     accordion underneath — which is the disconnect the owner reported.
+     The engine is not wrong; the engine is answering a different question
+     from the one the user asked. So the developed case leads, and the
+     engine's own assessment is kept in full inside the case's supporting
+     method section.
+
+     PATH B — A CUSTOM BRIEF. One strategically material change and the
+     authored answer stops being an answer to this question. The engine
+     runs exactly as it always did, every information requirement and the
+     fail-closed behaviour included, and the example is offered beside it
+     as something to look at — never as the result.
+
+     The two are decided by `matchesBrief`, which is recomputed on every
+     request. Restore the original values and Path A becomes available
+     again, which is the owner's instruction and falls out of comparing
+     rather than remembering. */
   const brief = demoById(typeof params.demo === "string" ? params.demo : null);
+  const onBrief = !!brief && matchesBrief(brief, input);
+  const caseId = brief?.caseHref?.startsWith("/scenarios/")
+    ? brief.caseHref.slice("/scenarios/".length)
+    : null;
+  const developedCase = onBrief && caseId ? developedById(caseId) : null;
+
+  /* An approved brief whose developed answer is not a case page of its own
+     — the Arc'teryx demonstration is the whole Final Demonstration — keeps
+     the link card it has always had. The owner's instruction is to
+     preserve the existing UTMB and Arc'teryx paths. */
   const developed =
-    brief && brief.caseHref && matchesBrief(brief, input)
+    brief && brief.caseHref && onBrief && !developedCase
       ? [
           {
             title: "The developed consultancy case for this brief",
@@ -91,11 +120,37 @@ export default async function Discover({
                     {brief.caseLabel ?? "Open the developed case"} →
                   </Link>
                 </p>
+              </>
+            ),
+          },
+        ]
+      : [];
+
+  /* Path B's offer. Named, muted, and explicitly not the answer. */
+  const changed = brief && !onBrief ? changedFrom(brief.input, input) : [];
+  const inspiration =
+    brief && !onBrief && brief.caseHref
+      ? [
+          {
+            title: `You started from the ${brief.label} example`,
+            body: (
+              <>
+                <p className="sb__para">
+                  You changed {changed.join(", ")}, so this is a custom brief and the
+                  answer above is the Decision Tool&rsquo;s own, run on what you
+                  supplied. The {brief.label} proposal was written for the original
+                  context and is <strong>not</strong> the answer to this one.
+                </p>
+                <p className="sb__para">
+                  <Link href={brief.caseHref} className="sb__link">
+                    Look at it as an example anyway →
+                  </Link>
+                </p>
                 <p className="sb__para sb__para--quiet">
-                  Shown because the context still matches the approved brief
-                  exactly. Change any value the brief set and this offer
-                  disappears — an authored recommendation is not transferable to a
-                  different question.
+                  <Link href={briefHref(brief, "discover")} className="sb__link">
+                    Restore the original example
+                  </Link>{" "}
+                  and the developed proposal becomes available again.
                 </p>
               </>
             ),
@@ -119,14 +174,107 @@ export default async function Discover({
     );
   }
 
-  const objectiveName = (k: string | null) => objectiveByKey(pkg, k)?.name ?? null;
-
   /* A brief loaded from the Atlas carries the brand's slug, which is an
      identifier and not a name. The register has the name; printing
      "nike-running-acg" to a client would be showing them the plumbing. */
   const brandName = input.brandFromAtlas
     ? getAtlas().brands.find((b) => b.slug === input.brand)?.name ?? input.brand
     : input.brand;
+
+  /* ---- PATH A — the developed consultancy example ----------------------
+     Rendered before the engine's own screens, because the user asked for
+     this and the engine is answering a different question. Nothing is
+     duplicated: it is the same `CaseBoard` and the same authoritative case
+     data the Strategy & Design route renders, so Studio holds no second
+     copy of the proposal to drift. */
+  if (developedCase && brief) {
+    const a = assess(pkg, input);
+    /* `sv-light` is what hides the site chrome on a Studio screen —
+       `body:has(.sv-light) > header` in globals.css. Without it this page
+       would carry the site header and the Studio bar at once. */
+    return (
+      <div className="tlr s12-page sv-light sx-example">
+        <header className="sx-example__bar">
+          <a href="/" className="sv-word">TLR. / Decision Tool</a>
+          <span className="sx-example__stage">03 / Developed example</span>
+        </header>
+
+        <div className="s12-shell">
+          <div className="sx-example__flag">
+            <p className="sx-example__label">A developed consultancy example</p>
+            <p className="sx-example__body">
+              What follows is a proposal the practice developed and approved for this
+              brief. <strong>It was not generated by the Decision Tool.</strong> It was
+              written by reading the framework, and the Decision Tool&rsquo;s own
+              assessment of the same context is kept below, in full.
+            </p>
+            <dl className="sx-example__brief">
+              <div>
+                <dt>Brand</dt>
+                <dd>{brandName || "—"}</dd>
+              </div>
+              <div>
+                <dt>Market</dt>
+                <dd>{input.market || "—"}</dd>
+              </div>
+              <div>
+                <dt>Activity</dt>
+                <dd>{input.activity || "—"}</dd>
+              </div>
+              <div>
+                <dt>Objective</dt>
+                <dd>{objectiveByKey(pkg, input.objective)?.name ?? "—"}</dd>
+              </div>
+            </dl>
+            <p className="sx-example__q">{cq || brief.question}</p>
+            <p className="sx-example__links">
+              <Link href={back(input, cq, brief.id)} className="sb__link">
+                ← Change the context and run a custom analysis
+              </Link>
+              <Link href={brief.caseHref ?? "/scenarios"} className="sb__link">
+                Open this proposal on its own page →
+              </Link>
+            </p>
+          </div>
+
+          <CaseBoard c={developedCase} />
+
+          {/* ---- The Decision Tool's own assessment, retained ------------
+              The owner's instruction, kept literally: the real engine
+              assessment and its missing-information conditions stay with
+              the case, in the supporting method section rather than as the
+              headline. Nothing is softened — this is `assess()`, which
+              calls `derive()` exactly as stage 03 does. */}
+          <section className="sx-example__engine">
+            <p className="sx-example__label">
+              What the Decision Tool itself returns for this brief
+            </p>
+            <p className="sx-example__headline">{a.headline}</p>
+            <p className="sx-example__body">{a.body}</p>
+            {a.missing.length > 0 && (
+              <p className="sx-example__missing">
+                <span>Still needed</span>
+                {a.missing.join(" · ")}
+              </p>
+            )}
+            {a.rule && (
+              <p className="sx-example__rule">
+                <span>The rule this rests on</span>
+                {a.rule}
+              </p>
+            )}
+            <p className="sx-example__note">
+              {a.resolved
+                ? "The Decision Tool reaches a format for this context. The proposal above is still the consultant's, and the two are separate answers."
+                : "The Decision Tool withholds a recommendation here rather than guessing one, and that limitation is real. The proposal above exists because a consultant read the framework and made the judgement the framework declines to make."}
+            </p>
+          </section>
+        </div>
+      </div>
+    );
+  }
+
+  const objectiveName = (k: string | null) => objectiveByKey(pkg, k)?.name ?? null;
 
   const clientLines = [
     brandName || "Brand not supplied",
@@ -252,6 +400,7 @@ export default async function Discover({
               ]
             : []),
           ...developed,
+          ...inspiration,
         ]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
@@ -324,6 +473,7 @@ export default async function Discover({
               ]
             : []),
           ...developed,
+          ...inspiration,
         ]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
@@ -385,6 +535,7 @@ export default async function Discover({
             body: <Candidates fmt={fmt} why="one clause of the matching rule cannot be tested" />,
           },
           ...developed,
+          ...inspiration,
         ]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">

@@ -91,10 +91,6 @@ export function Plan({
           <ElementMark key={`${e.name}-${i}`} el={e} />
         ))}
 
-      {scene.people.map((p, i) => (
-        <PlanFigure key={i} at={p} />
-      ))}
-
       {!compact &&
         keyed.map((k, i) => (
           <PlanNumber key={`n${k.n}`} n={k.n} el={k.el} at={marks[i]} />
@@ -358,18 +354,14 @@ function RouteMark({ route, idx, compact }: { route: Route; idx: number; compact
   );
 }
 
-/* ---- People ---------------------------------------------------------------
-   A head and a pair of shoulders, seen from above, at a real size: 0.46
-   scene units across. Same reason the axonometric figure takes a height in
-   scene units rather than pixels — a figure that is not measured is not a
-   scale reference, it is decoration. */
+/* ---- People, and why they are not here -----------------------------------
+   THE PLAN HAS NO FIGURES. The top view of a person is a head and a pair
+   of shoulders, and at the size these drawings print that reads as an eye
+   rather than as a person — which is what the owner saw, and it is a fair
+   reading. A symbol that has to be explained is not a scale reference.
 
-function PlanFigure({ at }: { at: readonly [number, number] }) {
-  const r = (0.46 * PK) / 2;
-  return (
-    <g className="pl__fig" transform={`translate(${px(at[0])} ${px(at[1])})`}>
-      <path d={`M${-r} 1.5 A ${r} ${r} 0 0 1 ${r} 1.5`} />
-      <circle cx={0} cy={0} r={r * 0.54} />
-    </g>
-  );
-}
+   So the figures stay where they are legible: the axonometric and the
+   journey vignettes, both of which draw a person at a measured 1.7 scene
+   units. The scene still carries `people`, because that is where the
+   positions live and the axonometric reads them. A top view of a specific
+   interaction, if one is ever needed, needs a symbol designed for it. */

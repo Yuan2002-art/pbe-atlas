@@ -22,12 +22,15 @@ import type { Node } from "@/scenarios/case-types";
 
    WHERE THE RELATIONS COME FROM
 
-   Two places, and the diagram says which. Sequence adjacency is derived
-   from the case's own journey — consecutive steps are adjacent because the
-   journey says they follow one another. Everything else is read from the
-   approved programme, where the programme states a relation in words
-   ("facing the entrance", "beside zone 3", "away from checkout"). Nothing
-   is inferred from what a layout might conveniently be.
+   Two places, and the diagram says which — and which KIND, which is the
+   correction this component needed. A journey edge states that one step
+   follows another in time. It was being recorded as physical adjacency,
+   which is a different claim and not one the journey makes: a visitor
+   walks from the first thing to the last without the two ever standing
+   near each other. Journey edges are now `sequence`, and only the
+   approved programme's own words ("facing the entrance", "beside zone 3",
+   "away from checkout") produce an adjacency. Nothing is inferred from
+   what a layout might conveniently be.
    =========================================================================== */
 
 const MARK = RELATION_MARK;
@@ -40,19 +43,20 @@ export function AdjacencyMatrix({
   nodes: Node[];
   adjacency: Adjacency;
 }) {
-  /* Sequence first, then the stated relations on top of it — so a
-     programme that says two consecutive zones must be kept apart wins
-     over the assumption that consecutive means adjacent. */
+  /* Sequence first, then the stated relations on top of it — so where the
+     programme states a physical relation between two consecutive zones,
+     that is what is drawn, and where it states nothing the cell says only
+     that one step follows the other. */
   const derived: AdjacencyRelation[] = [];
   const main = nodes.filter((n) => !n.optional);
   main.forEach((n, i) => {
-    if (i > 0) derived.push({ a: main[i - 1].n, b: n.n, kind: "direct" });
+    if (i > 0) derived.push({ a: main[i - 1].n, b: n.n, kind: "sequence" });
   });
   nodes.forEach((n, idx) => {
     if (!n.optional) return;
     const before = nodes[idx - 1];
-    if (before) derived.push({ a: before.n, b: n.n, kind: "direct" });
-    if (n.rejoinsAt) derived.push({ a: n.n, b: n.rejoinsAt, kind: "direct" });
+    if (before) derived.push({ a: before.n, b: n.n, kind: "sequence" });
+    if (n.rejoinsAt) derived.push({ a: n.n, b: n.rejoinsAt, kind: "sequence" });
   });
 
   const key = (a: string, b: string) => [a, b].sort().join("|");
@@ -71,8 +75,8 @@ export function AdjacencyMatrix({
       <div className="ad__wrap">
         <table className="ad__m">
           <caption className="ad__cap">
-            Which zones need to be together, and which must be kept apart.
-            Adjacency only — no plan, no dimensions, no site.
+            What relates each zone to the next, and of what kind. No plan,
+            no dimensions, no site.
           </caption>
           <thead>
             <tr>

@@ -7,15 +7,29 @@ import { encodeInput, type StrategyInput } from "@/strategy/engine/input";
    arrived is still that brief. Both read this file, so the two can never
    disagree about what the approved context is.
 
+   ELEVEN EXAMPLES, IN THREE GROUPS
+
+   Every developed case is reachable from the Decision Tool, and they are
+   grouped the way the portfolio is: one partnership read from five desks,
+   one race week read by three brands, one brand reading three
+   opportunities. A group is one card that opens into its options, which
+   is eleven briefs in three rows instead of eleven.
+
    THE RULE THIS FILE EXISTS TO ENFORCE
 
    A developed consultancy case carries a consultant-authored
    recommendation. Attaching it to a context the user has since edited
    would lend an authored answer to inputs it was never written for — so
-   the link to the developed case appears only where every value the brief
-   set is still exactly what the brief set. One changed field and the
-   Studio shows the engine's own answer alone, which is the honest result
-   for a changed question.
+   the developed case is offered only where every value the brief set is
+   still exactly what the brief set. One changed field and the Studio runs
+   the engine and shows its own answer, which is the honest result for a
+   changed question.
+
+   WHAT A BRIEF MAY NOT DO IS INVENT A FACT. Where the approved record
+   says a value is a client input — S01-4 names no market, because the
+   room is the client's to choose — the brief leaves the field unset
+   rather than filling it. An unset field is not compared, so the user
+   supplying it is not a departure from the brief.
    =========================================================================== */
 
 export interface Demo {
@@ -31,22 +45,41 @@ export interface Demo {
   caseLabel?: string;
 }
 
-const M02_QUESTION =
-  "How can our brand use the race-week opportunity in Chamonix to help visitors better understand the design and function of our trail-running products?";
+/* ---- Model 01 — one partnership, five desks ------------------------------
+   The business questions are the approved v2 persona cards' own, which
+   `npm run validate` compares against the package: a superseded question
+   on an example card is the quiet version of the failure this project
+   keeps catching, a page stating what the authoritative record no longer
+   says. */
 
-/* The Model 02 briefs share a question, a market, an activity and an
-   objective: that is the model's point, and the three differ only in the
-   brand. Technical substance stays unknown on all three, because the
-   research records it as undocumented for an Alpine trail event — so the
-   engine reaches the same limitation the research team documented, which
-   is worth more as a demonstration than a configuration would be. */
-function m02(
+function nike(
   id: string,
   label: string,
   sub: string,
-  brand: string,
-  caseHref: string,
+  question: string,
+  objective: string,
+  extra: Partial<StrategyInput> = {},
 ): Demo {
+  return {
+    id,
+    label,
+    sub,
+    group: "model-01",
+    question,
+    input: { brand: "Nike", activity: "Formula 1", objective, ...extra },
+    caseHref: `/scenarios/${id}`,
+    caseLabel: `${label} — the developed consultancy case`,
+  };
+}
+
+/* ---- Model 02 — one race week, three brands ------------------------------
+   The three share a question, a market, an activity and an objective: that
+   is the model's point, and they differ only in the brand. */
+
+const M02_QUESTION =
+  "How can our brand use the race-week opportunity in Chamonix to help visitors better understand the design and function of our trail-running products?";
+
+function chamonix(id: string, label: string, sub: string, brand: string): Demo {
   return {
     id,
     label,
@@ -60,75 +93,89 @@ function m02(
       market: "Chamonix",
       objective: "OBJ-PRODUCT-UNDERSTANDING",
     },
-    caseHref,
+    caseHref: `/scenarios/${id}`,
+    caseLabel: `${label} — the developed consultancy case`,
+  };
+}
+
+/* ---- Model 03 — one brand, three opportunities --------------------------- */
+
+const M03_QUESTION =
+  "How can Arc'teryx earn technical credibility with climbers by sharing what it knows about climbing equipment, conditions and preparation, in ways that fit each setting and that we have the right to offer?";
+
+function climbing(id: string, label: string, sub: string, market: string): Demo {
+  return {
+    id,
+    label,
+    sub,
+    group: "model-03",
+    question: M03_QUESTION,
+    input: {
+      brand: "arcteryx",
+      brandFromAtlas: true,
+      activity: "Climbing",
+      market,
+      objective: "OBJ-TECH-CREDIBILITY",
+    },
+    caseHref: `/scenarios/${id}`,
     caseLabel: `${label} — the developed consultancy case`,
   };
 }
 
 export const DEMOS: Demo[] = [
+  nike(
+    "s01-1",
+    "One Frame, Many Doors",
+    "Global Brand Experience Director",
+    "Should F1 be a permanent, temporary or no part of Nike's owned stores, and which experience layer should lead?",
+    "OBJ-BRAND-EXPERIENCE",
+  ),
+  nike(
+    "s01-2",
+    "Engineered for the Human",
+    "Retail Experience Lead · Las Vegas",
+    "How can Nike's Las Vegas store help race-week visitors understand how Nike designs for the people behind Formula 1, not just sell merchandise?",
+    "OBJ-PRODUCT-UNDERSTANDING",
+    { market: "Las Vegas", commitment: "onboarding" },
+  ),
+  nike(
+    "s01-3",
+    "The Fan Commons",
+    "Fan Engagement Director · Las Vegas",
+    "What role should a physical Nike experience play for F1 fans around a race weekend, and how would success be judged beyond reach?",
+    "OBJ-CULTURAL-RELEVANCE",
+    { market: "Las Vegas" },
+  ),
+  /* No market: the approved record states that the market and the room are
+     client inputs, so the brief names neither. */
+  nike(
+    "s01-4",
+    "Season One",
+    "Women's Marketing / F1 ACADEMY Lead",
+    "How can Nike turn newer female F1 fans' interest into a recurring, in-person place in motorsport culture, where they belong, learn the sport and the people behind it, and come back through the season?",
+    "OBJ-PARTICIPATION",
+  ),
+  nike(
+    "s01-5",
+    "Home Straight Austin",
+    "Regional Marketing Director · Austin",
+    "How should an F1-related Nike experience be localised in Austin so it serves local communities?",
+    "OBJ-COMMUNITY",
+    { market: "Austin" },
+  ),
 
-  {
-    id: "s01-2",
-    label: "Nike × F1",
-    sub: "Race-week retail, Las Vegas",
-    /* THE APPROVED v2 WORDING, not the earlier draft this card carried.
-       `npm run validate` compares it against the package, so a reworded
-       question upstream cannot leave a superseded one on the example
-       card — the same guard the engine's framework bindings use. */
-    question:
-      "How can Nike's Las Vegas store help race-week visitors understand how Nike designs for the people behind Formula 1, not just sell merchandise?",
-    input: {
-      brand: "Nike",
-      activity: "Formula 1 race-week retail",
-      market: "Las Vegas",
-      commitment: "onboarding",
-      objective: "OBJ-PRODUCT-UNDERSTANDING",
-    },
-    caseHref: "/scenarios/s01-2",
-    caseLabel: "Engineered for the Human — the developed consultancy case",
-  },
-  {
-    id: "utmb",
-    label: "UTMB",
-    sub: "Race week, Chamonix",
-    question:
-      "How should a trail brand build into UTMB race week so that runners leave understanding what the product does?",
-    input: {
-      brand: "arcteryx",
-      brandFromAtlas: true,
-      activity: "Trail running",
-      market: "Chamonix",
-      commitment: "core",
-      objective: "OBJ-TECH-CREDIBILITY",
-    },
-    caseHref: null,
-  },
-  {
-    id: "arcteryx",
-    label: "Arc'teryx",
-    sub: "Climbing opportunities",
-    question:
-      "Which climbing-related opportunity should we build an experience around, and what would it have to prove?",
-    input: {
-      brand: "arcteryx",
-      brandFromAtlas: true,
-      activity: "Climbing",
-      market: "Vancouver",
-      commitment: "core",
-      objective: "OBJ-CULTURAL-RELEVANCE",
-    },
-    caseHref: "/strategy/demonstration",
-    caseLabel: "The approved Arc'teryx demonstration",
-  },
-  m02("s02-1", "Built to Drain.", "Nike ACG · private venue", "nike-running-acg", "/scenarios/s02-1"),
-  m02("s02-2", "Three Layers, One Descent.", "Arc'teryx · own store", "arcteryx", "/scenarios/s02-2"),
-  m02("s02-3", "Open the Race Shoe.", "HOKA · partner site", "hoka", "/scenarios/s02-3"),
+  chamonix("s02-1", "Built to Drain.", "Nike ACG · private venue", "nike-running-acg"),
+  chamonix("s02-2", "Three Layers, One Descent.", "Arc'teryx · own store", "arcteryx"),
+  chamonix("s02-3", "Open the Race Shoe.", "HOKA · partner site", "hoka"),
+
+  climbing("m03-c1", "Wall to Rock", "LA28 Olympic climbing", "Los Angeles"),
+  climbing("m03-c2", "Care & Conditions", "World Climbing Series", "Innsbruck"),
+  climbing("m03-c3", "Field Notes", "Arc'teryx Climb Academy", "Squamish"),
 ];
 
 /* ---- Groups ---------------------------------------------------------------
-   Three more full-size cards would have made the first screen a list to
-   scroll. One card opens into three brand choices instead, which is the
-   same three briefs in a quarter of the height. */
+   Eleven full-size cards would have made the first screen a list to
+   scroll. Three cards open into their briefs instead. */
 
 export interface DemoGroup {
   id: string;
@@ -139,11 +186,25 @@ export interface DemoGroup {
 
 export const DEMO_GROUPS: DemoGroup[] = [
   {
+    id: "model-01",
+    label: "Nike × Formula 1",
+    sub: "Five desks, one partnership",
+    blurb:
+      "The same real partnership read from five different desks inside one brand. The briefs differ because the questions do.",
+  },
+  {
     id: "model-02",
     label: "Chamonix 2027",
     sub: "Three brands, one question",
     blurb:
       "One race week and one objective, read from three brands with different access to the event.",
+  },
+  {
+    id: "model-03",
+    label: "Arc'teryx · climbing",
+    sub: "Three opportunities, one brand",
+    blurb:
+      "One brand and one question against three settings, each with a different right to be there.",
   },
 ];
 

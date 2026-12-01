@@ -30,16 +30,18 @@ import {
    elements only, because a venue drawn ghost is the venue being honest
    rather than TLR designing a building.
 
-   THE CEILING IS 2.6 SCENE UNITS. Above that a thing stops being
-   furniture or a display and starts being structure. Two exceptions are
-   allowed and both are named: an element drawn ghost (the venue's own),
-   and a light gantry, which is a frame over furniture rather than a thing
-   somebody stands in.
+   2.6 SCENE UNITS IS A REVIEW THRESHOLD, NOT A CEILING. It was a hard
+   limit and the owner lifted it: a display wall, an entry feature or an
+   exhibition rig can legitimately stand taller than a person, and the
+   scope is a branded spatial experience rather than a standalone
+   building. So a taller element is reported as something to look at and
+   does not fail the build. Elements drawn ghost (the venue's own) and
+   open frames are not counted at all.
    =========================================================================== */
 
 const MAX_PROPOSED = 2.6;
 
-function problemsFor(scene: Scene, id: string): string[] {
+function problemsFor(scene: Scene, id: string, warnings: string[]): string[] {
   const out: string[] = [];
   const c = DEVELOPED.find((d) => d.id === id);
   if (!c) {
@@ -72,8 +74,8 @@ function problemsFor(scene: Scene, id: string): string[] {
     if (toneOf(el) === "ghost") continue;
     if (formOf(el) === "cage") continue;
     if (top > MAX_PROPOSED) {
-      out.push(
-        `${id}: "${el.name || "(unnamed)"}" is ${top} units tall — over ${MAX_PROPOSED}, which stops being installation scale`,
+      warnings.push(
+        `${id}: "${el.name || "(unnamed)"}" stands ${(top / 1.7).toFixed(1)} figures tall — worth a look at the drawing, but allowed`,
       );
     }
   }
@@ -113,8 +115,9 @@ function main(): void {
     }
   }
 
+  const warnings: string[] = [];
   for (const [id, scene] of Object.entries(SCENES)) {
-    problems.push(...problemsFor(scene, id));
+    problems.push(...problemsFor(scene, id, warnings));
   }
 
   /* What the eleven actually hold, printed rather than written down —

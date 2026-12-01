@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
-import { SCENE_CARD_NOTE, SceneCard } from "@/design/SceneCard";
+import { SceneCard } from "@/design/SceneCard";
 import { Flashcards } from "@/scenarios/Flashcards";
 import { M01, PERSPECTIVES } from "@/scenarios/model-01";
 
@@ -62,12 +62,12 @@ export default function Model01Page() {
 
             <Flashcards perspectives={PERSPECTIVES} />
 
+            {/* The provenance the long note used to spell out is printed
+                on every card already. What is left is the one thing a
+                reader cannot see from a card: these people do not exist. */}
             <p className="s12__note">
-              All five clients are fictional personas, invented for this demonstration.
-              None is a real Nike employee and no portrait of any real person is used.
-              Every back is quoted from the approved Phase 2 v2 handoff — the business
-              question and the recommendation from that desk&rsquo;s persona card, the
-              objective from its Layer A — and the provenance is printed on the card.
+              All five clients are fictional personas. None is a real Nike employee,
+              and no portrait of any real person is used.
             </p>
           </section>
 
@@ -97,7 +97,7 @@ export default function Model01Page() {
               ))}
             </ul>
 
-            <p className="s12__note">{SCENE_CARD_NOTE}</p>
+
           </section>
 
           {/* ---- The five principles, compared ------------------------- */}

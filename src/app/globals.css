@@ -10785,12 +10785,17 @@ body {
     text-wrap: balance;
   }
 
+  /* ONE MEASURE FOR THE WHOLE BOARD. Several of these paragraphs were
+     capped at half the column while the other half stood empty — 34ch on
+     a 64rem shell. The caps that remain are the ones that keep a line
+     readable, and they are the same number everywhere: display text runs
+     to 44ch because it is set large, body text to 72ch. */
   .s12__subtitle {
     margin-top: 0.875rem;
     font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
     line-height: 1.35;
     color: var(--ink);
-    max-width: 34ch;
+    max-width: 46ch;
   }
 
   .s12__disclosure {
@@ -10798,7 +10803,7 @@ body {
     font-size: 13px;
     line-height: 1.55;
     color: var(--graphite);
-    max-width: 62ch;
+    max-width: 72ch;
   }
 
   /* ---- Sections ----------------------------------------------------------- */
@@ -10836,6 +10841,17 @@ body {
   }
 
   .s12__note--wide { margin-top: 0.875rem; }
+
+  /* Body copy at reading size. `.s12__lead` is display size and right for
+     a short lead; a three-sentence paragraph set in it is a headline that
+     will not stop. */
+  .s12__body {
+    margin-top: 0.75rem;
+    font-size: clamp(0.9375rem, 1.9vw, 1.0625rem);
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 72ch;
+  }
 
   .s12__caption {
     margin-top: 0.875rem;
@@ -10930,11 +10946,14 @@ body {
     text-wrap: balance;
   }
 
+  /* The headline and the paragraph under it sit on the same left edge and
+     run to the same right edge, which is what "the same internal padding"
+     means on a panel whose only structure is its padding. */
   .s12__strategy-rest {
     margin-top: 0.875rem;
     font-size: clamp(0.9375rem, 2vw, 1.125rem);
-    line-height: 1.5;
-    max-width: 52ch;
+    line-height: 1.55;
+    max-width: 72ch;
   }
 
   /* The strands of a recommendation that names them. The approved section
@@ -10946,7 +10965,7 @@ body {
     list-style: none;
     display: grid;
     gap: 0.5rem;
-    max-width: 56ch;
+    max-width: 72ch;
   }
 
   .s12__strands li {
@@ -16077,9 +16096,9 @@ body {
   /* The existing venue. Dashed, unfilled, never solid — the one mark that
      carries the whole scale correction. */
   .pl__room {
-    fill: rgba(23, 23, 22, 0.035);
-    stroke: rgba(23, 23, 22, 0.42);
-    stroke-width: 1.2;
+    fill: rgba(23, 23, 22, 0.03);
+    stroke: rgba(23, 23, 22, 0.34);
+    stroke-width: 0.9;
     stroke-dasharray: 7 5;
   }
 
@@ -16102,14 +16121,32 @@ body {
      descendant selector — a descendant selector does not match an element
      against itself, which once filled a dashed, unfilled footprint solid
      black. */
+  /* LINEWEIGHT IS A HIERARCHY, AND THE TONE DECIDES IT. The installation
+     the proposal turns on is the strongest line; furniture and product
+     detail sit a step back; the venue that already exists is a thin grey
+     line, because it is context and not proposal. One rule per tone, so
+     two drawings cannot weight the same thing differently. */
   .pl__block,
   .pl__piece,
   .pl__plate,
   .pl__cage {
     stroke: var(--ink);
-    stroke-width: 1.1;
+    stroke-width: 1;
     fill: var(--paper-raised);
   }
+
+  .pl-base .pl__block,
+  .pl-base .pl__piece,
+  .pl-added .pl__block,
+  .pl-added .pl__piece,
+  .pl-added .pl__plate { stroke-width: 1.45; }
+
+  .pl-ground .pl__plate,
+  .pl-ground .pl__block,
+  .pl-ghost .pl__block,
+  .pl-ghost .pl__piece,
+  .pl-ghost .pl__plate,
+  .pl-ghost .pl__cage { stroke-width: 0.8; }
 
   .pl-base .pl__block,
   .pl-base .pl__piece { fill: #232322; }
@@ -16142,12 +16179,16 @@ body {
 
   /* A panel seen from above is a line, not a box. Drawing a 40mm board as
      a rectangle is how a display panel starts reading as a wall. */
+  /* A panel seen from above is a line. It was 4.2 units thick, which on a
+     plan reads as a masonry partition rather than as a display board. */
   .pl__panel {
     stroke: var(--ink);
-    stroke-width: 4.2;
+    stroke-width: 2.6;
     stroke-linecap: round;
     fill: none;
   }
+  .pl-added .pl__panel { stroke-width: 3; }
+  .pl-ghost .pl__panel { stroke-width: 1.6; }
 
   .pl__cage { fill: none; stroke-dasharray: 3 4; }
   .pl__tick { stroke: var(--ink); stroke-width: 1.8; fill: none; }
@@ -16162,13 +16203,14 @@ body {
   /* Circulation. */
   .pl__path {
     stroke: var(--signal-deep);
-    stroke-width: 1.6;
+    stroke-width: 1.7;
     fill: none;
     stroke-linejoin: round;
+    stroke-linecap: round;
   }
   .pl__head { fill: var(--signal-deep); stroke: none; }
   .pl__start { fill: var(--signal-deep); stroke: none; }
-  .pl__route--opt .pl__path { stroke-dasharray: 5 4; stroke: rgba(23, 23, 22, 0.5); }
+  .pl__route--opt .pl__path { stroke-dasharray: 5 4; stroke-width: 1.2; stroke: rgba(23, 23, 22, 0.5); }
   .pl__route--opt .pl__head { fill: rgba(23, 23, 22, 0.5); }
 
   .pl__route-label {
@@ -16212,8 +16254,8 @@ body {
   .sp__principle {
     font-size: clamp(1.05rem, 2.2vw, 1.4rem);
     line-height: 1.42;
-    max-width: 44ch;
-    margin: 0.4rem 0 1.6rem;
+    max-width: 62ch;
+    margin: 0.5rem 0 1.6rem;
     color: var(--ink);
   }
 
@@ -16237,12 +16279,12 @@ body {
   }
 
   .sp__fig figcaption {
-    margin-top: 0.8rem;
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: rgba(23, 23, 22, 0.68);
+    margin-top: 0.7rem;
+    font: 600 0.7rem ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(23, 23, 22, 0.5);
   }
-  .sp__fig figcaption strong { color: var(--ink); font-weight: 650; }
 
   .sp__arr { margin-top: 1.8rem; }
 
@@ -16285,58 +16327,34 @@ body {
     color: rgba(23, 23, 22, 0.66);
   }
 
-  .sp__foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-    align-items: flex-start;
-    margin-top: 1.4rem;
-  }
 
-  .sp__scale {
-    flex: 1 1 22rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: rgba(23, 23, 22, 0.68);
-    margin: 0;
-  }
-  .sp__scale strong { color: var(--ink); font-weight: 650; }
 
-  .sp__basis {
-    margin-top: 1rem;
-    font-size: 0.78rem;
-    line-height: 1.55;
-    color: rgba(23, 23, 22, 0.6);
-    max-width: 68ch;
-  }
-  .sp__basis--case { margin-top: 0.5rem; }
 
-  .sp__cond {
-    margin-top: 1rem;
-    font-size: 0.8rem;
-  }
-  .sp__cond summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: rgba(23, 23, 22, 0.72);
-  }
-  .sp__cond ul {
-    margin: 0.7rem 0 0;
-    padding-left: 1.1rem;
-    color: rgba(23, 23, 22, 0.7);
-    line-height: 1.55;
-  }
-  .sp__cond li { margin-bottom: 0.35rem; }
 
   /* ---- The illustrated journey ---------------------------------------- */
 
-  .jsc__row {
+  /* THE ROW TAKES ITS OWN COLUMN COUNT. An auto-fit minimum left six
+     cards as five plus one orphan in an empty final row, which the owner
+     fairly read as a layout accident. The count comes from the case, so
+     five steps make five columns and six make six; below the breakpoint
+     it wraps to two, which is balanced for every count here. */
+  .jsc__row,
+  .jsc__opt {
     display: grid;
     gap: 0.9rem;
-    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .jsc__row { grid-template-columns: repeat(var(--jsc-cols, 5), minmax(0, 1fr)); }
+  }
+
+  .jsc__opt {
+    margin-top: 0.9rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem));
   }
 
   .jsc__step {
@@ -16354,9 +16372,9 @@ body {
 
   .jsc__step--on { border-color: var(--signal-deep); }
 
-  /* The vignette plate. A fixed height so every step across every case is
-     the same size and the figures in them are comparable, which is the
-     only reason to draw a figure in each one. */
+  /* A fixed plate height so every step across every case is the same
+     size and the figures in them are comparable, which is the only
+     reason to draw a figure in each one. */
   .jsc__plate {
     height: 6.4rem;
     display: flex;
@@ -16377,63 +16395,78 @@ body {
 
   .jsc__none {
     margin: 0;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     line-height: 1.4;
     text-align: center;
-    color: rgba(23, 23, 22, 0.5);
+    color: rgba(23, 23, 22, 0.45);
     padding: 0 0.6rem;
   }
-  .jsc__none span { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
 
   .jsc__n {
     margin: 0.65rem 0 0.15rem;
     font: 600 0.7rem ui-monospace, monospace;
     letter-spacing: 0.08em;
+    color: var(--signal-deep);
+  }
+  .jsc__step--opt .jsc__n {
     color: rgba(23, 23, 22, 0.5);
+    text-transform: uppercase;
   }
 
   .jsc__name {
     margin: 0 0 0.3rem;
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     font-weight: 650;
-    line-height: 1.3;
+    line-height: 1.25;
   }
 
   .jsc__does {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     line-height: 1.45;
     color: rgba(23, 23, 22, 0.68);
   }
 
   .jsc__flag {
-    margin: 0.45rem 0 0;
-    font: 500 0.68rem ui-monospace, monospace;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: rgba(23, 23, 22, 0.5);
+    margin: 0.5rem 0 0;
+    padding-top: 0.45rem;
+    border-top: 1px solid rgba(23, 23, 22, 0.14);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: rgba(23, 23, 22, 0.55);
   }
 
-  .jsc__key,
-  .jsc__note {
+  /* ---- Project notes ---------------------------------------------------
+     Conditions a client acts on, in one list under one heading. */
+
+  .s12__notes-list {
     margin: 1rem 0 0;
-    font-size: 0.78rem;
-    line-height: 1.5;
-    color: rgba(23, 23, 22, 0.6);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 72ch;
   }
-  .jsc__note { display: block; max-width: 68ch; }
 
-  .jsc__key-fig {
-    display: inline-block;
-    width: 0.42rem;
-    height: 1rem;
-    border-radius: 2px;
-    background: rgba(23, 23, 22, 0.75);
-    flex: none;
+  .s12__notes-list li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: rgba(23, 23, 22, 0.78);
   }
+
+  .s12__notes-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+
 
   /* ---- The supplied diagrams, demoted ---------------------------------- */
 
@@ -16721,29 +16754,52 @@ body {
   .ax__num--on .ax__num-lead { stroke: var(--signal-deep); }
 
   /* The key. One list, numbered in the drawing order, shared by the plan
-     and the axonometric. */
+     and the axonometric: a number, a plain name, and one sentence saying
+     what a visitor does there. */
   .sp__key {
     list-style: none;
-    margin: 1.2rem 0 0;
+    margin: 1.4rem 0 1.4rem;
     padding: 0;
     display: grid;
-    gap: 0.35rem 1.6rem;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    font-size: 0.8rem;
-    line-height: 1.4;
-    color: rgba(23, 23, 22, 0.74);
+    gap: 0.75rem 2rem;
+    grid-template-columns: 1fr;
   }
+
+  @media (min-width: 46rem) {
+    .sp__key { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 72rem) {
+    .sp__key { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
   .sp__key li {
     display: grid;
-    grid-template-columns: 1.6rem 1fr;
+    grid-template-columns: 2rem 1fr;
     align-items: baseline;
+    row-gap: 0.15rem;
   }
-  .sp__key span {
-    font: 650 0.7rem ui-monospace, monospace;
-    color: rgba(23, 23, 22, 0.5);
+
+  .sp__key-n {
+    font: 600 0.7rem ui-monospace, monospace;
+    color: var(--signal-deep);
+    letter-spacing: 0.06em;
   }
-  .sp__key--on { color: var(--ink); font-weight: 600; }
-  .sp__key--on span { color: var(--signal-deep); }
+
+  .sp__key-name {
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .sp__key-does {
+    grid-column: 2;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: rgba(23, 23, 22, 0.66);
+  }
+
+  .sp__key--on .sp__key-name { color: var(--signal-deep); }
 
   /* A thumbnail is a shape, not a document: no stamp, no numbers. The
      full drawing above it carries both. */

@@ -91,8 +91,19 @@ export interface Element {
   /** The element the concept turns on. Drawn in Signal Green, and there
    *  should be one or two in a scene, never six. */
   accent?: boolean;
-  /** One sentence: what a visitor does here. Used by the journey card. */
+  /** One plain sentence: what a visitor does here. Printed in the key
+   *  under the drawing and, where this element houses an approved step, on
+   *  that step's journey card. */
   does?: string;
+  /** The journey's action label — a verb, where the key's `name` is a
+   *  noun. "Explore" happens at the "Discovery Table".
+   *
+   *  THE TWO VOCABULARIES ARE DELIBERATE. The owner asked for the spatial
+   *  key to name things and the journey to name actions, and for their
+   *  numbering not to be confused: a key number points at an object in a
+   *  drawing, a journey number points at a step in a sequence. The
+   *  approved node name stays in the data and is what a handoff cites. */
+  act?: string;
   /** A shorter name for the drawing, where the full one is a sentence.
    *  The key under the drawing always prints `name`. */
   short?: string;
@@ -395,8 +406,8 @@ export function housedNodes(scene: Scene): string[] {
    already records: a caption can be cropped out of a screenshot and a line
    in the picture cannot. */
 
-export const PLAN_STAMP = "Proposed conceptual layout · not a measured plan · no dimensions";
-export const AXON_STAMP = "Conceptual axonometric · installation scale · no dimensions";
+export const PLAN_STAMP = "Conceptual layout · not to scale";
+export const AXON_STAMP = "Conceptual · not to scale";
 export const SCENE_STAMP = "Conceptual · no dimensions";
 
 export const SCENE_BASIS =

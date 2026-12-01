@@ -1,5 +1,14 @@
 import { getFramework } from "../src/strategy/framework/package";
-import { EMPTY_INPUT, DEMOS, briefInput, demoById, matchesBrief } from "../src/studio/demos";
+import {
+  DEMOS,
+  DEMO_GROUPS,
+  EMPTY_INPUT,
+  briefInput,
+  demoById,
+  demosInGroup,
+  matchesBrief,
+} from "../src/studio/demos";
+import { DEVELOPED } from "../src/scenarios/developed";
 import { developedById } from "../src/scenarios/developed";
 import { assess, changedFrom } from "../src/studio/assessment";
 import { entryFor, plain } from "../src/scenarios/portfolio";
@@ -46,7 +55,11 @@ for (const d of DEMOS) {
    authoritative record no longer says. */
 
 const QUESTION_SOURCE: Record<string, string> = {
+  "s01-1": "S01-1",
   "s01-2": "S01-2",
+  "s01-3": "S01-3",
+  "s01-4": "S01-4",
+  "s01-5": "S01-5",
 };
 
 for (const [demoId, stem] of Object.entries(QUESTION_SOURCE)) {
@@ -61,6 +74,26 @@ for (const [demoId, stem] of Object.entries(QUESTION_SOURCE)) {
     plain(d.question).trim() === plain(approved).trim(),
     `${demoId}: the example card's question is not the approved v2 business question.\n        card:     ${d.question}\n        approved: ${approved}`,
   );
+}
+
+/* ---- Every developed case is reachable ----------------------------------
+   The owner's instruction is that all eleven are available through the
+   three example groups, so the check is the reverse of the one above:
+   not "does this card point somewhere" but "is any case unreachable". */
+
+for (const c of DEVELOPED) {
+  const found = DEMOS.find((d) => d.caseHref === `/scenarios/${c.id}`);
+  ok(!!found, `${c.id}: no Decision Tool example loads this case`);
+  ok(!!found?.group, `${c.id}: its example is not in one of the three groups`);
+}
+
+const grouped = DEMO_GROUPS.flatMap((g) => demosInGroup(g.id));
+ok(
+  grouped.length === DEMOS.length,
+  `${DEMOS.length - grouped.length} example card(s) belong to no group and would not be reachable`,
+);
+for (const g of DEMO_GROUPS) {
+  ok(demosInGroup(g.id).length > 0, `group "${g.id}" is empty`);
 }
 
 /* ---- The owner's regression test ----------------------------------------- */
@@ -132,7 +165,11 @@ if (pkg.state.kind === "absent") {
 /* ---- Report --------------------------------------------------------------- */
 
 console.log("\n  Decision Tool · example pathways\n");
-console.log(`      ${DEMOS.length} example cards · ${DEMOS.filter((d) => d.caseHref).length} with a developed answer`);
+console.log(
+  `      ${DEMOS.length} example cards in ${DEMO_GROUPS.length} groups · ` +
+    `${DEMOS.filter((d) => d.caseHref).length} with a developed answer · ` +
+    `${DEVELOPED.length} developed cases, all reachable`,
+);
 for (const n of notes) console.log(`      ${n}`);
 
 if (problems.length) {

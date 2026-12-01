@@ -270,16 +270,11 @@ export default function Model02Page() {
 
             <AxonKey />
             <p className="s12__note">{EXPRESSIONS_NOTE}</p>
+
             <p className="s12__note">
-              Each pair is that case&rsquo;s conceptual plan and its axonometric, drawn
-              at one angle and one scene-unit size so the three can be read against
-              each other. Proposed conceptual layouts, not measured plans.
-            </p>
-            <p className="s12__note">
-              Every drawing above uses the same four tones and the same projection. No
-              brand palette, no mark, no logo: what differs is organisation, enclosure
-              and what a body is asked to do, because that is what a brand becomes once
-              it is built.
+              No brand palette, no mark, no logo: what differs is organisation,
+              enclosure and what a body is asked to do, because that is what a brand
+              becomes once it is built.
             </p>
           </section>
 

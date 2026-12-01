@@ -2,11 +2,7 @@ import Link from "next/link";
 
 import { Awaiting } from "@/design/Awaiting";
 import { TranslationMark } from "@/design/TranslationMark";
-import {
-  METHODS,
-  SELECTION_LABEL,
-  type MethodSelection,
-} from "@/design/translation";
+import { METHODS, type MethodSelection } from "@/design/translation";
 
 /* ===========================================================================
    A case's Experience Translation methods, drawn as a row.
@@ -32,12 +28,6 @@ export function TranslationRow({ selection }: { selection: MethodSelection }) {
 
   return (
     <div className="xt">
-      <p className="xt__status">
-        {SELECTION_LABEL[selection.status]}
-        <Link href="/scenarios/methods" className="xt__link">
-          the five methods →
-        </Link>
-      </p>
       <ul className="xt__row">
         {METHODS.map((m) => {
           const on = selection.ids.includes(m.id);
@@ -51,7 +41,19 @@ export function TranslationRow({ selection }: { selection: MethodSelection }) {
           );
         })}
       </ul>
-      <p className="xt__note">{selection.note}</p>
+      {/* The handoff's rationale for each assignment. It is a paragraph of
+          research prose under a row of five icons, so it is kept and
+          closed rather than printed: the row says which methods, and a
+          reader who wants to know why is one click away. */}
+      <details className="xt__why">
+        <summary>
+          Why these methods
+          <Link href="/scenarios/methods" className="xt__link">
+            the five methods →
+          </Link>
+        </summary>
+        <p>{selection.note}</p>
+      </details>
     </div>
   );
 }

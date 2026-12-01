@@ -56,6 +56,11 @@ export const GLOSSES: Gloss[] = [
     why: "The methodological distinction between this objective and the frozen Engine's objective family. It is the reason the wording is what it is, and it is reproduced in Layer B in full.",
   },
   {
+    find: "Las Vegas is an owner decision for a hypothetical case, not a client fact",
+    read: "Las Vegas is the chosen demonstration market for this hypothetical case, not a client fact",
+    why: "“Owner decision” is this project's word for a choice its author made. The disclosure it carries — that the market is chosen, not given — is unchanged.",
+  },
+  {
     find: "Las Vegas is an owner decision for this hypothetical case, not a client fact",
     read: "Las Vegas is the chosen demonstration market for this hypothetical case, not a client fact",
     why: "“Owner decision” is this project's word for a choice its author made. The disclosure it carries — that the market is chosen, not given — is unchanged.",
@@ -84,6 +89,12 @@ export const GLOSSES: Gloss[] = [
     why: "The Engine is this project's name for the Decision Tool.",
   },
 
+  {
+    find: "proof capability is undocumented, so this is a consultant-led conditional proposal.",
+    read: "the product's technical substance is not documented, so this proposal is conditional on the client confirming it.",
+    why: "“Proof capability” is the framework's name for a layer and “consultant-led” is this project's word for who authored a recommendation. The condition itself — that the substance is undocumented — is unchanged.",
+  },
+
   /* ---- Source ids inside a client-facing line ------------------------ */
   {
     find: " (TLR-SRC-001)",
@@ -96,11 +107,49 @@ export const GLOSSES: Gloss[] = [
     why: "HCPB-1 is the internal code for that brief.",
   },
 
-  /* ---- One typo, in a disclosure ------------------------------------- */
+  /* ---- The disclosure, said once -------------------------------------
+     ONE CONCISE DISCLOSURE, which is what the owner asked for. The
+     approved line said the same thing four ways: a hypothetical project,
+     with a fictional client, not a commission, not published, drafted on
+     a date. "Hypothetical project" carries all of it for a reader, the
+     commission block names the client as a fictional persona two lines
+     below, and a draft date is a version number. The full approved
+     sentence is reproduced in Layer B under "Approved wording, as
+     written", as every glossed sentence is. */
   {
-    find: "not a Arc'teryx commission",
-    read: "not an Arc'teryx commission",
-    why: "An article, wrong in the approved file. It is a typo rather than a claim, and it sits in the disclosure a client reads first.",
+    find: " Fictional client, not a Nike commission.",
+    read: "",
+    why: "A second way of saying the project is hypothetical. The commission block names the client as a fictional persona.",
+  },
+  {
+    find: " Fictional client, not a Arc'teryx commission.",
+    read: "",
+    why: "A second way of saying the project is hypothetical. The commission block names the client as a fictional persona.",
+  },
+  {
+    find: " Fictional client, not an Arc'teryx commission.",
+    read: "",
+    why: "A second way of saying the project is hypothetical. The commission block names the client as a fictional persona.",
+  },
+  {
+    find: "; everything else is a consultant proposal or hypothetical client input",
+    read: "",
+    why: "The statement classification the research register uses. Every statement on the page already carries its own class in Layer B.",
+  },
+  {
+    find: " Fictional client, not a HOKA commission.",
+    read: "",
+    why: "A second way of saying the project is hypothetical. The commission block names the client as a fictional persona.",
+  },
+  {
+    find: " Draft 2026-11-30, for owner presentation; not published.",
+    read: "",
+    why: "A draft date and a distribution state — version history, not a condition a client acts on.",
+  },
+  {
+    find: " Not published.",
+    read: "",
+    why: "A distribution state. The page is the publication; saying it is not published on it is version history.",
   },
 
   /* ---- Internal document codes --------------------------------------- */
@@ -128,6 +177,17 @@ export const GLOSSES: Gloss[] = [
     find: "Nike approves HCPB-1,",
     read: "Nike approves the hypothetical product brief:",
     why: "HCPB-1 is the internal code for that brief. The condition itself is unchanged.",
+  },
+
+  /* LAST, AND DELIBERATELY. The entries above gloss the phrases HCPB-1
+     appears in, each with its own reading; this one catches the code
+     wherever else it turns up — a condition list, a note — after they
+     have had their turn. Layer B is not glossed, so the code survives
+     wherever the approved wording is quoted. */
+  {
+    find: "HCPB-1",
+    read: "the hypothetical product brief",
+    why: "The internal code for the hypothetical product brief.",
   },
 ];
 

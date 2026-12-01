@@ -265,7 +265,14 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
 
       <p className="s12__kicker">{c.kicker.text}</p>
       <h1 className="s12__title">{c.title.text}</h1>
-      <p className="s12__subtitle">{c.subtitle.text}</p>
+      {/* The subtitle is the approved recommendation sentence, and so is
+          the strategy panel two screens below. Printed in both places the
+          page says its one idea twice before a reader reaches anything
+          else, which is what the owner read as repetition. Where they are
+          the same sentence, only the panel prints it. */}
+      {!c.subtitle.text.startsWith(c.recommendation.head.replace(/\.$/, "")) && (
+        <p className="s12__subtitle">{c.subtitle.text}</p>
+      )}
       <p className="s12__disclosure">{c.disclosure.text}</p>
 
       {/* ---- 01 · The commission ---------------------------------------
@@ -307,7 +314,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         {c.recommendation.after && (
           <p className="s12__strategy-rest">{c.recommendation.after}</p>
         )}
-        <p className="s12__strategy-tag">{c.recommendation.tag}</p>
       </section>
 
       <div className="s12__after-strategy">
@@ -317,9 +323,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         {c.why.text !== c.recommendation.rest && (
           <p className="s12__why">{c.why.text}</p>
         )}
-        {/* The approval condition is not a footnote to the recommendation:
-            without it the recommendation becomes a different one. */}
-        <p className="s12__condition">{c.condition.text}</p>
       </div>
 
       {/* ---- The concept, where the case has one ------------------------ */}
@@ -351,7 +354,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
             ))}
           </div>
           <p className="s12__caption">{c.hypotheses.caption}</p>
-          <p className="s12__note">{c.hypotheses.item.text}</p>
         </section>
       )}
 
@@ -417,10 +419,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.translation && (
         <section className="s12__sec">
           <p className="s12__label">Experience Translation</p>
-          <p className="s12__lead">
-            Which design methods turn this recommendation into something
-            physical.
-          </p>
           <TranslationRow selection={c.translation} />
         </section>
       )}
@@ -434,18 +432,13 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
             it and never a step. Where no scene exists the diagram stands,
             so a case is never left without its journey. */}
         {scene ? (
-          <JourneyScenes
-            scene={scene}
-            nodes={c.journey.nodes}
-            note="Each scene is drawn from the same conceptual arrangement as the plan above. The steps, their order and their optional branches are the approved programme's own."
-          />
+          <JourneyScenes scene={scene} nodes={c.journey.nodes} />
         ) : (
           <JourneyDiagram nodes={c.journey.nodes} />
         )}
         {c.journey.slots && (
           <SlotRow slots={c.journey.slots} frame="s12__spatial-plate" />
         )}
-        <p className="s12__note">{c.journey.note.text}</p>
       </section>
 
       {/* ---- The outcome ------------------------------------------------ */}
@@ -464,6 +457,29 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       </section>
 
 
+      {/* ---- Project notes -----------------------------------------------
+          Everything a client would have to act on before this could be
+          built: a product approval, a rights check, a venue, a safety
+          review. They were a paragraph under the strategy panel and a
+          second copy inside the spatial section; collected here they read
+          as what they are — requirements of the proposal rather than
+          footnotes to it. The wording is the handoff's own. */}
+      {(c.conditions?.length || c.condition.text) && (
+        <section className="s12__sec s12__notes">
+          <p className="s12__label">Project notes</p>
+          {/* The list and the section-8 condition run say the same things
+              in two shapes. Where the list exists it is the clearer one;
+              where it does not, the run is all there is. */}
+          <ul className="s12__notes-list">
+            {(c.conditions?.length ? c.conditions : [c.condition.text])
+              .filter(Boolean)
+              .map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+          </ul>
+        </section>
+      )}
+
       {/* ---- The second reading ------------------------------------------
           Everything above is the proposal. Everything below is why it is
           that proposal: the brand reading it rests on, the research, the
@@ -473,12 +489,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           which, so it is a heading and not a rule. */}
       <section className="s12__sec s12__turn">
         <p className="s12__turn-label">The research and the method behind it</p>
-        <p className="s12__turn-lead">
-          The proposal above is the first reading. What follows is the
-          reasoning under it — the brand it is read from, the research it
-          rests on, the chain from objective to programme, and the drawings
-          the handoff specifies.
-        </p>
       </section>
 
       {/* ---- 03 · Brand identity and expression ------------------------- */}
@@ -486,7 +496,7 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <section className="s12__sec">
           <p className="s12__label">Brand identity and expression</p>
           {c.brandIdentity.status === "approved" && c.brandIdentity.item ? (
-            <p className="s12__lead">{c.brandIdentity.item.text}</p>
+            <p className="s12__body">{c.brandIdentity.item.text}</p>
           ) : (
             <Awaiting
               what="How this brand's own identity should be expressed in the experience."
@@ -558,11 +568,8 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           </li>
         </ol>
         <p className="s12__note">
-          The three are not one claim in three sizes. The first two describe a
-          design; the third describes a change in what a visitor understands,
-          which no experience here has been built to produce, let alone measured
-          producing. The instrument that would measure it is in the evaluation
-          plan below.
+          An intention is not a result: nothing here has been built, let alone
+          measured.
         </p>
       </section>
 
@@ -574,10 +581,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.frame && (
         <section className="s12__sec s12__sec--major">
           <p className="s12__label">Strategy to space</p>
-          <p className="s12__lead">
-            How the objective becomes a programme — and where the chain is not
-            yet complete.
-          </p>
           <StrategyToSpace
             objective={c.frame.objective.text}
             move={c.recommendation.head}
@@ -598,45 +601,12 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </section>
       )}
 
-      {/* ---- The drawing specifications ----------------------------------
-          What the handoff says each drawing has to show. The drawings it
-          actually supplied are published with the proposal above; these
-          are the written specifications behind them, and behind the ones
-          no drawing exists for. */}
-      {c.spatial && c.spatial.specs.length > 0 && (
-        <section className="s12__sec" id="spatial-specifications">
-          <p className="s12__label">Drawing specifications</p>
-          <p className="s12__note">{c.spatial.note}</p>
-          <dl className="sx-specs">
-            {c.spatial.specs.map((sp) => (
-              <div key={sp.label}>
-                <dt>{sp.label}</dt>
-                <dd>{sp.spec}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
       {/* ---- Visual references ------------------------------------------
           Pictures of things that exist, each labelled with what kind of
           claim it is. Optional: a case without an approved set shows
           nothing rather than a grid of plausible imagery. */}
       {c.references && (
         <VisualReferences refs={c.references.items} intro={c.references.intro} />
-      )}
-
-      {/* ---- 07 · Adjacency --------------------------------------------- */}
-      {c.adjacency && (
-        <section className="s12__sec">
-          <p className="s12__label">Programme adjacency</p>
-          <p className="s12__note">
-            The relations the Spatial Layout above is arranged from, stated as a
-            matrix. A matrix says which zones belong together and which are kept
-            apart and nothing about where or how big; the plan says where.
-          </p>
-          <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
-        </section>
       )}
 
       {/* ---- Layer B ----------------------------------------------------- */}
@@ -647,6 +617,41 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         {c.layerB.blocks.map((b, n) => (
           <Block key={`${b.title}-${n}`} b={b} />
         ))}
+
+        {/* ---- The technical record of the drawings ---------------------
+            The written specifications the handoff set, and the programme
+            relations the layout is arranged from. Both were sections on
+            the proposal itself and both were apparatus: a specification
+            is an instruction to a draughtsman and a matrix is a research
+            table. They are kept here, in the methodology archive, where
+            the rest of the working record lives.
+
+            THE MATRIX IS NOT THE PLAN, AND NOW SAYS WHICH IS WHICH. Its
+            relations are classed by kind — physically adjacent, within
+            sight, in sequence, kept apart — because a step following
+            another in time is not a thing standing next to another in
+            space, and reading one as the other is how a journey turns
+            into a floor plan nobody drew. */}
+        {c.spatial && c.spatial.specs.length > 0 && (
+          <Disclose title={`Drawing specifications (${c.spatial.specs.length})`}>
+            <dl className="sx-specs">
+              {c.spatial.specs.map((sp) => (
+                <div key={sp.label}>
+                  <dt>{sp.label}</dt>
+                  <dd>{sp.spec}</dd>
+                </div>
+              ))}
+            </dl>
+          </Disclose>
+        )}
+
+        {c.adjacency && (
+          <Disclose
+            title={`Programme relations (${c.adjacency.relations.length})`}
+          >
+            <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
+          </Disclose>
+        )}
 
         <Disclose title={`${c.layerB.sourcesTitle} (${c.layerB.sources.length})`}>
           {c.layerB.sourcesIntro && (

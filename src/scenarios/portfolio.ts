@@ -175,6 +175,24 @@ function firstItalic(md: string): string | null {
 const REQUIRED_ACTIVATION_SENTENCE =
   "Official event activation is not recommended under the currently documented access conditions.";
 
+/** THE HEADLINE IS THE CLAUSE BEFORE THE COLON.
+
+ *  The approved recommendation is one long sentence: the first clause is
+ *  the move, the second is how it is done. Set whole at display size it is
+ *  five lines of headline, which is what the owner read as a strategy
+ *  statement repeating itself down the page. Split at the colon it is a
+ *  headline and the opening sentence of the paragraph beneath it, and not
+ *  one word is dropped — the second clause simply moves down a size. */
+export function splitHeadline(head: string): { head: string; carry: string } {
+  const i = head.indexOf(": ");
+  if (i === -1 || i > 92) return { head, carry: "" };
+  const rest = head.slice(i + 2);
+  return {
+    head: `${head.slice(0, i)}.`,
+    carry: rest.charAt(0).toUpperCase() + rest.slice(1),
+  };
+}
+
 function recommendationHead(section5: string): string {
   const withoutCaveat = section5.replace(REQUIRED_ACTIVATION_SENTENCE, "").trim();
   const bold = firstBold(withoutCaveat);
@@ -376,6 +394,11 @@ function stripLeadingNumber(label: string): string {
 function relationOf(text: string): Relation {
   const t = text.toLowerCase();
   if (/apart|separated|away from|never adjacent|outside/.test(t)) return "apart";
+  /* A relation between places that are not in one room at all. Read
+     before `direct`, because "adjacent" inside a sentence about a
+     different venue is adjacency within that venue and not to here. */
+  if (/another (room|venue|site)|separate venue|different venue|distributed|redeploy|off-?site|elsewhere/.test(t))
+    return "distributed";
   if (/adjoin|adjacent|touching|next to|beside|first contact|directly/.test(t)) return "direct";
   return "near";
 }
@@ -410,7 +433,7 @@ export function adjacencyFor(e: PortfolioEntry): Adjacency {
   return {
     relations,
     basis:
-      `Read from the approved v2 spatial record (${e.stem}). Sequence relations are derived from the journey; the rest are the handoff's own stated relations.` +
+      `Read from the approved v2 spatial record (${e.stem}). A relation marked "in sequence" is derived from the journey and states only that one step follows another; every physical relation is the handoff's own stated wording.` +
       (unplaced > 0
         ? ` ${unplaced} further relation${unplaced === 1 ? "" : "s"} in the record name zones outside the journey and are listed in Layer B rather than placed on this matrix.`
         : ""),
@@ -587,6 +610,42 @@ ${s7}`;
   };
 }
 
+/** The case's own conditions, one per line.
+ *
+ *  They were a run-on paragraph under the strategy panel and a second
+ *  copy inside the spatial section. A client acts on these — a product
+ *  approval, a rights check, a safety review — so they are collected into
+ *  one list under one heading, in the handoff's own words. */
+export function conditionList(e: PortfolioEntry): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of e.spatial.conditions) {
+    /* Two kinds of entry in this list are not conditions a client acts
+       on: a production task for the owner ("Owner supplies hero image"),
+       and a bare version reference. Both are internal, and the full list
+       stays in Layer B. */
+    if (/^owner supplies/i.test(raw.trim())) continue;
+    const t = cr(raw)
+      /* The register's own furniture, which a client does not read: a
+         lettered route prefix, a version reference, an owner-decision
+         number, the framework's name for its own version state, and the
+         trail of source ids every condition in M03 carries. The full
+         entry, ids included, is in Layer B. */
+      .replace(/^[a-z]:\s*/i, "")
+      .replace(/\s*·\s*src:.*$/i, "")
+      .replace(/\s*\(v\d[\w.\s-]*\)/g, "")
+      .replace(/\s*\(owner decision[^)]*\)/gi, "")
+      .replace(/^Frozen Framework limitation:\s*/i, "")
+      .trim()
+      .replace(/^./, (ch) => ch.toUpperCase());
+    const text = /[.!?]$/.test(t) ? t : `${t}.`;
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    out.push(text);
+  }
+  return out;
+}
+
 function conditionsText(e: PortfolioEntry): string {
   const body = plain(sectionOf(e, 8));
   const m = body.match(/Conditions?:\s*([\s\S]*)$/);
@@ -623,7 +682,8 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
      restatement and the approved text is reproduced in Layer B. */
   const objective = CLIENT_OBJECTIVE[e.stem]?.read ?? cr(plain(sectionOf(e, 2)));
   const rec = sectionOf(e, 5);
-  const recHead = cr(recommendationHead(rec));
+  const split = splitHeadline(cr(recommendationHead(rec)));
+  const recHead = split.head;
   const heading = conceptHeading(e);
   const conceptTitle = heading.title;
   /* The rest of section 5 after the recommendation sentence: the concept
@@ -644,7 +704,7 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
     firstBullet === -1 ? recLines.join(" ") : recLines.slice(0, firstBullet).join(" ");
   const recAfter =
     lastBullet === -1 ? "" : cr(plain(recLines.slice(lastBullet + 1).join(" ")));
-  const recRest = cr(
+  const recRestBody = cr(
     plain(recBody)
       .replace(recommendationHead(rec), "")
       /* Section 5 closes with the concept title in italics, which is also
@@ -654,6 +714,8 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
       .replace(/\s{2,}/g, " ")
       .trim(),
   );
+  /* The clause the headline gave up opens the paragraph under it. */
+  const recRest = [split.carry, recRestBody].filter(Boolean).join(" ");
   const oe = offeredEnabled(e);
 
   const clientItem = item(e, "A1-client", "hypothetical client input", "hypothetical input", client);
@@ -707,6 +769,7 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
       tag: "A proposal from the practice · developed by hand, not produced by the Decision Tool",
     },
     why: item(e, "A5-why", "consultant proposal", "consultant proposal", recRest || recHead),
+    conditions: conditionList(e),
     condition: item(
       e,
       "A8-cond",
@@ -718,8 +781,6 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
     concept: {
       label: "The experience concept",
       item: item(e, "A5-concept", "consultant proposal", "consultant proposal", oe.offered || recRest || recHead),
-      caption:
-        "Conceptual only. No venue, footprint or dimension is proposed; the design scale is stated with the spatial principle.",
       slots: [],
     },
 

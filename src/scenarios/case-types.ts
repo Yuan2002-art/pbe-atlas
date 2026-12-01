@@ -233,6 +233,15 @@ export interface DevelopedCase {
   why: Item;
   condition: Item;
 
+  /** Project notes: the material, product-approval, rights and safety
+   *  conditions a client would act on, in the handoff's own words.
+   *
+   *  They used to run as a paragraph under the strategy panel and again
+   *  inside the spatial section. Consolidating them is the owner's
+   *  instruction and it is also the honest shape: a condition is not a
+   *  footnote to a recommendation, it is a requirement of it. */
+  conditions?: string[];
+
   /** A short concept statement with its own illustration slots. */
   concept?: { label: string; item: Item; caption?: string; slots: NamedSlot[] };
 

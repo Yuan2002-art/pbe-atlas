@@ -102,5 +102,3 @@ export function ScenePair({
   );
 }
 
-export const SCENE_CARD_NOTE =
-  "Conceptual plans and axonometrics, drawn by TLR from each case's approved programme and spatial principle. Not measured drawings, and not a venue survey — every room is an indicative extent.";

@@ -169,9 +169,9 @@ export const GLOSSES: Gloss[] = [
     why: "HCPB-1 is the internal code for the hypothetical product brief.",
   },
   {
-    find: "(once HCPB-1 is approved)",
-    read: "(once that product brief is approved)",
-    why: "HCPB-1 is the internal code for the hypothetical product brief.",
+    find: " (once HCPB-1 is approved)",
+    read: "",
+    why: "The product approval the concept is conditional on. It is a requirement rather than part of the idea, and it is stated in Project notes with the other conditions.",
   },
   {
     find: "Nike approves HCPB-1,",

@@ -10670,6 +10670,28 @@ body {
     padding: 0 16px clamp(3rem, 7vw, 6rem);
   }
 
+  /* ---- TWO MEASURES, IN REM, AND THE REASON THEY ARE NOT IN `ch` --------
+     `ch` is the width of a "0" IN THE ELEMENT'S OWN FONT SIZE, so one
+     number written in seven places produces seven different columns: 72ch
+     was 520px on a 12.5px note, 624px on a 16px list, 708px on a 17px
+     paragraph and 749px inside the strategy panel. Written down it looked
+     like one measure; on the page it was a ragged right edge with up to
+     230px of empty paper beside it, which is what the blue lines were
+     drawn against.
+
+     In rem both resolve to the same pixel width wherever they are used,
+     so the board has two vertical edges instead of seven: 44rem for text
+     a reader reads at length, 34rem for fine print, which has to stay
+     shorter because it is set smaller. Neither is ever wider than the
+     grid, so neither can wrap early.
+
+     DISPLAY TEXT IS NOT CAPPED AT ALL. A 34px lead runs 55 characters
+     across the full 944px column; capping it would manufacture exactly
+     the empty space this is correcting. The two values live in
+     `tokens.css` with the rest of the measurements, because the three
+     model landing pages use these same classes outside the board and a
+     token scoped to `.s12` would silently resolve to nothing there. */
+
   @media (min-width: 768px) { .s12-shell { padding-inline: 2.5rem; } }
 
   .s12-nav { padding-block: 1rem 0.5rem; }
@@ -10795,7 +10817,7 @@ body {
     font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
     line-height: 1.35;
     color: var(--ink);
-    max-width: 46ch;
+    max-width: var(--s12-text);
   }
 
   .s12__disclosure {
@@ -10803,7 +10825,7 @@ body {
     font-size: 13px;
     line-height: 1.55;
     color: var(--graphite);
-    max-width: 72ch;
+    max-width: var(--s12-fine);
   }
 
   /* ---- Sections ----------------------------------------------------------- */
@@ -10837,7 +10859,7 @@ body {
     font-size: 12.5px;
     line-height: 1.6;
     color: var(--graphite);
-    max-width: 72ch;
+    max-width: var(--s12-fine);
   }
 
   .s12__note--wide { margin-top: 0.875rem; }
@@ -10850,7 +10872,7 @@ body {
     font-size: clamp(0.9375rem, 1.9vw, 1.0625rem);
     line-height: 1.6;
     color: var(--ink);
-    max-width: 72ch;
+    max-width: var(--s12-text);
   }
 
   .s12__caption {
@@ -10858,6 +10880,7 @@ body {
     font-size: 13px;
     line-height: 1.55;
     color: var(--ink);
+    max-width: var(--s12-fine);
   }
 
   /* ---- The three insights ------------------------------------------------- */
@@ -10927,11 +10950,17 @@ body {
      The one element on the page that changes ground. It is the answer, and
      it should be the thing a reader's eye lands on from across a room. */
 
+  /* THE PANEL'S PADDING IS ITS MEASURE. The headline ran to the panel's
+     inner edge and the paragraph stopped 107px short of it, because the
+     headline had no cap and the paragraph had 72ch at 18px. They are both
+     uncapped now and the inset does the work instead, so the two share a
+     left and a right edge — which is what "the same internal padding"
+     means on a panel whose only structure is its padding. */
   .s12__strategy {
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
     background: var(--signal);
     color: var(--ink);
-    padding: clamp(1.5rem, 4vw, 2.75rem);
+    padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 5.5vw, 4.5rem);
   }
 
   .s12__label--on { color: color-mix(in srgb, var(--ink) 62%, transparent); }
@@ -10946,14 +10975,10 @@ body {
     text-wrap: balance;
   }
 
-  /* The headline and the paragraph under it sit on the same left edge and
-     run to the same right edge, which is what "the same internal padding"
-     means on a panel whose only structure is its padding. */
   .s12__strategy-rest {
     margin-top: 0.875rem;
     font-size: clamp(0.9375rem, 2vw, 1.125rem);
     line-height: 1.55;
-    max-width: 72ch;
   }
 
   /* The strands of a recommendation that names them. The approved section
@@ -10965,7 +10990,6 @@ body {
     list-style: none;
     display: grid;
     gap: 0.5rem;
-    max-width: 72ch;
   }
 
   .s12__strands li {
@@ -13323,6 +13347,10 @@ body {
     gap: 0.85rem;
     border-left: 3px solid var(--signal, var(--ink));
     padding-left: 1.1rem;
+    /* It had no cap at all and ran the full 944px column while the
+       paragraph above it stopped at 708 — the same ragged edge from the
+       other side. */
+    max-width: var(--s12-text);
   }
 
   .s12__principle dt {
@@ -16445,7 +16473,10 @@ body {
     list-style: none;
     display: grid;
     gap: 0.6rem;
-    max-width: 72ch;
+    /* 72ch here resolved against the list's own inherited 16px, not the
+       13.8px its items are set in, so the notes stopped 80px short of
+       every paragraph above them. */
+    max-width: var(--s12-text);
   }
 
   .s12__notes-list li {

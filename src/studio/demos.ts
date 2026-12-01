@@ -1,4 +1,9 @@
-import { encodeInput, type StrategyInput } from "@/strategy/engine/input";
+import {
+  EMPTY_INPUT,
+  encodeInput,
+  type StrategyInput,
+} from "@/strategy/engine/input";
+import { departures } from "@/studio/materiality";
 
 /* ===========================================================================
    The approved demonstration briefs, in one place.
@@ -216,39 +221,36 @@ export function demoById(id: string | null): Demo | null {
   return id ? DEMOS.find((d) => d.id === id) ?? null : null;
 }
 
-/** True where every value the brief set is still exactly what it set. A
- *  field the brief left alone is not compared — the brief made no claim
- *  about it, so the user filling it in is not a departure from the brief. */
-export function matchesBrief(demo: Demo, input: StrategyInput): boolean {
-  return (Object.keys(demo.input) as (keyof StrategyInput)[]).every(
-    (k) => input[k] === demo.input[k],
-  );
-}
-
-/* The engine's empty input, so a brief only has to name what it sets. One
-   copy, here, because a second one would drift. */
-export const EMPTY_INPUT: StrategyInput = {
-  brand: "",
-  brandFromAtlas: false,
-  brandRole: "",
-  proofCapability: "unknown",
-  culturalRole: "",
-  activity: "",
-  commitment: "unknown",
-  market: "",
-  marketNote: "",
-  objective: null,
-  objectiveSecondary: null,
-  price: "unknown",
-  paid: "unknown",
-  premiumIntent: "unknown",
-  conditionsOff: [],
-};
+/* The engine's own empty input, re-exported so a brief only has to name
+   what it sets. It used to be a second copy of the literal here, which is
+   exactly how a field added to the engine becomes a field this file never
+   compares. */
+export { EMPTY_INPUT };
 
 /** The brief as a complete input. */
 export function briefInput(demo: Demo): StrategyInput {
   return { ...EMPTY_INPUT, ...demo.input };
 }
+
+/* ---- What counts as a departure from the brief ----------------------------
+   The rule itself is in `materiality.ts`, because the Refine screen has to
+   apply the same one on every keystroke and a client component may not
+   reach this file's neighbours. */
+
+/** The material fields on which the current input differs from the brief —
+ *  the ones it set, and the ones it deliberately left empty. */
+export function departuresFrom(
+  demo: Demo,
+  input: StrategyInput,
+): (keyof StrategyInput)[] {
+  return departures(briefInput(demo), input);
+}
+
+/** True where the current input is still the approved brief. */
+export function matchesBrief(demo: Demo, input: StrategyInput): boolean {
+  return departuresFrom(demo, input).length === 0;
+}
+
 
 /** A link that loads the brief into the consultation, carrying the brief's
  *  identity so Discover can recognise it at the far end. */

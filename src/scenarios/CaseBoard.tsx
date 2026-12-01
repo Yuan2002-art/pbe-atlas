@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { AdjacencyMatrix } from "@/design/AdjacencyMatrix";
 import { Awaiting } from "@/design/Awaiting";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { JourneyScenes } from "@/design/JourneyScenes";
@@ -20,6 +19,7 @@ import {
   type Slot as SlotType,
   type StatementKind,
 } from "@/scenarios/case-types";
+import { proposalBlocks } from "@/scenarios/drawing-record";
 import { briefHref, demoById } from "@/studio/demos";
 
 /* ===========================================================================
@@ -172,7 +172,10 @@ function SlotRow({ slots, frame }: { slots: NamedSlot[]; frame: string }) {
   );
 }
 
-function Block({ b }: { b: LayerBBlock }) {
+/** One Layer B block, rendered. Exported because the drawing archive
+ *  renders the blocks this page filters out, and a second renderer for
+ *  the same shape is a second thing to keep in step. */
+export function Block({ b }: { b: LayerBBlock }) {
   return (
     <Disclose title={b.title}>
       {b.intro && <p className="s12b__quiet">{b.intro}</p>}
@@ -244,6 +247,13 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
      plan, the axonometric and the journey vignettes all come out of it —
      see `design/scene.ts` for why that is one object and not three. */
   const scene = sceneFor(c.id);
+
+  /* The handoff's supplied drawings, minus the programme-adjacency
+     flowcharts. Those are the same statement as the matrix in a different
+     notation, and the matrix is no longer on this page either. */
+  const supplied = (c.spatial?.drawings ?? []).filter(
+    (d) => !/adjacency/i.test(d.label),
+  );
 
   return (
     <article className="s12">
@@ -393,15 +403,17 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           should be looking at the space. */}
       {scene && <SpatialSet scene={scene} />}
 
-      {c.spatial && c.spatial.drawings.length > 0 && (
+      {/* The handoff's own drawings, where it supplied any — except the
+          programme-adjacency flowcharts, which are matrices and go to the
+          archive with the other two. */}
+      {c.spatial && supplied.length > 0 && (
         <details className="s12__supplied" id="spatial-exploration">
           <summary>
-            The diagrams supplied with the approved handoff (
-            {c.spatial.drawings.length})
+            The diagrams supplied with the approved handoff ({supplied.length})
           </summary>
           <p className="s12__note">{sentence(c.spatial.scale)}</p>
           <ul className="sx-grid">
-            {c.spatial.drawings.map((d) => (
+            {supplied.map((d) => (
               <li key={d.src}>
                 <figure>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -614,44 +626,22 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <p className="s12b__title">{c.layerB.title}</p>
         <p className="s12b__intro">{c.layerB.intro}</p>
 
-        {c.layerB.blocks.map((b, n) => (
+        {/* The handoff's drawing-specification block is not among them —
+            see `drawing-record.ts`. It is an instruction to a draughtsman
+            and it renders in full in the archive. */}
+        {proposalBlocks(c).map((b, n) => (
           <Block key={`${b.title}-${n}`} b={b} />
         ))}
 
-        {/* ---- The technical record of the drawings ---------------------
-            The written specifications the handoff set, and the programme
-            relations the layout is arranged from. Both were sections on
-            the proposal itself and both were apparatus: a specification
-            is an instruction to a draughtsman and a matrix is a research
-            table. They are kept here, in the methodology archive, where
-            the rest of the working record lives.
-
-            THE MATRIX IS NOT THE PLAN, AND NOW SAYS WHICH IS WHICH. Its
-            relations are classed by kind — physically adjacent, within
-            sight, in sequence, kept apart — because a step following
-            another in time is not a thing standing next to another in
-            space, and reading one as the other is how a journey turns
-            into a floor plan nobody drew. */}
-        {c.spatial && c.spatial.specs.length > 0 && (
-          <Disclose title={`Drawing specifications (${c.spatial.specs.length})`}>
-            <dl className="sx-specs">
-              {c.spatial.specs.map((sp) => (
-                <div key={sp.label}>
-                  <dt>{sp.label}</dt>
-                  <dd>{sp.spec}</dd>
-                </div>
-              ))}
-            </dl>
-          </Disclose>
-        )}
-
-        {c.adjacency && (
-          <Disclose
-            title={`Programme relations (${c.adjacency.relations.length})`}
-          >
-            <AdjacencyMatrix nodes={c.journey.nodes} adjacency={c.adjacency} />
-          </Disclose>
-        )}
+        {/* THE DRAWING RECORD IS NOT ON THIS PAGE AT ALL — see
+            `/methodology/drawings`. The written specifications and the
+            programme-relation matrix were a section on the proposal, then
+            a disclosure here, and both readings were wrong in the same
+            way: a specification is an instruction to a draughtsman and a
+            matrix is a research table. Neither is the proposal, and a
+            collapsed apparatus is still apparatus on the page. They are
+            kept in full in the archive, for all eleven cases at once,
+            where a reviewer can compare them. */}
 
         <Disclose title={`${c.layerB.sourcesTitle} (${c.layerB.sources.length})`}>
           {c.layerB.sourcesIntro && (
@@ -707,6 +697,18 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
             ))}
           </ul>
           <p className="s12b__quiet">{c.layerB.provenanceNote}</p>
+          {/* A pointer, not the record. The drawing specifications and the
+              programme relations are kept off every case page and held in
+              one archive instead, so they can be compared across the
+              eleven rather than read one page at a time. */}
+          <p className="s12b__para">
+            The drawing specifications and the programme relations behind this
+            layout are kept in the{" "}
+            <Link href="/methodology/drawings" className="s12b__link">
+              drawing and programme archive
+            </Link>
+            , with the other ten cases.
+          </p>
         </Disclose>
       </section>
 

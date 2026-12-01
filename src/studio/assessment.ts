@@ -142,12 +142,7 @@ export const FIELD_LABEL: Record<string, string> = {
   premiumIntent: "the premium intent",
 };
 
-/** The fields a brief set that the current input no longer matches. */
-export function changedFrom(
-  briefInputValues: Partial<StrategyInput>,
-  input: StrategyInput,
-): string[] {
-  return (Object.keys(briefInputValues) as (keyof StrategyInput)[])
-    .filter((k) => input[k] !== briefInputValues[k])
-    .map((k) => FIELD_LABEL[k] ?? String(k));
-}
+/* `changedFrom` used to live here and compared only the fields a brief
+   set. The comparison moved to `studio/materiality.ts`, where the Refine
+   screen can apply the same rule; this file keeps the labels, which is
+   all the Discover screen needed from it. */

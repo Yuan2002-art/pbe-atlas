@@ -1,16 +1,19 @@
 import { getFramework } from "../src/strategy/framework/package";
+import { decodeInput } from "../src/strategy/engine/input";
 import {
   DEMOS,
   DEMO_GROUPS,
   EMPTY_INPUT,
+  briefHref,
   briefInput,
   demoById,
   demosInGroup,
+  departuresFrom,
   matchesBrief,
 } from "../src/studio/demos";
 import { DEVELOPED } from "../src/scenarios/developed";
 import { developedById } from "../src/scenarios/developed";
-import { assess, changedFrom } from "../src/studio/assessment";
+import { assess, FIELD_LABEL } from "../src/studio/assessment";
 import { entryFor, plain } from "../src/scenarios/portfolio";
 
 /* ===========================================================================
@@ -42,6 +45,19 @@ function ok(cond: boolean, msg: string): void {
 for (const d of DEMOS) {
   const input = briefInput(d);
   ok(matchesBrief(d, input), `${d.id}: its own brief does not match itself`);
+
+  /* THE BRIEF HAS TO SURVIVE THE URL, which is the only way it ever
+     reaches the screen that compares it. Now that an unset field is
+     compared against empty, an encoder that dropped one and a decoder
+     that restored it as something else would close Path A for every
+     example without any other symptom. */
+  const url = new URL(`http://local${briefHref(d, "discover")}`);
+  const params: Record<string, string> = {};
+  url.searchParams.forEach((v, k) => (params[k] = v));
+  ok(
+    matchesBrief(d, decodeInput(params as never)),
+    `${d.id}: the brief does not survive its own link — Path A would never open`,
+  );
   if (!d.caseHref) continue;
   if (d.caseHref.startsWith("/scenarios/")) {
     const id = d.caseHref.slice("/scenarios/".length);
@@ -139,7 +155,7 @@ if (pkg.state.kind === "absent") {
       !matchesBrief(nike, miami),
       "Nike × F1: changing the market to Miami still matches the brief — the authored proposal would be returned for a question nobody asked",
     );
-    const changed = changedFrom(nike.input, miami);
+    const changed = departuresFrom(nike, miami).map((k) => FIELD_LABEL[k] ?? String(k));
     ok(
       changed.includes("the market"),
       `Nike × F1 → Miami: the changed field was reported as ${JSON.stringify(changed)}`,
@@ -158,6 +174,59 @@ if (pkg.state.kind === "absent") {
     ok(
       !matchesBrief(nike, EMPTY_INPUT),
       "Nike × F1: an empty consultation matches the approved brief",
+    );
+  }
+
+  /* ---- ADDING a material value counts as a departure too -----------------
+     The first version compared only the fields a brief had set, so a brief
+     that named no market handed back its developed answer however the user
+     filled that field in. S01-4 is the case that exposed it: the approved
+     record says the room is the client's to choose, so the brief leaves the
+     market empty on purpose. */
+
+  const open = demoById("s01-4");
+  if (!open) {
+    problems.push("the S01-4 example card is missing");
+  } else {
+    const input = briefInput(open);
+    ok(input.market === "", "S01-4: the brief is expected to leave the market unset");
+    ok(matchesBrief(open, input), "S01-4: its own brief does not match itself");
+
+    const withMarket = { ...input, market: "Miami" };
+    ok(
+      !matchesBrief(open, withMarket),
+      "S01-4: supplying a market the brief left unset still matches the brief — the developed answer would be returned for a context it was never written about",
+    );
+    const added = departuresFrom(open, withMarket).map((k) => FIELD_LABEL[k] ?? String(k));
+    ok(
+      added.includes("the market"),
+      `S01-4 + Miami: the added field was reported as ${JSON.stringify(added)}`,
+    );
+    ok(
+      matchesBrief(open, { ...withMarket, market: "" }),
+      "S01-4: clearing the market again does not reopen the developed-example pathway",
+    );
+
+    /* And the exemption, which has to be explicit to be trustworthy: the
+       two presentation fields do NOT close the example. */
+    ok(
+      matchesBrief(open, { ...input, marketNote: "a note the user typed" }),
+      "S01-4: a free-text market note is treated as a strategic change",
+    );
+    ok(
+      matchesBrief(open, { ...input, brandFromAtlas: !input.brandFromAtlas }),
+      "S01-4: how the brand name was entered is treated as a strategic change",
+    );
+    notes.push(
+      "Unset fields · adding a market to a brief that names none opens custom analysis; a market note and the brand source do not",
+    );
+  }
+
+  /* ---- Every brief still matches itself under the wider comparison ------- */
+  for (const d of DEMOS) {
+    ok(
+      matchesBrief(d, briefInput(d)),
+      `${d.id}: its own brief no longer matches itself under the material-field comparison`,
     );
   }
 }

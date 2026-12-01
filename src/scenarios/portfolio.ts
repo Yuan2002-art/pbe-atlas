@@ -874,8 +874,14 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
 
     spatial: spatialSection(e),
 
+    /* The chain's last link used to point at a disclosure further down
+       this page. The specifications are no longer on the page at all, so
+       it points at the archive entry for this case instead. */
     exploration: e.spatial.diagramSpecs.length
-      ? { href: "#spatial-exploration", label: "The approved diagram specifications" }
+      ? {
+          href: `/methodology/drawings#${e.caseId}`,
+          label: "The drawing record for this case",
+        }
       : undefined,
   };
 }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getAtlas } from "@/lib/queries";
 import { getFramework } from "@/strategy/framework/package";
 import { decodeInput, type SearchParams } from "@/strategy/engine/input";
-import { demoById } from "@/studio/demos";
+import { briefInput, demoById } from "@/studio/demos";
 import { Refine } from "@/studio/components/Refine";
 import { plainFor } from "@/studio/v4";
 
@@ -58,7 +58,10 @@ export default async function StudioRefine({
           ? {
               label: brief.label,
               sub: brief.sub,
-              values: brief.input,
+              /* The COMPLETE brief, empty fields included: a field the
+                 brief left blank is part of the context the developed
+                 answer was written for. */
+              values: briefInput(brief),
               hasCase: !!brief.caseHref,
             }
           : null

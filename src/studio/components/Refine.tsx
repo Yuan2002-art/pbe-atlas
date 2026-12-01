@@ -13,6 +13,7 @@ import {
   missingFields,
   type StrategyInput,
 } from "@/strategy/engine/input";
+import { departures } from "@/studio/materiality";
 import { needsTechnicalSubstance, technicalSubstanceOutstanding } from "@/studio/v4";
 
 /* ===========================================================================
@@ -53,8 +54,10 @@ export interface ObjectiveChip {
 export interface ExampleBrief {
   label: string;
   sub: string;
-  /** Exactly the values the brief set. */
-  values: Partial<StrategyInput>;
+  /** The brief as a COMPLETE input, not only the fields it set. A field
+   *  the brief left empty is part of the context the developed answer was
+   *  written for, so filling one in is a departure like any other. */
+  values: StrategyInput;
   /** Whether a developed proposal exists for it. */
   hasCase: boolean;
 }
@@ -94,16 +97,18 @@ export function Refine({
   /* WHICH PATHWAY THIS BUTTON OPENS, RECOMPUTED ON EVERY KEYSTROKE.
 
      A developed consultancy example answers the question its brief asked.
-     Change a value that brief set and it stops answering the question on
-     screen, so the button stops promising it: it becomes a custom
-     analysis, and the Decision Tool runs on what was actually supplied.
-     Put the value back and the example pathway returns — which falls out
-     of comparing rather than out of remembering what was pressed. */
-  const changed = example
-    ? (Object.keys(example.values) as (keyof StrategyInput)[]).filter(
-        (k) => input[k] !== example.values[k],
-      )
-    : [];
+     Change a strategically material value and it stops answering the
+     question on screen, so the button stops promising it: it becomes a
+     custom analysis, and the Decision Tool runs on what was actually
+     supplied. Put the value back and the example pathway returns — which
+     falls out of comparing rather than out of remembering what was
+     pressed.
+
+     ADDING a value counts too. A brief that leaves the market empty was
+     written about a case with no market named; typing one in is new
+     strategic context, not a detail. The two fields that are genuinely
+     presentation are named in `materiality.ts`, and nowhere else. */
+  const changed = example ? departures(example.values, input) : [];
   const onExample = !!example && example.hasCase && changed.length === 0;
   const selected = objectives.find((o) => o.key === input.objective) ?? null;
   const askProof = needsTechnicalSubstance(input);

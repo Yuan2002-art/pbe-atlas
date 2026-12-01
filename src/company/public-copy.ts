@@ -330,6 +330,7 @@ export const METHODOLOGY = {
   ],
   links: [
     { href: "/about", label: "How the Atlas classifies a case" },
+    { href: "/methodology/drawings", label: "Drawing and programme archive" },
     { href: "/research/gaps", label: "Where the evidence runs out" },
     { href: "/strategy", label: "How a decision is made" },
   ],

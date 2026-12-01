@@ -19,7 +19,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { glossNeedles } from "../src/scenarios/client-language";
+import { clientRead, glossNeedles } from "../src/scenarios/client-language";
+import { DEVELOPED } from "../src/scenarios/developed";
+import { plain } from "../src/scenarios/portfolio";
 
 const ROOT = process.cwd();
 const PKG = path.join(ROOT, "phase2-handoff");
@@ -160,6 +162,52 @@ function main() {
   } else {
     console.log("      phase2-handoff/ not installed — export used as-is");
   }
+
+  /* ---- NO CONDITION IS INHERITED FROM ANOTHER CASE ---------------------
+     Ten of the eleven proposals print "Official event activation is not
+     recommended under the currently documented access conditions", which
+     is exactly what a condition copied across a portfolio would look
+     like. It is not copied: each of the ten states it in its own package
+     record, two of them as the opening line of their section 5 and the
+     rest under their own access-and-operational constraints. The check
+     is the general form of that — every Project note a case prints has
+     to be text found in that case's own entry, and nowhere else is
+     consulted. */
+
+  /* The case's own record, read the way the page reads it: the rendered
+     note is the package's sentence with its internal identifiers glossed
+     away, so the record has to be glossed too before the two can be
+     compared. */
+  const byStem = new Map(
+    data.cases.map((c) => [c.stem.toUpperCase(), clientRead(JSON.stringify(c)).text.toLowerCase()]),
+  );
+  const STEM_OF: Record<string, string> = {
+    "s01-1": "S01-1", "s01-2": "S01-2", "s01-3": "S01-3", "s01-4": "S01-4",
+    "s01-5": "S01-5", "s02-1": "M02-ACG", "s02-2": "M02-ARCTERYX",
+    "s02-3": "M02-HOKA", "m03-c1": "M03-C1", "m03-c2": "M03-C2", "m03-c3": "M03-C3",
+  };
+  let notesChecked = 0;
+  for (const c of DEVELOPED) {
+    const stem = STEM_OF[c.id];
+    const own = stem ? byStem.get(stem) : undefined;
+    if (!own) {
+      problems.push(`${c.id}: no package entry to check its project notes against`);
+      continue;
+    }
+    for (const note of c.conditions ?? []) {
+      notesChecked += 1;
+      /* Compared on the first clause, because the rendered note is the
+         package's sentence with internal ids and source trails stripped
+         and its first letter raised. */
+      const needle = plain(note).split(/[;:.]/)[0].trim().toLowerCase();
+      if (needle.length > 12 && !own.includes(needle)) {
+        problems.push(
+          `${c.id}: the project note "${note.slice(0, 60)}…" is not in ${stem}'s own record — it may have been inherited from another case`,
+        );
+      }
+    }
+  }
+  console.log(`      ${notesChecked} project notes, each traced to its own case's record`);
 
   /* Each supplied drawing ships as a PNG and an SVG and the page renders
      the SVG, so counting files reported twice as many drawings as exist. */

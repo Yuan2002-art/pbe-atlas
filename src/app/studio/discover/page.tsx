@@ -16,8 +16,8 @@ import {
 import { StrategyBoard } from "@/strategy/board/Board";
 import { CaseBoard } from "@/scenarios/CaseBoard";
 import { developedById } from "@/scenarios/developed";
-import { assess, changedFrom } from "@/studio/assessment";
-import { briefHref, demoById, matchesBrief } from "@/studio/demos";
+import { assess, FIELD_LABEL } from "@/studio/assessment";
+import { briefHref, demoById, departuresFrom, matchesBrief } from "@/studio/demos";
 import { strategicStatement } from "@/studio/statement";
 import { PROOF_RULE, classify } from "@/studio/v4";
 
@@ -127,7 +127,12 @@ export default async function Discover({
       : [];
 
   /* Path B's offer. Named, muted, and explicitly not the answer. */
-  const changed = brief && !onBrief ? changedFrom(brief.input, input) : [];
+  /* Named from the same comparison that chose the pathway, so the banner
+     cannot list one thing and the pathway rest on another. */
+  const changed =
+    brief && !onBrief
+      ? departuresFrom(brief, input).map((k) => FIELD_LABEL[k] ?? String(k))
+      : [];
   const inspiration =
     brief && !onBrief && brief.caseHref
       ? [
@@ -289,6 +294,7 @@ export default async function Discover({
         }}
         experience={null}
         measurement={null}
+        detail={[...developed, ...inspiration]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
             Complete the context →
@@ -333,6 +339,8 @@ export default async function Discover({
               </ul>
             ),
           },
+          ...developed,
+          ...inspiration,
         ]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
@@ -670,6 +678,14 @@ export default async function Discover({
               },
             ]
           : []),
+        /* THE ONE SCREEN THAT FORGOT WHERE THE USER CAME FROM. Every other
+           outcome carries these two cards; the screen that actually
+           resolves to a recommendation did not, so a user who departed
+           from an approved example and got a real answer was never told
+           which example they had left. It only became reachable once an
+           added value started counting as a departure. */
+        ...developed,
+        ...inspiration,
         {
           title: "The full analysis",
           body: (

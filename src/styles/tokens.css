@@ -105,6 +105,17 @@
      with 1.65 line-height. Change this one value to change every record page;
      lower it if the lines start reading long. */
   --measure: 86ch;          /* prose line length                             */
+  /* The Strategy Board's two measures, IN REM AND NOT IN `ch` ON PURPOSE.
+     `ch` is the width of a "0" in the element's own font size, so one
+     number written in seven places produced seven different columns —
+     520px on a 12.5px note, 624px on a 16px list, 708px on a 17px
+     paragraph, 749px inside the strategy panel. In rem they are the same
+     pixel width wherever they appear, so the board has two right-hand
+     edges instead of seven. Display text is capped by neither: a 34px
+     lead runs 55 characters across the full column and capping it would
+     manufacture the empty space these are correcting. */
+  --s12-text: 44rem;        /* read at length: body, lists, principles       */
+  --s12-fine: 34rem;        /* fine print, which is set smaller              */
   --rail: 300px;            /* filter rail width                             */
   --panel-right: 136px;     /* map key + list button — one column, one width  */
   /* Editions-strip bars. Three, because colour here carries the edition's

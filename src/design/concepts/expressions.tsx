@@ -299,5 +299,11 @@ export const BRAND_EXPRESSIONS: Expression[] = [
   },
 ];
 
+/* THE STALE HALF OF THIS NOTE IS GONE. It said the brand-identity handoff
+   and the spatial principles had not arrived; the Phase 2 v2 package
+   supplies both, for all three, and a standing claim that outlives what it
+   described is the failure rule 10's corollary exists to catch. What
+   remains is what is still true: these are design explorations, and the
+   approved proposal is what leads each card. */
 export const EXPRESSIONS_NOTE =
-  "Design directions named by the owner in the Phase 2 creative brief and drawn here as design explorations. They are conceptual: no venue, footprint, dimension or engineering is proposed, and none of the three replaces the approved strategy on its case page. The approved brand-identity handoff and the approved spatial principles have still not arrived.";
+  "Each card leads with the approved proposal for that case — its spatial principle, its conceptual plan and its axonometric, all drawn at one projection and one graphic scale so the three can be read against each other. The expression study kept under each one is an earlier design exploration in the owner's named direction; it is conceptual, it proposes no venue, footprint, dimension or engineering, and it does not replace the approved strategy on its case page.";

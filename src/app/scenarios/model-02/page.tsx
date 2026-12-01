@@ -6,6 +6,7 @@ import { Axon, AxonKey } from "@/design/Axon";
 import { Plan } from "@/design/Plan";
 import { SceneAxon } from "@/design/SceneAxon";
 import { sceneFor } from "@/design/scenes";
+import { developedById } from "@/scenarios/developed";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
 import { Compare } from "@/scenarios/model-02/Compare";
@@ -75,6 +76,13 @@ function Plate({ slot, waiting }: { slot: SlotType; waiting: string }) {
       </figcaption>
     </figure>
   );
+}
+
+/** The handoff writes some of these as fragments inside a list, so they
+ *  arrive lowercase. Capitalising a quoted fragment is the one change this
+ *  page makes to approved text, and it changes no word. */
+function sentence(t: string): string {
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 }
 
 export default function Model02Page() {
@@ -166,85 +174,98 @@ export default function Model02Page() {
             </p>
 
             <div className="xp">
-              {BRAND_EXPRESSIONS.map((e) => (
-                <article key={e.id} className="xp__item">
-                  <header className="xp__head">
-                    <p className="xp__brand">{e.brand}</p>
-                    <h3 className="xp__direction">{e.direction}</h3>
-                  </header>
+              {BRAND_EXPRESSIONS.map((e) => {
+                const scene = sceneFor(e.id);
+                const c = developedById(e.id);
+                const concept = COMPARISON.find((x) => x.id === e.id)?.concept;
+                return (
+                  <article key={e.id} className="xp__item">
+                    <header className="xp__head">
+                      <p className="xp__brand">{e.brand}</p>
+                      <h3 className="xp__direction">{concept ?? e.direction}</h3>
+                    </header>
 
-                  {/* THE SAME PROJECTION AND THE SAME GRAPHIC SCALE ON
-                      ALL THREE, which is what makes them comparable: the
-                      plan and the axonometric are drawn from each case's
-                      own conceptual scene, at the one angle and the one
-                      scene-unit size the whole site uses. The earlier
-                      hand-drawn expression study is kept below, as a
-                      study — the same way an option board keeps the
-                      building-scale drawings it was reduced from. */}
-                  <figure className="xp__fig xp__fig--pair">
-                    {sceneFor(e.id) && (
-                      <>
-                        <Plan scene={sceneFor(e.id)!} compact />
-                        <SceneAxon scene={sceneFor(e.id)!} compact label={null} />
-                      </>
+                    {/* THE APPROVED PROPOSAL LEADS, AND THE EARLIER STUDY
+                        FOLLOWS IT. The expression studies below were drawn
+                        before the scale correction and before the three
+                        cases shared one conceptual scene, and their own
+                        descriptions are of a different geometry — two
+                        free-standing display walls where the approved HOKA
+                        case has displays on a curve. A caption describing
+                        one thing beside a drawing of another is the worst
+                        of both, so each card now leads with what the
+                        approved case says and keeps the study, whole and
+                        labelled, underneath. */}
+                    {scene && (
+                      <figure className="xp__fig xp__fig--pair">
+                        <Plan scene={scene} compact />
+                        <SceneAxon scene={scene} compact label={null} />
+                      </figure>
                     )}
-                  </figure>
 
-                  <p className="xp__idea">{e.idea}</p>
+                    {scene && <p className="xp__idea">{scene.principle}</p>}
 
-                  <dl className="xp__rows">
-                    <div>
-                      <dt>What is built</dt>
-                      <dd>{e.scale}</dd>
-                    </div>
-                    <div>
-                      <dt>What the visitor does</dt>
-                      <dd>{e.behaviour}</dd>
-                    </div>
-                    <div>
-                      <dt>Experience narrative</dt>
-                      <dd>{e.narrative}</dd>
-                    </div>
-                    <div>
-                      <dt>Why this is the brand, not a style</dt>
-                      <dd>{e.identity}</dd>
-                    </div>
-                  </dl>
-
-                  <p className="xp__mat-label">Material direction</p>
-                  <dl className="xp__mat">
-                    {e.material.map((m) => (
-                      <div key={m.label}>
-                        <dt>{m.label}</dt>
-                        <dd>{m.body}</dd>
+                    <dl className="xp__rows">
+                      {c?.spatial && (
+                        <div>
+                          <dt>What is built</dt>
+                          <dd>{sentence(c.spatial.scale)}</dd>
+                        </div>
+                      )}
+                      {c?.behaviour && (
+                        <div>
+                          <dt>What the visitor does</dt>
+                          <dd>{sentence(c.behaviour.text)}</dd>
+                        </div>
+                      )}
+                      <div>
+                        <dt>Experience narrative</dt>
+                        <dd>{e.narrative}</dd>
                       </div>
-                    ))}
-                  </dl>
+                      <div>
+                        <dt>Why this is the brand, not a style</dt>
+                        <dd>{e.identity}</dd>
+                      </div>
+                    </dl>
 
-                  <details className="xp__study">
-                    <summary>The first expression study for this brand</summary>
-                    <figure className="xp__fig">
-                      <Axon view={e.view}>{e.scene}</Axon>
-                    </figure>
-                    <p>
-                      Drawn before the three cases shared one conceptual scene. It is
-                      kept because it is where the brand reading came from, not
-                      because it is the current proposal.
-                    </p>
-                  </details>
+                    <details className="xp__study">
+                      <summary>
+                        The first expression study for this brand — {e.direction}
+                      </summary>
+                      <figure className="xp__fig">
+                        <Axon view={e.view}>{e.scene}</Axon>
+                      </figure>
+                      <p>{e.idea}</p>
+                      <p>{e.behaviour}</p>
+                      <dl className="xp__mat">
+                        {e.material.map((m) => (
+                          <div key={m.label}>
+                            <dt>{m.label}</dt>
+                            <dd>{m.body}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <p>
+                        Drawn before the scale correction and before the three cases
+                        shared one conceptual scene. It is kept because it is where the
+                        brand reading came from, not because it is the current
+                        proposal — the drawings above are.
+                      </p>
+                    </details>
 
-                  <p className="xp__go">
-                    <Link href={e.href} className="tlr-link">
-                      {e.code} — the approved case →
-                    </Link>
-                    {e.id === "s02-3" && (
-                      <Link href="/scenarios/exploration/cutaway-lab" className="tlr-link">
-                        Three spatial proposals for this case →
+                    <p className="xp__go">
+                      <Link href={e.href} className="tlr-link">
+                        {e.code} — the approved case →
                       </Link>
-                    )}
-                  </p>
-                </article>
-              ))}
+                      {e.id === "s02-3" && (
+                        <Link href="/scenarios/exploration/cutaway-lab" className="tlr-link">
+                          Three spatial proposals for this case →
+                        </Link>
+                      )}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
 
             <AxonKey />

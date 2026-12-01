@@ -1,0 +1,230 @@
+{
+  "case": "m03-c1",
+  "title": "Wall to Rock",
+  "model": "Model 03 · Arc'teryx · climbing",
+  "brief": {
+    "move": "Route A is the base — year-round independent climbing education inside the Abbot Kinney store.",
+    "principle": "Knowledge is the threshold to climbing: a portable workbench sits between the entrance and the existing wall, so every visit starts with inspection and preparation. Workshop materials, visible tools, honest wear on retired gear.",
+    "looking_for": [
+      "a workbench placed in the path of a door",
+      "tools left visible rather than stored",
+      "retired gear shown with its wear",
+      "a comparison rail of indoor against outdoor kit",
+      "an existing climbing wall as the end of a route",
+      "Venice and Abbot Kinney's own fabric",
+      "teaching posture rather than selling posture"
+    ]
+  },
+  "references": [
+    {
+      "id": "m03-c1-01",
+      "category": "hero",
+      "why": "A working bench inside a shop, staffed, with machines and material out: the whole move, photographed in a retail space.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+    },
+    {
+      "id": "m03-c1-02",
+      "category": "installation",
+      "why": "A single craft machine at work under a lamp on a shop floor — the smallest version of the workbench, and it still stops people.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+    },
+    {
+      "id": "m03-c1-03",
+      "category": "installation",
+      "why": "A comparison rail, built: like-for-like product held on tensioned cords so two things can be read against each other.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c1-04",
+      "category": "installation",
+      "why": "Components and finished product on one plinth against a flat field — the parts half of a teaching bench.",
+      "atlas": { "case": "rossignol-store-chamonix", "image": 0 }
+    },
+    {
+      "id": "m03-c1-05",
+      "category": "journey",
+      "why": "A visitor stopped at a panel in a store, reading before handling: the behaviour a threshold of knowledge has to produce.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+    },
+    {
+      "id": "m03-c1-06",
+      "category": "journey",
+      "why": "Staff kneeling to a seated visitor with the product between them — teaching posture, not counter posture.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+    },
+    {
+      "id": "m03-c1-07",
+      "category": "layout",
+      "why": "A conversation corner inside a larger room: low table, soft seating, the floor still visible past it.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+    },
+    {
+      "id": "m03-c1-08",
+      "category": "layout",
+      "why": "The brand's own store frontage dressed for a programme — what the Abbot Kinney threshold would be read from, outside.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 1 }
+    },
+    {
+      "id": "m03-c1-09",
+      "category": "artdirection",
+      "why": "Arc'teryx's own display type over rock, with its section words: the register for a care card and a bench panel.",
+      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+    },
+    {
+      "id": "m03-c1-10",
+      "category": "artdirection",
+      "why": "The brand setting a small card system — stickers, route strips, a dated lockup — that a Care Card Point would inherit.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 11 }
+    },
+    {
+      "id": "m03-c1-11",
+      "category": "materiality",
+      "why": "A plain counter under a continuous linear light, with a dividing wall behind it: the bench's lighting and its back, undecorated.",
+      "atlas": { "case": "rossignol-store-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c1-12",
+      "category": "materiality",
+      "why": "Small parts kept in open stacking baskets on a steel counter — how a bench stays legible while staying busy.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 4 }
+    },
+    {
+      "id": "m03-c1-13",
+      "category": "hypothesis",
+      "why": "The equipment the bench is about, laid out as a set: rope, harness, helmet, shoes, quickdraws and a belay device.",
+      "commons": {
+        "file": "Sport Climbing Equipment.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Climber.Ben.Johnson",
+        "shows": "A full set of sport climbing equipment laid out: rope, harness, helmet, shoes, quickdraws and belay device."
+      }
+    },
+    {
+      "id": "m03-c1-14",
+      "category": "product",
+      "why": "A harness shown as an object on its own — the inspection subject, at the scale a bench presents it.",
+      "commons": {
+        "file": "Baudrier.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Savant-fou",
+        "shows": "A climbing harness laid out flat, waist belt and leg loops visible."
+      }
+    },
+    {
+      "id": "m03-c1-15",
+      "category": "product",
+      "why": "A 1981 harness: honest wear and an obsolete design, which is exactly what a comparison rail is for.",
+      "commons": {
+        "file": "Climbing harness 1981.jpeg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Th. Voekler",
+        "shows": "A climbing harness of 1981, model LIBERO II."
+      }
+    },
+    {
+      "id": "m03-c1-16",
+      "category": "product",
+      "why": "An earlier harness type again — two generations side by side is the clearest teaching device the bench has.",
+      "commons": {
+        "file": "Abalakov belt K7NS1017.jpg",
+        "licence": "CC BY 3.0",
+        "author": "Nick4Penta",
+        "shows": "An Abalakov belt, a simple early climbing harness, photographed against a plain ground."
+      }
+    },
+    {
+      "id": "m03-c1-17",
+      "category": "product",
+      "why": "A belay device drawn against a harness as a diagram rather than photographed: how an inspection step is explained without words.",
+      "commons": {
+        "file": "Climbing harness and Belay Device.webp",
+        "licence": "CC BY 4.0",
+        "author": "Andy Kirkpatrick",
+        "shows": "A diagram of how a belay device attaches to a climbing harness."
+      }
+    },
+    {
+      "id": "m03-c1-18",
+      "category": "journey",
+      "why": "The step the workbench is placed in front of: a climber checking and adjusting their harness before going up.",
+      "commons": {
+        "file": "Climber prepares for rock climbing activity at indoor climbing gym.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Shixart1985",
+        "shows": "A person adjusting their climbing harness at an indoor climbing gym."
+      }
+    },
+    {
+      "id": "m03-c1-19",
+      "category": "layout",
+      "why": "An existing wall with mats below it: the end of the route, and the thing the bench must not block.",
+      "commons": {
+        "file": "Indoor Climbing Wall Bouldering Mats.jpg",
+        "licence": "CC BY 2.0",
+        "author": "amrufm",
+        "shows": "A bouldering section of an indoor climbing wall with matting across the floor."
+      }
+    },
+    {
+      "id": "m03-c1-20",
+      "category": "materiality",
+      "why": "Hand tools on a worn bench top: the honest surface this case keeps asking for, with nothing arranged.",
+      "commons": {
+        "file": "Various hand tools and hardware items scattered on an old green workbench in a workshop.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Shixart1985",
+        "shows": "Hammers, pliers and loose hardware on a worn green workbench."
+      }
+    },
+    {
+      "id": "m03-c1-21",
+      "category": "hero",
+      "why": "Abbot Kinney Boulevard's own fabric: low frontages and planting, which is the street the entrance opens onto.",
+      "commons": {
+        "file": "Restaurant at 1205 Abbot Kinney Blv, Venice, CA (24217937682).jpg",
+        "licence": "CC0",
+        "author": "www.Pixel.la Free Stock Photos",
+        "shows": "A single-storey frontage at 1205 Abbot Kinney Boulevard, Venice, California."
+      }
+    },
+    {
+      "id": "m03-c1-22",
+      "category": "installation",
+      "why": "The brand's own precedent for putting the work in the room: a service counter built so repairs happen in front of customers.",
+      "pointer": {
+        "url": "https://blog.arcteryx.com/news/arcteryx-opens-first-rebird-service-center-in-new-nyc-retail-location/",
+        "publisher": "Arc'teryx (brand blog)",
+        "title": "Arc'teryx opens first ReBIRD Service Center in new NYC retail location",
+        "shows": "The brand's announcement of a repair service centre inside a retail store."
+      }
+    },
+    {
+      "id": "m03-c1-23",
+      "category": "layout",
+      "why": "A second ReBIRD centre documented architecturally — counter, workshop and lounge in one plan. The nearest published layout.",
+      "pointer": {
+        "url": "https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/",
+        "publisher": "Interior Design",
+        "title": "Arc'teryx ReBIRD Service Center, Jilin City, China",
+        "shows": "Interior photography and a description of a service centre's counter and workshop."
+      }
+    },
+    {
+      "id": "m03-c1-24",
+      "category": "hypothesis",
+      "why": "The brand's own published repair scope — what can be done at a bench and what has to be sent away. The limit on what a workbench may promise.",
+      "pointer": {
+        "url": "https://arcteryx.com/rebird/repair/repair-services",
+        "publisher": "Arc'teryx",
+        "title": "ReBIRD repair services",
+        "shows": "The brand's list of repairs undertaken in store and by its repair centre."
+      }
+    },
+    {
+      "id": "m03-c1-rej-1",
+      "category": "artdirection",
+      "why": "Not adopted.",
+      "rejected": "Commons has a 1941 Edward Biberman mural, 'Abbot Kinney and the Story of Venice', in the Venice post office. It is public domain and on-topic for the street, but a historical mural under a climbing-education recommendation reads as local heritage borrowed for tone, which is décor and not what the case means by local."
+    }
+  ]
+}

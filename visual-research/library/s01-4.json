@@ -1,0 +1,200 @@
+{
+  "case": "s01-4",
+  "title": "Season One",
+  "model": "Model 01 · Nike × Formula 1",
+  "brief": {
+    "move": "Culture is the door; the human behind speed is the reason to return.",
+    "principle": "One familiar existing room each round; modular social table, role-and-kit wall, season archive and optional movement mat; packed away between rounds; retail outside the room.",
+    "looking_for": [
+      "one room used again and again",
+      "a long social table as the centre",
+      "a wall about roles and what they wear",
+      "an archive that grows across a season",
+      "furniture that packs away",
+      "returning rather than visiting",
+      "a screen used as a shared occasion"
+    ]
+  },
+  "references": [
+    {
+      "id": "s01-4-01",
+      "category": "hero",
+      "why": "A long table, low light and people staying: the social table doing the whole work of the room.",
+      "atlas": { "case": "dltdc-house-chamonix", "image": 0 }
+    },
+    {
+      "id": "s01-4-02",
+      "category": "installation",
+      "why": "A breakfast room read as a season room — one long table against a wall of open shelving that could hold an archive.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+    },
+    {
+      "id": "s01-4-03",
+      "category": "layout",
+      "why": "Chairs in a circle under pendants with a map on the wall: a familiar room arranged for talking, nothing built.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+    },
+    {
+      "id": "s01-4-04",
+      "category": "installation",
+      "why": "Three people at microphones around a table — the round format, and what it looks like when it is recorded.",
+      "atlas": { "case": "dltdc-house-chamonix", "image": 1 }
+    },
+    {
+      "id": "s01-4-05",
+      "category": "installation",
+      "why": "A season archive at full scale: a wall of dates, model names and collaged material that reads as accumulation.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+    },
+    {
+      "id": "s01-4-06",
+      "category": "installation",
+      "why": "The archive turning a corner with a lit slot at the end — how a growing wall stays legible in a small room.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+    },
+    {
+      "id": "s01-4-07",
+      "category": "hypothesis",
+      "why": "A role-and-kit wall already built: garments pinned behind glass beside a portrait of the person whose role they belong to.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 3 }
+    },
+    {
+      "id": "s01-4-08",
+      "category": "artdirection",
+      "why": "A round published as a dated card with its own portraits: the season's graphic unit, one per round.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 4 }
+    },
+    {
+      "id": "s01-4-09",
+      "category": "artdirection",
+      "why": "A whole season of rounds shown as one printed agenda — the device that makes a series feel like a series.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+    },
+    {
+      "id": "s01-4-10",
+      "category": "artdirection",
+      "why": "A dated card for a single evening session, built from a photograph and two lines of type. Repeatable by a client, round after round.",
+      "atlas": { "case": "nnormal-chamonix-race-week", "image": 2 }
+    },
+    {
+      "id": "s01-4-11",
+      "category": "journey",
+      "why": "A session on mats in a garden: the optional movement step, opt-in and unceremonious.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 1 }
+    },
+    {
+      "id": "s01-4-12",
+      "category": "journey",
+      "why": "A group standing in a circle on a slope, arms out — participation that needs no equipment and no stage.",
+      "atlas": { "case": "columbia-hike-society-summer-residency", "image": 4 }
+    },
+    {
+      "id": "s01-4-13",
+      "category": "journey",
+      "why": "Hands around a shared bowl at a wooden table: the register of a round that is about belonging rather than spectacle.",
+      "atlas": { "case": "columbia-hike-society-summer-residency", "image": 2 }
+    },
+    {
+      "id": "s01-4-14",
+      "category": "materiality",
+      "why": "A lounge made of rug, leather chairs and shelves — a familiar room, not a branded one.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 0 }
+    },
+    {
+      "id": "s01-4-15",
+      "category": "materiality",
+      "why": "Exposed timber, stone and soft seating in a let chalet: what the case means by an existing room the client already has.",
+      "atlas": { "case": "goldwin-motion-studies-vol-10-chamonix", "image": 0 }
+    },
+    {
+      "id": "s01-4-16",
+      "category": "layout",
+      "why": "A tall, plain room with a sofa, a low table of product and a rail: everything movable, nothing fixed.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+    },
+    {
+      "id": "s01-4-17",
+      "category": "product",
+      "why": "A visitor-written wall of small circular labels — a season archive that the room's own audience fills in.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+    },
+    {
+      "id": "s01-4-18",
+      "category": "hypothesis",
+      "why": "The series the rounds would follow, and the women driving in it: the reason to come back rather than the reason to come.",
+      "commons": {
+        "file": "2026 F1 Academy Shanghai - Hitech - Shi Wei - Qualifying.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Liauzh",
+        "shows": "A Hitech F1 Academy car in qualifying at Shanghai, 2026."
+      }
+    },
+    {
+      "id": "s01-4-19",
+      "category": "hypothesis",
+      "why": "Drivers talking to an audience without a car present — the human-behind-speed format, already run by the series.",
+      "commons": {
+        "file": "F1 Academy Fan Forum Singapore GP.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "TIB1245L",
+        "shows": "An F1 Academy fan forum at the 2024 Singapore Grand Prix, drivers seated on an outdoor stage."
+      }
+    },
+    {
+      "id": "s01-4-20",
+      "category": "product",
+      "why": "A single-seater on track, isolated: useful as the image the room deliberately does not lead with.",
+      "commons": {
+        "file": "Chiara Bättig - 2026 F1 Academy Silverstone.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Steve Gregory (User:Gasheadsteve)",
+        "shows": "An F1 Academy car on track at Silverstone, 2026."
+      }
+    },
+    {
+      "id": "s01-4-21",
+      "category": "hypothesis",
+      "why": "A driver photographed as a person in working clothes rather than in a car — the register the role-and-kit wall needs.",
+      "commons": {
+        "file": "Daniel Mckenzie Half Portrait.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Cruiser1989",
+        "shows": "A racing driver in a flameproof suit holding a helmet, waist up."
+      }
+    },
+    {
+      "id": "s01-4-22",
+      "category": "journey",
+      "why": "The sport's own argument for the festival rather than the race — the cultural door this case opens.",
+      "pointer": {
+        "url": "https://www.autosport.com/f1/news/how-f1-is-cultivating-the-festival-feel-for-fans-at-races/6574547/",
+        "publisher": "Autosport",
+        "title": "How F1 is cultivating the festival feel for fans at races",
+        "shows": "Reporting on how the sport programmes non-race content for fans."
+      }
+    },
+    {
+      "id": "s01-4-23",
+      "category": "layout",
+      "why": "A store built to be re-dressed through a year rather than once — the same returning logic, applied to retail.",
+      "pointer": {
+        "url": "https://www.emarketer.com/content/how-nike-customized-retail-spaces-engage-communities-fifa-world-cup-fans-with-its-x2-collection",
+        "publisher": "eMarketer",
+        "title": "How Nike customised retail spaces to engage communities",
+        "shows": "Analysis of Nike fitting a sport programme into existing community-facing stores."
+      }
+    },
+    {
+      "id": "s01-4-rej-1",
+      "category": "hero",
+      "why": "Not adopted.",
+      "rejected": "A grandstand crowd photograph was the obvious hero and is wrong for this case: the whole recommendation is that the room is not the race. The social table was chosen instead, from a case where it is the only thing in the picture."
+    },
+    {
+      "id": "s01-4-rej-2",
+      "category": "layout",
+      "why": "Not adopted.",
+      "rejected": "No market reference was collected on purpose. The approved record leaves the market unset because the room is the client's to choose, and a board full of one city's streets would quietly make that decision in pictures."
+    }
+  ]
+}

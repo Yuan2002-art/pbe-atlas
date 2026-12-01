@@ -1,0 +1,241 @@
+{
+  "case": "m03-c2",
+  "title": "Care & Conditions",
+  "model": "Model 03 · Arc'teryx · climbing",
+  "brief": {
+    "move": "An independent service-and-education programme for local climbers, held outside the Series week.",
+    "principle": "The working bench is the centre of the room and gathering forms around the work. Workshop surfaces, visible tools and thread, task light over the bench, worn gear honestly shown; warm, practical, unhurried. Packs away after.",
+    "looking_for": [
+      "a bench with a light over it as the centre of a room",
+      "people gathering around someone working",
+      "a drop-off shelf and a collection point",
+      "thread, needles and small tools in use",
+      "worn and failed gear shown honestly",
+      "a shared table beside the work, not away from it",
+      "a transportable room in a borrowed venue"
+    ]
+  },
+  "references": [
+    {
+      "id": "m03-c2-01",
+      "category": "hero",
+      "why": "A repair workshop staffed and open to a room: machines, thread and cut material, with people standing around the work.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+    },
+    {
+      "id": "m03-c2-02",
+      "category": "installation",
+      "why": "One machine, one lamp, one person: the smallest bench that still draws an audience in a public room.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+    },
+    {
+      "id": "m03-c2-03",
+      "category": "installation",
+      "why": "Small parts kept in open stacking baskets on a steel counter — the Care Station's storage problem, solved in public.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 4 }
+    },
+    {
+      "id": "m03-c2-04",
+      "category": "installation",
+      "why": "A long shared table against a wall of open shelving: the gathering half of the room, with the storage visible.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+    },
+    {
+      "id": "m03-c2-05",
+      "category": "layout",
+      "why": "Chairs in a circle under pendant lamps in a borrowed room — gathering made from furniture and light only.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c2-06",
+      "category": "layout",
+      "why": "A double-height room in an existing stone building with the equipment free-standing in it: a transportable programme's host.",
+      "atlas": { "case": "enduraw-performance-center", "image": 1 }
+    },
+    {
+      "id": "m03-c2-07",
+      "category": "journey",
+      "why": "Staff kneeling to a seated visitor over the product: the unhurried, one-to-one register this case runs on.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+    },
+    {
+      "id": "m03-c2-08",
+      "category": "journey",
+      "why": "A talk given to people seated low in a borrowed hall, nothing sold: the evening half of a care programme.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 1 }
+    },
+    {
+      "id": "m03-c2-09",
+      "category": "artdirection",
+      "why": "A week of sessions published as one printed agenda — how a short, independent programme announces itself without event branding.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c2-10",
+      "category": "artdirection",
+      "why": "Arc'teryx's own type over rock: the voice a care card and a referral note have to be written in.",
+      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+    },
+    {
+      "id": "m03-c2-11",
+      "category": "materiality",
+      "why": "Mud and wear treated as a finish rather than as damage — the attitude to worn gear that this case depends on.",
+      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 3 }
+    },
+    {
+      "id": "m03-c2-12",
+      "category": "hero",
+      "why": "A jeweller's bench with a task light over it and tools racked within reach: the clearest existing picture of this case's centre.",
+      "commons": {
+        "file": "Goldsmith toolbanch.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Vera de Kok",
+        "shows": "The working bench of a goldsmith in Cologne, tools racked above and across the bench top."
+      }
+    },
+    {
+      "id": "m03-c2-13",
+      "category": "installation",
+      "why": "The same bench from another angle — how little surface a precise job actually needs, and how much light.",
+      "commons": {
+        "file": "Goldsmith toolbanch2.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Vera de Kok",
+        "shows": "A second view of a goldsmith's bench and tools in Cologne."
+      }
+    },
+    {
+      "id": "m03-c2-14",
+      "category": "journey",
+      "why": "Someone working at the bench with the room around them: the posture gathering forms around.",
+      "commons": {
+        "file": "Goldsmith at work DSCN4626.JPG",
+        "licence": "Public domain",
+        "author": "Sokoljan",
+        "shows": "A goldsmith working at a bench."
+      }
+    },
+    {
+      "id": "m03-c2-15",
+      "category": "layout",
+      "why": "A workshop with several benches in a row under task lights — the expanded version, if the programme ever needs one.",
+      "commons": {
+        "file": "007 Diamond workshop in Amsterdam.jpg",
+        "licence": "CC BY 3.0",
+        "author": "Marek Ślusarczyk (Tupungato)",
+        "shows": "A diamond workshop in Amsterdam, benches in a row under lights."
+      }
+    },
+    {
+      "id": "m03-c2-16",
+      "category": "journey",
+      "why": "A cobbler mending a boot in the open: repair as a public act, with no counter between the work and the owner.",
+      "commons": {
+        "file": "A Cobbler mending a boot in Northern Ghana 01.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sir Amugi",
+        "shows": "A cobbler repairing a boot at a street workstation."
+      }
+    },
+    {
+      "id": "m03-c2-17",
+      "category": "layout",
+      "why": "A shoe-repair shopfront: the drop-off and collection relationship, in its oldest and plainest form.",
+      "commons": {
+        "file": "Butterfields Shoe Repairs - Victoria Road - geograph.org.uk - 1844547.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Betty Longbottom",
+        "shows": "A shoe repair shopfront on Victoria Road, signage above the window."
+      }
+    },
+    {
+      "id": "m03-c2-18",
+      "category": "product",
+      "why": "A carabiner with a broken pin, photographed plainly. Worn gear shown honestly is this case's whole teaching material.",
+      "commons": {
+        "file": "A carabiner (mummy clip) with a broken pin.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sima shimony",
+        "shows": "A climbing carabiner with a broken pin."
+      }
+    },
+    {
+      "id": "m03-c2-19",
+      "category": "product",
+      "why": "The inspection subject itself, laid flat: a harness is mostly webbing and stitching, which is what a bench can actually assess.",
+      "commons": {
+        "file": "Baudrier.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Savant-fou",
+        "shows": "A climbing harness laid out flat, waist belt and leg loops visible."
+      }
+    },
+    {
+      "id": "m03-c2-20",
+      "category": "materiality",
+      "why": "Buckles and rope close up: the textures a care station is working on, at the distance it works at.",
+      "commons": {
+        "file": "Buckles And Ropes - Flickr - Pentadact.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Tom Francis from Bath, UK",
+        "shows": "Climbing buckles and ropes close up."
+      }
+    },
+    {
+      "id": "m03-c2-21",
+      "category": "materiality",
+      "why": "Hand tools on a worn bench: the honest surface, with nothing arranged for a photograph.",
+      "commons": {
+        "file": "Hand touches metal tool on wooden workbench in a workshop.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Shixart1985",
+        "shows": "A hand reaching for a metal tool on a wooden workbench."
+      }
+    },
+    {
+      "id": "m03-c2-22",
+      "category": "hypothesis",
+      "why": "The brand's own repair scope: what a bench may promise on the day and what has to be referred on. The Referral Point's content.",
+      "pointer": {
+        "url": "https://arcteryx.com/rebird/repair/repair-services",
+        "publisher": "Arc'teryx",
+        "title": "ReBIRD repair services",
+        "shows": "The brand's published list of in-store and centre repairs."
+      }
+    },
+    {
+      "id": "m03-c2-23",
+      "category": "installation",
+      "why": "A service centre opened alongside a store, announced by the brand — the precedent for care as a programme rather than a counter.",
+      "pointer": {
+        "url": "https://blog.arcteryx.com/news/the-bird-reborn-arcteryx-returns-to-its-roots-with-new-pinnacle-hometown-store-and-rebird-service-center-in-kitsilano/",
+        "publisher": "Arc'teryx (brand blog)",
+        "title": "The bird reborn: new hometown store and ReBIRD Service Center in Kitsilano",
+        "shows": "The brand's announcement of a store with a ReBIRD service centre."
+      }
+    },
+    {
+      "id": "m03-c2-24",
+      "category": "layout",
+      "why": "An architectural account of a ReBIRD centre: an open counter format where the repair and washing are visible. The adjacency this case argues for.",
+      "pointer": {
+        "url": "https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/",
+        "publisher": "Interior Design",
+        "title": "Arc'teryx ReBIRD Service Center, Jilin City, China",
+        "shows": "Published photography of a service centre's counter, workshop and surrounding structures."
+      }
+    },
+    {
+      "id": "m03-c2-rej-1",
+      "category": "layout",
+      "why": "Not adopted.",
+      "rejected": "Commons has good photographs of the 2018 Climbing World Championships in Innsbruck. The case is explicit that the programme is held outside the Series week and uses no event names or hooks — an event photograph on the board would contradict the recommendation it sits under."
+    },
+    {
+      "id": "m03-c2-rej-2",
+      "category": "materiality",
+      "why": "Not adopted.",
+      "rejected": "Several sixteenth-century Ständebuch woodcuts of craft benches came back in the workbench search. They are public domain and compositionally close, but a historic woodcut under a contemporary service proposal reads as heritage styling, which is the opposite of 'practical and unhurried'."
+    }
+  ]
+}

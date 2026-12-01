@@ -15,7 +15,9 @@
     "check-strategy": "tsx scripts/check-strategy-engine.ts",
     "check-demonstration": "tsx scripts/check-demonstration.ts",
     "check-public-runtime": "tsx scripts/check-public-runtime.ts",
-    "build-portfolio": "tsx scripts/build-portfolio.ts"
+    "build-portfolio": "tsx scripts/build-portfolio.ts",
+    "visual-index": "tsx scripts/visual-index.ts",
+    "visual-boards": "tsx scripts/visual-index.ts && tsx scripts/visual-boards.ts"
   },
   "dependencies": {
     "d3-scale": "^4.0.3",

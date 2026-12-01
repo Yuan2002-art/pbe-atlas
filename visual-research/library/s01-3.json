@@ -1,0 +1,200 @@
+{
+  "case": "s01-3",
+  "title": "The Fan Commons",
+  "model": "Model 01 · Nike × Formula 1",
+  "brief": {
+    "move": "Go beyond the track, not onto it.",
+    "principle": "Porous threshold, a central commons, activity bays at the perimeter; temporary; retail, if any, outside.",
+    "looking_for": [
+      "an open edge onto a street",
+      "a room people gather in the middle of",
+      "activity bays around a perimeter",
+      "screens used socially, not as décor",
+      "free entry read from the outside",
+      "temporary structures in a city square",
+      "seating that invites staying"
+    ]
+  },
+  "references": [
+    {
+      "id": "s01-3-01",
+      "category": "hero",
+      "why": "A crowded floor under screens with people standing and talking rather than queueing — the commons condition, photographed.",
+      "atlas": { "case": "brooks-outernet-london", "image": 2 }
+    },
+    {
+      "id": "s01-3-02",
+      "category": "installation",
+      "why": "The screen turned almost black with colour in the ceiling: a screen that lights a room instead of commanding it.",
+      "atlas": { "case": "brooks-outernet-london", "image": 3 }
+    },
+    {
+      "id": "s01-3-03",
+      "category": "layout",
+      "why": "A venue whose street face is the invitation — the porous threshold read from outside, before anyone commits to entering.",
+      "atlas": { "case": "brooks-outernet-london", "image": 4 }
+    },
+    {
+      "id": "s01-3-04",
+      "category": "layout",
+      "why": "A booth open to the street with the activity on a raised deck: a perimeter bay that passers-by can watch without entering.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 0 }
+    },
+    {
+      "id": "s01-3-05",
+      "category": "journey",
+      "why": "The same bay in use — one person doing the activity, several watching and filming. The watching is the point.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 1 }
+    },
+    {
+      "id": "s01-3-06",
+      "category": "installation",
+      "why": "A move bay at its simplest: treadmills on a raised platform under a ceiling of screens.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 0 }
+    },
+    {
+      "id": "s01-3-07",
+      "category": "installation",
+      "why": "A screen wall that keeps score in public — how an activity bay produces an audience without a stage.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 1 }
+    },
+    {
+      "id": "s01-3-08",
+      "category": "journey",
+      "why": "An exchange bay: people seated low in a lit hall listening to a talk, with nothing being sold.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 1 }
+    },
+    {
+      "id": "s01-3-09",
+      "category": "journey",
+      "why": "A queue at a plain doorway with no product visible — what a free threshold looks like from the street.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 0 }
+    },
+    {
+      "id": "s01-3-10",
+      "category": "layout",
+      "why": "A temporary structure holding a whole programme on a city boulevard — scale reference for a race-weekend venue.",
+      "atlas": { "case": "zalando-runzone-berlin-2026", "image": 0 }
+    },
+    {
+      "id": "s01-3-11",
+      "category": "layout",
+      "why": "The same structure from above, wedged into an existing block: temporary, but sited rather than dropped.",
+      "atlas": { "case": "zalando-runzone-berlin-2026", "image": 1 }
+    },
+    {
+      "id": "s01-3-12",
+      "category": "installation",
+      "why": "A gathering room built from benches and bicycles inside an existing clubhouse — commons furniture, no structure.",
+      "atlas": { "case": "soar-rapha-clubhouse-berlin-2026", "image": 2 }
+    },
+    {
+      "id": "s01-3-13",
+      "category": "installation",
+      "why": "Chairs in a circle under pendant lamps with a map on the wall: the smallest possible commons, and it works.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+    },
+    {
+      "id": "s01-3-14",
+      "category": "materiality",
+      "why": "A branded interior where the colour is in the seating rather than on the walls — warmth without a takeover.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 8 }
+    },
+    {
+      "id": "s01-3-15",
+      "category": "journey",
+      "why": "A crowd gathered at an open door being briefed before going out together: arrival as a social event.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 5 }
+    },
+    {
+      "id": "s01-3-16",
+      "category": "artdirection",
+      "why": "A DJ in front of a wall-sized city map: local orientation used as the room's main graphic.",
+      "atlas": { "case": "hoka-marathon-hub-berlin-2026", "image": 1 }
+    },
+    {
+      "id": "s01-3-17",
+      "category": "artdirection",
+      "why": "A whole week's programme published as one printed panel — what the commons shows at its entrance.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+    },
+    {
+      "id": "s01-3-18",
+      "category": "journey",
+      "why": "An evening gathering on a deck and lawn: the commons at its least designed and most convincing.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 0 }
+    },
+    {
+      "id": "s01-3-19",
+      "category": "hypothesis",
+      "why": "Fans massed in the open around the sport — the audience the commons is for, away from a ticketed grandstand.",
+      "commons": {
+        "file": "UTMB 2021- Chamonix 74- giant screen for the first waves of departure VSGB.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Anthospace",
+        "shows": "A crowd waiting in a meadow at Chamonix in front of a giant screen before the start of UTMB 2021."
+      }
+    },
+    {
+      "id": "s01-3-20",
+      "category": "layout",
+      "why": "The city the brief names, at street level during the race: the context a free fan space would sit beside.",
+      "commons": {
+        "file": "2024 Las Vegas Grand Prix at the Sphere - Friday, November 22, Orbi.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Nascar9919",
+        "shows": "The Sphere in Las Vegas at night during the 2024 Grand Prix, its facade carrying a Grand Prix graphic."
+      }
+    },
+    {
+      "id": "s01-3-21",
+      "category": "hypothesis",
+      "why": "The fan forum format run by the sport itself: a stage, an audience and no barrier — useful as the thing to differ from.",
+      "commons": {
+        "file": "F1 Academy Fan Forum Singapore GP.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "TIB1245L",
+        "shows": "An F1 Academy fan forum at the 2024 Singapore Grand Prix, drivers seated on an outdoor stage."
+      }
+    },
+    {
+      "id": "s01-3-22",
+      "category": "layout",
+      "why": "A city-scale network of fan zones under one design lead — the nearest published precedent for the scale this case works at.",
+      "pointer": {
+        "url": "https://coolhunting.com/design/the-new-circuit-culture/",
+        "publisher": "Cool Hunting",
+        "title": "The new circuit culture",
+        "shows": "Design coverage of the Las Vegas Grand Prix fan zones and their citywide staging."
+      }
+    },
+    {
+      "id": "s01-3-23",
+      "category": "installation",
+      "why": "A three-floor fan zone in a working city building, with capacity and footfall published — rare hard numbers for this format.",
+      "pointer": {
+        "url": "https://oceanoutdoor.com/williams-f1-fan-zone-below-the-lights",
+        "publisher": "Ocean Outdoor",
+        "title": "Williams F1 fan zone below the lights",
+        "shows": "A case study of a team fan zone occupying three floors beneath Piccadilly Lights."
+      }
+    },
+    {
+      "id": "s01-3-24",
+      "category": "journey",
+      "why": "A survey of what brands actually build around a single Grand Prix — the competitive set this proposal sits in.",
+      "pointer": {
+        "url": "https://www.eventmarketer.com/article/f1-miami-2026-grand-prix-experiential/",
+        "publisher": "Event Marketer",
+        "title": "2026 F1 Miami Grand Prix: full-throttle experiences",
+        "shows": "Trade coverage of brand activations staged around the 2026 Miami Grand Prix."
+      }
+    },
+    {
+      "id": "s01-3-rej-1",
+      "category": "installation",
+      "why": "Not adopted.",
+      "rejected": "Commons has photographs of team hospitality units in the paddock. They are the opposite of a commons — ticketed, enclosed and branded — and the case's condition assumes no event access, so a paddock picture would misdescribe the proposal twice over."
+    }
+  ]
+}

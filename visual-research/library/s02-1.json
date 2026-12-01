@@ -1,0 +1,211 @@
+{
+  "case": "s02-1",
+  "title": "Built to Drain.",
+  "model": "Model 02 · Chamonix 2027 · Nike Running / ACG",
+  "brief": {
+    "move": "Built to Drain.",
+    "principle": "Thresholds of condition: street, wet, rough, dry gathering, built from modular, movable pieces; wet and dry kept apart. Temporary, private, non-event-branded; venue unknown.",
+    "looking_for": [
+      "water as a staged, controlled condition",
+      "a rough or loose ground surface indoors",
+      "a dry room that is clearly not the wet one",
+      "a fitting point where shoes are changed",
+      "mud and wear shown honestly on product",
+      "thresholds marked by floor and light",
+      "a private Chamonix building, not a village chalet"
+    ]
+  },
+  "references": [
+    {
+      "id": "s02-1-01",
+      "category": "hero",
+      "why": "A brand's own picture of a shoe standing in running water, published as the argument rather than as a styling device. The nearest thing in the Atlas to this case's whole idea.",
+      "atlas": { "case": "nnormal-chamonix-race-week", "image": 7 }
+    },
+    {
+      "id": "s02-1-02",
+      "category": "installation",
+      "why": "A staged test condition built open to the street, with the activity raised on a deck so it can be watched from outside.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 0 }
+    },
+    {
+      "id": "s02-1-03",
+      "category": "journey",
+      "why": "The same condition in use, watched and filmed: what a wet zone produces socially, not just technically.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 1 }
+    },
+    {
+      "id": "s02-1-04",
+      "category": "installation",
+      "why": "The fitting point, already built: racked shoes floor to ceiling and people seated to change into them.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 4 }
+    },
+    {
+      "id": "s02-1-05",
+      "category": "installation",
+      "why": "A demo-pair system run as a counter with its own explanatory panel — how a test is offered without a queue.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 2 }
+    },
+    {
+      "id": "s02-1-06",
+      "category": "layout",
+      "why": "A private, temporary two-storey timber building in the town: the venue type the condition sequence needs, and the scale of it.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 0 }
+    },
+    {
+      "id": "s02-1-07",
+      "category": "layout",
+      "why": "A brand holding a whole alpine building on a Chamonix street — the non-village, non-event-branded option, photographed.",
+      "atlas": { "case": "big-mountain-basecamp-chamonix", "image": 0 }
+    },
+    {
+      "id": "s02-1-08",
+      "category": "installation",
+      "why": "A threshold made with a lit disc and a painted floor circle instead of a wall: how to separate wet from dry without building one.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 1 }
+    },
+    {
+      "id": "s02-1-09",
+      "category": "product",
+      "why": "A single shoe suspended inside a glowing ring with its name on the display itself — one product, isolated, explained.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 6 }
+    },
+    {
+      "id": "s02-1-10",
+      "category": "materiality",
+      "why": "A built landscape of moss, fern and birch used as retail display: a rough zone that is made rather than photographed.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 2 }
+    },
+    {
+      "id": "s02-1-11",
+      "category": "materiality",
+      "why": "Mud-dyed product shown as a finish rather than as damage — the register for a case that claims wet is normal.",
+      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 3 }
+    },
+    {
+      "id": "s02-1-12",
+      "category": "product",
+      "why": "The same treatment on a shoe: what a grip bench's sample would actually look like after the condition it is about.",
+      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 4 }
+    },
+    {
+      "id": "s02-1-13",
+      "category": "hypothesis",
+      "why": "A group running a wet path, published by the brand: the condition outdoors, which the installation stages indoors.",
+      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 2 }
+    },
+    {
+      "id": "s02-1-14",
+      "category": "product",
+      "why": "An outsole photographed as a technical surface with its grip system named — the Grip Bench's subject.",
+      "atlas": { "case": "the-north-face-basecamp-chamonix", "image": 7 }
+    },
+    {
+      "id": "s02-1-15",
+      "category": "installation",
+      "why": "A dry gathering room with a host and a long surface: Base Camp, built, and recognisably apart from any test area.",
+      "atlas": { "case": "enduraw-performance-center", "image": 1 }
+    },
+    {
+      "id": "s02-1-16",
+      "category": "installation",
+      "why": "A controlled test rig against rough stone piers — the two conditions this case keeps apart, in one existing room.",
+      "atlas": { "case": "enduraw-performance-center", "image": 0 }
+    },
+    {
+      "id": "s02-1-17",
+      "category": "journey",
+      "why": "The street front: a planted path and a flag, with the building behind it giving nothing away.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 0 }
+    },
+    {
+      "id": "s02-1-18",
+      "category": "materiality",
+      "why": "Water moving over stone, close and at speed — the Water Column's reference, and the sound of it.",
+      "commons": {
+        "file": "Water running over stones, Moinhos da Tramaga, Ponte de Sor, Portugal julesvernex2.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Jules Verne Times Two",
+        "shows": "Water running fast over a bed of stones."
+      }
+    },
+    {
+      "id": "s02-1-19",
+      "category": "journey",
+      "why": "A dry gathering at a mountain refuge mid-race: the thing Base Camp is modelled on, with the warmth doing the work.",
+      "commons": {
+        "file": "UTMB 2021- Some runners take a break at the Bonatti refuge- 2025m UPEMPC.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Anthospace",
+        "shows": "Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021."
+      }
+    },
+    {
+      "id": "s02-1-20",
+      "category": "journey",
+      "why": "An assistance zone during the race: crowded, functional, and exactly the atmosphere a private venue is meant to avoid.",
+      "commons": {
+        "file": "UTMB 2021- Assistance zone for runners' relatives at the Trient refreshment post- Km 143,5 PBAPM.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Anthospace",
+        "shows": "The assistance zone for runners' supporters at the Trient refreshment post, UTMB 2021."
+      }
+    },
+    {
+      "id": "s02-1-21",
+      "category": "layout",
+      "why": "Chamonix's own street fabric: stone, shutters and narrow frontages, which is what a private venue has to sit inside.",
+      "commons": {
+        "file": "Chamonix 035.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Arnaud 25",
+        "shows": "Streets in Chamonix-Mont-Blanc, alpine frontages with balconies."
+      }
+    },
+    {
+      "id": "s02-1-22",
+      "category": "hypothesis",
+      "why": "Nike's own explanation of designing for conditions, in its own words — the tone limit for anything this case says about drainage.",
+      "pointer": {
+        "url": "https://about.nike.com/newsroom/releases/how-acg-designs-for-all-conditions",
+        "publisher": "Nike, Inc. newsroom",
+        "title": "How ACG designs for all conditions",
+        "shows": "Nike's account of how ACG products are designed around weather and terrain."
+      }
+    },
+    {
+      "id": "s02-1-23",
+      "category": "product",
+      "why": "A materials partner's piece on the same line. Useful for how a membrane is illustrated — not as evidence of drainage, which this case's own record leaves unresolved.",
+      "pointer": {
+        "url": "https://www.gore-tex.com/studio/vol-5/ch-2/nike-acg",
+        "publisher": "GORE-TEX Studio",
+        "title": "Six Stories Vol. 5, Chapter 2 — Nike ACG",
+        "shows": "A materials supplier's feature on footwear technologies in the Nike ACG line."
+      }
+    },
+    {
+      "id": "s02-1-24",
+      "category": "render",
+      "why": "A published first look that photographs an ACG upper as construction. A drawing reference for the Wet Zone's explanatory panel.",
+      "pointer": {
+        "url": "https://thesolesupplier.co.uk/news/the-new-king-of-the-trail-a-first-look-at-the-nike-acg-ultrafly/",
+        "publisher": "The Sole Supplier",
+        "title": "A first look at the Nike ACG Ultrafly",
+        "shows": "Trade coverage photographing the upper and sole of an ACG trail shoe."
+      }
+    },
+    {
+      "id": "s02-1-rej-1",
+      "category": "product",
+      "why": "Not adopted.",
+      "rejected": "Several reviews describe drainage behaviour for ACG models other than the one this case names. Carrying one onto the board would let a different shoe's property stand in for the one whose plate description the record says is still unresolved."
+    },
+    {
+      "id": "s02-1-rej-2",
+      "category": "layout",
+      "why": "Not adopted.",
+      "rejected": "The Ultra-Trail Village stand plans in the Atlas are the clearest layout drawings available for Chamonix race week. They are village plots, and this case is explicitly a private, non-event venue — using them would illustrate the option the recommendation rejects."
+    }
+  ]
+}

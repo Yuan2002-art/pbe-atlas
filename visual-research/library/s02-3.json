@@ -1,0 +1,195 @@
+{
+  "case": "s02-3",
+  "title": "Open the Race Shoe.",
+  "model": "Model 02 · Chamonix 2027 · HOKA",
+  "brief": {
+    "move": "Open the Race Shoe.",
+    "principle": "A route through a section, made of furniture: displays at hand height along one gentle curve, ending in low gathering platforms. A compact and an expanded arrangement are both hypothetical.",
+    "looking_for": [
+      "a shoe opened up into its parts",
+      "displays at hand height, free-standing",
+      "a curved route made only of furniture",
+      "low platforms people sit on",
+      "a compact and an expanded version of one kit",
+      "the brand's own race-week architecture",
+      "outsole, midsole and fit as three stations"
+    ]
+  },
+  "references": [
+    {
+      "id": "s02-3-01",
+      "category": "hero",
+      "why": "The brand's own race-week building, open timber and two storeys — the architecture this case works inside and at a fraction of.",
+      "atlas": { "case": "hoka-utmb-mont-blanc-ecosystem", "image": 3 }
+    },
+    {
+      "id": "s02-3-02",
+      "category": "installation",
+      "why": "A row of lit glass cases each holding one shoe against a printed wall: the parts route, in its built form.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 3 }
+    },
+    {
+      "id": "s02-3-03",
+      "category": "installation",
+      "why": "One shoe mounted flat on a coloured panel beside the rock it was made for — a single station, fully resolved.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 10 }
+    },
+    {
+      "id": "s02-3-04",
+      "category": "installation",
+      "why": "The demo counter with its own panel of instructions: the Fit Display's operational half.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 2 }
+    },
+    {
+      "id": "s02-3-05",
+      "category": "journey",
+      "why": "Visitors moving between lit cases in a darkened room, lit only by what they are looking into.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 12 }
+    },
+    {
+      "id": "s02-3-06",
+      "category": "installation",
+      "why": "A shoe suspended inside a glowing ring, captioned on the display itself: a free-standing station at hand height.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 6 }
+    },
+    {
+      "id": "s02-3-07",
+      "category": "installation",
+      "why": "A lit disc holding one shoe with a painted floor circle beneath it — a station that defines its own ground without a wall.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 1 }
+    },
+    {
+      "id": "s02-3-08",
+      "category": "product",
+      "why": "An outsole photographed as a technical surface, grip system named: the Ground Display's subject.",
+      "atlas": { "case": "the-north-face-basecamp-chamonix", "image": 7 }
+    },
+    {
+      "id": "s02-3-09",
+      "category": "product",
+      "why": "The same shoe in profile with its integrated upper visible — the Fit Display's subject, from the same source.",
+      "atlas": { "case": "the-north-face-basecamp-chamonix", "image": 6 }
+    },
+    {
+      "id": "s02-3-10",
+      "category": "product",
+      "why": "A race shoe shot flat on white: the plain plate a parts route needs between its staged ones.",
+      "atlas": { "case": "nnormal-chamonix-race-week-2024", "image": 2 }
+    },
+    {
+      "id": "s02-3-11",
+      "category": "render",
+      "why": "A brand rendering the geometry of its own material rather than photographing it — the Midsole Display's drawing problem, already solved once.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 3 }
+    },
+    {
+      "id": "s02-3-12",
+      "category": "layout",
+      "why": "A single plinth of components and finished product against a flat field: a parts station with nothing around it.",
+      "atlas": { "case": "rossignol-store-chamonix", "image": 0 }
+    },
+    {
+      "id": "s02-3-13",
+      "category": "installation",
+      "why": "An A-frame pavilion the same brand built for another race: the expanded arrangement's scale, and its timber language.",
+      "atlas": { "case": "hoka-flylab-trail-western-states-2026", "image": 0 }
+    },
+    {
+      "id": "s02-3-14",
+      "category": "materiality",
+      "why": "Pale timber lining with shoes set into it and a mark below: how a route's surfaces stay warm while staying flat.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 6 }
+    },
+    {
+      "id": "s02-3-15",
+      "category": "journey",
+      "why": "Low gathering, done without furniture design: people seated low along a product wall while staff kneel to them.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 2 }
+    },
+    {
+      "id": "s02-3-16",
+      "category": "journey",
+      "why": "The try-on moment at its most ordinary — a box, a lace, two people at floor level.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+    },
+    {
+      "id": "s02-3-17",
+      "category": "artdirection",
+      "why": "The brand's own race-week key art as a tiled panel of dated events: the Arrival Object's graphic register.",
+      "atlas": { "case": "hoka-flylab-trail-western-states-2026", "image": 1 }
+    },
+    {
+      "id": "s02-3-18",
+      "category": "layout",
+      "why": "The organiser's own plan of the village the expanded arrangement would have to fit: numbered plots, fixed footprints.",
+      "atlas": { "case": "ultra-trail-village-chamonix", "image": 1 }
+    },
+    {
+      "id": "s02-3-19",
+      "category": "layout",
+      "why": "The organiser's rules for dressing a chalet — the real constraint on any expanded arrangement, with photographs of what others did.",
+      "atlas": { "case": "ultra-trail-village-chamonix", "image": 3 }
+    },
+    {
+      "id": "s02-3-20",
+      "category": "hypothesis",
+      "why": "The terrain the three stations are about, at the scale a visitor never sees it from.",
+      "commons": {
+        "file": "Chamonix valley and Mont Blanc.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Robbie Shade",
+        "shows": "The Chamonix valley with the Mont Blanc massif behind."
+      }
+    },
+    {
+      "id": "s02-3-21",
+      "category": "journey",
+      "why": "The race-week street outside: the crowd density a free-standing furniture route has to survive.",
+      "commons": {
+        "file": "UTMB 2015 Starting Line.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "BeatPitch",
+        "shows": "The UTMB start line in Chamonix, runners packed behind the arch."
+      }
+    },
+    {
+      "id": "s02-3-22",
+      "category": "materiality",
+      "why": "Wet rock and moving water: the Terrain Modules' subject, and the thing a moulded sample has to be convincing against.",
+      "commons": {
+        "file": "Water running over stones, Moinhos da Tramaga, Ponte de Sor, Portugal julesvernex2.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Jules Verne Times Two",
+        "shows": "Water running fast over a bed of stones."
+      }
+    },
+    {
+      "id": "s02-3-23",
+      "category": "product",
+      "why": "An independent review that photographs the named shoe's plate, foam and outsole as construction. The reference for what 'opened' means in practice.",
+      "pointer": {
+        "url": "https://believeintherun.com/shoe-reviews/hoka-tecton-x-4-review/",
+        "publisher": "Believe in the Run",
+        "title": "HOKA Tecton X 4 review",
+        "shows": "Detailed independent photography of the shoe's midsole, plate and outsole."
+      }
+    },
+    {
+      "id": "s02-3-24",
+      "category": "render",
+      "why": "A second independent review of the same shoe, with different lighting and angles — useful for how many views a parts route actually needs.",
+      "pointer": {
+        "url": "https://blisterreview.com/gear-reviews/running-reviews/running-shoes/hoka-tecton-x-4",
+        "publisher": "Blister Review",
+        "title": "HOKA Tecton X 4",
+        "shows": "Independent review photography and construction analysis of the same shoe."
+      }
+    },
+    {
+      "id": "s02-3-rej-1",
+      "category": "product",
+      "why": "Not adopted.",
+      "rejected": "A cutaway sample of the named shoe does not exist in any published source found. The case's own condition is that samples are client-supplied, so the board carries construction photography and a drawing reference instead of pretending a cutaway has been seen."
+    }
+  ]
+}

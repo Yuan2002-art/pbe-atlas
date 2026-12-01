@@ -1,0 +1,194 @@
+{
+  "case": "s01-1",
+  "title": "One Frame, Many Doors",
+  "model": "Model 01 · Nike × Formula 1",
+  "brief": {
+    "move": "Treat F1 as a temporary, calendar-led layer, not a permanent destination.",
+    "principle": "A compact, identical story core travels the calendar; a local edge wraps it and changes per city; a portion of the floor, not a takeover; installed for the race window and removed after.",
+    "looking_for": [
+      "a brand layer inside someone else's floor",
+      "a travelling core that stays the same",
+      "a local edge that changes per city",
+      "packable display kit",
+      "story walls and reading panels",
+      "race-week art direction",
+      "thresholds marked without a wall"
+    ]
+  },
+  "references": [
+    {
+      "id": "s01-1-01",
+      "category": "hero",
+      "why": "The clearest existing picture of the whole move: a brand running its own frame inside a host retailer's floor, taking a portion of it and no more.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 0 }
+    },
+    {
+      "id": "s01-1-02",
+      "category": "layout",
+      "why": "A permanent store with one corner given over to a different, lit, self-contained idea — the proportion the principle asks for.",
+      "atlas": { "case": "puma-the-high-point-boston-2025", "image": 1 }
+    },
+    {
+      "id": "s01-1-03",
+      "category": "layout",
+      "why": "The host floor read from further back: free-standing pieces on an existing stone floor, nothing fixed to the building.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 5 }
+    },
+    {
+      "id": "s01-1-04",
+      "category": "installation",
+      "why": "A story core as a single continuous wall of panels and dates — the thing that would travel unchanged from city to city.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+    },
+    {
+      "id": "s01-1-05",
+      "category": "installation",
+      "why": "The same wall turning a corner, which is the detail that decides whether a travelling core fits a floor it was not measured for.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+    },
+    {
+      "id": "s01-1-06",
+      "category": "installation",
+      "why": "Product held on tensioned cords rather than on built shelving: a display that packs flat and re-tensions anywhere.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 2 }
+    },
+    {
+      "id": "s01-1-07",
+      "category": "installation",
+      "why": "A kit that reads as logistics rather than as architecture — pallets and conveyor, installed and removed.",
+      "atlas": { "case": "saucony-rush-delivery-depot-london", "image": 0 }
+    },
+    {
+      "id": "s01-1-08",
+      "category": "installation",
+      "why": "A free-standing lightbox over a plinth: one object doing the work of a room, which is what a core has to be.",
+      "atlas": { "case": "new-balance-london-run-house", "image": 0 }
+    },
+    {
+      "id": "s01-1-09",
+      "category": "materiality",
+      "why": "Dark timber, one lit disc and a painted floor circle — a threshold made by light and floor marking rather than by a partition.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 1 }
+    },
+    {
+      "id": "s01-1-10",
+      "category": "materiality",
+      "why": "Pale timber lining with product set directly into it: warm, workshop-like, and demountable.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 6 }
+    },
+    {
+      "id": "s01-1-11",
+      "category": "journey",
+      "why": "Two visitors stopped at a backlit panel — the behaviour the story core has to produce, photographed.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+    },
+    {
+      "id": "s01-1-12",
+      "category": "journey",
+      "why": "Visitors seated low at a product wall: the product point at the end of the sequence, not at the start.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 2 }
+    },
+    {
+      "id": "s01-1-13",
+      "category": "artdirection",
+      "why": "The local edge made literal: a counter printing city-specific graphics inside an otherwise identical brand frame.",
+      "atlas": { "case": "lululemon-print-shop-sydney", "image": 0 }
+    },
+    {
+      "id": "s01-1-14",
+      "category": "artdirection",
+      "why": "A wall built from what visitors wrote — a local edge that is produced on site rather than shipped to it.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+    },
+    {
+      "id": "s01-1-15",
+      "category": "artdirection",
+      "why": "Race-week key art treated as a graphic system rather than as decoration — the register a calendar layer needs.",
+      "atlas": { "case": "compressport-couloir-base-camp", "image": 0 }
+    },
+    {
+      "id": "s01-1-16",
+      "category": "hypothesis",
+      "why": "A permanent store dressed for one race week with a lockup above its own window: the whole calendar-layer idea, already photographed on a real shopfront.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 1 }
+    },
+    {
+      "id": "s01-1-17",
+      "category": "hypothesis",
+      "why": "An existing venue carrying a brand for a fixed window and nothing structural changed — the removal is as much the point as the install.",
+      "atlas": { "case": "brooks-outernet-london", "image": 4 }
+    },
+    {
+      "id": "s01-1-18",
+      "category": "product",
+      "why": "The people the story core is about, photographed at work rather than posed: F1 Academy on track at Shanghai.",
+      "commons": {
+        "file": "2026 F1 Academy Shanghai - Hitech - Ava Dobson - Qualifying.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Liauzh",
+        "shows": "A Hitech F1 Academy single-seater on track in qualifying at Shanghai, 2026."
+      }
+    },
+    {
+      "id": "s01-1-19",
+      "category": "layout",
+      "why": "The calendar the layer follows, seen whole: a circuit is a date and a city before it is a place.",
+      "commons": {
+        "file": "Circuit of the Americas aerial view from WN4430.jpg",
+        "licence": "CC0",
+        "author": "Spheroidite",
+        "shows": "Circuit of the Americas from the air, photographed from a passenger aircraft leaving Austin."
+      }
+    },
+    {
+      "id": "s01-1-20",
+      "category": "artdirection",
+      "why": "What a local edge is actually made of in one of the five cities — brick, signage and awnings on East 6th Street, Austin.",
+      "commons": {
+        "file": "North Side 500 Block East 6th Street Austin Texas 2022.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Larry D. Moore",
+        "shows": "The north side of the 500 block of East 6th Street, Austin, Texas: two-storey brick frontages with painted signage."
+      }
+    },
+    {
+      "id": "s01-1-21",
+      "category": "hypothesis",
+      "why": "Nike's own precedent for the mechanism this case proposes: one sport layered into existing stores, city by city, rather than a destination built for it.",
+      "pointer": {
+        "url": "https://about.nike.com/newsroom/releases/nike-ignites-football-fandom-through-immersive-retail-experiences-designed-to-reach-more-consumers",
+        "publisher": "Nike, Inc. newsroom",
+        "title": "Nike ignites football fandom through immersive retail experiences",
+        "shows": "Nike's account of football-themed retail experiences rolled out across existing stores in several cities."
+      }
+    },
+    {
+      "id": "s01-1-22",
+      "category": "layout",
+      "why": "A store explicitly designed to be re-dressed around the city's sporting calendar — the closest published analogue to a travelling core.",
+      "pointer": {
+        "url": "https://hypebeast.com/2026/4/nike-jordan-brand-open-temporary-nyc-soho-store",
+        "publisher": "Hypebeast",
+        "title": "Nike and Jordan Brand open temporary SoHo store in NYC",
+        "shows": "Coverage of a temporary Nike/Jordan store described as transforming through the year around New York's sporting moments."
+      }
+    },
+    {
+      "id": "s01-1-23",
+      "category": "journey",
+      "why": "How the sport itself stages a travelling, city-by-city format — useful as a comparison for what the store layer should not imitate.",
+      "pointer": {
+        "url": "https://www.formula1.com/en/latest/article/formula-1-fan-festival-launches-in-spain.1NHBOat036KyiWM2GOqmmO",
+        "publisher": "Formula 1",
+        "title": "Formula 1 Fan Festival launches in Spain",
+        "shows": "Formula 1's own account of a travelling fan festival format."
+      }
+    },
+    {
+      "id": "s01-1-rej-1",
+      "category": "artdirection",
+      "why": "Not adopted.",
+      "rejected": "Commons has several Las Vegas Strip circuit layout diagrams. They are accurate and freely licensed, but a circuit map under a Nike store recommendation reads as a claim to be at the circuit, which this case explicitly does not make."
+    }
+  ]
+}

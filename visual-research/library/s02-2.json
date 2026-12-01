@@ -1,0 +1,195 @@
+{
+  "case": "s02-2",
+  "title": "Three Layers, One Descent.",
+  "model": "Model 02 · Chamonix 2027 · Arc'teryx",
+  "brief": {
+    "move": "Three Layers, One Descent.",
+    "principle": "An index of decisions: a calm, ordered corner; reading runs down a wall-mounted reading wall and ends at a conversation table that opens onto the store floor.",
+    "looking_for": [
+      "a reading wall inside an existing store",
+      "a calm, ordered corner of a shop",
+      "layers shown as a sequence",
+      "lugs and mud as a touchable sample",
+      "a conversation table with a host",
+      "editorial typography on a wall",
+      "the brand's existing Chamonix store"
+    ]
+  },
+  "references": [
+    {
+      "id": "s02-2-01",
+      "category": "hero",
+      "why": "The brand's own Chamonix store dressed for race week: the exact building, the exact mechanism, already photographed.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 1 }
+    },
+    {
+      "id": "s02-2-02",
+      "category": "installation",
+      "why": "A long backlit vitrine set into a panelled wall — a reading run that costs an existing store no floor area.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 5 }
+    },
+    {
+      "id": "s02-2-03",
+      "category": "installation",
+      "why": "Product held on a grid of tensioned cords against timber: an index you read across rather than a shelf you shop from.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 2 }
+    },
+    {
+      "id": "s02-2-04",
+      "category": "installation",
+      "why": "A wall-mounted run of product under a single model name with a mark beneath it — the descent, as a wall.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 6 }
+    },
+    {
+      "id": "s02-2-05",
+      "category": "installation",
+      "why": "One garment held flat on a panel beside the terrain it answers to: a layer and its reason, in one frame.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 10 }
+    },
+    {
+      "id": "s02-2-06",
+      "category": "journey",
+      "why": "Two visitors reading a backlit panel in a store: proof that a reading wall holds people where a rail does not.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+    },
+    {
+      "id": "s02-2-07",
+      "category": "product",
+      "why": "A brand explaining its own insulation as a drawing of the geometry rather than as a photograph of the garment.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 3 }
+    },
+    {
+      "id": "s02-2-08",
+      "category": "product",
+      "why": "The same brand's performance plate: one claim, plotted. The ceiling for how technical a reading wall may be.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 4 }
+    },
+    {
+      "id": "s02-2-09",
+      "category": "materiality",
+      "why": "A raking close view of a quilted surface — how a layer sample has to be lit before it is worth touching.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 5 }
+    },
+    {
+      "id": "s02-2-10",
+      "category": "product",
+      "why": "A garment photographed on an invisible form against a plain field: the calm register the corner needs.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 0 }
+    },
+    {
+      "id": "s02-2-11",
+      "category": "materiality",
+      "why": "An outsole shot as a technical surface with its system named — the lug half of the mud-and-lug sample.",
+      "atlas": { "case": "the-north-face-basecamp-chamonix", "image": 7 }
+    },
+    {
+      "id": "s02-2-12",
+      "category": "materiality",
+      "why": "Mud shown deliberately, as a finish on product rather than as dirt — the mud tray's reference.",
+      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 4 }
+    },
+    {
+      "id": "s02-2-13",
+      "category": "layout",
+      "why": "An ordered apparel wall in a brand store: the calm this case asks for, before anything is added to it.",
+      "atlas": { "case": "salomon-brand-store-chamonix", "image": 1 }
+    },
+    {
+      "id": "s02-2-14",
+      "category": "layout",
+      "why": "A store corner with backlit shelving and a low glass table — a reading corner and a conversation table already adjacent.",
+      "atlas": { "case": "rossignol-store-chamonix", "image": 1 }
+    },
+    {
+      "id": "s02-2-15",
+      "category": "installation",
+      "why": "A single plinth of components and shoes against a flat colour field: the clearest existing picture of a parts index.",
+      "atlas": { "case": "rossignol-store-chamonix", "image": 0 }
+    },
+    {
+      "id": "s02-2-16",
+      "category": "journey",
+      "why": "A conversation table in a store: a host, a low table and two seats, with the shop floor visible behind.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+    },
+    {
+      "id": "s02-2-17",
+      "category": "artdirection",
+      "why": "The brand's own race-week art direction — halftone, display type and a wordmark lockup, which the doorway graphic has to sit inside.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 0 }
+    },
+    {
+      "id": "s02-2-18",
+      "category": "artdirection",
+      "why": "Arc'teryx setting display type over rock with its own section words: the editorial voice for a reading wall's headings.",
+      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+    },
+    {
+      "id": "s02-2-19",
+      "category": "artdirection",
+      "why": "A route drawn as a red line over a halftoned render: the brand's way of turning terrain into a diagram.",
+      "atlas": { "case": "arcteryx-distance-aid-station", "image": 2 }
+    },
+    {
+      "id": "s02-2-20",
+      "category": "hypothesis",
+      "why": "The descent itself, from above La Flégère into the valley — the terrain the three layers are read against.",
+      "commons": {
+        "file": "Chamonix valley from la Flégère,2010 07.JPG",
+        "licence": "CC BY-SA 3.0",
+        "author": "Ximonic, Simo Räsänen",
+        "shows": "The Chamonix valley and the Mont Blanc massif seen from la Flégère."
+      }
+    },
+    {
+      "id": "s02-2-21",
+      "category": "journey",
+      "why": "Runners on the last descent into Chamonix: the moment the case's three layers are chosen for.",
+      "commons": {
+        "file": "UTMB 2021- La Flégère and the Chamonix valley are revealed. It is deliverance for runners- UPLCJF.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Anthospace",
+        "shows": "The descent towards La Flégère and the Chamonix valley during UTMB 2021."
+      }
+    },
+    {
+      "id": "s02-2-22",
+      "category": "layout",
+      "why": "The street the store stands on, during the race: how much competing attention a calm corner has to hold out against.",
+      "commons": {
+        "file": "UTMB in Chamonix 2.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Tiia Monto",
+        "shows": "The UTMB event in Place Balmat, Chamonix, crowds along the street."
+      }
+    },
+    {
+      "id": "s02-2-23",
+      "category": "installation",
+      "why": "The brand's own in-store service counter, built so the work is visible from the shop floor — the nearest Arc'teryx precedent for a hosted table.",
+      "pointer": {
+        "url": "https://blog.arcteryx.com/news/arcteryx-opens-first-rebird-service-center-in-new-nyc-retail-location/",
+        "publisher": "Arc'teryx (brand blog)",
+        "title": "Arc'teryx opens first ReBIRD Service Center in new NYC retail location",
+        "shows": "The brand's announcement of an in-store service centre inside a retail space."
+      }
+    },
+    {
+      "id": "s02-2-24",
+      "category": "materiality",
+      "why": "An architectural write-up of one ReBIRD centre: curved counter, timber structures, workshop visible — the material language this case would inherit.",
+      "pointer": {
+        "url": "https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/",
+        "publisher": "Interior Design",
+        "title": "Arc'teryx ReBIRD Service Center, Jilin City, China",
+        "shows": "Published interior photography and description of an Arc'teryx service centre."
+      }
+    },
+    {
+      "id": "s02-2-rej-1",
+      "category": "hero",
+      "why": "Not adopted.",
+      "rejected": "The Arc'teryx Echoes journal has the strongest art direction in the Atlas for this brand, but its images are motion-blurred bodies and rock. Beautiful, and the opposite of 'a calm, ordered corner' — adopted only for typography, not as a hero."
+    }
+  ]
+}

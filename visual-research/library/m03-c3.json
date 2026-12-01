@@ -1,0 +1,237 @@
+{
+  "case": "m03-c3",
+  "title": "Field Notes",
+  "model": "Model 03 · Arc'teryx · climbing",
+  "brief": {
+    "move": "An Experience Installation inside the existing Academy hub.",
+    "principle": "A modular knowledge installation inside the existing hub. A few fixed elements — worktable, review station, Read the Wear module, accessible route — give it a stable core. Everything else is light and non-structural, and changes across the days.",
+    "looking_for": [
+      "a wall that visitors add to over days",
+      "a worktable a guide plans at",
+      "retired gear read for its wear",
+      "a review step between writing and display",
+      "panels that can be moved and regrouped overnight",
+      "an existing event hub, not a new building",
+      "Squamish granite at the scale it is climbed on"
+    ]
+  },
+  "references": [
+    {
+      "id": "m03-c3-01",
+      "category": "hero",
+      "why": "A wall built entirely from what visitors wrote, one card at a time: the single closest existing picture of this case.",
+      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+    },
+    {
+      "id": "m03-c3-02",
+      "category": "installation",
+      "why": "A wall that accumulates across a programme — dates, names and collaged material read as a record rather than as a display.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+    },
+    {
+      "id": "m03-c3-03",
+      "category": "installation",
+      "why": "The same wall turning a corner with a lit slot at the end: how a growing panel run stays legible as it grows.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+    },
+    {
+      "id": "m03-c3-04",
+      "category": "installation",
+      "why": "A panel built around one person and what they needed — the shape a reviewed note takes when a professional answers it.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 9 }
+    },
+    {
+      "id": "m03-c3-05",
+      "category": "journey",
+      "why": "Two visitors stopped at a panel, reading: the behaviour the changed installation has to produce on the second morning.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+    },
+    {
+      "id": "m03-c3-06",
+      "category": "installation",
+      "why": "A worktable with material out and people around it: the guide's planning talk, in a room that was not built for it.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+    },
+    {
+      "id": "m03-c3-07",
+      "category": "layout",
+      "why": "Chairs in a circle under pendants with a map on the wall — the debrief, needing nothing structural.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c3-08",
+      "category": "layout",
+      "why": "A long table against open shelving: the evening area, with the day's material still visible behind it.",
+      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+    },
+    {
+      "id": "m03-c3-09",
+      "category": "artdirection",
+      "why": "A multi-day programme published as one printed agenda — the hub's own wayfinding problem, already solved once.",
+      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+    },
+    {
+      "id": "m03-c3-10",
+      "category": "artdirection",
+      "why": "Arc'teryx's own display type over rock, with its section words: the voice the panels and response cards are set in.",
+      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+    },
+    {
+      "id": "m03-c3-11",
+      "category": "artdirection",
+      "why": "A grid of contributors with names beneath — how a theme cluster credits the professionals who answered.",
+      "atlas": { "case": "arcteryx-echoes", "image": 2 }
+    },
+    {
+      "id": "m03-c3-12",
+      "category": "layout",
+      "why": "An organiser's own plan of a race-week village: numbered plots and circulation. The kind of existing hub this installation enters.",
+      "atlas": { "case": "ultra-trail-village-chamonix", "image": 1 }
+    },
+    {
+      "id": "m03-c3-13",
+      "category": "installation",
+      "why": "Movable panels making rooms inside a larger hall — the overnight rearrangement, done with furniture.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 8 }
+    },
+    {
+      "id": "m03-c3-14",
+      "category": "journey",
+      "why": "A briefing at a doorway before people go out together: the morning talk, at the scale it actually happens.",
+      "atlas": { "case": "the-north-face-chamonix-2024", "image": 5 }
+    },
+    {
+      "id": "m03-c3-15",
+      "category": "hero",
+      "why": "The Chief's Apron: the granite the Academy is held under, at the scale the field notes are written about.",
+      "commons": {
+        "file": "Chief Apron.JPG",
+        "licence": "Public domain",
+        "author": "Psi4ce at English Wikipedia",
+        "shows": "The sloping granite Apron of the Stawamus Chief, Squamish, British Columbia."
+      }
+    },
+    {
+      "id": "m03-c3-16",
+      "category": "hypothesis",
+      "why": "The Chief in the morning: the hour the review station works in, and the light the hub opens in.",
+      "commons": {
+        "file": "Chief in the Morning.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Jwhittemore8",
+        "shows": "The Stawamus Chief in early morning light."
+      }
+    },
+    {
+      "id": "m03-c3-17",
+      "category": "materiality",
+      "why": "A single crack line read close up — the kind of specific, local observation a field note is actually about.",
+      "commons": {
+        "file": "Cobra Crack 1.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Laurel F",
+        "shows": "Looking up the Cobra Crack route from the ground, Squamish, British Columbia."
+      }
+    },
+    {
+      "id": "m03-c3-18",
+      "category": "product",
+      "why": "The Read the Wear module's subject: a harness flat, where stitching and webbing can be looked at rather than worn.",
+      "commons": {
+        "file": "Baudrier.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Savant-fou",
+        "shows": "A climbing harness laid out flat, waist belt and leg loops visible."
+      }
+    },
+    {
+      "id": "m03-c3-19",
+      "category": "product",
+      "why": "A failed component photographed plainly. The module teaches what wear looks like, and this is what the end of it looks like.",
+      "commons": {
+        "file": "A carabiner (mummy clip) with a broken pin.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Sima shimony",
+        "shows": "A climbing carabiner with a broken pin."
+      }
+    },
+    {
+      "id": "m03-c3-20",
+      "category": "journey",
+      "why": "A climber checking their own harness before going up: the step the module is placed in front of.",
+      "commons": {
+        "file": "Climber prepares for rock climbing activity at indoor climbing gym.jpg",
+        "licence": "CC BY 2.0",
+        "author": "Shixart1985",
+        "shows": "A person adjusting their climbing harness at an indoor climbing gym."
+      }
+    },
+    {
+      "id": "m03-c3-21",
+      "category": "materiality",
+      "why": "A gear set laid out as a kit: what a visitor brings to the worktable, and what a guide plans around.",
+      "commons": {
+        "file": "Sport Climbing Equipment.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Climber.Ben.Johnson",
+        "shows": "A full set of sport climbing equipment laid out: rope, harness, helmet, shoes, quickdraws and belay device."
+      }
+    },
+    {
+      "id": "m03-c3-22",
+      "category": "layout",
+      "why": "The Academy's own site: dates, venue and the fact that it is an existing hub this installation enters rather than creates.",
+      "pointer": {
+        "url": "https://squamish.arcteryxacademy.com/",
+        "publisher": "Arc'teryx Academy (Squamish)",
+        "title": "Arc'teryx Climb Academy, Squamish",
+        "shows": "The organiser's own site for the Squamish Climb Academy."
+      }
+    },
+    {
+      "id": "m03-c3-23",
+      "category": "journey",
+      "why": "The clinic programme the debrief step hangs off — who teaches, how long, and how many places there are.",
+      "pointer": {
+        "url": "https://squamish.arcteryxacademy.com/climbing-clinics",
+        "publisher": "Arc'teryx Academy (Squamish)",
+        "title": "Climbing clinics",
+        "shows": "The published clinic programme for the Squamish Academy."
+      }
+    },
+    {
+      "id": "m03-c3-24",
+      "category": "hypothesis",
+      "why": "A first-hand account of the hub as it is, including gear being repaired on site — the conditions the installation has to work within.",
+      "pointer": {
+        "url": "https://www.rei.com/blog/climb/what-i-learned-at-arcteryx-academy",
+        "publisher": "REI Co-op Journal",
+        "title": "What I learned at Arc'teryx Academy",
+        "shows": "An attendee's account of the Academy's clinics, gear services and daily rhythm."
+      }
+    },
+    {
+      "id": "m03-c3-25",
+      "category": "installation",
+      "why": "Design-press coverage of the Academy as an experience rather than as an event listing — closest published read of the hub's atmosphere.",
+      "pointer": {
+        "url": "https://coolhunting.com/travel/arc-teryx-climbing-academy/",
+        "publisher": "Cool Hunting",
+        "title": "Arc'teryx Climbing Academy",
+        "shows": "Editorial coverage of the Academy's programme and setting."
+      }
+    },
+    {
+      "id": "m03-c3-rej-1",
+      "category": "artdirection",
+      "why": "Not adopted.",
+      "rejected": "Commons holds photographs of bilingual Sḵwx̱wú7mesh highway signage around Squamish, freely licensed and documentary. The case's own condition is explicit: no Nation names, language or imagery unless the Nation leads, and the client asks through the Nation's published channels before the design is fixed. A research board is not that conversation, so these are recorded here and not collected."
+    },
+    {
+      "id": "m03-c3-rej-2",
+      "category": "hero",
+      "why": "Not adopted.",
+      "rejected": "Several summit photographs of the Chief include identifiable people in informal or undressed poses. Freely licensed, and wrong for a client board: the subject consented to Commons, not to a consultancy proposal."
+    }
+  ]
+}

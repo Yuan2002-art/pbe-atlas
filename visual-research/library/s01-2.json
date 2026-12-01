@@ -1,0 +1,199 @@
+{
+  "case": "s01-2",
+  "title": "Engineered for the Human.",
+  "model": "Model 01 · Nike × Formula 1",
+  "brief": {
+    "move": "Shift the focus from the machine to the human.",
+    "principle": "Visitors meet people and needs before any merchandise; hands-on discovery next; the sales floor comes last. A modular sequence inside an existing Nike store.",
+    "looking_for": [
+      "people and their work, not the car",
+      "a reading sequence before a sales floor",
+      "hands-on discovery tables",
+      "material and construction samples",
+      "a fitting or guided session point",
+      "race-staff and crew clothing in use",
+      "product shown opened up rather than styled"
+    ]
+  },
+  "references": [
+    {
+      "id": "s01-2-01",
+      "category": "hero",
+      "why": "A whole room given to reading before anything is sold: lit cases, a dark floor and visitors looking rather than browsing.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 12 }
+    },
+    {
+      "id": "s01-2-02",
+      "category": "journey",
+      "why": "The behaviour §1 of the journey has to produce — two people stopped at a panel, reading, before they reach product.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+    },
+    {
+      "id": "s01-2-03",
+      "category": "installation",
+      "why": "A single product held in a lit case with the explanation on the wall behind it: the Discovery Table's problem solved vertically.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 3 }
+    },
+    {
+      "id": "s01-2-04",
+      "category": "installation",
+      "why": "One shoe mounted flat on a panel beside the terrain it was made for — product as an argument rather than as stock.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 10 }
+    },
+    {
+      "id": "s01-2-05",
+      "category": "hypothesis",
+      "why": "A panel built around one named person and what they needed from the product — the exact device the People station proposes.",
+      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 9 }
+    },
+    {
+      "id": "s01-2-06",
+      "category": "installation",
+      "why": "A long backlit vitrine set into a panelled wall: a reading run that does not take floor area from an existing store.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 5 }
+    },
+    {
+      "id": "s01-2-07",
+      "category": "installation",
+      "why": "Race kit pinned behind glass beside a full-height portrait of the athlete who wore it — people and garment in one frame.",
+      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 3 }
+    },
+    {
+      "id": "s01-2-08",
+      "category": "journey",
+      "why": "A guided session happening in public, at a bench, with staff kneeling to the visitor's height.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+    },
+    {
+      "id": "s01-2-09",
+      "category": "journey",
+      "why": "Visitors seated low along a product wall, handling before buying — the Material Samples station's posture.",
+      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 2 }
+    },
+    {
+      "id": "s01-2-10",
+      "category": "materiality",
+      "why": "Hands at a work table with machines, thread and cut cloth: what a making station looks like when it is real and staffed.",
+      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+    },
+    {
+      "id": "s01-2-11",
+      "category": "materiality",
+      "why": "A chain-stitch machine at work under a lamp inside a shop — a craft operation small enough to sit in a store sequence.",
+      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+    },
+    {
+      "id": "s01-2-12",
+      "category": "product",
+      "why": "A brand explaining its own insulation geometry as a drawing rather than a photograph — the register the design answer needs.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 3 }
+    },
+    {
+      "id": "s01-2-13",
+      "category": "product",
+      "why": "The same brand's data plate: a performance claim shown as a plotted chart. A model for how far a Nike product's answer may go without overclaiming.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 4 }
+    },
+    {
+      "id": "s01-2-14",
+      "category": "materiality",
+      "why": "A close, raking view of a quilted surface — how a material sample has to be lit to be worth touching.",
+      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 5 }
+    },
+    {
+      "id": "s01-2-15",
+      "category": "layout",
+      "why": "A reading corner and a retail floor in one room, kept apart by furniture and light alone.",
+      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+    },
+    {
+      "id": "s01-2-16",
+      "category": "artdirection",
+      "why": "A wall of portraits and names used as the structure of a publication — the People station as an editorial problem.",
+      "atlas": { "case": "arcteryx-echoes", "image": 2 }
+    },
+    {
+      "id": "s01-2-17",
+      "category": "hypothesis",
+      "why": "Race staff at work, in the clothing the case is about: the human the recommendation asks visitors to meet.",
+      "commons": {
+        "file": "McLaren mechanic on 2010 Canadian GP.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "Mark McArdle",
+        "shows": "A McLaren mechanic in team kit during a public pit-stop practice at the 2010 Canadian Grand Prix."
+      }
+    },
+    {
+      "id": "s01-2-18",
+      "category": "hypothesis",
+      "why": "A full pit crew mid-stop: the heat, crouching and reach that race-staff clothing is designed around.",
+      "commons": {
+        "file": "Fale F1 Monza 2004 73.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Fabio Alessandro Locati",
+        "shows": "A pit stop at Monza during the 2004 Italian Grand Prix, the crew around the car."
+      }
+    },
+    {
+      "id": "s01-2-19",
+      "category": "product",
+      "why": "A driver in a flameproof suit and helmet, shot as a portrait rather than as action — the garment read on a person.",
+      "commons": {
+        "file": "Daniel Mckenzie Full Portrait.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Cruiser1989",
+        "shows": "A racing driver standing in a sponsored flameproof suit holding a helmet, full length."
+      }
+    },
+    {
+      "id": "s01-2-20",
+      "category": "hypothesis",
+      "why": "The F1 ACADEMY side of the documented partnership, on track — the second group of people the case's apparel serves.",
+      "commons": {
+        "file": "2026 F1 Academy Shanghai - Hitech - Rachel Robertson - Qualifying.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Liauzh",
+        "shows": "A Hitech F1 Academy car in qualifying at Shanghai, 2026."
+      }
+    },
+    {
+      "id": "s01-2-21",
+      "category": "layout",
+      "why": "The market the brief names, at night and at its own scale — context for a store sequence held during a race week.",
+      "commons": {
+        "file": "2024 Las Vegas Grand Prix at the Sphere - Saturday, November 23, Orbi.jpg",
+        "licence": "CC BY 4.0",
+        "author": "Nascar9919",
+        "shows": "The Sphere in Las Vegas at night during the 2024 Grand Prix, its facade carrying a Grand Prix graphic."
+      }
+    },
+    {
+      "id": "s01-2-22",
+      "category": "render",
+      "why": "A reference for how far a cutaway may go: a published shoe review that photographs construction rather than silhouette.",
+      "pointer": {
+        "url": "https://believeintherun.com/shoe-reviews/hoka-tecton-x-4-review/",
+        "publisher": "Believe in the Run",
+        "title": "HOKA Tecton X 4 review",
+        "shows": "An independent review photographing a shoe's midsole, plate and outsole construction in detail."
+      }
+    },
+    {
+      "id": "s01-2-23",
+      "category": "artdirection",
+      "why": "A brand writing about how it designs for conditions, in its own voice — the tone the reading sequence has to hold without overclaiming.",
+      "pointer": {
+        "url": "https://about.nike.com/newsroom/releases/how-acg-designs-for-all-conditions",
+        "publisher": "Nike, Inc. newsroom",
+        "title": "How ACG designs for all conditions",
+        "shows": "Nike's own explanation of how a line is designed around conditions and use."
+      }
+    },
+    {
+      "id": "s01-2-rej-1",
+      "category": "product",
+      "why": "Not adopted.",
+      "rejected": "Commons holds good photographs of modern F1 pit garages with team branding visible. Any of them puts a third-party team's marks under a Nike recommendation, which the case's own rights condition rules out. The two crew pictures adopted above were chosen because the work, not the livery, is the subject."
+    }
+  ]
+}

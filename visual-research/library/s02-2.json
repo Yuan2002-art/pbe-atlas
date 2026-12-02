@@ -8,7 +8,8 @@
     "looking_for": [
       "a reading wall inside an existing store",
       "a calm, ordered corner of a shop",
-      "layers shown as a sequence",
+      "the three midsole layers shown as a sequence",
+      "a shoe and its parts laid out as an index",
       "lugs and mud as a touchable sample",
       "a conversation table with a host",
       "editorial typography on a wall",
@@ -55,7 +56,7 @@
     {
       "id": "s02-2-05",
       "category": "installation",
-      "why": "One garment held flat on a panel beside the terrain it answers to: a layer and its reason, in one frame.",
+      "why": "One shoe held flat on a panel beside the rock face it answers to: a piece of construction and its reason, in one frame.",
       "atlas": {
         "case": "hoka-base-camp-utmb-2024",
         "image": 10
@@ -73,38 +74,42 @@
     {
       "id": "s02-2-07",
       "category": "product",
-      "why": "A brand explaining its own insulation as a drawing of the geometry rather than as a photograph of the garment.",
+      "why": "Not adopted.",
       "atlas": {
         "case": "goldwin-voxeloft-trail-jacket",
         "image": 3
-      }
+      },
+      "rejected": "Three Layers, One Descent is about the Sylan 2's construction — midsole layers — and this board had read it as garment layering. Goldwin's Voxeloft page is the source of that drift: its own subject is \"A New Layered Air Structure\" in a jacket. The drawing register is good and the subject is the wrong product."
     },
     {
       "id": "s02-2-08",
       "category": "product",
-      "why": "The same brand's performance plate: one claim, plotted. The ceiling for how technical a reading wall may be.",
+      "why": "Not adopted.",
       "atlas": {
         "case": "goldwin-voxeloft-trail-jacket",
         "image": 4
-      }
+      },
+      "rejected": "Three Layers, One Descent is about the Sylan 2's construction — midsole layers — and this board had read it as garment layering. Same page, same problem: the performance plate measures insulation in a jacket."
     },
     {
       "id": "s02-2-09",
       "category": "materiality",
-      "why": "A raking close view of a quilted surface — how a layer sample has to be lit before it is worth touching.",
+      "why": "Not adopted.",
       "atlas": {
         "case": "goldwin-voxeloft-trail-jacket",
         "image": 5
-      }
+      },
+      "rejected": "Three Layers, One Descent is about the Sylan 2's construction — midsole layers — and this board had read it as garment layering. A quilted garment surface. Nothing in the case is quilted."
     },
     {
       "id": "s02-2-10",
       "category": "product",
-      "why": "A garment photographed on an invisible form against a plain field: the calm register the corner needs.",
+      "why": "Not adopted.",
       "atlas": {
         "case": "goldwin-voxeloft-trail-jacket",
         "image": 0
-      }
+      },
+      "rejected": "Three Layers, One Descent is about the Sylan 2's construction — midsole layers — and this board had read it as garment layering. A jacket on an invisible form. The calm register transfers; the product does not."
     },
     {
       "id": "s02-2-11",
@@ -127,11 +132,12 @@
     {
       "id": "s02-2-13",
       "category": "layout",
-      "why": "An ordered apparel wall in a brand store: the calm this case asks for, before anything is added to it.",
+      "why": "Not adopted.",
       "atlas": {
         "case": "salomon-brand-store-chamonix",
         "image": 1
-      }
+      },
+      "rejected": "An apparel wall, in a case whose subject is a shoe. The picture is a true record of a calm, ordered store wall, but holding it here kept pulling the board back towards garments."
     },
     {
       "id": "s02-2-14",
@@ -334,6 +340,51 @@
       ]
     },
     {
+      "id": "s02-2-25",
+      "category": "product",
+      "why": "Shoes and their parts laid out together on a table — midsoles and uppers separated from the shoes they came from. The clearest existing picture of the parts index this wall has to become.",
+      "atlas": {
+        "case": "salomon-hotel-le-faucigny-showroom-2024",
+        "image": 0
+      }
+    },
+    {
+      "id": "s02-2-26",
+      "category": "product",
+      "why": "A trail shoe whose construction already reads as coloured strata: orange upper, peach midsole, teal beneath. Three layers, legible before a single label is added.",
+      "atlas": {
+        "case": "the-north-face-basecamp-chamonix",
+        "image": 6
+      }
+    },
+    {
+      "id": "s02-2-27",
+      "category": "materiality",
+      "why": "A shoe in profile with upper and outsole in two colours, used as the campaign's own key art. Construction treated as the picture, by a brand that builds the upper in one process.",
+      "atlas": {
+        "case": "on-lightspray-tour-boston",
+        "image": 0
+      }
+    },
+    {
+      "id": "s02-2-28",
+      "category": "installation",
+      "why": "One shoe suspended inside a lit disc, captioned on the display itself: product held as an exhibit with its own text, not as stock on a rail.",
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 6
+      }
+    },
+    {
+      "id": "s02-2-29",
+      "category": "layout",
+      "why": "A room of shoe cubbies under an even ceiling grid: product held in an ordered field rather than on a rail. The calm this corner asks for, with the right product in it.",
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 2
+      }
+    },
+    {
       "id": "s02-2-rej-1",
       "category": "hero",
       "why": "Not adopted.",
@@ -364,12 +415,12 @@
     {
       "id": "B",
       "name": "Section",
-      "premise": "The wall is an architectural section through the garment, drawn and built at full size, and reading down it is the descent.",
+      "premise": "The wall is an architectural section through the shoe, drawn and built at full size, and reading down it is the descent.",
       "material": "Blackened steel rod, acrylic spacers, dark felt, one mirrored return.",
       "colour": "Graphite and bone, with each of the three layers given one colour that recurs everywhere.",
       "light": "Raking and local: each layer lit separately so the stack reads as strata.",
-      "furniture": "Layers held apart on rods away from the wall, so you can see between them.",
-      "product": "Exploded and suspended, in section, with the mud sample at the foot of the run.",
+      "furniture": "The three midsole layers held apart on rods away from the wall, so you can see between them.",
+      "product": "The shoe exploded and suspended, in section, with the mud sample at the foot of the run.",
       "people": "People crouch at the bottom of the wall. That is the point of ending low.",
       "photography": "Side-on, raking light, shallow depth of field across the layers.",
       "graphics": "A measured drawing as the main graphic, with the three layer colours as the key.",
@@ -377,9 +428,16 @@
         "s02-2-e2",
         "s02-2-e4",
         "s02-2-e6",
-        "s02-2-07",
+        "s02-2-25",
         "s02-2-19"
       ]
     }
-  ]
+  ],
+  "illustration": {
+    "allowed": [
+      "The Sylan 2 drawn in section through its three midsole layers, at full size.",
+      "Those three layers drawn as a key — one colour each — so the same reading recurs down the wall."
+    ],
+    "distinguish": "A section is a drawing and says so on its face. It may not be presented as an Arc'teryx engineering drawing or as a published specification, and it carries no dimension, material name or performance figure the case's own record does not already hold."
+  }
 }

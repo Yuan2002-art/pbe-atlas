@@ -7618,7 +7618,12 @@ body {
     font-size: clamp(1.0625rem, 2.1vw, 1.375rem);
     line-height: 1.45;
     color: var(--graphite);
-    max-width: 50ch;
+    /* 50ch wrapped a band lede at a little over half the width of the
+       four-column grid it sits above, so the paragraph read as a column
+       in a layout that has none. 68ch is still a measure — it is the
+       long end of comfortable, not the absence of one — and it reaches
+       the grid. The text stays left-aligned and unjustified. */
+    max-width: 68ch;
     margin-top: 0.5rem;
   }
 

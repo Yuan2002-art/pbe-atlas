@@ -138,6 +138,13 @@ export interface Board {
   /** The strategy the research was carried out against, in the case's own
    *  words. Copied, never paraphrased — it is what the board answers to. */
   brief: { move: string; principle: string; looking_for: string[] };
+  /** What artwork this case may commission, and how it has to be told
+   *  apart from documented material. A board's references are pictures of
+   *  things that exist; this is the one place that says what may be drawn
+   *  instead — because the failure it guards against is a conceptual
+   *  illustration later read as a photograph of something real. Owner
+   *  corrections of 2026-12-01 are recorded here, case by case. */
+  illustration?: { allowed: string[]; distinguish: string };
   references: Reference[];
 }
 
@@ -405,6 +412,9 @@ dialog.lb::backdrop{background:rgba(23,23,22,.9)}
 .dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
 .dir__strip .plate--none{border-style:dashed}
 
+.illus{max-width:80ch;border:1px dashed var(--pencil);border-radius:3px;padding:12px 14px;margin:16px 0 0;background:#fff}
+.illus ul{margin:6px 0 10px;padding-left:18px;font-size:13px;line-height:1.5}
+.illus__mark{margin:0;font-size:12.5px;line-height:1.5;color:var(--pencil);border-top:1px solid var(--rule);padding-top:8px}
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
@@ -507,6 +517,18 @@ const LIGHTBOX = `<dialog class="lb" id="lb">
 })();
 </script>`;
 
+/** What may be drawn, where a case is allowed conceptual artwork. Printed
+ *  under the brief rather than beside the references, because it governs
+ *  pictures that do not exist yet. Silent on a board that has none. */
+function illustrationHtml(b: Board): string {
+  if (!b.illustration) return "";
+  return `<div class="illus">
+    <p class="eyebrow">Conceptual artwork this case may commission</p>
+    <ul>${b.illustration.allowed.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+    <p class="illus__mark">${esc(b.illustration.distinguish)}</p>
+  </div>`;
+}
+
 /* THE DIRECTIONS COME FIRST, ABOVE THE REFERENCES. A board that opens
    with a grid of other people's pictures invites a reader to pick one. A
    board that opens with two or three written directions asks them to
@@ -576,6 +598,7 @@ ${LIGHTBOX}
     <p>${esc(b.brief.principle)}</p>
   </div>
   <ul class="look">${b.brief.looking_for.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+  ${illustrationHtml(b)}
   ${directionsHtml(b, cards)}
   <p class="counts"><span>${cards.length} references</span><span>${n(
     "atlas",

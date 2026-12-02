@@ -393,3 +393,30 @@ owner decision because they are publication decisions:
 | Cases needing no commission at all | **M03-C2**, and M03-C1 and M03-C3 at a push |
 | Commissions briefed | **9** |
 | Highest-value commission | **B8**, the exploded race shoe |
+
+---
+
+## 6 · Owner corrections, 1 December 2026
+
+Four cases were reading their own subject wrongly, and one standing rule
+was missing: nothing said what a case is allowed to have **drawn**. The
+boards' references are pictures of things that exist; a commissioned
+illustration is not, and the failure it invites is a drawing later read as
+a photograph of something real.
+
+So each corrected board now carries one small record — `illustration` on
+the board file, printed under the brief — with what that case may
+commission and the sentence that keeps it apart from documented material.
+A board without one commissions nothing.
+
+| Case | The correction | What it changed |
+|---|---|---|
+| **S01-2** Nike | The documented uniform recipients are **Formula 1 event staff**, not team mechanics. | The two pit-crew references said "the human the recommendation asks visitors to meet". They now say plainly that a constructor's mechanic is not the recipient, and they moved out of *Design hypotheses* into *Materiality*, where posture and heat are what they are cited for. The driver's suit and the F1 ACADEMY car lost the same claim. No speculative garment feature may be drawn as an existing Nike product, and no footwear. |
+| **S02-2** Arc'teryx | *Three Layers, One Descent* is the **Sylan 2's midsole construction**, not layered garments. | Five apparel references — four from Goldwin's Voxeloft jacket, whose own subject is "A New Layered Air Structure", and one apparel wall — were moved to *Found and not adopted* with the reason, and five footwear-construction pictures already in the Atlas took their place. Direction B is now a section through the shoe. One caption called a HOKA shoe a garment; it did not. |
+| **S02-3** HOKA | Conceptual exploded shoe illustrations are **allowed**, clearly distinguished from documented engineering cutaways. | Commission B8 is unblocked. The board now states that an illustration is drawn and marked as drawn, and that the cutaways already on it are an independent reviewer's photographs of a real shoe. |
+| **M03-C3** Field Notes | Three-stage conceptual visualisations of the installation across three days are **allowed**. | The board states that each of the three is dated and marked conceptual, and that none may read as a photograph of a built installation or as a record of an Academy that has happened. |
+
+Nothing was deleted to do this. The 331 reference records and the 25
+directions are intact: a reference that stopped being right for its case
+moved into the rejected list with the reason, which is the research, and
+five new ones were added beside them.

@@ -423,5 +423,12 @@
         "m03-c3-18"
       ]
     }
-  ]
+  ],
+  "illustration": {
+    "allowed": [
+      "The installation drawn three times — day one, day two, day three — so the wall visibly accumulates.",
+      "The overnight regrouping shown as a change within the same drawing, rather than as three unrelated installations."
+    ],
+    "distinguish": "Each of the three is dated on its face and marked conceptual. None may be presented as a photograph of a built installation, or as a record of an Arc'teryx Academy that has taken place."
+  }
 }

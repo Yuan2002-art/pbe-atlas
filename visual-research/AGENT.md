@@ -230,6 +230,26 @@ The reasons that have come up so far are worth knowing in advance:
 - **it is heritage used as tone.** A 1941 mural or a sixteenth-century
   woodcut is décor borrowed for atmosphere, which several of these cases
   explicitly argue against.
+- **it is the wrong product.** S02-2 is about a shoe's midsole
+  construction, and four references from a jacket's insulation page had
+  turned the whole board into garment layering. The subject of the case
+  decides this, not how good the picture is.
+
+### 4.7 What a case may have drawn
+
+A board's references are pictures of things that exist. An illustration is
+not, and a drawing read later as a photograph of something real is the one
+failure this layer could cause on its own.
+
+So a board may carry an optional `illustration` record — what that case is
+allowed to commission, and one sentence saying how it stays apart from
+documented material. It prints under the brief. **A board without one
+commissions nothing**, and the agent never adds one: it is written by the
+owner, and `visual-research/ART-DIRECTION.md` §6 records who asked for each.
+
+The sentence does the work, so it has to be specific. "Marked conceptual"
+is not enough on a case that also holds real cutaway photographs of the
+same shoe; S02-3's says which pictures those are and who took them.
 
 ---
 

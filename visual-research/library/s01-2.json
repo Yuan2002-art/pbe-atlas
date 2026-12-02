@@ -11,7 +11,7 @@
       "hands-on discovery tables",
       "material and construction samples",
       "a fitting or guided session point",
-      "race-staff and crew clothing in use",
+      "event staff clothing in use during a race weekend",
       "product shown opened up rather than styled"
     ]
   },
@@ -162,8 +162,8 @@
     },
     {
       "id": "s01-2-17",
-      "category": "hypothesis",
-      "why": "Race staff at work, in the clothing the case is about: the human the recommendation asks visitors to meet.",
+      "category": "materiality",
+      "why": "A constructor's own mechanic in team kit. He is not who the documented uniform is for — that is the event's staff — so this is held for one thing only: how race-side clothing is worn while working.",
       "commons": {
         "file": "McLaren mechanic on 2010 Canadian GP.jpg",
         "licence": "CC BY-SA 2.0",
@@ -173,8 +173,8 @@
     },
     {
       "id": "s01-2-18",
-      "category": "hypothesis",
-      "why": "A full pit crew mid-stop: the heat, crouching and reach that race-staff clothing is designed around.",
+      "category": "materiality",
+      "why": "A full pit crew mid-stop: again a team's own employees rather than event staff. Cited for the heat, the crouching and the reach, not as a picture of the case's wearer.",
       "commons": {
         "file": "Fale F1 Monza 2004 73.jpg",
         "licence": "CC BY-SA 3.0",
@@ -185,7 +185,7 @@
     {
       "id": "s01-2-19",
       "category": "product",
-      "why": "A driver in a flameproof suit and helmet, shot as a portrait rather than as action — the garment read on a person.",
+      "why": "A driver in a flameproof suit, shot as a portrait rather than as action. A driver's suit is not this case's garment and a driver is not its wearer; it is here for how a technical garment is read on a person.",
       "commons": {
         "file": "Daniel Mckenzie Full Portrait.jpg",
         "licence": "CC BY-SA 3.0",
@@ -196,7 +196,7 @@
     {
       "id": "s01-2-20",
       "category": "hypothesis",
-      "why": "The F1 ACADEMY side of the documented partnership, on track — the second group of people the case's apparel serves.",
+      "why": "The F1 ACADEMY side of Nike's documented partnership, on track. Context for the relationship, not a picture of who the uniform is for.",
       "commons": {
         "file": "2026 F1 Academy Shanghai - Hitech - Rachel Robertson - Qualifying.jpg",
         "licence": "CC BY 4.0",
@@ -376,5 +376,13 @@
         "s01-2-03"
       ]
     }
-  ]
+  ],
+  "illustration": {
+    "allowed": [
+      "Movement, Comfort and Function drawn as three design hypotheses — garment ideas under test for the reading sequence.",
+      "Nike's documented human-performance research methods shown as method: a body measured, a fit session, a sweat map.",
+      "Event staff at work across a race weekend, as the people the documented uniform is for."
+    ],
+    "distinguish": "Each one is marked a design hypothesis on its face. Nothing may be captioned, lettered or styled as an existing Nike Formula 1 product: the documented agreement covers event staff uniforms from 2027 and none of their features is published. Pit-crew pictures show a constructor's own employees, who are not the recipients, and are held for posture and conditions only. No footwear."
+  }
 }

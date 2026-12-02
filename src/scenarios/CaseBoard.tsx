@@ -495,8 +495,9 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {/* ---- The second reading ------------------------------------------
           Everything above is the proposal. Everything below is why it is
           that proposal: the brand reading it rests on, the research, the
-          chain from objective to programme, the drawing specifications and
-          the references. A client reads the first band; a reviewer reads
+          chain from objective to programme and the references. The drawing
+          specifications and the programme relations are not here either —
+          they are in the archive, with the other ten cases. A client reads the first band; a reviewer reads
           both. The divider is the only thing that tells them which is
           which, so it is a heading and not a rule. */}
       <section className="s12__sec s12__turn">

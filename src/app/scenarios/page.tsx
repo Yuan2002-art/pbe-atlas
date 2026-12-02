@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { pick, MODEL_PLATES } from "@/company/imagery";
+import { modelPlate } from "@/company/imagery";
 import { SPATIAL_SCALE } from "@/design/scale";
 import { getAtlas } from "@/lib/queries";
 import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@/scenarios/models";
@@ -104,8 +104,7 @@ export default function Scenarios() {
         const eventCount = model.atlasEvent ? casesAtEvent(model.atlasEvent.slug) : 0;
         const totalEvidence =
           brandCounts.reduce((n, b) => n + b.count, 0) + eventCount;
-        const ref = MODEL_PLATES[model.id];
-        const plate = ref ? pick(...ref) : null;
+        const plate = modelPlate(model.id);
         const zeros = brandCounts.filter((b) => b.count === 0);
 
         return (
@@ -137,7 +136,15 @@ export default function Scenarios() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={plate.src} alt={plate.caption} loading="lazy" />
                     <figcaption>
-                      <Link href={`/cases/${plate.caseSlug}`}>{plate.caseTitle}</Link>
+                      {/* A licensed photograph links out to its own licence
+                          page; a case or an edition links into the Atlas. */}
+                      {plate.href.startsWith("http") ? (
+                        <a href={plate.href} target="_blank" rel="noreferrer noopener">
+                          {plate.label}
+                        </a>
+                      ) : (
+                        <Link href={plate.href}>{plate.label}</Link>
+                      )}
                       <span>{plate.credit}</span>
                     </figcaption>
                   </figure>

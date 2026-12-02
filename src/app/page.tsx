@@ -20,8 +20,8 @@ import {
   ATLAS_STRIP,
   HERO_PLATE,
   MASTHEAD,
-  MODEL_PLATES,
   STUDIO_SHOT,
+  modelPlate,
   pick,
   plates,
   type Plate,
@@ -472,8 +472,11 @@ export default async function CompanyProfile({
 
           <div className="tlr-models">
             {APPLICATIONS.models.map((m, i) => {
-              const ref = MODEL_PLATES[m.href.split("#")[1] ?? ""];
-              const plate = ref ? pick(...ref) : null;
+              /* The model id is the last segment of the link. It used to be
+                 read as the fragment of "/scenarios#model-01"; when those
+                 links became pages of their own the fragment went away and
+                 every model card on this page quietly lost its picture. */
+              const plate = modelPlate(m.href.split("/").pop() ?? "");
               return (
                 <Link key={m.code} href={m.href} className="tlr-model">
                   {plate && (

@@ -1,4 +1,4 @@
-import { getCase } from "@/lib/queries";
+import { getCase, getEvent } from "@/lib/queries";
 import type { CaseImage } from "@/lib/schema";
 
 /* ===========================================================================
@@ -85,12 +85,125 @@ export const ATLAS_STRIP: [string, number][] = [
   ["brooks-outernet-london", 0],
 ];
 
-/** One plate per application model, chosen to match its subject. */
-export const MODEL_PLATES: Record<string, [string, number]> = {
-  "model-01": ["puma-the-high-point-boston-2025", 0],
-  "model-02": ["ultra-trail-village-chamonix", 0],
-  "model-03": ["arcteryx-echoes", 0],
+/* ---- The model entries ----------------------------------------------------
+   One plate per application model, chosen to match its subject.
+
+   THE THREE MODELS ARE NOT EVIDENCED ALIKE, SO THE PLATES ARE NOT EITHER.
+
+   Model 03 is an Arc'teryx question and the Atlas holds Arc'teryx cases, so
+   its plate is a researched case photograph, as everything else on these
+   pages is. The other two could not be, and pretending otherwise is what
+   went wrong:
+
+   - Model 01 is Nike x Formula 1, and `models.ts` says in its own words that
+     "the Research Core holds no Formula 1 records". The plate showed a PUMA
+     storefront in Boston, because that was the nearest researched retail
+     photograph — a competitor's shop standing beside Nike's name, at the
+     entrance to the model. There is no Atlas record that can serve this one.
+   - Model 02 is a Chamonix race week, and the Atlas does hold the Village,
+     but its images are the organiser's site plans and rulebook pages. Those
+     are the right evidence for the case and the wrong picture for a model
+     entry: a reader meets a diagram where the subject is a race.
+
+   So a model plate may now be drawn from three places, and the kind is
+   named rather than inferred. What does not change is where the words come
+   from: a case or an event plate still reads its caption, credit and source
+   from the record at render time. Only the third kind writes them here, and
+   it is the same exception the masthead already makes — a Wikimedia Commons
+   photograph under a Creative Commons licence, which is the one class of
+   image this site can publish without a rights conversation. Its label says
+   on the page that it is context rather than an Atlas record, because the
+   thing a photograph does best is look like evidence. */
+export type PlateRef =
+  | { kind: "case"; case: string; image: number }
+  | { kind: "event"; event: string }
+  | {
+      kind: "licensed";
+      src: string;
+      caption: string;
+      credit: string;
+      sourceUrl: string;
+      /** What the credit line reads. It has to say, in the open, that this
+       *  is not a researched record. */
+      label: string;
+    };
+
+/** A model entry's picture, resolved. */
+export interface ModelPlate {
+  src: string;
+  caption: string;
+  credit: string;
+  /** Where the credit links: a case page, an event page, or the licence
+   *  page of a photograph the Atlas does not hold. */
+  href: string;
+  /** What that link reads. */
+  label: string;
+}
+
+export const MODEL_PLATES: Record<string, PlateRef> = {
+  /* Nike x Formula 1. Not the partnership — no Nike x F1 or F1 ACADEMY
+     picture is published under a licence this site can use, and the one
+     F1 ACADEMY photograph on Commons carries a PUMA mark across the
+     sidepod, which is the fault we are fixing rather than a fix for it.
+     This is the race week in the market the model names: the F1 mark and
+     the words LAS VEGAS GRAND PRIX on the Sphere, the street circuit in
+     front of it. Context, labelled as context. */
+  "model-01": {
+    kind: "licensed",
+    src: "/images/company/las-vegas-grand-prix-2024.jpg",
+    caption:
+      "The 2024 Las Vegas Grand Prix at night: the Sphere carrying the Formula 1 mark and the words LAS VEGAS GRAND PRIX, the street circuit's seventh and eighth turns below it. The race week this model is set in, photographed in 2024 — not a Nike activation and not an Atlas record. Cropped from the original.",
+    credit: "Nascar9919 · CC BY 4.0 · Wikimedia Commons",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
+    label: "Las Vegas Grand Prix 2024 — context, not an Atlas record",
+  },
+  /* The Chamonix race week, from the edition's own record: the finish arch,
+     a finisher with both arms up, the crowd and the photographers around
+     him. It is the event the three brands in this model are deciding about,
+     and it reads as that in one glance. The record's caption already says
+     which edition it shows and that it is not the one the record is about. */
+  "model-02": { kind: "event", event: "utmb-mont-blanc-2026" },
+  "model-03": { kind: "case", case: "arcteryx-echoes", image: 0 },
 };
+
+/** The plate for one model, or null where the record behind it has gone. */
+export function modelPlate(id: string): ModelPlate | null {
+  const ref = MODEL_PLATES[id];
+  if (!ref) return null;
+
+  if (ref.kind === "licensed") {
+    return {
+      src: ref.src,
+      caption: ref.caption,
+      credit: ref.credit,
+      href: ref.sourceUrl,
+      label: ref.label,
+    };
+  }
+
+  if (ref.kind === "event") {
+    const event = getEvent(ref.event);
+    if (!event?.hero) return null;
+    return {
+      src: event.hero.src,
+      caption: event.hero.caption,
+      credit: event.hero.credit,
+      href: `/events/${ref.event}`,
+      label: event.name,
+    };
+  }
+
+  const plate = pick(ref.case, ref.image);
+  if (!plate) return null;
+  return {
+    src: plate.src,
+    caption: plate.caption,
+    credit: plate.credit,
+    href: `/cases/${plate.caseSlug}`,
+    label: plate.caseTitle,
+  };
+}
 
 /** The studio section's plate: a space built to demonstrate a product. */
 /* THE STUDIO SHOWS THE STUDIO.

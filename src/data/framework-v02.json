@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-02T04:44:15.024Z",
+  "builtAt": "2026-12-02T05:06:58.967Z",
   "package": {
     "name": "tlr-framework-v0.2-authority-claude-handoff",
     "date": "2026-12-01",
@@ -279,6 +279,14 @@
       "conditions": [
         "Concept only; never a Nike product; non-protective roles only"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Movement: designed around how event teams move",
+        "description": "Concepts for event-operations and ceremonies roles: freedom at shoulders, upper back and knees for reach, carry and kneel during set-up and de-rig, and a composed silhouette while moving in public view. Placed with Nike's documented motion-mapping principle.",
+        "conditions": [
+          "Concept only; never a Nike product; non-protective roles only"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Covered staff roles",
@@ -351,6 +359,14 @@
       "conditions": [
         "No protective-suit context; no temperature numbers without Nike-approved data"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Comfort / Heat & Sweat: zoned for effort",
+        "description": "Zoned wicking and ventilation for non-protective layers where effort peaks, with a lighter hot-race variant of the same system. Principle from Nike's FIT documentation; analogy from a construction-worker uniform field trial.",
+        "conditions": [
+          "No protective-suit context; no temperature numbers without Nike-approved data"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Covered staff roles",
@@ -423,6 +439,14 @@
       "conditions": [
         "Concept only"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Comfort / Changing Conditions: afternoon to night, track to track",
+        "description": "A base, mid and outer concept stack for Las Vegas daylight set-up into night sessions and a packable combinable system across a travelling calendar. Follows Nike's documented FIT layering logic; the previous supplier's reported shells-plus-light-layers approach is an analogy.",
+        "conditions": [
+          "Concept only"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Covered staff roles",
@@ -505,6 +529,14 @@
       "conditions": [
         "Concept only"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Function: readable by role, ready for live operations",
+        "description": "Role-legible details and credential placement for crowded public areas, with a palette that avoids signal-flag yellow and red for any trackside-adjacent role; carry and easy-care details for live coordination and travel, following Nike's worker-insight approach.",
+        "conditions": [
+          "Concept only"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Covered staff roles",
@@ -574,9 +606,15 @@
       "alternatives": [
         "Without F1 agreement: drop 'The people behind the race' and show the method on generic movement"
       ],
-      "conditions": [
-        "Fit Reading is fit-reasoned because the module rests on Nike's documented method and does not depend on unknown staff needs; Readiness is not documented, so the state stays Opportunity Exploration"
-      ],
+      "conditions": [],
+      "methodNote": "Fit Reading is fit-reasoned because the module rests on Nike's documented method and does not depend on unknown staff needs; Readiness is not documented, so the state stays Opportunity Exploration",
+      "raw": {
+        "title": "Display content: how Nike studies the human",
+        "description": "Four display modules: 'How Nike studies the human', 'The people behind the race', 'Materials in hand' and 'Movement study', each leading into the three cards. All labelled as Nike's general method and concepts, with no F1 product data.",
+        "conditions": [
+          "Fit Reading is fit-reasoned because the module rests on Nike's documented method and does not depend on unknown staff needs; Readiness is not documented, so the state stays Opportunity Exploration"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Nike approval of imagery and wording",
@@ -629,6 +667,14 @@
       "conditions": [
         "Not in the current main proposal"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Extension: footwear and standing comfort",
+        "description": "Kept outside the main three cards. A standing-comfort pair for long shifts on hard street-circuit surfaces.",
+        "conditions": [
+          "Not in the current main proposal"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Standing durations of F1 staff",
@@ -662,6 +708,14 @@
       "conditions": [
         "No athlete named; no product implied"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "F1 ACADEMY athlete-insight content",
+        "description": "Nike's stated plan to build future F1 ACADEMY performance products from athlete insights. No product, athlete or research detail is published.",
+        "conditions": [
+          "No athlete named; no product implied"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Any F1 ACADEMY product or research detail",
@@ -694,6 +748,14 @@
       "conditions": [
         "Product facts in HOKA's own words"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Open the Race Shoe (selected concept, carried)",
+        "description": "Modular installation inside the partner footprint.",
+        "conditions": [
+          "Product facts in HOKA's own words"
+        ]
+      },
       "readiness": [
         {
           "requirement": "2027 footprint",
@@ -746,6 +808,14 @@
       "conditions": [
         "Outside the Village, no event marks unless the partner agreement allows"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Pack-down kit (alternative, developed this run)",
+        "description": "Same cutaway sequence in a compact or partner-store setting.",
+        "conditions": [
+          "Outside the Village, no event marks unless the partner agreement allows"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Product and samples",
@@ -788,6 +858,14 @@
       "conditions": [
         "Never on the race course"
       ],
+      "methodNote": null,
+      "raw": {
+        "title": "Guided try-on loop (conditional)",
+        "description": "Short try-on loop from the footprint on public paths.",
+        "conditions": [
+          "Never on the race course"
+        ]
+      },
       "readiness": [
         {
           "requirement": "Client confirms try-on in 2027 programme",
@@ -827,17 +905,23 @@
       "caseId": "m03-c2",
       "card": "Technical Credibility",
       "subDirection": null,
-      "title": "C2 care relay (alternative)",
-      "description": "C2 alternative: 'care relay' — repair intake at an Innsbruck partner room outside the event week, repair at the Vienna service centre, return with a care card.",
+      "title": "Care relay (alternative)",
+      "description": "'Care relay' — repair intake at an Innsbruck partner room outside the event week, repair at the Vienna service centre, return with a care card.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
       "outputState": "Opportunity Exploration",
       "staysHypothesis": "Any participant effect",
       "alternatives": [
-        "Keep the v2 C2 direction if a local repair partner is found"
+        "Keep the approved direction if a local repair partner is found"
       ],
       "conditions": [],
+      "methodNote": null,
+      "raw": {
+        "title": "C2 care relay (alternative)",
+        "description": "C2 alternative: 'care relay' — repair intake at an Innsbruck partner room outside the event week, repair at the Vienna service centre, return with a care card.",
+        "conditions": []
+      },
       "readiness": [
         {
           "requirement": "Repair capability",
@@ -867,17 +951,23 @@
       "caseId": "m03-c3",
       "card": "Technical Credibility",
       "subDirection": null,
-      "title": "C3 anniversary Field Notes panel (conditional)",
-      "description": "C3 conditional: an anniversary panel in Field Notes, drawing on twenty years of clinics, if the brand supplies its archive.",
+      "title": "Anniversary Field Notes panel (conditional)",
+      "description": "An anniversary panel in Field Notes, drawing on twenty years of clinics, if the brand supplies its archive.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
       "staysHypothesis": "Any participant effect",
       "alternatives": [
-        "Run the v2 C3 direction without the panel"
+        "Run the approved direction without the panel"
       ],
       "conditions": [],
+      "methodNote": null,
+      "raw": {
+        "title": "C3 anniversary Field Notes panel (conditional)",
+        "description": "C3 conditional: an anniversary panel in Field Notes, drawing on twenty years of clinics, if the brand supplies its archive.",
+        "conditions": []
+      },
       "readiness": [
         {
           "requirement": "2027 dates and hub",
@@ -907,8 +997,8 @@
       "caseId": "s02-2",
       "card": "Product Understanding",
       "subDirection": null,
-      "title": "M02 Chamonix store care moment (adjacent)",
-      "description": "M02 adjacent direction: a race-week care moment at the Chamonix store (repair intake, wash advice), built on the documented service, if the store confirms capacity.",
+      "title": "Chamonix store care moment (adjacent)",
+      "description": "A race-week care moment at the Chamonix store (repair intake, wash advice), built on the documented service, if the store confirms capacity.",
       "objectiveServed": "Product Understanding",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
@@ -918,6 +1008,12 @@
         "Clinic or talk in the store programme"
       ],
       "conditions": [],
+      "methodNote": null,
+      "raw": {
+        "title": "M02 Chamonix store care moment (adjacent)",
+        "description": "M02 adjacent direction: a race-week care moment at the Chamonix store (repair intake, wash advice), built on the documented service, if the store confirms capacity.",
+        "conditions": []
+      },
       "readiness": [
         {
           "requirement": "Store capacity in race week",
@@ -937,18 +1033,24 @@
       "caseId": "m03-c1",
       "card": "Technical Credibility",
       "subDirection": null,
-      "title": "C1 off-window year-round programme (alternative)",
-      "description": "C1 alternative: a year-round programme timed away from the Games blackout window, athlete-independent.",
+      "title": "Off-window year-round programme (alternative)",
+      "description": "A year-round programme timed away from the Games blackout window, athlete-independent.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-conditional",
       "outputState": "Further Research",
       "staysHypothesis": "Any participant effect",
       "alternatives": [
-        "Run the v2 C1 Route A store programme only",
+        "Run the approved Route A store programme only",
         "Wait for LA28-specific rule dates, then re-read"
       ],
       "conditions": [],
+      "methodNote": null,
+      "raw": {
+        "title": "C1 off-window year-round programme (alternative)",
+        "description": "C1 alternative: a year-round programme timed away from the Games blackout window, athlete-independent.",
+        "conditions": []
+      },
       "readiness": [
         {
           "requirement": "Olympic-period rules",

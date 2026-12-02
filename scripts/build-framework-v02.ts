@@ -251,6 +251,65 @@ function main() {
       .replace(/^[,;:\s]+/, "")
       .replace(/^[a-z]/, (ch) => ch.toUpperCase());
 
+  /* ---- Internal wording, which is not the same as an internal code ------
+     Stripping the ids left four kinds of in-house shorthand that a client
+     still should not be reading. They are shorthand for the workstream,
+     not for the work:
+
+       "C2 alternative: 'care relay' — repair intake at …"
+         A case code and a kind word, in front of the sentence. The card
+         already shows both, as its title and its kind chip, so the label
+         is a duplicate as well as internal.
+
+       "C2 care relay (alternative)"
+         The same code leading a title.
+
+       "Keep the v2 C2 direction if a local repair partner is found"
+         "v2" is the package version this run was written against. A
+         reader has no v1 to compare it with.
+
+       "Fit Reading is fit-reasoned because …; Readiness is not
+        documented, so the state stays Opportunity Exploration"
+         Framework vocabulary describing how the reading was arrived at.
+         It is not a condition on the work, and it rendered under "Only
+         on these terms", which made it look like one.
+
+     Each is a NAMED, BOUNDED substitution, never a general tidy-up. The
+     run's own words are kept beside the rendered ones in `raw`, so what
+     was changed stays visible to a reviewer and nothing is lost. */
+
+  /** "C2 alternative: ", "M02 adjacent direction: " at the head of a
+   *  sentence. The code shapes are the ones this package actually uses:
+   *  C1-C9 for a Model 03 case, M01-M09 for a model. */
+  const LEAD_LABEL =
+    /^(?:C[0-9]|M0[0-9])\s+(?:alternative|conditional|adjacent direction|adjacent|extension)\s*:\s*/i;
+
+  /** The same code leading a title, with no kind word after it. */
+  const LEAD_CODE = /^(?:C[0-9]|M0[0-9])\s+/;
+
+  /** "the v2 C2 direction" -> "the approved direction". The code goes with
+   *  the version, because what is left has to read as English. */
+  const V2_REF = /\bthe v2 (?:C[0-9]|M0[0-9]) /g;
+
+  /** A condition that is really a note about how the framework read the
+   *  case. Tested on the framework's own terms, which is why those terms
+   *  are listed rather than guessed at from the shape of the sentence. */
+  const FRAMEWORK_NOTE =
+    /\b(?:fit[- ]reasoned|fit[- ]conditional|fit[- ]undetermined|fit[- ]contradicted|Fit Reading|Readiness is|Opportunity Exploration|Experience Recommendation|Further Research)\b/i;
+
+  /** Capitalise the first LETTER, not the first character: taking a label
+   *  off can leave a sentence starting on a quotation mark, and `charAt(0)`
+   *  would then capitalise nothing. */
+  const upper = (s: string) =>
+    s.replace(/^([^A-Za-z]*)([a-z])/, (_, lead: string, ch: string) => lead + ch.toUpperCase());
+
+  /** Prose for a client, after the ids are gone. */
+  const forClient = (s: string): string =>
+    upper(s.replace(LEAD_LABEL, "").replace(V2_REF, "the approved ").trim());
+
+  /** A title for a client. */
+  const titleForClient = (s: string): string => upper(s.replace(LEAD_CODE, "").trim());
+
   /** The sentence a reader should see. A description is sometimes not a
    *  description at all but the id of the claim it stands for, because the
    *  run's map points at the claim register rather than copying it. Then
@@ -270,21 +329,39 @@ function main() {
     const caseId = CASE_OF[id];
     if (!caseId) throw new Error(`no case mapping for ${id} — add it to CASE_OF`);
     const readiness = (o.readiness as Record<string, unknown>[] | undefined) ?? [];
+
+    const rawTitle = clean(String(o.title));
+    const rawDescription = describe(id, String(o.description));
+    const rawConditions = ((o.conditions as string[]) ?? []).map(prose);
+
+    /* A condition that turns out to be a note about how the framework
+       read the case is kept, and kept out of the conditions: it is not a
+       term the work has to meet, and under "Only on these terms" it read
+       as one. */
+    const methodNote = rawConditions.filter((c) => FRAMEWORK_NOTE.test(c));
+
     return {
       id,
       run,
       caseId,
       card: clean(String(o.card ?? "")),
       subDirection: o.sub_direction ? clean(String(o.sub_direction)) : null,
-      title: clean(String(o.title)),
-      description: describe(id, String(o.description)),
+      title: titleForClient(rawTitle),
+      description: forClient(rawDescription),
       objectiveServed: prose(String(o.objective_served ?? "")),
       targetGroupMatch: String(o.target_group_match ?? "unknown"),
       fitReading: String(o.fit_reading),
       outputState: String(o.output_state),
       staysHypothesis: prose(String(o.stays_hypothesis ?? "")),
-      alternatives: ((o.alternatives as string[]) ?? []).map(prose),
-      conditions: ((o.conditions as string[]) ?? []).map(prose),
+      alternatives: ((o.alternatives as string[]) ?? []).map((a) => forClient(prose(a))),
+      conditions: rawConditions.filter((c) => !FRAMEWORK_NOTE.test(c)).map(forClient),
+      /* Why the state is what it is, in the framework's own words. Held
+         for a reviewer; never rendered as a condition. */
+      methodNote: methodNote.length ? methodNote.join(" ") : null,
+      /* The run's own wording, before the in-house shorthand came out, so
+         a reviewer can see exactly what was changed and nothing is lost
+         by the rendering. */
+      raw: { title: rawTitle, description: rawDescription, conditions: rawConditions },
       readiness: readiness.map((r) => {
         const gapId = r.gap_id ? String(r.gap_id) : null;
         const gap = gapId ? gapById.get(gapId) : undefined;

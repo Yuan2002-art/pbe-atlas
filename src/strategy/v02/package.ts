@@ -67,6 +67,14 @@ export interface Opportunity {
   staysHypothesis: string;
   alternatives: string[];
   conditions: string[];
+  /** Why the state is what it is, in the framework's own vocabulary.
+   *  Held for a reviewer and never rendered: it is not a condition on
+   *  the work, and under "Only on these terms" it read as one. */
+  methodNote: string | null;
+  /** The run's own wording before the in-house shorthand was taken out —
+   *  "C2 alternative: …", "the v2 C2 direction". Kept so what the export
+   *  changed stays visible and nothing is lost by the rendering. */
+  raw: { title: string; description: string; conditions: string[] };
   readiness: ReadinessRow[];
 }
 

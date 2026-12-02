@@ -256,6 +256,38 @@ for (const o of opportunities()) {
 }
 console.log(`      ${scanned} client-facing strings carry no internal identifier  ok`);
 
+/* ---- 6 · No in-house shorthand either -----------------------------------
+   An internal code is one failure; internal WORDING is the other, and the
+   regex above does not catch it. "C2 alternative:" in front of a sentence,
+   "the v2 C2 direction", a condition written in the framework's own
+   vocabulary — none of those contains an id, and all three were on the
+   site. The export now takes them out; this is what keeps them out. */
+
+const SHORTHAND: [RegExp, string][] = [
+  [/^(?:C[0-9]|M0[0-9])\s+(?:alternative|conditional|adjacent)/i, "a case code leading the sentence"],
+  [/\bthe v2 \b/i, "a reference to the package version"],
+  [/\bfit-(?:reasoned|conditional|undetermined|contradicted)\b/i, "an internal fit value"],
+  [/\bFit Reading\b/, "the framework's own term for the reading"],
+  [/\bReadiness is\b/, "a readiness row written out as prose"],
+];
+
+let shorthandScanned = 0;
+for (const o of opportunities()) {
+  const rendered: [string, string][] = [
+    ["title", o.title],
+    ["description", o.description],
+    ...o.alternatives.map((a, i) => [`alternative ${i + 1}`, a] as [string, string]),
+    ...o.conditions.map((c, i) => [`condition ${i + 1}`, c] as [string, string]),
+  ];
+  for (const [field, text] of rendered) {
+    shorthandScanned += 1;
+    for (const [re, what] of SHORTHAND) {
+      if (re.test(text)) problems.push(`${o.id} ${field} still carries ${what}: "${text.slice(0, 70)}…"`);
+    }
+  }
+}
+console.log(`      ${shorthandScanned} of them carry no in-house shorthand  ok`);
+
 /* ------------------------------------------------------------------------ */
 
 if (problems.length) {

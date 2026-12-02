@@ -20,103 +20,154 @@
       "id": "s01-1-01",
       "category": "hero",
       "why": "The clearest existing picture of the whole move: a brand running its own frame inside a host retailer's floor, taking a portion of it and no more.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 0 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 0
+      }
     },
     {
       "id": "s01-1-02",
       "category": "layout",
       "why": "A permanent store with one corner given over to a different, lit, self-contained idea — the proportion the principle asks for.",
-      "atlas": { "case": "puma-the-high-point-boston-2025", "image": 1 }
+      "atlas": {
+        "case": "puma-the-high-point-boston-2025",
+        "image": 1
+      }
     },
     {
       "id": "s01-1-03",
       "category": "layout",
       "why": "The host floor read from further back: free-standing pieces on an existing stone floor, nothing fixed to the building.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 5 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 5
+      }
     },
     {
       "id": "s01-1-04",
       "category": "installation",
       "why": "A story core as a single continuous wall of panels and dates — the thing that would travel unchanged from city to city.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 7
+      }
     },
     {
       "id": "s01-1-05",
       "category": "installation",
       "why": "The same wall turning a corner, which is the detail that decides whether a travelling core fits a floor it was not measured for.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 8
+      }
     },
     {
       "id": "s01-1-06",
       "category": "installation",
       "why": "Product held on tensioned cords rather than on built shelving: a display that packs flat and re-tensions anywhere.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 2 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-1-07",
       "category": "installation",
       "why": "A kit that reads as logistics rather than as architecture — pallets and conveyor, installed and removed.",
-      "atlas": { "case": "saucony-rush-delivery-depot-london", "image": 0 }
+      "atlas": {
+        "case": "saucony-rush-delivery-depot-london",
+        "image": 0
+      }
     },
     {
       "id": "s01-1-08",
       "category": "installation",
       "why": "A free-standing lightbox over a plinth: one object doing the work of a room, which is what a core has to be.",
-      "atlas": { "case": "new-balance-london-run-house", "image": 0 }
+      "atlas": {
+        "case": "new-balance-london-run-house",
+        "image": 0
+      }
     },
     {
       "id": "s01-1-09",
       "category": "materiality",
       "why": "Dark timber, one lit disc and a painted floor circle — a threshold made by light and floor marking rather than by a partition.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 1 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "s01-1-10",
       "category": "materiality",
       "why": "Pale timber lining with product set directly into it: warm, workshop-like, and demountable.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 6 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 6
+      }
     },
     {
       "id": "s01-1-11",
       "category": "journey",
       "why": "Two visitors stopped at a backlit panel — the behaviour the story core has to produce, photographed.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 11
+      }
     },
     {
       "id": "s01-1-12",
       "category": "journey",
       "why": "Visitors seated low at a product wall: the product point at the end of the sequence, not at the start.",
-      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 2 }
+      "atlas": {
+        "case": "brooks-tokyo-marathon-expo-2025",
+        "image": 2
+      }
     },
     {
       "id": "s01-1-13",
       "category": "artdirection",
       "why": "The local edge made literal: a counter printing city-specific graphics inside an otherwise identical brand frame.",
-      "atlas": { "case": "lululemon-print-shop-sydney", "image": 0 }
+      "atlas": {
+        "case": "lululemon-print-shop-sydney",
+        "image": 0
+      }
     },
     {
       "id": "s01-1-14",
       "category": "artdirection",
       "why": "A wall built from what visitors wrote — a local edge that is produced on site rather than shipped to it.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 3
+      }
     },
     {
       "id": "s01-1-15",
       "category": "artdirection",
       "why": "Race-week key art treated as a graphic system rather than as decoration — the register a calendar layer needs.",
-      "atlas": { "case": "compressport-couloir-base-camp", "image": 0 }
+      "atlas": {
+        "case": "compressport-couloir-base-camp",
+        "image": 0
+      }
     },
     {
       "id": "s01-1-16",
       "category": "hypothesis",
       "why": "A permanent store dressed for one race week with a lockup above its own window: the whole calendar-layer idea, already photographed on a real shopfront.",
-      "atlas": { "case": "arcteryx-distance-aid-station", "image": 1 }
+      "atlas": {
+        "case": "arcteryx-distance-aid-station",
+        "image": 1
+      }
     },
     {
       "id": "s01-1-17",
       "category": "hypothesis",
       "why": "An existing venue carrying a brand for a fixed window and nothing structural changed — the removal is as much the point as the install.",
-      "atlas": { "case": "brooks-outernet-london", "image": 4 }
+      "atlas": {
+        "case": "brooks-outernet-london",
+        "image": 4
+      }
     },
     {
       "id": "s01-1-18",
@@ -185,10 +236,193 @@
       }
     },
     {
+      "id": "s01-1-e1",
+      "category": "installation",
+      "why": "A relocatable modular retail system standing free inside a bigger room — the travelling core, built and photographed by somebody else first.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/",
+        "publisher": "Dezeen",
+        "title": "Shift Space / Studio Edwards for LOWF",
+        "img": "https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg",
+        "shows": "A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-1-e2",
+      "category": "installation",
+      "why": "One exhibition kit re-staged in several cities without being rebuilt. The closest existing proof that a core can travel and still hold.",
+      "external": {
+        "url": "https://www.designboom.com/art/jakob-macfarlane-reusable-modular-display-venice-biennale-french-pavilion-orleans-living-with/",
+        "publisher": "designboom",
+        "title": "Living With, re-staged French Pavilion",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/04/living-with-exhibition-jakob-macfarlane-frac-centre-val-de-loire-orleans-france-designboom-1200-1.jpg",
+        "shows": "Jakob+MacFarlane's reusable exhibition system: timber tower structures carrying panels, set up in a courtyard. The same kit has been re-staged in several cities."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s01-1-e3",
+      "category": "layout",
+      "why": "A commercial system designed to be reconfigured rather than replaced — what the client's procurement conversation will actually be about.",
+      "external": {
+        "url": "https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/",
+        "publisher": "Dezeen",
+        "title": "Visplay modular systems",
+        "img": "https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg",
+        "shows": "A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-1-e4",
+      "category": "installation",
+      "why": "A structure that assembles without tools and converts between exhibition and furniture: the packability test, at component level.",
+      "external": {
+        "url": "https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/",
+        "publisher": "designboom",
+        "title": "HXL tool-less modular system / Super Natures",
+        "img": "https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg",
+        "shows": "A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-1-e5",
+      "category": "materiality",
+      "why": "Samples cut and set on open shelves against a saturated wall — a local edge could be exactly this, and change colour city by city.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-1-e6",
+      "category": "installation",
+      "why": "Modular metal display units under an exposed ceiling: the harder, more technical register of the same travelling idea.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/",
+        "publisher": "designboom",
+        "title": "RERY fashion and lifestyle gallery / dayuan design",
+        "img": "https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg",
+        "shows": "A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece."
+      },
+      "dir": [
+        "C"
+      ]
+    },
+    {
+      "id": "s01-1-e7",
+      "category": "layout",
+      "why": "Ten pop-up interiors led by a saturated shop-in-shop inside a department store — the format this case is a disciplined version of.",
+      "external": {
+        "url": "https://www.dezeen.com/2023/01/07/ten-pop-up-shop-interiors-lookbooks/",
+        "publisher": "Dezeen",
+        "title": "Ten pop-up shop interiors",
+        "img": "https://static-2026.dezeen.com/uploads/2023/01/le-bleu-jacquemus-selfridges-pop-up-store-sq-scaled.jpg",
+        "shows": "A survey of ten pop-up interiors, led by a saturated blue shop-in-shop installed inside a department store."
+      },
+      "dir": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "s01-1-e8",
+      "category": "layout",
+      "why": "A concession designed as niches cut into zig-zagging concrete, displaying goods like artefacts inside a department store. The most extreme version of a layer that does not look like its host.",
+      "pointer": {
+        "url": "https://www.dezeen.com/2022/05/05/shop-retail-interiors-roundups/",
+        "publisher": "Dezeen",
+        "title": "Ten outlandish shop interiors that reimagine the retail experience",
+        "shows": "A roundup including David Adjaye's Valextra concession at Harrods and other store-within-store work."
+      },
+      "dir": [
+        "C"
+      ]
+    },
+    {
       "id": "s01-1-rej-1",
       "category": "artdirection",
       "why": "Not adopted.",
       "rejected": "Commons has several Las Vegas Strip circuit layout diagrams. They are accurate and freely licensed, but a circuit map under a Nike store recommendation reads as a claim to be at the circuit, which this case explicitly does not make."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Flight Case",
+      "premise": "The core arrives as freight and never pretends otherwise: the crates are the furniture, and assembly is part of the show.",
+      "material": "Anodised aluminium extrusion, birch ply with the edge left showing, black rubber edging, ratchet straps and castors.",
+      "colour": "Raw aluminium and carbon black, with one safety accent that changes per city.",
+      "light": "Clip-on track heads carried on the frame itself. Nothing touches the host store's ceiling.",
+      "furniture": "Four wheeled cases that open into a panel wall, a bench and a product point. Nothing is longer than a case.",
+      "product": "Hung on the open lids at shoulder height, as if unpacked rather than merchandised.",
+      "people": "Two hosts, in work clothes. Visitors arrive while it is still half-built.",
+      "photography": "Hard direct flash, documentary, the kit mid-assembly rather than finished.",
+      "graphics": "Stencil numbering and shipping-label typography; each city gets a route code, not a logo lockup.",
+      "refs": [
+        "s01-1-e1",
+        "s01-1-e4",
+        "s01-1-07",
+        "s01-1-06",
+        "s01-1-e3"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Reading Room",
+      "premise": "The race is read, not staged: a quiet, literary core that lowers the volume of the store around it.",
+      "material": "Oiled ash, linen-faced panels, wool felt, a steel pin-rail. No plastics on show.",
+      "colour": "Warm neutral throughout; black reserved for type. All the colour comes from the local edge.",
+      "light": "Low and warm, washing the panels only — the surrounding store stays brighter, so the core reads as a room inside a room.",
+      "furniture": "One long reading bench, a leaning rail of panels, a single plinth.",
+      "product": "One object, in one case, at the end of the sequence and not before it.",
+      "people": "Seated visitors reading. No staff performance, no demonstration.",
+      "photography": "Available light, long lens, people photographed from behind.",
+      "graphics": "Editorial: a generous measure of body text, a running footer of dates, no headline larger than a hand.",
+      "refs": [
+        "s01-1-e2",
+        "s01-1-e5",
+        "s01-1-04",
+        "s01-1-05",
+        "s01-1-10"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Pit Wall",
+      "premise": "The core borrows the discipline of a pit garage: everything racked, labelled and within arm's reach.",
+      "material": "Perforated steel, rubber matting, tool-board pegboard, polycarbonate.",
+      "colour": "Graphite and white marking lines, with one signal colour used only for what matters.",
+      "light": "Bright, even and task-like. The floor is marked rather than the walls.",
+      "furniture": "A free-standing tool wall and one low working table.",
+      "product": "On pegboard, with every part named — the garment treated as equipment.",
+      "people": "Standing, moving, handling. Nobody sits.",
+      "photography": "Square-on and top-down, documentary of equipment rather than of people.",
+      "graphics": "Stencil, floor tape, numbered zones. Wayfinding instead of branding.",
+      "refs": [
+        "s01-1-e6",
+        "s01-1-e8",
+        "s01-1-02",
+        "s01-1-03"
+      ]
     }
   ]
 }

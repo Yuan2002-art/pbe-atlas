@@ -20,109 +20,163 @@
       "id": "s01-3-01",
       "category": "hero",
       "why": "A crowded floor under screens with people standing and talking rather than queueing — the commons condition, photographed.",
-      "atlas": { "case": "brooks-outernet-london", "image": 2 }
+      "atlas": {
+        "case": "brooks-outernet-london",
+        "image": 2
+      }
     },
     {
       "id": "s01-3-02",
       "category": "installation",
       "why": "The screen turned almost black with colour in the ceiling: a screen that lights a room instead of commanding it.",
-      "atlas": { "case": "brooks-outernet-london", "image": 3 }
+      "atlas": {
+        "case": "brooks-outernet-london",
+        "image": 3
+      }
     },
     {
       "id": "s01-3-03",
       "category": "layout",
       "why": "A venue whose street face is the invitation — the porous threshold read from outside, before anyone commits to entering.",
-      "atlas": { "case": "brooks-outernet-london", "image": 4 }
+      "atlas": {
+        "case": "brooks-outernet-london",
+        "image": 4
+      }
     },
     {
       "id": "s01-3-04",
       "category": "layout",
       "why": "A booth open to the street with the activity on a raised deck: a perimeter bay that passers-by can watch without entering.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 0 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 0
+      }
     },
     {
       "id": "s01-3-05",
       "category": "journey",
       "why": "The same bay in use — one person doing the activity, several watching and filming. The watching is the point.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 1 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 1
+      }
     },
     {
       "id": "s01-3-06",
       "category": "installation",
       "why": "A move bay at its simplest: treadmills on a raised platform under a ceiling of screens.",
-      "atlas": { "case": "puma-nitro-lab-london", "image": 0 }
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 0
+      }
     },
     {
       "id": "s01-3-07",
       "category": "installation",
       "why": "A screen wall that keeps score in public — how an activity bay produces an audience without a stage.",
-      "atlas": { "case": "puma-nitro-lab-london", "image": 1 }
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 1
+      }
     },
     {
       "id": "s01-3-08",
       "category": "journey",
       "why": "An exchange bay: people seated low in a lit hall listening to a talk, with nothing being sold.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 1 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 1
+      }
     },
     {
       "id": "s01-3-09",
       "category": "journey",
       "why": "A queue at a plain doorway with no product visible — what a free threshold looks like from the street.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 0 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 0
+      }
     },
     {
       "id": "s01-3-10",
       "category": "layout",
       "why": "A temporary structure holding a whole programme on a city boulevard — scale reference for a race-weekend venue.",
-      "atlas": { "case": "zalando-runzone-berlin-2026", "image": 0 }
+      "atlas": {
+        "case": "zalando-runzone-berlin-2026",
+        "image": 0
+      }
     },
     {
       "id": "s01-3-11",
       "category": "layout",
       "why": "The same structure from above, wedged into an existing block: temporary, but sited rather than dropped.",
-      "atlas": { "case": "zalando-runzone-berlin-2026", "image": 1 }
+      "atlas": {
+        "case": "zalando-runzone-berlin-2026",
+        "image": 1
+      }
     },
     {
       "id": "s01-3-12",
       "category": "installation",
       "why": "A gathering room built from benches and bicycles inside an existing clubhouse — commons furniture, no structure.",
-      "atlas": { "case": "soar-rapha-clubhouse-berlin-2026", "image": 2 }
+      "atlas": {
+        "case": "soar-rapha-clubhouse-berlin-2026",
+        "image": 2
+      }
     },
     {
       "id": "s01-3-13",
       "category": "installation",
       "why": "Chairs in a circle under pendant lamps with a map on the wall: the smallest possible commons, and it works.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-3-14",
       "category": "materiality",
       "why": "A branded interior where the colour is in the seating rather than on the walls — warmth without a takeover.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 8 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 8
+      }
     },
     {
       "id": "s01-3-15",
       "category": "journey",
       "why": "A crowd gathered at an open door being briefed before going out together: arrival as a social event.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 5 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 5
+      }
     },
     {
       "id": "s01-3-16",
       "category": "artdirection",
       "why": "A DJ in front of a wall-sized city map: local orientation used as the room's main graphic.",
-      "atlas": { "case": "hoka-marathon-hub-berlin-2026", "image": 1 }
+      "atlas": {
+        "case": "hoka-marathon-hub-berlin-2026",
+        "image": 1
+      }
     },
     {
       "id": "s01-3-17",
       "category": "artdirection",
       "why": "A whole week's programme published as one printed panel — what the commons shows at its entrance.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-3-18",
       "category": "journey",
       "why": "An evening gathering on a deck and lawn: the commons at its least designed and most convincing.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 0 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s01-3-19",
@@ -191,10 +245,163 @@
       }
     },
     {
+      "id": "s01-3-e1",
+      "category": "layout",
+      "why": "A public hall wrapped in long counters and glazed to the street, built so people gather without an event. The commons, already built as architecture.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/",
+        "publisher": "Dezeen",
+        "title": "Umedacho Community Centre / OHArchitecture",
+        "img": "https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg",
+        "shows": "A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s01-3-e2",
+      "category": "journey",
+      "why": "An essay and a picture on the long table as a device for gathering — the furniture decision this case turns on.",
+      "external": {
+        "url": "https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause",
+        "publisher": "ArchDaily",
+        "title": "The Long Table as a Spatial Protocol",
+        "img": "https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730",
+        "shows": "An essay on long tables as a device for gathering, illustrated with a single long table set outdoors."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-3-e3",
+      "category": "installation",
+      "why": "Ten temporary interiors, including a saturated shop-in-shop: how loud a temporary room can be before it stops being a commons.",
+      "external": {
+        "url": "https://www.dezeen.com/2023/01/07/ten-pop-up-shop-interiors-lookbooks/",
+        "publisher": "Dezeen",
+        "title": "Ten pop-up shop interiors",
+        "img": "https://static-2026.dezeen.com/uploads/2023/01/le-bleu-jacquemus-selfridges-pop-up-store-sq-scaled.jpg",
+        "shows": "A survey of ten pop-up interiors, led by a saturated blue shop-in-shop installed inside a department store."
+      },
+      "dir": [
+        "C"
+      ]
+    },
+    {
+      "id": "s01-3-e4",
+      "category": "artdirection",
+      "why": "A dark hall where one environmental effect holds a whole room. A reference for an activity bay that needs no screen to be the thing people queue for.",
+      "external": {
+        "url": "https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/",
+        "publisher": "Dezeen",
+        "title": "Rain Room by rAndom International, Barbican",
+        "img": "https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg",
+        "shows": "A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light."
+      },
+      "dir": [
+        "C"
+      ]
+    },
+    {
+      "id": "s01-3-e5",
+      "category": "layout",
+      "why": "Free-standing modular units inside a larger room: perimeter bays that can be moved between a race weekend and the next.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/",
+        "publisher": "Dezeen",
+        "title": "Shift Space / Studio Edwards for LOWF",
+        "img": "https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg",
+        "shows": "A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-3-e6",
+      "category": "materiality",
+      "why": "A warehouse made usable with reclaimed cabinets rather than new build — the register for a temporary venue a client does not own.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
       "id": "s01-3-rej-1",
       "category": "installation",
       "why": "Not adopted.",
       "rejected": "Commons has photographs of team hospitality units in the paddock. They are the opposite of a commons — ticketed, enclosed and branded — and the case's condition assumes no event access, so a paddock picture would misdescribe the proposal twice over."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Awning",
+      "premise": "The commons is a market, not a venue: a soft edge onto the street, under fabric, with nothing to walk through to get in.",
+      "material": "Canvas, galvanised scaffold tube, plywood trestles, rope. Everything hired or reused.",
+      "colour": "Natural canvas and galvanised grey; one printed stripe carries the brand and nothing else does.",
+      "light": "Daylight through fabric by day; warm festoon at night. No spotlights.",
+      "furniture": "Trestle tables and stacking stools in the middle; bays under the awning edge.",
+      "product": "Minimal. Product sits outside the commons entirely, as the principle requires.",
+      "people": "People stand in groups, half in and half out. The threshold is crowded by design.",
+      "photography": "Wide, daylit, candid. Crowds rather than individuals.",
+      "graphics": "Painted and printed on fabric; hand-set, slightly irregular, legible from across a street.",
+      "refs": [
+        "s01-3-e1",
+        "s01-3-e5",
+        "s01-3-e6",
+        "s01-3-04",
+        "s01-3-03"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Terrace",
+      "premise": "The commons is somewhere to sit down: a planted, stepped room where staying is easier than leaving.",
+      "material": "Timber decking, raw block seating, planting in crates, cork.",
+      "colour": "Green and sand, with the brand present only in small printed matter.",
+      "light": "Low and warm from standard lamps and strings; the bays are lit, the middle is not.",
+      "furniture": "Stepped and tiered seating around a central floor; one long table along a wall.",
+      "product": "Shown only where a session needs it; otherwise absent.",
+      "people": "Seated, in groups of three and four, for longer than they meant to stay.",
+      "photography": "Golden hour, mid-distance, people half-turned away from the camera.",
+      "graphics": "Printed programme sheets and a chalk board. Nothing backlit.",
+      "refs": [
+        "s01-3-e2",
+        "s01-3-18",
+        "s01-3-13",
+        "s01-3-12",
+        "s01-3-14"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Depot",
+      "premise": "The commons is a found shed: raw, loud and cheap to hold, where the programme supplies all the atmosphere.",
+      "material": "Concrete floor, scaffold, chain-link, corrugated sheet, rubber matting.",
+      "colour": "Grey and black with a single saturated colour flooding one bay.",
+      "light": "Industrial high-bay overhead, and one colour-washed bay that reads from the street.",
+      "furniture": "Stackable crates and benches that are cleared between sessions.",
+      "product": "A single lit rail, outside the commons floor.",
+      "people": "Moving, standing, loud. The room changes shape three times a day.",
+      "photography": "Flash at night, high contrast, bodies and breath.",
+      "graphics": "Spray stencil and vinyl floor tape. Timetable as the main graphic.",
+      "refs": [
+        "s01-3-e3",
+        "s01-3-e4",
+        "s01-3-10",
+        "s01-3-11",
+        "s01-3-06"
+      ]
     }
   ]
 }

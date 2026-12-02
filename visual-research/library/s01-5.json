@@ -20,103 +20,154 @@
       "id": "s01-5-01",
       "category": "hero",
       "why": "A whole week of brand programming held in other people's rooms — the distributed model already run, and the closest precedent in the Atlas.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 4 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 4
+      }
     },
     {
       "id": "s01-5-02",
       "category": "artdirection",
       "why": "One node published as a dated card naming its host and its hour: the unit a four-week programme is built from.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 0 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 0
+      }
     },
     {
       "id": "s01-5-03",
       "category": "artdirection",
       "why": "A second node card in the same system — the local partner named, the brand small.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 1 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 1
+      }
     },
     {
       "id": "s01-5-04",
       "category": "artdirection",
       "why": "A film-and-roundtable evening card: a node that is a conversation, not a product demo.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 5 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 5
+      }
     },
     {
       "id": "s01-5-05",
       "category": "layout",
       "why": "A session kit in use in a borrowed garden — what a node looks like when the venue is not the brand's.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 1 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "s01-5-06",
       "category": "journey",
       "why": "An evening gathering on a deck: the social register a weekly node has to reach without a venue of its own.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 0 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s01-5-07",
       "category": "installation",
       "why": "A partner's café as the host, photographed by the café — the threshold where the local name comes first.",
-      "atlas": { "case": "compressport-couloir-base-camp", "image": 2 }
+      "atlas": {
+        "case": "compressport-couloir-base-camp",
+        "image": 2
+      }
     },
     {
       "id": "s01-5-08",
       "category": "layout",
       "why": "A brand's whole programme sited on a local map rather than at an address: the node network stated as a graphic.",
-      "atlas": { "case": "compressport-couloir-base-camp", "image": 1 }
+      "atlas": {
+        "case": "compressport-couloir-base-camp",
+        "image": 1
+      }
     },
     {
       "id": "s01-5-09",
       "category": "journey",
       "why": "A group run leaving from a shop: the simplest node there is, and it needs no installation at all.",
-      "atlas": { "case": "saucony-rush-delivery-depot-london", "image": 1 }
+      "atlas": {
+        "case": "saucony-rush-delivery-depot-london",
+        "image": 1
+      }
     },
     {
       "id": "s01-5-10",
       "category": "installation",
       "why": "A finale floor: one temporary room holding a city-sized gathering, with the brand in the structure rather than on it.",
-      "atlas": { "case": "zalando-runzone-berlin-2026", "image": 0 }
+      "atlas": {
+        "case": "zalando-runzone-berlin-2026",
+        "image": 0
+      }
     },
     {
       "id": "s01-5-11",
       "category": "journey",
       "why": "A crowd briefed at a doorway before going out together — the finale's arrival moment, at a human scale.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 5 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 5
+      }
     },
     {
       "id": "s01-5-12",
       "category": "journey",
       "why": "The group photograph that a finale produces, and that a node cannot: proof the four weeks met.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 6 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 6
+      }
     },
     {
       "id": "s01-5-13",
       "category": "installation",
       "why": "A neighbourhood wall built from what participants wrote, one card at a time across a programme.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 3
+      }
     },
     {
       "id": "s01-5-14",
       "category": "installation",
       "why": "Local graphics printed on site by staff — the one piece of production that makes a node belong to its city.",
-      "atlas": { "case": "lululemon-print-shop-sydney", "image": 0 }
+      "atlas": {
+        "case": "lululemon-print-shop-sydney",
+        "image": 0
+      }
     },
     {
       "id": "s01-5-15",
       "category": "materiality",
       "why": "A Nike-adjacent community room in a borrowed building: timber, chairs and a wall map, nothing branded structurally.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-5-16",
       "category": "artdirection",
       "why": "A brand's own locator graphic naming two separate venues in one week — how a distributed programme is explained to a visitor.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 3 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 3
+      }
     },
     {
       "id": "s01-5-17",
       "category": "hypothesis",
       "why": "A programme summarised as five steps rather than as a venue: the device that holds a scattered week together.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 6 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 6
+      }
     },
     {
       "id": "s01-5-18",
@@ -185,10 +236,142 @@
       }
     },
     {
+      "id": "s01-5-e1",
+      "category": "installation",
+      "why": "A relocatable unit on castors that makes a room out of nothing: the session kit, as a product that already exists.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/",
+        "publisher": "Dezeen",
+        "title": "Shift Space / Studio Edwards for LOWF",
+        "img": "https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg",
+        "shows": "A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-5-e2",
+      "category": "installation",
+      "why": "A system that assembles without tools and changes what it is between uses — four weeks, four venues, one van.",
+      "external": {
+        "url": "https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/",
+        "publisher": "designboom",
+        "title": "HXL tool-less modular system / Super Natures",
+        "img": "https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg",
+        "shows": "A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-5-e3",
+      "category": "layout",
+      "why": "A large Austin venue in an industrial shell: the city's own scale of borrowed room, and a real possible partner type.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/",
+        "publisher": "designboom",
+        "title": "Austin Bouldering Project",
+        "img": "https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg",
+        "shows": "A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-5-e4",
+      "category": "journey",
+      "why": "A community hall built so people gather without an event — the quality a node has to reach in somebody else's building.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/",
+        "publisher": "Dezeen",
+        "title": "Umedacho Community Centre / OHArchitecture",
+        "img": "https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg",
+        "shows": "A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-5-e5",
+      "category": "materiality",
+      "why": "A found building made usable with reclaimed fittings: the finish level a partner venue can actually accept.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-5-e6",
+      "category": "journey",
+      "why": "The long table as the one object that makes a borrowed room into a gathering — the cheapest possible node.",
+      "external": {
+        "url": "https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause",
+        "publisher": "ArchDaily",
+        "title": "The Long Table as a Spatial Protocol",
+        "img": "https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730",
+        "shows": "An essay on long tables as a device for gathering, illustrated with a single long table set outdoors."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
       "id": "s01-5-rej-1",
       "category": "artdirection",
       "why": "Not adopted.",
       "rejected": "Commons holds the Circuit of the Americas logo as a public-domain SVG. The case assumes no COTA marks or access, and a logo on the board is the quickest way for a reader to assume otherwise. The aerial was kept instead, because it shows distance rather than association."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Borrowed Rooms",
+      "premise": "The brand is nearly invisible: a cloth, a lamp and a printed card turn somebody else's room into the session, and everything is carried in by two people.",
+      "material": "Cotton cloth, a steel-shaded work lamp, printed card, a canvas bag. No structure at all.",
+      "colour": "The host venue's colours lead. The brand appears in one ink, on paper.",
+      "light": "One lamp brought in, plus whatever the room already has. Never a lighting rig.",
+      "furniture": "The venue's own furniture, rearranged. The only brought object is the table covering.",
+      "product": "A single garment on a hanger, or none.",
+      "people": "Eight to fifteen people in a room that is obviously somebody's. The partner's staff are in shot.",
+      "photography": "Reportage, available light, the host's signage visible in frame.",
+      "graphics": "Letterpress-weight printed cards naming the partner first and the brand last.",
+      "refs": [
+        "s01-5-e4",
+        "s01-5-e5",
+        "s01-5-e6",
+        "s01-5-15",
+        "s01-5-07"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Street Kit",
+      "premise": "One bright, legible object appears in four different places over four weeks, and its arrival is the signal that the session is on.",
+      "material": "Powder-coated steel, ply, bicycle wheels, webbing straps, a fold-out top.",
+      "colour": "A single saturated colour, carried on every surface of the object and nowhere else.",
+      "light": "The object carries its own light — a strip under the fold-out lid.",
+      "furniture": "A cart that becomes a table, a bench and a sign. One object, three states.",
+      "product": "Held in the cart and handed out, not displayed.",
+      "people": "Someone wheeling it in, someone else opening it. Always one person operating it.",
+      "photography": "The same object photographed in four venues, from the same angle each week.",
+      "graphics": "The cart is the graphic. Week numbers applied to it, and taken off again.",
+      "refs": [
+        "s01-5-e1",
+        "s01-5-e2",
+        "s01-5-e3",
+        "s01-5-14",
+        "s01-5-09"
+      ]
     }
   ]
 }

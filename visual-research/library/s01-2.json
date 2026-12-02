@@ -20,97 +20,145 @@
       "id": "s01-2-01",
       "category": "hero",
       "why": "A whole room given to reading before anything is sold: lit cases, a dark floor and visitors looking rather than browsing.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 12 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 12
+      }
     },
     {
       "id": "s01-2-02",
       "category": "journey",
       "why": "The behaviour §1 of the journey has to produce — two people stopped at a panel, reading, before they reach product.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 11
+      }
     },
     {
       "id": "s01-2-03",
       "category": "installation",
       "why": "A single product held in a lit case with the explanation on the wall behind it: the Discovery Table's problem solved vertically.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 3 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 3
+      }
     },
     {
       "id": "s01-2-04",
       "category": "installation",
       "why": "One shoe mounted flat on a panel beside the terrain it was made for — product as an argument rather than as stock.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 10 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 10
+      }
     },
     {
       "id": "s01-2-05",
       "category": "hypothesis",
       "why": "A panel built around one named person and what they needed from the product — the exact device the People station proposes.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 9 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 9
+      }
     },
     {
       "id": "s01-2-06",
       "category": "installation",
       "why": "A long backlit vitrine set into a panelled wall: a reading run that does not take floor area from an existing store.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 5 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 5
+      }
     },
     {
       "id": "s01-2-07",
       "category": "installation",
       "why": "Race kit pinned behind glass beside a full-height portrait of the athlete who wore it — people and garment in one frame.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 3 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 3
+      }
     },
     {
       "id": "s01-2-08",
       "category": "journey",
       "why": "A guided session happening in public, at a bench, with staff kneeling to the visitor's height.",
-      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+      "atlas": {
+        "case": "brooks-tokyo-marathon-expo-2025",
+        "image": 3
+      }
     },
     {
       "id": "s01-2-09",
       "category": "journey",
       "why": "Visitors seated low along a product wall, handling before buying — the Material Samples station's posture.",
-      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 2 }
+      "atlas": {
+        "case": "brooks-tokyo-marathon-expo-2025",
+        "image": 2
+      }
     },
     {
       "id": "s01-2-10",
       "category": "materiality",
       "why": "Hands at a work table with machines, thread and cut cloth: what a making station looks like when it is real and staffed.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 1
+      }
     },
     {
       "id": "s01-2-11",
       "category": "materiality",
       "why": "A chain-stitch machine at work under a lamp inside a shop — a craft operation small enough to sit in a store sequence.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 2
+      }
     },
     {
       "id": "s01-2-12",
       "category": "product",
       "why": "A brand explaining its own insulation geometry as a drawing rather than a photograph — the register the design answer needs.",
-      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 3 }
+      "atlas": {
+        "case": "goldwin-voxeloft-trail-jacket",
+        "image": 3
+      }
     },
     {
       "id": "s01-2-13",
       "category": "product",
       "why": "The same brand's data plate: a performance claim shown as a plotted chart. A model for how far a Nike product's answer may go without overclaiming.",
-      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 4 }
+      "atlas": {
+        "case": "goldwin-voxeloft-trail-jacket",
+        "image": 4
+      }
     },
     {
       "id": "s01-2-14",
       "category": "materiality",
       "why": "A close, raking view of a quilted surface — how a material sample has to be lit to be worth touching.",
-      "atlas": { "case": "goldwin-voxeloft-trail-jacket", "image": 5 }
+      "atlas": {
+        "case": "goldwin-voxeloft-trail-jacket",
+        "image": 5
+      }
     },
     {
       "id": "s01-2-15",
       "category": "layout",
       "why": "A reading corner and a retail floor in one room, kept apart by furniture and light alone.",
-      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 3
+      }
     },
     {
       "id": "s01-2-16",
       "category": "artdirection",
       "why": "A wall of portraits and names used as the structure of a publication — the People station as an editorial problem.",
-      "atlas": { "case": "arcteryx-echoes", "image": 2 }
+      "atlas": {
+        "case": "arcteryx-echoes",
+        "image": 2
+      }
     },
     {
       "id": "s01-2-17",
@@ -190,10 +238,143 @@
       }
     },
     {
+      "id": "s01-2-e1",
+      "category": "product",
+      "why": "A shoe taken apart and laid out as components, each layer displayed in its own right. The Discovery Table's exact device, already built once.",
+      "external": {
+        "url": "https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/",
+        "publisher": "designboom",
+        "title": "Deconstructed sneakers exhibition, Seoul",
+        "img": "https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg",
+        "shows": "Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-2-e2",
+      "category": "materiality",
+      "why": "Samples cut to show thickness, joint and fixing rather than colour — how a material station earns being touched.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "s01-2-e3",
+      "category": "layout",
+      "why": "A small sports-apparel shop where the service point sits in a central booth so the room reads from both windows: a sequence inserted without walls.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/",
+        "publisher": "Dezeen",
+        "title": "Malbon golf store, Carmel / 22RE",
+        "img": "https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg",
+        "shows": "A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-2-e4",
+      "category": "artdirection",
+      "why": "A sign system drawn as one family of figures — a reference for turning roles and people into a set of marks rather than a set of portraits.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/",
+        "publisher": "Dezeen",
+        "title": "Four signage projects / BOB Design",
+        "img": "https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg",
+        "shows": "A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-2-e5",
+      "category": "materiality",
+      "why": "A showroom whose furniture is made of the product. If the station is about what clothing is made from, the table could be made of it too.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/",
+        "publisher": "designboom",
+        "title": "Tarkett atelier, London / Note Design Studio",
+        "img": "https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg",
+        "shows": "A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-2-e6",
+      "category": "installation",
+      "why": "Open racking and working surfaces in raw concrete: the hands-on half of the sequence, at the opposite end of the finish spectrum.",
+      "external": {
+        "url": "https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa",
+        "publisher": "ArchDaily",
+        "title": "Circulation Retail and Repair Workshop / DDAA",
+        "img": "https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705",
+        "shows": "A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
       "id": "s01-2-rej-1",
       "category": "product",
       "why": "Not adopted.",
       "rejected": "Commons holds good photographs of modern F1 pit garages with team branding visible. Any of them puts a third-party team's marks under a Nike recommendation, which the case's own rights condition rules out. The two crew pictures adopted above were chosen because the work, not the livery, is the subject."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "The Fitting Room",
+      "premise": "The sequence is a tailor's, not a museum's: it is about bodies, measurements and what a person needs to do in a garment.",
+      "material": "Linen-faced board, oiled oak, brushed brass pins, a long mirror, wool felt underfoot.",
+      "colour": "Warm off-white and oat, with Nike black only in type and one deep red for the race-staff thread.",
+      "light": "Soft and frontal, as a changing room is lit — nothing dramatic, nothing that makes skin look wrong.",
+      "furniture": "A measuring rail, a low bench, a hanging frame at arm's reach. Everything at standing height.",
+      "product": "Garments on forms at body height, turned so the inside is as visible as the outside.",
+      "people": "Hosts stand beside, not behind. Visitors touch first and read second.",
+      "photography": "Portrait-led, available light, hands and seams in close-up. People in work clothes, not race kit.",
+      "graphics": "Quiet editorial: a name, a role, a sentence. Numbers only where a measurement is the point.",
+      "refs": [
+        "s01-2-e2",
+        "s01-2-e3",
+        "s01-2-e5",
+        "s01-2-13",
+        "s01-2-10"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "The Cutaway",
+      "premise": "The sequence is a technical exhibition: one product opened, lit and explained, with the people shown as the reason it is built that way.",
+      "material": "Black powder-coated steel, low-iron glass, acrylic rod, dark rubber floor.",
+      "colour": "Carbon black and bone white, with a single signal green used only on what is being explained.",
+      "light": "Hard, local, case-lit. The room is dark and the objects are the only bright things in it.",
+      "furniture": "Vitrines and rod-mounted parts at eye level; one bench for the guided session.",
+      "product": "Exploded: upper, plate, foam and outsole separated on fine rods so the construction is the display.",
+      "people": "Visitors stop, lean in and read. Staff appear only at the session point.",
+      "photography": "Studio product photography and documentary portraits of crew at work, used at the same size.",
+      "graphics": "Technical: part names, a numbered key, a measured drawing. Nothing decorative.",
+      "refs": [
+        "s01-2-e1",
+        "s01-2-e4",
+        "s01-2-e6",
+        "s01-2-12",
+        "s01-2-03"
+      ]
     }
   ]
 }

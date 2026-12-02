@@ -32,7 +32,7 @@ board.
 
 ---
 
-## 2 · The three tiers, and why the tier *is* the rights statement
+## 2 · The four tiers, and why the tier *is* the rights statement
 
 Every reference belongs to exactly one tier. The script refuses one that
 belongs to none or to two.
@@ -63,13 +63,27 @@ less of, because the Atlas photographs brand spaces.
 Shown on the board, with the licence and the author on the card, through
 `Special:FilePath`, which is stable where a thumbnail hash url is not.
 
-### `pointer` — a brand, agency or press page
+### `external` — a design publication, agency or brand page, WITH its picture
 
-**Not reproduced at all.** The card is a dashed box, the url is the
-reference, and the rights line says plainly that no licence is granted.
-This is how the agent stays ambitious about discovery without becoming
-careless about rights: an agency portfolio can be the single best
-reference on a board and still never be copied onto it.
+Dezeen, ArchDaily, designboom, FRAME, Behance, a studio's own site. **The
+picture is shown on the internal board**, loaded live from the
+publisher's own server and stored nowhere, with the title, the publisher
+and a link. It is `cleared: false` and it never reaches the website.
+
+This tier exists because the first version of the agent did not have it,
+and that was the main thing wrong with it: every external source became a
+line of text, which turned the broadest and most creative half of the
+research into a bibliography. A research board that cannot be looked at
+is not visual research. Showing a publisher's image inside a local file
+that is never deployed is a different act from publishing it, and the
+card says so in as many words.
+
+### `pointer` — the same thing where no picture can be shown
+
+Some pages serve no usable image, block hotlinking, or need a login. The
+card is a dashed box, the url is the reference, and the rights line says
+plainly that no licence is granted. An agency portfolio can be the single
+best reference on a board and still never be copied onto it.
 
 ---
 
@@ -94,11 +108,16 @@ python -m http.server 8099
 
 - a reference in no tier, or in two
 - a Commons reference with no licence or no author
+- an external reference with no url, publisher or image
 - a pointer with no url or no publisher
 - an `atlas` reference pointing at a picture that does not exist
 - the same picture twice on one board
-- a board with fewer than 15 references
-- a board with no hero candidate
+- a visual direction citing a reference that is not on the board
+
+**It no longer refuses a short board, and no longer demands a hero
+candidate.** Both were checks here and both were wrong in the same way: a
+count is a quota, and a quota is an argument for keeping a weak
+reference. A board is as long as its good references.
 
 ---
 
@@ -191,6 +210,25 @@ The reasons that have come up so far are worth knowing in advance:
 
 ---
 
+## 4b · Visual directions
+
+A board's research is the input; its **directions** are the output. Two or
+three per case, each a coherent way the approved experience could look and
+feel, written against eight dimensions — material, colour, light,
+furniture, product, people, photography, graphics — and carrying its own
+strip of the references that support it.
+
+**A direction changes how the experience looks, never what it does.** The
+strategy, the programme, the journey and the spatial principle are
+identical under every direction on a board. If swapping one would change
+the recommendation, it is a different proposal and does not belong here.
+
+Write them *after* looking at the references, not before. They are what
+the looking was for, and a direction invented first will find references
+to agree with it.
+
+---
+
 ## 5 · Categories
 
 The nine the brief named, used as the board's section headings:
@@ -200,7 +238,38 @@ The nine the brief named, used as the board's section headings:
 
 ---
 
-## 6 · What the agent will not do
+## 6 · Browsers: what works here, and what does not
+
+**Claude in Chrome is not usable in this project.** The `Control_Chrome`
+server drives Chrome through AppleScript (`osascript`), which exists only
+on macOS. On this Windows machine every call fails with
+`spawn osascript ENOENT`, including a plain `list_tabs`. That is a
+platform limitation, not a permission or a configuration problem, and no
+amount of allowing sites will change it.
+
+**The built-in browser pane is the browser this agent uses**, and it is
+real Chromium: tabs, JavaScript execution, screenshots, viewport
+emulation. Everything in §4 runs through it.
+
+What was actually used in the expanded round:
+
+| Capability | Used for |
+|---|---|
+| Built-in browser pane | Commons API queries, opening every external source, reading `og:image` and `og:description`, building and screenshotting contact sheets, reviewing the finished boards |
+| Domain-restricted web search | Finding real article URLs on dezeen.com, archdaily.com, designboom.com, frameweb.com, domusweb.it, behance.net |
+| A local static server | Serving the boards so the Atlas's own pictures resolve (`python -m http.server`) |
+| Wikimedia Commons API | Category listings and licence metadata, in series |
+
+**Google Images and Pinterest were not used.** Both are bot-protected and
+Pinterest needs a login; neither is a source in the sense this register
+means, because neither tells you who made a picture or under what licence.
+Domain-restricted search of the design press reached the same material
+with a publisher, a date and an author attached, which is what the
+register needs.
+
+---
+
+## 7 · What the agent will not do
 
 - **Download anything.** No file is fetched, resized or stored. Where a
   picture is eventually adopted for the website, that is a separate,
@@ -217,11 +286,12 @@ The nine the brief named, used as the board's section headings:
 
 ---
 
-## 7 · The files
+## 8 · The files
 
 ```
 visual-research/
   AGENT.md                      this document
+  ART-DIRECTION.md              the directions, hero shortlists and briefs
   sources/atlas-images.json     generated — the local pool
   library/<case>.json           the research: curated references, by hand
   boards/<case>.html            generated — the contact sheet

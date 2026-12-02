@@ -20,103 +20,154 @@
       "id": "s01-4-01",
       "category": "hero",
       "why": "A long table, low light and people staying: the social table doing the whole work of the room.",
-      "atlas": { "case": "dltdc-house-chamonix", "image": 0 }
+      "atlas": {
+        "case": "dltdc-house-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s01-4-02",
       "category": "installation",
       "why": "A breakfast room read as a season room — one long table against a wall of open shelving that could hold an archive.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 8
+      }
     },
     {
       "id": "s01-4-03",
       "category": "layout",
       "why": "Chairs in a circle under pendants with a map on the wall: a familiar room arranged for talking, nothing built.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-4-04",
       "category": "installation",
       "why": "Three people at microphones around a table — the round format, and what it looks like when it is recorded.",
-      "atlas": { "case": "dltdc-house-chamonix", "image": 1 }
+      "atlas": {
+        "case": "dltdc-house-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "s01-4-05",
       "category": "installation",
       "why": "A season archive at full scale: a wall of dates, model names and collaged material that reads as accumulation.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 7
+      }
     },
     {
       "id": "s01-4-06",
       "category": "installation",
       "why": "The archive turning a corner with a lit slot at the end — how a growing wall stays legible in a small room.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 8
+      }
     },
     {
       "id": "s01-4-07",
       "category": "hypothesis",
       "why": "A role-and-kit wall already built: garments pinned behind glass beside a portrait of the person whose role they belong to.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 3 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 3
+      }
     },
     {
       "id": "s01-4-08",
       "category": "artdirection",
       "why": "A round published as a dated card with its own portraits: the season's graphic unit, one per round.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 4 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 4
+      }
     },
     {
       "id": "s01-4-09",
       "category": "artdirection",
       "why": "A whole season of rounds shown as one printed agenda — the device that makes a series feel like a series.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "s01-4-10",
       "category": "artdirection",
       "why": "A dated card for a single evening session, built from a photograph and two lines of type. Repeatable by a client, round after round.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 2 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 2
+      }
     },
     {
       "id": "s01-4-11",
       "category": "journey",
       "why": "A session on mats in a garden: the optional movement step, opt-in and unceremonious.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 1 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "s01-4-12",
       "category": "journey",
       "why": "A group standing in a circle on a slope, arms out — participation that needs no equipment and no stage.",
-      "atlas": { "case": "columbia-hike-society-summer-residency", "image": 4 }
+      "atlas": {
+        "case": "columbia-hike-society-summer-residency",
+        "image": 4
+      }
     },
     {
       "id": "s01-4-13",
       "category": "journey",
       "why": "Hands around a shared bowl at a wooden table: the register of a round that is about belonging rather than spectacle.",
-      "atlas": { "case": "columbia-hike-society-summer-residency", "image": 2 }
+      "atlas": {
+        "case": "columbia-hike-society-summer-residency",
+        "image": 2
+      }
     },
     {
       "id": "s01-4-14",
       "category": "materiality",
       "why": "A lounge made of rug, leather chairs and shelves — a familiar room, not a branded one.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 0 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 0
+      }
     },
     {
       "id": "s01-4-15",
       "category": "materiality",
       "why": "Exposed timber, stone and soft seating in a let chalet: what the case means by an existing room the client already has.",
-      "atlas": { "case": "goldwin-motion-studies-vol-10-chamonix", "image": 0 }
+      "atlas": {
+        "case": "goldwin-motion-studies-vol-10-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s01-4-16",
       "category": "layout",
       "why": "A tall, plain room with a sofa, a low table of product and a rail: everything movable, nothing fixed.",
-      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 3
+      }
     },
     {
       "id": "s01-4-17",
       "category": "product",
       "why": "A visitor-written wall of small circular labels — a season archive that the room's own audience fills in.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 3
+      }
     },
     {
       "id": "s01-4-18",
@@ -185,6 +236,82 @@
       }
     },
     {
+      "id": "s01-4-e1",
+      "category": "installation",
+      "why": "The social table treated as the whole spatial device — a rectangle makes ends and a head; a round one does not. The decision this room rests on.",
+      "external": {
+        "url": "https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause",
+        "publisher": "ArchDaily",
+        "title": "The Long Table as a Spatial Protocol",
+        "img": "https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730",
+        "shows": "An essay on long tables as a device for gathering, illustrated with a single long table set outdoors."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-4-e2",
+      "category": "layout",
+      "why": "Long counters wrapping a public room so people can gather without an event: the familiar room, designed.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/",
+        "publisher": "Dezeen",
+        "title": "Umedacho Community Centre / OHArchitecture",
+        "img": "https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg",
+        "shows": "A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s01-4-e3",
+      "category": "installation",
+      "why": "One kit re-staged across cities and seasons without being rebuilt — the season archive's structural problem, solved.",
+      "external": {
+        "url": "https://www.designboom.com/art/jakob-macfarlane-reusable-modular-display-venice-biennale-french-pavilion-orleans-living-with/",
+        "publisher": "designboom",
+        "title": "Living With, re-staged French Pavilion",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/04/living-with-exhibition-jakob-macfarlane-frac-centre-val-de-loire-orleans-france-designboom-1200-1.jpg",
+        "shows": "Jakob+MacFarlane's reusable exhibition system: timber tower structures carrying panels, set up in a courtyard. The same kit has been re-staged in several cities."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-4-e4",
+      "category": "materiality",
+      "why": "Reclaimed tool cabinets doing display duty: an archive that looks like storage, which is what a season of rounds actually accumulates.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s01-4-e5",
+      "category": "materiality",
+      "why": "Shelved samples against a saturated wall: a role-and-kit wall could be this literal, and grow by one object a round.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
       "id": "s01-4-rej-1",
       "category": "hero",
       "why": "Not adopted.",
@@ -195,6 +322,48 @@
       "category": "layout",
       "why": "Not adopted.",
       "rejected": "No market reference was collected on purpose. The approved record leaves the market unset because the room is the client's to choose, and a board full of one city's streets would quietly make that decision in pictures."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Supper Club",
+      "premise": "The room is somebody's dining room: one table, lamps, and a season that is measured in evenings rather than in visitor numbers.",
+      "material": "Waxed timber, painted plaster, fabric lampshades, enamel. Nothing that looks hired.",
+      "colour": "Deep warm neutrals with one dark accent wall; the kit wall is the only bright thing.",
+      "light": "Table lamps and one pendant over the table. The corners of the room stay dark.",
+      "furniture": "One long table and mismatched chairs; a sideboard that holds the archive.",
+      "product": "Almost absent. Garments appear on the role-and-kit wall, one per round.",
+      "people": "Twelve to twenty people, seated, eating or drinking, talking across the table.",
+      "photography": "Low light, slow shutter, the back of a head in the foreground.",
+      "graphics": "Printed round cards, a handwritten menu board, a stamped season number.",
+      "refs": [
+        "s01-4-e1",
+        "s01-4-e2",
+        "s01-4-e5",
+        "s01-4-01",
+        "s01-4-02"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Locker Room",
+      "premise": "The room is a changing room between rounds: benches, a kit wall and a season that is pinned up rather than framed.",
+      "material": "Birch ply benching, powder-coated steel lockers, rubber floor, bare hooks.",
+      "colour": "Slate grey and white, with one high-visibility accent on the archive wall only.",
+      "light": "Even and bright, strip-lit. Nothing is spotlit, including the product.",
+      "furniture": "Facing benches down the room's long sides; a pinboard wall at one end; everything bolts flat.",
+      "product": "On hooks and in open lockers, at the height it would really hang.",
+      "people": "Standing, changing, leaning on benches. Movement between the mat and the table.",
+      "photography": "Flash-on-camera, square, immediate. Kit on the floor where it was dropped.",
+      "graphics": "Tape labels, numbered rounds, a printed season grid that fills in as it goes.",
+      "refs": [
+        "s01-4-e3",
+        "s01-4-e4",
+        "s01-4-05",
+        "s01-4-07",
+        "s01-4-17"
+      ]
     }
   ]
 }

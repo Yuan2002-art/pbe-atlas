@@ -20,85 +20,127 @@
       "id": "m03-c3-01",
       "category": "hero",
       "why": "A wall built entirely from what visitors wrote, one card at a time: the single closest existing picture of this case.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 3 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 3
+      }
     },
     {
       "id": "m03-c3-02",
       "category": "installation",
       "why": "A wall that accumulates across a programme — dates, names and collaged material read as a record rather than as a display.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 7 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 7
+      }
     },
     {
       "id": "m03-c3-03",
       "category": "installation",
       "why": "The same wall turning a corner with a lit slot at the end: how a growing panel run stays legible as it grows.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 8 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 8
+      }
     },
     {
       "id": "m03-c3-04",
       "category": "installation",
       "why": "A panel built around one person and what they needed — the shape a reviewed note takes when a professional answers it.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 9 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 9
+      }
     },
     {
       "id": "m03-c3-05",
       "category": "journey",
       "why": "Two visitors stopped at a panel, reading: the behaviour the changed installation has to produce on the second morning.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 11
+      }
     },
     {
       "id": "m03-c3-06",
       "category": "installation",
       "why": "A worktable with material out and people around it: the guide's planning talk, in a room that was not built for it.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 1
+      }
     },
     {
       "id": "m03-c3-07",
       "category": "layout",
       "why": "Chairs in a circle under pendants with a map on the wall — the debrief, needing nothing structural.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c3-08",
       "category": "layout",
       "why": "A long table against open shelving: the evening area, with the day's material still visible behind it.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 8
+      }
     },
     {
       "id": "m03-c3-09",
       "category": "artdirection",
       "why": "A multi-day programme published as one printed agenda — the hub's own wayfinding problem, already solved once.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c3-10",
       "category": "artdirection",
       "why": "Arc'teryx's own display type over rock, with its section words: the voice the panels and response cards are set in.",
-      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+      "atlas": {
+        "case": "arcteryx-echoes",
+        "image": 0
+      }
     },
     {
       "id": "m03-c3-11",
       "category": "artdirection",
       "why": "A grid of contributors with names beneath — how a theme cluster credits the professionals who answered.",
-      "atlas": { "case": "arcteryx-echoes", "image": 2 }
+      "atlas": {
+        "case": "arcteryx-echoes",
+        "image": 2
+      }
     },
     {
       "id": "m03-c3-12",
       "category": "layout",
       "why": "An organiser's own plan of a race-week village: numbered plots and circulation. The kind of existing hub this installation enters.",
-      "atlas": { "case": "ultra-trail-village-chamonix", "image": 1 }
+      "atlas": {
+        "case": "ultra-trail-village-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "m03-c3-13",
       "category": "installation",
       "why": "Movable panels making rooms inside a larger hall — the overnight rearrangement, done with furniture.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 8 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 8
+      }
     },
     {
       "id": "m03-c3-14",
       "category": "journey",
       "why": "A briefing at a doorway before people go out together: the morning talk, at the scale it actually happens.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 5 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 5
+      }
     },
     {
       "id": "m03-c3-15",
@@ -222,6 +264,112 @@
       }
     },
     {
+      "id": "m03-c3-e1",
+      "category": "artdirection",
+      "why": "A sign system drawn as one family of marks: the theme clusters and response panels need exactly this kind of consistency to read as one installation.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/",
+        "publisher": "Dezeen",
+        "title": "Four signage projects / BOB Design",
+        "img": "https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg",
+        "shows": "A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c3-e2",
+      "category": "installation",
+      "why": "One reusable kit of towers and panels, re-staged repeatedly — a changing installation whose structure does not change.",
+      "external": {
+        "url": "https://www.designboom.com/art/jakob-macfarlane-reusable-modular-display-venice-biennale-french-pavilion-orleans-living-with/",
+        "publisher": "designboom",
+        "title": "Living With, re-staged French Pavilion",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/04/living-with-exhibition-jakob-macfarlane-frac-centre-val-de-loire-orleans-france-designboom-1200-1.jpg",
+        "shows": "Jakob+MacFarlane's reusable exhibition system: timber tower structures carrying panels, set up in a courtyard. The same kit has been re-staged in several cities."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c3-e3",
+      "category": "installation",
+      "why": "Open racking and working surfaces in a raw shell: the worktable and review station, at the right level of finish for a hub.",
+      "external": {
+        "url": "https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa",
+        "publisher": "ArchDaily",
+        "title": "Circulation Retail and Repair Workshop / DDAA",
+        "img": "https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705",
+        "shows": "A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c3-e4",
+      "category": "materiality",
+      "why": "Layered timber in a climbing building: the warm, local material register for a Squamish hub.",
+      "external": {
+        "url": "https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/",
+        "publisher": "Dezeen",
+        "title": "Hoyt Under Taket climbing centre / Snohetta",
+        "img": "https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg",
+        "shows": "A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c3-e5",
+      "category": "installation",
+      "why": "A tool-less system that is reconfigured between states — the overnight rearrangement, as hardware.",
+      "external": {
+        "url": "https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/",
+        "publisher": "designboom",
+        "title": "HXL tool-less modular system / Super Natures",
+        "img": "https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg",
+        "shows": "A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c3-e6",
+      "category": "layout",
+      "why": "Reclaimed tool cabinets used as display in an adaptable shell: a hub that can be left as it was found.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c3-e7",
+      "category": "product",
+      "why": "Samples cut to show section and fixing: the Read the Wear module, where the lesson is in the cut rather than the label.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
       "id": "m03-c3-rej-1",
       "category": "artdirection",
       "why": "Not adopted.",
@@ -232,6 +380,48 @@
       "category": "hero",
       "why": "Not adopted.",
       "rejected": "Several summit photographs of the Chief include identifiable people in informal or undressed poses. Freely licensed, and wrong for a client board: the subject consented to Commons, not to a consultancy proposal."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Noticeboard",
+      "premise": "The installation is paper and pins: handwriting, overnight additions and visible accumulation, so three days look different from one.",
+      "material": "Cork, kraft card, brass pins, pencil on tape, raw ply frames.",
+      "colour": "Kraft and graphite, with one ink colour reserved for a reviewed professional reply.",
+      "light": "Flat daylight by day; a single lit review desk in the evening, which is the only dramatic thing.",
+      "furniture": "Light frames on feet that can be carried by one person and regrouped overnight.",
+      "product": "Gear hung on the boards beside the notes about it.",
+      "people": "People writing standing up, and reading in the morning what was written the night before.",
+      "photography": "Documentary, same frame each morning, so the change is the photograph.",
+      "graphics": "Hand-written cards in a printed grid. The structure is designed; the content is not.",
+      "refs": [
+        "m03-c3-e1",
+        "m03-c3-e2",
+        "m03-c3-e4",
+        "m03-c3-e5",
+        "m03-c3-01"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Specimen Table",
+      "premise": "The installation is a field laboratory: gear laid out and labelled like specimens, with the reviewed notes filed beside the objects they are about.",
+      "material": "Steel-framed tables, white trays, museum labels, magnifiers, raw timber.",
+      "colour": "Bone white and steel, with the rock's own greys and greens brought in by the samples.",
+      "light": "Even and clinical over the tables; the hub beyond left as it is.",
+      "furniture": "Trestle tables with trays that can be lifted and re-grouped; a glazed review station.",
+      "product": "Laid flat in trays, each piece labelled with where it was used and for how long.",
+      "people": "People bend over tables rather than stand at walls. Guides sit opposite, not behind.",
+      "photography": "Overhead flat-lays of each tray, plus one wide shot of the table changing across three days.",
+      "graphics": "Specimen labels: a number, a date, a place, one line. Typeset, not handwritten.",
+      "refs": [
+        "m03-c3-e3",
+        "m03-c3-e6",
+        "m03-c3-e7",
+        "m03-c3-17",
+        "m03-c3-18"
+      ]
     }
   ]
 }

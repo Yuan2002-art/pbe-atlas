@@ -20,67 +20,100 @@
       "id": "m03-c2-01",
       "category": "hero",
       "why": "A repair workshop staffed and open to a room: machines, thread and cut material, with people standing around the work.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 1
+      }
     },
     {
       "id": "m03-c2-02",
       "category": "installation",
       "why": "One machine, one lamp, one person: the smallest bench that still draws an audience in a public room.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 2
+      }
     },
     {
       "id": "m03-c2-03",
       "category": "installation",
       "why": "Small parts kept in open stacking baskets on a steel counter — the Care Station's storage problem, solved in public.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 4 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 4
+      }
     },
     {
       "id": "m03-c2-04",
       "category": "installation",
       "why": "A long shared table against a wall of open shelving: the gathering half of the room, with the storage visible.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 8 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 8
+      }
     },
     {
       "id": "m03-c2-05",
       "category": "layout",
       "why": "Chairs in a circle under pendant lamps in a borrowed room — gathering made from furniture and light only.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c2-06",
       "category": "layout",
       "why": "A double-height room in an existing stone building with the equipment free-standing in it: a transportable programme's host.",
-      "atlas": { "case": "enduraw-performance-center", "image": 1 }
+      "atlas": {
+        "case": "enduraw-performance-center",
+        "image": 1
+      }
     },
     {
       "id": "m03-c2-07",
       "category": "journey",
       "why": "Staff kneeling to a seated visitor over the product: the unhurried, one-to-one register this case runs on.",
-      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+      "atlas": {
+        "case": "brooks-tokyo-marathon-expo-2025",
+        "image": 3
+      }
     },
     {
       "id": "m03-c2-08",
       "category": "journey",
       "why": "A talk given to people seated low in a borrowed hall, nothing sold: the evening half of a care programme.",
-      "atlas": { "case": "lululemon-record-shop-sydney", "image": 1 }
+      "atlas": {
+        "case": "lululemon-record-shop-sydney",
+        "image": 1
+      }
     },
     {
       "id": "m03-c2-09",
       "category": "artdirection",
       "why": "A week of sessions published as one printed agenda — how a short, independent programme announces itself without event branding.",
-      "atlas": { "case": "amazfit-hub-chamonix", "image": 2 }
+      "atlas": {
+        "case": "amazfit-hub-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c2-10",
       "category": "artdirection",
       "why": "Arc'teryx's own type over rock: the voice a care card and a referral note have to be written in.",
-      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+      "atlas": {
+        "case": "arcteryx-echoes",
+        "image": 0
+      }
     },
     {
       "id": "m03-c2-11",
       "category": "materiality",
       "why": "Mud and wear treated as a finish rather than as damage — the attitude to worn gear that this case depends on.",
-      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 3 }
+      "atlas": {
+        "case": "satisfy-chamonix-off-road-supply",
+        "image": 3
+      }
     },
     {
       "id": "m03-c2-12",
@@ -226,6 +259,112 @@
       }
     },
     {
+      "id": "m03-c2-e1",
+      "category": "hero",
+      "why": "A semi-basement rebuilt as a shop that repairs and resells: open racking, working surfaces, bare concrete. The closest built answer to this case anywhere.",
+      "external": {
+        "url": "https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa",
+        "publisher": "ArchDaily",
+        "title": "Circulation Retail and Repair Workshop / DDAA",
+        "img": "https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705",
+        "shows": "A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c2-e2",
+      "category": "layout",
+      "why": "The service point set in a central booth so the work is visible from both windows — the adjacency this case argues for.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/",
+        "publisher": "Dezeen",
+        "title": "Malbon golf store, Carmel / 22RE",
+        "img": "https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg",
+        "shows": "A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c2-e3",
+      "category": "materiality",
+      "why": "Old tool-storage cabinets reused as display and shelving: the drop-off shelf and the care station, found rather than made.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c2-e4",
+      "category": "installation",
+      "why": "Samples cut to show thickness and fixing on open shelves — a care station that teaches by section.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c2-e5",
+      "category": "installation",
+      "why": "Units on castors that make a room inside a room: the transportable programme, as a product.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/",
+        "publisher": "Dezeen",
+        "title": "Shift Space / Studio Edwards for LOWF",
+        "img": "https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg",
+        "shows": "A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c2-e6",
+      "category": "materiality",
+      "why": "A showroom whose furniture is made from the product: a bench built from the same fabric it repairs.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/",
+        "publisher": "designboom",
+        "title": "Tarkett atelier, London / Note Design Studio",
+        "img": "https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg",
+        "shows": "A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c2-e7",
+      "category": "journey",
+      "why": "A furniture retailer putting a maker's workshop inside its own shop, framed as a counter to flat-pack culture. The argument this programme makes, made by someone else.",
+      "pointer": {
+        "url": "https://www.dezeen.com/2017/03/03/heals-tendeter-workshop-bespoke-service-counteract-flat-pack-shelf-culture/",
+        "publisher": "Dezeen",
+        "title": "Heal's launches bespoke service to counteract flat-pack culture",
+        "shows": "Coverage of a bespoke making service introduced inside an existing furniture store."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
       "id": "m03-c2-rej-1",
       "category": "layout",
       "why": "Not adopted.",
@@ -236,6 +375,48 @@
       "category": "materiality",
       "why": "Not adopted.",
       "rejected": "Several sixteenth-century Ständebuch woodcuts of craft benches came back in the workbench search. They are public domain and compositionally close, but a historic woodcut under a contemporary service proposal reads as heritage styling, which is the opposite of 'practical and unhurried'."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Repair Table",
+      "premise": "One pool of light over one bench: the work is small, precise and slow, and the room arranges itself around watching it.",
+      "material": "Hardwood bench top, brass-topped pins, leather, steel thread spools, a felt mat.",
+      "colour": "Deep warm brown and black, with the thread colours the only brightness in the room.",
+      "light": "A single low pendant over the bench, nothing else above waist height. The rest is a dark room.",
+      "furniture": "A jeweller's-bench profile — a cut-out for the body, tools racked at eye level — with a shared table behind.",
+      "product": "Garments held open under the light, pinned, with the damage facing the room.",
+      "people": "One person working, four watching, close enough to talk without raising a voice.",
+      "photography": "Tight, warm, hands and thread. The watchers only ever in soft focus.",
+      "graphics": "A hand-written repair card per item. Numbers, not names.",
+      "refs": [
+        "m03-c2-e1",
+        "m03-c2-e2",
+        "m03-c2-e4",
+        "m03-c2-e6",
+        "m03-c2-12"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Laundry",
+      "premise": "The room is a service, not a showcase: a drop-off shelf, labelled bags, a visible queue of work, and a collection point at the end.",
+      "material": "White tile, galvanised shelving, canvas bags, laminated card, stainless rails.",
+      "colour": "Clinical white and zinc with one tag colour that marks the stage a job is at.",
+      "light": "Even and bright throughout. Nothing is spotlit, including the work.",
+      "furniture": "A long shelf of numbered bags, a work counter, a collection rail. All of it reads as process.",
+      "product": "Bagged and tagged, hung in order of arrival — the queue is the display.",
+      "people": "People drop off and come back. The social part happens at the shared table, not the bench.",
+      "photography": "Flat, documentary, the whole shelf in one frame. Labels legible.",
+      "graphics": "A numbered ticket system. Signage that is instructional rather than editorial.",
+      "refs": [
+        "m03-c2-e3",
+        "m03-c2-e5",
+        "m03-c2-e7",
+        "m03-c2-17",
+        "m03-c2-16"
+      ]
     }
   ]
 }

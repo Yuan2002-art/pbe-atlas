@@ -20,103 +20,154 @@
       "id": "s02-1-01",
       "category": "hero",
       "why": "A brand's own picture of a shoe standing in running water, published as the argument rather than as a styling device. The nearest thing in the Atlas to this case's whole idea.",
-      "atlas": { "case": "nnormal-chamonix-race-week", "image": 7 }
+      "atlas": {
+        "case": "nnormal-chamonix-race-week",
+        "image": 7
+      }
     },
     {
       "id": "s02-1-02",
       "category": "installation",
       "why": "A staged test condition built open to the street, with the activity raised on a deck so it can be watched from outside.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 0 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 0
+      }
     },
     {
       "id": "s02-1-03",
       "category": "journey",
       "why": "The same condition in use, watched and filmed: what a wet zone produces socially, not just technically.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 1 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 1
+      }
     },
     {
       "id": "s02-1-04",
       "category": "installation",
       "why": "The fitting point, already built: racked shoes floor to ceiling and people seated to change into them.",
-      "atlas": { "case": "the-north-face-chamonix-2024", "image": 4 }
+      "atlas": {
+        "case": "the-north-face-chamonix-2024",
+        "image": 4
+      }
     },
     {
       "id": "s02-1-05",
       "category": "installation",
       "why": "A demo-pair system run as a counter with its own explanatory panel — how a test is offered without a queue.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 2 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 2
+      }
     },
     {
       "id": "s02-1-06",
       "category": "layout",
       "why": "A private, temporary two-storey timber building in the town: the venue type the condition sequence needs, and the scale of it.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 0 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 0
+      }
     },
     {
       "id": "s02-1-07",
       "category": "layout",
       "why": "A brand holding a whole alpine building on a Chamonix street — the non-village, non-event-branded option, photographed.",
-      "atlas": { "case": "big-mountain-basecamp-chamonix", "image": 0 }
+      "atlas": {
+        "case": "big-mountain-basecamp-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s02-1-08",
       "category": "installation",
       "why": "A threshold made with a lit disc and a painted floor circle instead of a wall: how to separate wet from dry without building one.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 1 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 1
+      }
     },
     {
       "id": "s02-1-09",
       "category": "product",
       "why": "A single shoe suspended inside a glowing ring with its name on the display itself — one product, isolated, explained.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 6 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 6
+      }
     },
     {
       "id": "s02-1-10",
       "category": "materiality",
       "why": "A built landscape of moss, fern and birch used as retail display: a rough zone that is made rather than photographed.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 2 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 2
+      }
     },
     {
       "id": "s02-1-11",
       "category": "materiality",
       "why": "Mud-dyed product shown as a finish rather than as damage — the register for a case that claims wet is normal.",
-      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 3 }
+      "atlas": {
+        "case": "satisfy-chamonix-off-road-supply",
+        "image": 3
+      }
     },
     {
       "id": "s02-1-12",
       "category": "product",
       "why": "The same treatment on a shoe: what a grip bench's sample would actually look like after the condition it is about.",
-      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 4 }
+      "atlas": {
+        "case": "satisfy-chamonix-off-road-supply",
+        "image": 4
+      }
     },
     {
       "id": "s02-1-13",
       "category": "hypothesis",
       "why": "A group running a wet path, published by the brand: the condition outdoors, which the installation stages indoors.",
-      "atlas": { "case": "satisfy-chamonix-off-road-supply", "image": 2 }
+      "atlas": {
+        "case": "satisfy-chamonix-off-road-supply",
+        "image": 2
+      }
     },
     {
       "id": "s02-1-14",
       "category": "product",
       "why": "An outsole photographed as a technical surface with its grip system named — the Grip Bench's subject.",
-      "atlas": { "case": "the-north-face-basecamp-chamonix", "image": 7 }
+      "atlas": {
+        "case": "the-north-face-basecamp-chamonix",
+        "image": 7
+      }
     },
     {
       "id": "s02-1-15",
       "category": "installation",
       "why": "A dry gathering room with a host and a long surface: Base Camp, built, and recognisably apart from any test area.",
-      "atlas": { "case": "enduraw-performance-center", "image": 1 }
+      "atlas": {
+        "case": "enduraw-performance-center",
+        "image": 1
+      }
     },
     {
       "id": "s02-1-16",
       "category": "installation",
       "why": "A controlled test rig against rough stone piers — the two conditions this case keeps apart, in one existing room.",
-      "atlas": { "case": "enduraw-performance-center", "image": 0 }
+      "atlas": {
+        "case": "enduraw-performance-center",
+        "image": 0
+      }
     },
     {
       "id": "s02-1-17",
       "category": "journey",
       "why": "The street front: a planted path and a flag, with the building behind it giving nothing away.",
-      "atlas": { "case": "rabbit-clubhouse-chamonix", "image": 0 }
+      "atlas": {
+        "case": "rabbit-clubhouse-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "s02-1-18",
@@ -196,6 +247,98 @@
       }
     },
     {
+      "id": "s02-1-e1",
+      "category": "installation",
+      "why": "Falling water as a built, controlled, walkable condition, lit so the water reads as lines of light. The Water Column's reference, and the standard it sets.",
+      "external": {
+        "url": "https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/",
+        "publisher": "Dezeen",
+        "title": "Rain Room by rAndom International, Barbican",
+        "img": "https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg",
+        "shows": "A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s02-1-e2",
+      "category": "materiality",
+      "why": "A showroom whose furniture is made from the product it sells: a Grip Bench could be built from outsole compound.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/",
+        "publisher": "designboom",
+        "title": "Tarkett atelier, London / Note Design Studio",
+        "img": "https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg",
+        "shows": "A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."
+      },
+      "dir": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s02-1-e3",
+      "category": "layout",
+      "why": "Raw concrete, open racking and working surfaces in a semi-basement: a private venue that reads as working rather than retail.",
+      "external": {
+        "url": "https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa",
+        "publisher": "ArchDaily",
+        "title": "Circulation Retail and Repair Workshop / DDAA",
+        "img": "https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705",
+        "shows": "A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "s02-1-e4",
+      "category": "materiality",
+      "why": "Material samples cut to show section and fixing — the Rough Zone's teaching device, at a table.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "s02-1-e5",
+      "category": "installation",
+      "why": "Modular units on castors that make thresholds without walls: the wet and dry zones separated by furniture.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/",
+        "publisher": "Dezeen",
+        "title": "Shift Space / Studio Edwards for LOWF",
+        "img": "https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg",
+        "shows": "A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."
+      },
+      "dir": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "s02-1-e6",
+      "category": "materiality",
+      "why": "Layered timber fins making a cave out of a shed: the warm, dry end of the sequence, if the dry room is to feel earned.",
+      "external": {
+        "url": "https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/",
+        "publisher": "Dezeen",
+        "title": "Hoyt Under Taket climbing centre / Snohetta",
+        "img": "https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg",
+        "shows": "A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood."
+      },
+      "dir": [
+        "C"
+      ]
+    },
+    {
       "id": "s02-1-rej-1",
       "category": "product",
       "why": "Not adopted.",
@@ -206,6 +349,68 @@
       "category": "layout",
       "why": "Not adopted.",
       "rejected": "The Ultra-Trail Village stand plans in the Atlas are the clearest layout drawings available for Chamonix race week. They are village plots, and this case is explicitly a private, non-event venue — using them would illustrate the option the recommendation rejects."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Wet Room",
+      "premise": "Water is clinical and under control: a bright, tiled, obviously-drained room where the condition is demonstrated rather than dramatised.",
+      "material": "Large-format matte porcelain, stainless gullies, powder-coated steel, glass screens.",
+      "colour": "White and pale grey, with drainage lines picked out in one colour.",
+      "light": "Bright, even and cold at the wet end; warmer at Base Camp, so the shift is felt before it is seen.",
+      "furniture": "Free-standing frames on levelling feet; a slatted duckboard route through.",
+      "product": "Shoes stood in shallow trays of moving water, at hand height.",
+      "people": "Visitors in their own shoes, stepping on and off the duckboards. Nobody gets wet above the ankle.",
+      "photography": "Clean, square-on, high key. Water as texture, not as drama.",
+      "graphics": "Floor-applied route marking; a drainage diagram as a wall graphic.",
+      "refs": [
+        "s02-1-e2",
+        "s02-1-e4",
+        "s02-1-e5",
+        "s02-1-18",
+        "s02-1-01"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Culvert",
+      "premise": "Water is dark and loud: a narrow stone channel with one light on it, and the dry room is a relief at the end.",
+      "material": "Dark cast concrete, river cobble, blackened steel, wet-laid stone.",
+      "colour": "Near-black throughout, with the water the brightest thing in the building.",
+      "light": "A single raking light along the water. Everything else is a silhouette.",
+      "furniture": "A channel with a walkway beside it; no furniture in the wet zone at all.",
+      "product": "One shoe, lit in the water, and nothing else until Base Camp.",
+      "people": "Single file. People go quiet.",
+      "photography": "Long exposure, high contrast, the figure small against the channel.",
+      "graphics": "Almost none in the wet zone. The graphics start when the light comes back.",
+      "refs": [
+        "s02-1-e1",
+        "s02-1-e3",
+        "s02-1-19",
+        "s02-1-02",
+        "s02-1-03"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Drying Room",
+      "premise": "The proposition is inverted: the room is about what happens after the water, and the evidence is dry kit and warmth.",
+      "material": "Timber slatting, wool felt, copper pipe, hot stone.",
+      "colour": "Warm timber and oxblood, with the wet zone glimpsed as a cold slot.",
+      "light": "Warm and low, with radiant heat visible as an orange line.",
+      "furniture": "Drying racks and a long bench; the wet zone is behind you.",
+      "product": "Shoes on a drying rack with the water still on them.",
+      "people": "Sitting, changing, warming. The host is pouring something.",
+      "photography": "Steam, hands, texture. Warm colour temperature throughout.",
+      "graphics": "Hand-written time cards on the drying rack: what went in and when.",
+      "refs": [
+        "s02-1-e6",
+        "s02-1-e2",
+        "s02-1-15",
+        "s02-1-16",
+        "s02-1-13"
+      ]
     }
   ]
 }

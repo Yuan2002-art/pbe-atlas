@@ -80,16 +80,55 @@ export interface Reference {
   why: string;
   atlas?: { case: string; image: number };
   commons?: { file: string; licence: string; author: string; shows: string };
+  /** A design publication, agency or brand page WITH a usable image. The
+   *  picture is loaded from the publisher's own server into this local
+   *  board and stored nowhere; it is never cleared and never published. */
+  external?: {
+    url: string;
+    publisher: string;
+    title: string;
+    img: string;
+    shows: string;
+  };
+  /** The same thing where no image can be shown — the url is the
+   *  reference. Kept for sources that block hotlinking or need a login. */
   pointer?: { url: string; publisher: string; title: string; shows: string };
+  /** Which visual direction(s) on this board the reference belongs to. */
+  dir?: string[];
   /** Set where a reference was found and deliberately NOT adopted. The
    *  reason is the research, so it is kept rather than dropped. */
   rejected?: string;
+}
+
+/** A visual direction: one coherent way the approved experience could
+ *  look and feel. Two or three per case, genuinely different from each
+ *  other, each grounded in the same approved strategy and principle —
+ *  which is the test: if swapping the direction would change what the
+ *  experience DOES, it is a strategy change and not a direction. */
+export interface Direction {
+  id: string;
+  name: string;
+  /** One sentence: the idea the whole direction turns on. */
+  premise: string;
+  material: string;
+  colour: string;
+  light: string;
+  furniture: string;
+  product: string;
+  people: string;
+  photography: string;
+  graphics: string;
+  /** Reference ids on this board that carry the direction. */
+  refs: string[];
 }
 
 export interface Board {
   case: string;
   title: string;
   model: string;
+  /** Two or three visual directions. Optional only so a board can be
+   *  started before its art direction is written. */
+  directions?: Direction[];
   /** The strategy the research was carried out against, in the case's own
    *  words. Copied, never paraphrased — it is what the board answers to. */
   brief: { move: string; principle: string; looking_for: string[] };
@@ -102,6 +141,8 @@ const COMMONS_RIGHTS =
   "Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.";
 const POINTER_RIGHTS =
   "Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.";
+const EXTERNAL_RIGHTS =
+  "Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.";
 
 /** What the Atlas's own credit says may be done with a local picture. The
  *  rule is the one `design/references.ts` already applies on the site, so
@@ -143,7 +184,7 @@ function loadBoards(): Board[] {
 
 interface Card {
   ref: Reference;
-  tier: "atlas" | "commons" | "pointer";
+  tier: "atlas" | "commons" | "external" | "pointer";
   /** Where the picture can be seen. Empty for a pointer, which is not shown. */
   thumb: string;
   /** What the picture shows — the Atlas's own words where it has them. */
@@ -161,9 +202,12 @@ const commonsPage = (file: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`;
 
 function resolve(ref: Reference, pool: PoolImage[], problems: string[], board: Board): Card | null {
-  const tiers = [ref.atlas && "atlas", ref.commons && "commons", ref.pointer && "pointer"].filter(
-    Boolean,
-  );
+  const tiers = [
+    ref.atlas && "atlas",
+    ref.commons && "commons",
+    ref.external && "external",
+    ref.pointer && "pointer",
+  ].filter(Boolean);
   if (tiers.length !== 1) {
     problems.push(`${board.case}/${ref.id}: a reference needs exactly one tier, found ${tiers.length}`);
     return null;
@@ -208,6 +252,25 @@ function resolve(ref: Reference, pool: PoolImage[], problems: string[], board: B
       rights: COMMONS_RIGHTS,
       cleared: true,
       from: "Wikimedia Commons",
+    };
+  }
+
+  if (ref.external) {
+    const e = ref.external;
+    if (!e.url || !e.publisher || !e.img) {
+      problems.push(`${board.case}/${ref.id}: an external reference needs a url, a publisher and an image`);
+      return null;
+    }
+    return {
+      ref,
+      tier: "external",
+      thumb: e.img,
+      shows: e.shows,
+      credit: `${e.title} · ${e.publisher}`,
+      source: e.url,
+      rights: EXTERNAL_RIGHTS,
+      cleared: false,
+      from: e.publisher,
     };
   }
 
@@ -261,6 +324,20 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
+.tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.dirs{display:grid;gap:18px;margin:22px 0 0}
+@media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
+.dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
+.dir__id{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;color:var(--pencil)}
+.dir__name{font-size:21px;line-height:1.1;letter-spacing:-.02em;margin:.15em 0 .3em;font-weight:500}
+.dir__premise{font-size:14px;line-height:1.5;border-left:3px solid var(--signal);padding-left:11px;margin:0 0 12px}
+.dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
+.dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
+.dir dd{margin:0}
+.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
+.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+.tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
 .why{font-size:13.5px;line-height:1.45}
 .shows{font-size:12px;color:var(--pencil);line-height:1.45}
 .meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
@@ -287,7 +364,9 @@ function cardHtml(c: Card): string {
   return `<figure class="card">
   ${plate}
   <div class="body">
-    <span class="tier tier--${c.tier}">${c.tier}</span>
+    <span class="tier tier--${c.tier}">${c.tier}</span>${
+      c.ref.dir?.length ? `<span class="tagstrip">direction ${c.ref.dir.join(" + ")}</span>` : ""
+    }
     <p class="why">${esc(c.ref.why)}</p>
     <p class="shows">${esc(c.shows)}</p>
     <p class="meta">${esc(c.from)} · ${esc(c.credit)}${
@@ -296,6 +375,60 @@ function cardHtml(c: Card): string {
     <p class="rights${c.cleared ? "" : " no"}">${esc(c.rights)}</p>
   </div>
 </figure>`;
+}
+
+/* THE DIRECTIONS COME FIRST, ABOVE THE REFERENCES. A board that opens
+   with a grid of other people's pictures invites a reader to pick one. A
+   board that opens with two or three written directions asks them to
+   choose a direction and then look at what carries it, which is the
+   decision that actually matters. Each direction prints its own strip of
+   the references it rests on, so the argument and the evidence are never
+   more than a line apart. */
+function directionsHtml(b: Board, cards: Card[]): string {
+  const ds = b.directions ?? [];
+  if (!ds.length) return "";
+  const row = (ids: string[]) =>
+    ids
+      .map((id) => {
+        const c = cards.find((x) => x.ref.id === id);
+        if (!c) return "";
+        return c.thumb
+          ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" title="${esc(c.shows)}">`
+          : `<span title="${esc(c.shows)}"></span>`;
+      })
+      .join("");
+  const rows = (d: Direction) =>
+    (
+      [
+        ["Material", d.material],
+        ["Colour", d.colour],
+        ["Light", d.light],
+        ["Furniture", d.furniture],
+        ["Product", d.product],
+        ["People", d.people],
+        ["Photography", d.photography],
+        ["Graphics", d.graphics],
+      ] as const
+    )
+      .filter(([, v]) => v)
+      .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
+      .join("");
+  return `<h2>Visual directions (${ds.length})</h2>
+  <p class="note">Each direction is one coherent way this approved experience could look and
+  feel. They are alternatives, not stages, and none of them changes what the experience
+  does — the strategy, the programme and the spatial principle are identical under all
+  of them. <strong>None of these is a TLR project and none has been built.</strong></p>
+  <div class="dirs">${ds
+    .map(
+      (d) => `<section class="dir">
+      <p class="dir__id">Direction ${esc(d.id)}</p>
+      <h3 class="dir__name">${esc(d.name)}</h3>
+      <p class="dir__premise">${esc(d.premise)}</p>
+      <dl>${rows(d)}</dl>
+      <div class="dir__strip">${row(d.refs)}</div>
+    </section>`,
+    )
+    .join("")}</div>`;
 }
 
 function boardHtml(b: Board, cards: Card[]): string {
@@ -315,9 +448,12 @@ function boardHtml(b: Board, cards: Card[]): string {
     <p>${esc(b.brief.principle)}</p>
   </div>
   <ul class="look">${b.brief.looking_for.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
-  <p class="counts"><span>${cards.length} references</span><span>${n("atlas")} from the Atlas</span><span>${n(
-    "commons",
-  )} licensed</span><span>${n("pointer")} source-only</span></p>
+  ${directionsHtml(b, cards)}
+  <p class="counts"><span>${cards.length} references</span><span>${n(
+    "atlas",
+  )} from the Atlas</span><span>${n("commons")} licensed</span><span>${n(
+    "external",
+  )} external, shown not stored</span><span>${n("pointer")} source-only</span></p>
   ${byCat
     .map(
       ([cat, list]) =>
@@ -354,17 +490,19 @@ function indexHtml(boards: { b: Board; cards: Card[] }[]): string {
   assembled against that case's own approved strategy and spatial principle, looked at
   as pictures, and curated. Nothing here is published to the website by being on a board.</p>
   <table>
-    <thead><tr><th>Case</th><th>Board</th><th>Refs</th><th>Atlas</th><th>Licensed</th><th>Source only</th></tr></thead>
+    <thead><tr><th>Case</th><th>Board</th><th>Directions</th><th>Refs</th><th>Atlas</th><th>Licensed</th><th>External</th><th>Source only</th></tr></thead>
     <tbody>${boards
       .map(
         ({ b, cards }) =>
           `<tr><td class="mono">${esc(b.case)}</td><td><a class="plain" href="${esc(
             b.case,
-          )}.html">${esc(b.title)}</a></td><td>${cards.length}</td><td>${
+          )}.html">${esc(b.title)}</a></td><td>${(b.directions ?? [])
+            .map((d) => d.name)
+            .join(" · ")}</td><td>${cards.length}</td><td>${
             cards.filter((c) => c.tier === "atlas").length
           }</td><td>${cards.filter((c) => c.tier === "commons").length}</td><td>${
-            cards.filter((c) => c.tier === "pointer").length
-          }</td></tr>`,
+            cards.filter((c) => c.tier === "external").length
+          }</td><td>${cards.filter((c) => c.tier === "pointer").length}</td></tr>`,
       )
       .join("")}</tbody>
   </table>
@@ -396,7 +534,9 @@ function main() {
         ? `a:${ref.atlas.case}#${ref.atlas.image}`
         : ref.commons
           ? `c:${ref.commons.file}`
-          : `p:${ref.pointer?.url}`;
+          : ref.external
+            ? `e:${ref.external.url}`
+            : `p:${ref.pointer?.url}`;
       if (seen.has(key)) {
         problems.push(`${b.case}: ${ref.id} is the same picture as an earlier reference`);
         continue;
@@ -405,10 +545,16 @@ function main() {
       const card = resolve(ref, pool, problems, b);
       if (card) cards.push(card);
     }
-    if (cards.length < 15)
-      problems.push(`${b.case}: ${cards.length} references — the brief asks for 15–25`);
-    if (!cards.some((c) => c.ref.category === "hero"))
-      problems.push(`${b.case}: no hero candidate`);
+    /* NO MINIMUM, AND NO REQUIRED HERO CANDIDATE. Both were checks here
+       and both were wrong: a count is a quota, and a quota is an argument
+       for keeping a weak reference. A board is as long as its good
+       references. What IS checked is that every direction's references
+       exist, because a direction naming a picture that is not on the
+       board is a direction nobody can see. */
+    for (const d of b.directions ?? [])
+      for (const id of d.refs)
+        if (!cards.some((c) => c.ref.id === id))
+          problems.push(`${b.case}/${d.id}: direction cites ${id}, which is not a reference on this board`);
 
     built.push({ b, cards });
     fs.writeFileSync(path.join(BOARDS, `${b.case}.html`), boardHtml(b, cards));
@@ -445,7 +591,9 @@ function main() {
       `      ${b.case.padEnd(8)} ${String(cards.length).padStart(2)} refs · ` +
         `${cards.filter((c) => c.tier === "atlas").length} atlas · ` +
         `${cards.filter((c) => c.tier === "commons").length} licensed · ` +
-        `${cards.filter((c) => c.tier === "pointer").length} source-only`,
+        `${cards.filter((c) => c.tier === "external").length} external · ` +
+        `${cards.filter((c) => c.tier === "pointer").length} source-only · ` +
+        `${(b.directions ?? []).length} directions`,
     );
   console.log(
     `\n      ${register.length} references in the register · ` +

@@ -30,9 +30,18 @@ city's own fabric — context and condition rather than competitors' rooms.
 
 ---
 
-## 2 · Hero, concept, hypothesis and journey slots — **do not fill with a reference**
+## 2 · Hero slots — **superseded**
 
-This is a recommendation against, and it is the firm one.
+> **This section has been replaced by `ART-DIRECTION.md` §1.** The
+> recommendation below was too blunt. The real risk is not photography in
+> a hero; it is a photograph *of somebody else's finished branded room* in
+> a hero, which is a much narrower thing. Ten of the eleven cases now have
+> a publishable photographic hero shortlisted, each one of a place, a
+> person at work, a material or a product detail — never of an interior
+> that could be mistaken for the proposal. The original argument is kept
+> below because the half of it that was right is still right.
+
+This was a recommendation against, and it was too firm.
 
 A photograph placed in a case's own hero band reads as a photograph *of
 that case*. Every one of these eleven proposals is unbuilt. The slots

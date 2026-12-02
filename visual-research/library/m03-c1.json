@@ -20,73 +20,109 @@
       "id": "m03-c1-01",
       "category": "hero",
       "why": "A working bench inside a shop, staffed, with machines and material out: the whole move, photographed in a retail space.",
-      "atlas": { "case": "i-run-home-of-mountains", "image": 1 }
+      "atlas": {
+        "case": "i-run-home-of-mountains",
+        "image": 1
+      }
     },
     {
       "id": "m03-c1-02",
       "category": "installation",
       "why": "A single craft machine at work under a lamp on a shop floor — the smallest version of the workbench, and it still stops people.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 2 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 2
+      }
     },
     {
       "id": "m03-c1-03",
       "category": "installation",
       "why": "A comparison rail, built: like-for-like product held on tensioned cords so two things can be read against each other.",
-      "atlas": { "case": "asics-trail-pop-up-chamonix", "image": 2 }
+      "atlas": {
+        "case": "asics-trail-pop-up-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c1-04",
       "category": "installation",
       "why": "Components and finished product on one plinth against a flat field — the parts half of a teaching bench.",
-      "atlas": { "case": "rossignol-store-chamonix", "image": 0 }
+      "atlas": {
+        "case": "rossignol-store-chamonix",
+        "image": 0
+      }
     },
     {
       "id": "m03-c1-05",
       "category": "journey",
       "why": "A visitor stopped at a panel in a store, reading before handling: the behaviour a threshold of knowledge has to produce.",
-      "atlas": { "case": "hoka-base-camp-utmb-2024", "image": 11 }
+      "atlas": {
+        "case": "hoka-base-camp-utmb-2024",
+        "image": 11
+      }
     },
     {
       "id": "m03-c1-06",
       "category": "journey",
       "why": "Staff kneeling to a seated visitor with the product between them — teaching posture, not counter posture.",
-      "atlas": { "case": "brooks-tokyo-marathon-expo-2025", "image": 3 }
+      "atlas": {
+        "case": "brooks-tokyo-marathon-expo-2025",
+        "image": 3
+      }
     },
     {
       "id": "m03-c1-07",
       "category": "layout",
       "why": "A conversation corner inside a larger room: low table, soft seating, the floor still visible past it.",
-      "atlas": { "case": "puma-nitro-lab-london", "image": 3 }
+      "atlas": {
+        "case": "puma-nitro-lab-london",
+        "image": 3
+      }
     },
     {
       "id": "m03-c1-08",
       "category": "layout",
       "why": "The brand's own store frontage dressed for a programme — what the Abbot Kinney threshold would be read from, outside.",
-      "atlas": { "case": "arcteryx-distance-aid-station", "image": 1 }
+      "atlas": {
+        "case": "arcteryx-distance-aid-station",
+        "image": 1
+      }
     },
     {
       "id": "m03-c1-09",
       "category": "artdirection",
       "why": "Arc'teryx's own display type over rock, with its section words: the register for a care card and a bench panel.",
-      "atlas": { "case": "arcteryx-echoes", "image": 0 }
+      "atlas": {
+        "case": "arcteryx-echoes",
+        "image": 0
+      }
     },
     {
       "id": "m03-c1-10",
       "category": "artdirection",
       "why": "The brand setting a small card system — stickers, route strips, a dated lockup — that a Care Card Point would inherit.",
-      "atlas": { "case": "arcteryx-distance-aid-station", "image": 11 }
+      "atlas": {
+        "case": "arcteryx-distance-aid-station",
+        "image": 11
+      }
     },
     {
       "id": "m03-c1-11",
       "category": "materiality",
       "why": "A plain counter under a continuous linear light, with a dividing wall behind it: the bench's lighting and its back, undecorated.",
-      "atlas": { "case": "rossignol-store-chamonix", "image": 2 }
+      "atlas": {
+        "case": "rossignol-store-chamonix",
+        "image": 2
+      }
     },
     {
       "id": "m03-c1-12",
       "category": "materiality",
       "why": "Small parts kept in open stacking baskets on a steel counter — how a bench stays legible while staying busy.",
-      "atlas": { "case": "tracksmith-tokyo-2025", "image": 4 }
+      "atlas": {
+        "case": "tracksmith-tokyo-2025",
+        "image": 4
+      }
     },
     {
       "id": "m03-c1-13",
@@ -221,10 +257,158 @@
       }
     },
     {
+      "id": "m03-c1-e1",
+      "category": "installation",
+      "why": "A shop built around repairing and reselling, in raw concrete with open racking and work surfaces. The nearest built answer to this case.",
+      "external": {
+        "url": "https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa",
+        "publisher": "ArchDaily",
+        "title": "Circulation Retail and Repair Workshop / DDAA",
+        "img": "https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705",
+        "shows": "A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c1-e2",
+      "category": "materiality",
+      "why": "Layered timber fins around a climbing wall: how to make a wall warm without softening it.",
+      "external": {
+        "url": "https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/",
+        "publisher": "Dezeen",
+        "title": "Hoyt Under Taket climbing centre / Snohetta",
+        "img": "https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg",
+        "shows": "A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c1-e3",
+      "category": "layout",
+      "why": "A small sports shop with the service point in a central booth so the room reads from both windows — a workbench placed in the path of a door.",
+      "external": {
+        "url": "https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/",
+        "publisher": "Dezeen",
+        "title": "Malbon golf store, Carmel / 22RE",
+        "img": "https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg",
+        "shows": "A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows."
+      },
+      "dir": [
+        "A"
+      ]
+    },
+    {
+      "id": "m03-c1-e4",
+      "category": "layout",
+      "why": "A large bouldering gym in an industrial shell: the context a store's wall is a small version of.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/",
+        "publisher": "designboom",
+        "title": "Austin Bouldering Project",
+        "img": "https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg",
+        "shows": "A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c1-e5",
+      "category": "installation",
+      "why": "Climbing surfaces set against a raw industrial shell: the contrast between equipment and building that a workbench sits inside.",
+      "external": {
+        "url": "https://www.archdaily.com/477963/allez-up-rock-climbing-gym-smith-vigeant-architectes",
+        "publisher": "ArchDaily",
+        "title": "Allez UP rock climbing gym / Smith Vigeant Architectes",
+        "img": "https://images.adsttc.com/media/images/5302/2e57/e8e4/4ec4/9000/001b/large_jpg/1117-01_10_sc_v2com.jpg?1392651857",
+        "shows": "A Montreal climbing gym built inside former sugar-refinery silos, the climbing surfaces set against the industrial shell. Photographs by Stephane Brugger."
+      },
+      "dir": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c1-e6",
+      "category": "materiality",
+      "why": "Reclaimed timber tool cabinets reused as display: an archive rail that is also storage.",
+      "external": {
+        "url": "https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/",
+        "publisher": "designboom",
+        "title": "Former port warehouse, Piraeus / MPNYC",
+        "img": "https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg",
+        "shows": "A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
+      "id": "m03-c1-e7",
+      "category": "product",
+      "why": "Samples cut and shelved to show section and fixing — how a comparison rail teaches without a label on every item.",
+      "external": {
+        "url": "https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/",
+        "publisher": "Dezeen",
+        "title": "Durat showroom, Helsinki / Linda Bergroth",
+        "img": "https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg",
+        "shows": "A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."
+      },
+      "dir": [
+        "B"
+      ]
+    },
+    {
       "id": "m03-c1-rej-1",
       "category": "artdirection",
       "why": "Not adopted.",
       "rejected": "Commons has a 1941 Edward Biberman mural, 'Abbot Kinney and the Story of Venice', in the Venice post office. It is public domain and on-topic for the street, but a historical mural under a climbing-education recommendation reads as local heritage borrowed for tone, which is décor and not what the case means by local."
+    }
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "Workbench",
+      "premise": "One heavy bench stands between the door and the wall, and nothing happens until something has been looked at on it.",
+      "material": "End-grain beech top, blackened steel frame, leather tool roll, waxed canvas.",
+      "colour": "Natural timber and black, with Arc'teryx's own colour appearing only on the care card.",
+      "light": "One deep task light over the bench; the rest of the store at its usual level, so the bench reads as the brightest thing in it.",
+      "furniture": "A single 2.4 m bench with a vice, a tool rack and two stools. Everything else is the store's.",
+      "product": "Retired gear on the bench itself, open and being handled.",
+      "people": "A member of staff working while talking. Visitors lean on the bench rather than stand at it.",
+      "photography": "Hands and tools in close-up; the room out of focus behind.",
+      "graphics": "A stamped care card, a hand-lettered bench sign. No screens.",
+      "refs": [
+        "m03-c1-e1",
+        "m03-c1-e3",
+        "m03-c1-e5",
+        "m03-c1-20",
+        "m03-c1-01"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Archive Rail",
+      "premise": "A long rail of retired equipment, ordered by date, is the first thing you meet: the bench is where the rail gets explained.",
+      "material": "Galvanised rail, ply backing boards, museum pins, oiled timber shelf.",
+      "colour": "Warm grey and bone, with each decade given a tone so the rail reads as a timeline.",
+      "light": "A continuous strip wash down the rail; the bench is a pool of light at its end.",
+      "furniture": "A 6 m rail at chest height with a shelf beneath; the bench set perpendicular to it.",
+      "product": "Hung in sequence — harness, belt, harness — so the change is read before it is told.",
+      "people": "People walk the rail first and arrive at the bench with a question.",
+      "photography": "Elevation shots of the whole rail; single-object studio plates for each item.",
+      "graphics": "One date and one line per item. A key at the start, nothing repeated after it.",
+      "refs": [
+        "m03-c1-e2",
+        "m03-c1-e4",
+        "m03-c1-e6",
+        "m03-c1-e7",
+        "m03-c1-15"
+      ]
     }
   ]
 }

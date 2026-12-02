@@ -27,6 +27,20 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
+.tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.dirs{display:grid;gap:18px;margin:22px 0 0}
+@media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
+.dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
+.dir__id{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;color:var(--pencil)}
+.dir__name{font-size:21px;line-height:1.1;letter-spacing:-.02em;margin:.15em 0 .3em;font-weight:500}
+.dir__premise{font-size:14px;line-height:1.5;border-left:3px solid var(--signal);padding-left:11px;margin:0 0 12px}
+.dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
+.dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
+.dir dd{margin:0}
+.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
+.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+.tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
 .why{font-size:13.5px;line-height:1.45}
 .shows{font-size:12px;color:var(--pencil);line-height:1.45}
 .meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
@@ -50,7 +64,25 @@ a.plain{color:var(--ink)}
     <p>A route through a section, made of furniture: displays at hand height along one gentle curve, ending in low gathering platforms. A compact and an expanded arrangement are both hypothetical.</p>
   </div>
   <ul class="look"><li>a shoe opened up into its parts</li><li>displays at hand height, free-standing</li><li>a curved route made only of furniture</li><li>low platforms people sit on</li><li>a compact and an expanded version of one kit</li><li>the brand's own race-week architecture</li><li>outsole, midsole and fit as three stations</li></ul>
-  <p class="counts"><span>24 references</span><span>19 from the Atlas</span><span>3 licensed</span><span>2 source-only</span></p>
+  <h2>Visual directions (2)</h2>
+  <p class="note">Each direction is one coherent way this approved experience could look and
+  feel. They are alternatives, not stages, and none of them changes what the experience
+  does — the strategy, the programme and the spatial principle are identical under all
+  of them. <strong>None of these is a TLR project and none has been built.</strong></p>
+  <div class="dirs"><section class="dir">
+      <p class="dir__id">Direction A</p>
+      <h3 class="dir__name">Exploded</h3>
+      <p class="dir__premise">The shoe is taken apart and held in the air: every component suspended in its own place, lit like a specimen.</p>
+      <dl><dt>Material</dt><dd>Fine stainless rod, low-iron glass, matte acrylic bases, dark grey felt.</dd><dt>Colour</dt><dd>Near-black ground with the product's own colours as the only chroma.</dd><dt>Light</dt><dd>Tight local lighting per part; the room between stations is dark.</dd><dt>Furniture</dt><dd>Low plinths and rod mounts along one curve; nothing above chest height.</dd><dt>Product</dt><dd>Separated: outsole, plate, midsole, upper, each one at its own station.</dd><dt>People</dt><dd>Walking slowly, stopping six times. Hands behind backs.</dd><dt>Photography</dt><dd>Macro and raking, the component isolated against black.</dd><dt>Graphics</dt><dd>Numbered part keys and one measured section drawing per station.</dd></dl>
+      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy" title="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right."><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy" title="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy" title="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."><img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="" loading="lazy" title="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August."></div>
+    </section><section class="dir">
+      <p class="dir__id">Direction B</p>
+      <h3 class="dir__name">Conveyor</h3>
+      <p class="dir__premise">The route is a line of production: the parts arrive at you along one rail, and the gathering bench is the end of the line.</p>
+      <dl><dt>Material</dt><dd>Galvanised rail, perforated steel trays, rubber matting, ply benching.</dd><dt>Colour</dt><dd>Zinc and signal yellow, with the floor marked rather than the walls.</dd><dt>Light</dt><dd>Bright and industrial, with task lights at each tray.</dd><dt>Furniture</dt><dd>A continuous rail carrying trays, ending in low platforms with a timber top.</dd><dt>Product</dt><dd>On trays that can be lifted, turned over and put back.</dd><dt>People</dt><dd>Handling constantly. Nothing is behind glass.</dd><dt>Photography</dt><dd>Wide and square-on, the whole rail in one frame; hands in the detail frames.</dd><dt>Graphics</dt><dd>Floor tape, stencilled station numbers, a running strip of type along the rail.</dd></dl>
+      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy" title="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece."><img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="" loading="lazy" title="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt."><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" alt="" loading="lazy" title="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes."><img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" alt="" loading="lazy" title="Visitors trying shoes on at the wall, seated on low stools on the blue floor."><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" alt="" loading="lazy" title="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space."></div>
+    </section></div>
+  <p class="counts"><span>30 references</span><span>19 from the Atlas</span><span>3 licensed</span><span>6 external, shown not stored</span><span>2 source-only</span></p>
   <h2>Case hero imagery (1)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-utmb-mont-blanc-ecosystem/04-flylab-pavilion.jpg" alt="" loading="lazy"></a>
   <div class="body">
@@ -60,7 +92,7 @@ a.plain{color:var(--ink)}
     <p class="meta">Atlas · UTMB Mont-Blanc Activation Ecosystem · The Sweat Lookbook (no photographer credited) · <a href="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
   </div>
-</figure></div><h2>Product visualisation (4)</h2><div class="grid"><figure class="card">
+</figure></div><h2>Product visualisation (5)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="" loading="lazy"></a>
   <div class="body">
     <span class="tier tier--atlas">atlas</span>
@@ -96,6 +128,15 @@ a.plain{color:var(--ink)}
     <p class="meta">Believe in the Run · Believe in the Run · <a href="https://believeintherun.com/shoe-reviews/hoka-tecton-x-4-review/" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
   </div>
+</figure><figure class="card">
+  <a class="plate" href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+    <p class="why">Sneakers taken apart and laid out as components, each layer displayed in its own right. This case's title, already executed as an exhibition.</p>
+    <p class="shows">Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right.</p>
+    <p class="meta">designboom · Deconstructed sneakers exhibition, Seoul · designboom · <a href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+  </div>
 </figure></div><h2>Design hypotheses (1)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20and%20Mont%20Blanc.jpg?width=480" alt="" loading="lazy"></a>
   <div class="body">
@@ -105,7 +146,7 @@ a.plain{color:var(--ink)}
     <p class="meta">Wikimedia Commons · Robbie Shade · CC BY 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
   </div>
-</figure></div><h2>Spatial layout (3)</h2><div class="grid"><figure class="card">
+</figure></div><h2>Spatial layout (4)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="" loading="lazy"></a>
   <div class="body">
     <span class="tier tier--atlas">atlas</span>
@@ -132,7 +173,16 @@ a.plain{color:var(--ink)}
     <p class="meta">Atlas · Ultra-Trail Village · UTMB World Series · <a href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
   </div>
-</figure></div><h2>Installation design (6)</h2><div class="grid"><figure class="card">
+</figure><figure class="card">
+  <a class="plate" href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+    <p class="why">Relocatable units on castors standing free in a room: the compact and expanded arrangements as one kit.</p>
+    <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
+    <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+  </div>
+</figure></div><h2>Installation design (9)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="" loading="lazy"></a>
   <div class="body">
     <span class="tier tier--atlas">atlas</span>
@@ -186,7 +236,34 @@ a.plain{color:var(--ink)}
     <p class="meta">Atlas · HOKA FlyLab Trail at Western States · HOKA — photography Sydney Lewis (per file name) · <a href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
   </div>
-</figure></div><h2>Materiality (2)</h2><div class="grid"><figure class="card">
+</figure><figure class="card">
+  <a class="plate" href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+    <p class="why">Modular metal display units under an exposed ceiling, with the reception treated as an interactive object: a route made of furniture.</p>
+    <p class="shows">A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece.</p>
+    <p class="meta">designboom · RERY fashion and lifestyle gallery / dayuan design · designboom · <a href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+  </div>
+</figure><figure class="card">
+  <a class="plate" href="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+    <p class="why">A reconfigurable commercial system — what the compact-to-expanded change would be specified as.</p>
+    <p class="shows">A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt.</p>
+    <p class="meta">Dezeen · Visplay modular systems · Dezeen · <a href="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+  </div>
+</figure><figure class="card">
+  <a class="plate" href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+    <p class="why">Tool-less assembly, reconfigured between two states. The arrangement change, at component level.</p>
+    <p class="shows">A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture.</p>
+    <p class="meta">designboom · HXL tool-less modular system / Super Natures · designboom · <a href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+  </div>
+</figure></div><h2>Materiality (3)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" alt="" loading="lazy"></a>
   <div class="body">
     <span class="tier tier--atlas">atlas</span>
@@ -203,6 +280,15 @@ a.plain{color:var(--ink)}
     <p class="shows">Water running fast over a bed of stones.</p>
     <p class="meta">Wikimedia Commons · Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer">source</a></p>
     <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+  </div>
+</figure><figure class="card">
+  <a class="plate" href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy"></a>
+  <div class="body">
+    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+    <p class="why">Samples cut to show section and fixing at hand height: the Outsole and Midsole Parts stations.</p>
+    <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
+    <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source</a></p>
+    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
   </div>
 </figure></div><h2>Experience journey (4)</h2><div class="grid"><figure class="card">
   <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/13-dark-corridor.jpg" alt="" loading="lazy"></a>

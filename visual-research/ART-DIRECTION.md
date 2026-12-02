@@ -1,6 +1,6 @@
-# Art direction — twenty-six visual directions, and what each case's images should be
+# Art direction — twenty-five visual directions, and what each case's images should be
 
-Twenty-six directions across the eleven cases, two or three each, every one
+Twenty-five directions across the eleven cases, two or three each, every one
 grounded in that case's own approved move and spatial principle.
 
 **A direction changes how the experience looks, never what it does.** That
@@ -386,7 +386,7 @@ owner decision because they are publication decisions:
 
 | | |
 |---|---|
-| Visual directions | **26**, across 11 cases |
+| Visual directions | **25**, across 11 cases |
 | References on the boards | **331** |
 | Publishable (Creative Commons / public domain) | **56** |
 | Cases with a publishable hero available today | **10 of 11** — all but S02-3 |

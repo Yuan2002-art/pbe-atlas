@@ -12,6 +12,11 @@ import type {
   Node,
   StatementKind,
 } from "@/scenarios/case-types";
+import {
+  RETIRED_SENTENCE,
+  conditionsV02,
+  stripRetired,
+} from "@/scenarios/v02-rights";
 
 /* ===========================================================================
    The eleven-case portfolio, from the Phase 2 v2 handoff.
@@ -172,8 +177,7 @@ function firstItalic(md: string): string | null {
  *  set aside before the recommendation is read — otherwise every Model 03
  *  case would be headlined with the same caveat. It still appears in full
  *  on the page, in the conditions where it belongs. */
-const REQUIRED_ACTIVATION_SENTENCE =
-  "Official event activation is not recommended under the currently documented access conditions.";
+const REQUIRED_ACTIVATION_SENTENCE = RETIRED_SENTENCE;
 
 /** THE HEADLINE IS THE CLAUSE BEFORE THE COLON.
 
@@ -225,7 +229,10 @@ function sectionOf(e: PortfolioEntry, n: number): string {
    any case where one fired. Nothing is dropped except a cross-reference to
    a document the client does not have. */
 
-const cr = (s: string): string => clientRead(s).text;
+/* The retired standing sentence comes out here, at the single point every
+   client-read string passes through. DR-15 retired it; `v02-rights.ts`
+   says what replaces it, per case. */
+const cr = (s: string): string => stripRetired(clientRead(s).text);
 
 /* ---- The name the case is known by ----------------------------------------
    Three families of file, three places the concept title lives: the M02
@@ -271,7 +278,7 @@ export function approvedWordingBlock(e: PortfolioEntry): LayerBBlock | null {
         "approved-A2",
         "hypothetical client input",
         "hypothetical input",
-        plain(sectionOf(e, 2)),
+        stripRetired(plain(sectionOf(e, 2))),
         {
           scope: "Section 2 — strategic objective, as approved.",
           note: `Layer A states this as: “${objective.read}” ${objective.source}`,
@@ -280,13 +287,32 @@ export function approvedWordingBlock(e: PortfolioEntry): LayerBBlock | null {
     );
   }
 
+  /* The one sentence this block does NOT reproduce, and says so.
+     Framework v0.2 (DR-15) retired the standing official-activation line;
+     reproducing it here under "as approved" would put the retired wording
+     back on the page the removal was for. The approved files keep it —
+     they are history, and `src/data/portfolio-v2.json` is unedited. */
+  let retiredHere = false;
   for (const { s, read } of changed) {
     for (const g of read.applied) reasons.set(g.find, g);
+    const body = plain(s.body);
+    if (body.includes(RETIRED_SENTENCE)) retiredHere = true;
     items.push(
-      item(e, `approved-A${s.n}`, "research", "sourced observation", plain(s.body), {
+      item(e, `approved-A${s.n}`, "research", "sourced observation", stripRetired(body), {
         scope: `Section ${s.n} — ${s.title}, as approved.`,
       }),
     );
+  }
+
+  if (retiredHere) {
+    reasons.set(RETIRED_SENTENCE, {
+      /* Named, not quoted. The point of removing it is that it should not
+         read as a restriction on this proposal, and a page that prints it
+         in full under "what changed" has put it back. */
+      find: "The standing official-activation sentence",
+      why:
+        "Retired by Framework v0.2. Rights are judged per case: the partnership, the rights scope and the venue conditions are read for this case, and unknown rights are recorded as unknown rather than written as a prohibition. The case's own conditions carry the reading. The sentence stays in the approved files, which are history.",
+    } as Gloss);
   }
 
   return {
@@ -486,14 +512,27 @@ function layerBBlocks(e: PortfolioEntry): LayerBBlock[] {
     const block: LayerBBlock = { title: b.title };
     if (b.prose.length) {
       block.items = b.prose.map((p, i) =>
-        item(e, `B${i}-${slug(b.title)}`, classOf(b.title), kindOf(b.title), plain(p)),
+        item(
+          e,
+          `B${i}-${slug(b.title)}`,
+          classOf(b.title),
+          kindOf(b.title),
+          stripRetired(plain(p)),
+        ),
       );
     }
     if (b.tables.length) {
       // One block renders one table; extra tables become a list underneath.
-      block.table = b.tables[0];
+      /* DR-15 reaches the dossier tables too: the retired sentence sat in
+         a rights cell on two Model 01 cases, which is exactly the place a
+         standing line reads as a finding about that row. */
+      const strip = (t: { head: string[]; rows: string[][] }) => ({
+        head: t.head,
+        rows: t.rows.map((r) => r.map(stripRetired)),
+      });
+      block.table = strip(b.tables[0]);
       if (b.tables.length > 1) {
-        block.list = b.tables.slice(1).flatMap((t) =>
+        block.list = b.tables.slice(1).map(strip).flatMap((t) =>
           t.rows.map((r) => ({ label: r[0] ?? "", value: r.slice(1).join(" — ") })),
         );
       }
@@ -619,7 +658,11 @@ ${s7}`;
 export function conditionList(e: PortfolioEntry): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const raw of e.spatial.conditions) {
+  /* DR-15 first: the standing sentence is replaced by this case's own
+     reading, or dropped where the conditions beside it already carry one.
+     Doing it before the loop keeps the replacement in the slot the retired
+     line held. */
+  for (const raw of conditionsV02(e.caseId, e.spatial.conditions)) {
     /* Two kinds of entry in this list are not conditions a client acts
        on: a production task for the owner ("Owner supplies hero image"),
        and a bare version reference. Both are internal, and the full list
@@ -649,7 +692,9 @@ export function conditionList(e: PortfolioEntry): string[] {
 function conditionsText(e: PortfolioEntry): string {
   const body = plain(sectionOf(e, 8));
   const m = body.match(/Conditions?:\s*([\s\S]*)$/);
-  return m ? m[1].trim() : e.spatial.conditions.join(" ");
+  return stripRetired(
+    m ? m[1].trim() : conditionsV02(e.caseId, e.spatial.conditions).join(" "),
+  );
 }
 
 
@@ -721,7 +766,11 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
   const clientItem = item(e, "A1-client", "hypothetical client input", "hypothetical input", client);
   const questionItem = item(e, "A1-question", "hypothetical client input", "hypothetical input", question);
   const objectiveItem = item(e, "A2", "hypothetical client input", "hypothetical input", objective);
-  const recItem = item(e, "A5", "consultant proposal", "consultant proposal", plain(rec));
+  /* `rec` is section 5 as written, and on two Model 03 cases the retired
+     standing sentence is its FIRST sentence — so the recommendation item
+     opened with a restriction that v0.2 no longer requires. The head and
+     the strands already set it aside; this is the third place it reached. */
+  const recItem = item(e, "A5", "consultant proposal", "consultant proposal", stripRetired(plain(rec)));
 
   return {
     id: e.caseId,

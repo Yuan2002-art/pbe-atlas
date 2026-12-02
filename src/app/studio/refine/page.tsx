@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getAtlas } from "@/lib/queries";
 import { getFramework } from "@/strategy/framework/package";
 import { decodeInput, type SearchParams } from "@/strategy/engine/input";
+import { decodeV02 } from "@/strategy/v02/input";
 import { briefInput, demoById } from "@/studio/demos";
 import { Refine } from "@/studio/components/Refine";
 import { plainFor } from "@/studio/v4";
@@ -27,6 +28,10 @@ export default async function StudioRefine({
 }) {
   const params = await searchParams;
   const input = decodeInput(params);
+  /* Framework v0.2's three optional public inputs ride in the same query
+     string under their own keys. A link written before v0.2 decodes to the
+     empty v0.2 half, which is what every approved brief carries. */
+  const v02 = decodeV02(params);
   const clientQuestion = typeof params.cq === "string" ? params.cq : "";
   const demo = typeof params.demo === "string" ? params.demo : null;
   /* The brief's own values travel with it, so the form can tell — on every
@@ -51,6 +56,7 @@ export default async function StudioRefine({
   return (
     <Refine
       initial={input}
+      initialV02={v02}
       clientQuestion={clientQuestion}
       demo={demo}
       example={

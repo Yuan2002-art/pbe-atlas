@@ -22,6 +22,8 @@ import path from "node:path";
 import { clientRead, glossNeedles } from "../src/scenarios/client-language";
 import { DEVELOPED } from "../src/scenarios/developed";
 import { plain } from "../src/scenarios/portfolio";
+import { RETIRED_SENTENCE, V02_RIGHTS } from "@/scenarios/v02-rights";
+import { runs as v02Runs } from "@/strategy/v02/package";
 
 const ROOT = process.cwd();
 const PKG = path.join(ROOT, "phase2-handoff");
@@ -186,7 +188,19 @@ function main() {
     "s01-5": "S01-5", "s02-1": "M02-ACG", "s02-2": "M02-ARCTERYX",
     "s02-3": "M02-HOKA", "m03-c1": "M03-C1", "m03-c2": "M03-C2", "m03-c3": "M03-C3",
   };
+  /* One class of note is NOT in the package, and must not be: the
+     case-specific rights reading Framework v0.2 put in place of the
+     retired standing sentence (DR-15). It traces to a v0.2 run instead,
+     so it is checked against that and excused here rather than quietly
+     accepted — an unexplained exemption in a provenance guard is
+     indistinguishable from the hole it is meant to catch. */
+  const v02Notes = new Set(
+    Object.values(V02_RIGHTS)
+      .map((r) => r.replacement)
+      .filter((x): x is string => !!x),
+  );
   let notesChecked = 0;
+  let v02Checked = 0;
   for (const c of DEVELOPED) {
     const stem = STEM_OF[c.id];
     const own = stem ? byStem.get(stem) : undefined;
@@ -195,6 +209,22 @@ function main() {
       continue;
     }
     for (const note of c.conditions ?? []) {
+      if (v02Notes.has(note)) {
+        const reading = V02_RIGHTS[c.id];
+        const run = reading?.run ? v02Runs().find((r) => r.id === reading.run) : undefined;
+        if (!run) {
+          problems.push(
+            `${c.id}: carries a v0.2 rights reading that names no run in the v0.2 export`,
+          );
+        } else if (!/documented/i.test(run.rights)) {
+          problems.push(
+            `${c.id}: the v0.2 run ${run.id} states no rights judgement to carry`,
+          );
+        } else {
+          v02Checked += 1;
+        }
+        continue;
+      }
       notesChecked += 1;
       /* Compared on the first clause, because the rendered note is the
          package's sentence with internal ids and source trails stripped
@@ -208,6 +238,28 @@ function main() {
     }
   }
   console.log(`      ${notesChecked} project notes, each traced to its own case's record`);
+  console.log(
+    `      ${v02Checked} case-specific rights readings, each traced to its v0.2 run`,
+  );
+
+  /* And the sentence v0.2 retired reaches no rendered case at all. The
+     committed package export still holds it — that file is history and is
+     not edited — so this checks what the site renders, not what the
+     handoff says. */
+  let retired = 0;
+  for (const c of DEVELOPED) {
+    const json = JSON.stringify(c);
+    /* The one legitimate appearance is the note that says it was removed,
+       which names it rather than quoting it. */
+    retired += json.split(RETIRED_SENTENCE).length - 1;
+  }
+  if (retired) {
+    problems.push(
+      `the standing official-activation sentence retired by DR-15 still reaches ${retired} rendered place(s)`,
+    );
+  } else {
+    console.log("      the standing official-activation sentence reaches no rendered case");
+  }
 
   /* Each supplied drawing ships as a PNG and an SVG and the page renders
      the SVG, so counting files reported twice as many drawings as exist. */

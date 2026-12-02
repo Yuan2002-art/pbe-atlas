@@ -1,4 +1,10 @@
 import { EMPTY_INPUT, type StrategyInput } from "@/strategy/engine/input";
+import {
+  EMPTY_V02,
+  V02_FIELD_LABEL,
+  V02_MATERIAL,
+  type V02Input,
+} from "@/strategy/v02/input";
 
 /* ===========================================================================
    What counts as a departure from an approved brief.
@@ -74,3 +80,35 @@ export function departures(
 ): (keyof StrategyInput)[] {
   return MATERIAL_FIELDS.filter((k) => !sameValue(input[k], brief[k]));
 }
+
+/* ---------------------------------------------------------------------------
+   The same rule, over the v0.2 inputs.
+
+   Framework v0.2 split Value Position into Brand Positioning, Price Point
+   and Experience Access (OD-02). Price Point is v0.1's `price` and is
+   already compared above; the other two are new fields that live in
+   `strategy/v02/input.ts`, because the v0.1 Engine is frozen.
+
+   No approved brief sets either of them, so every brief's v0.2 half is
+   empty and every brief's link is byte-identical to the one it had before
+   v0.2 existed. Supplying one is therefore a departure — which is the
+   same answer the rule above gives for any other field a brief left blank,
+   and for the same reason: the approved answer was written for a context
+   in which nobody had said who may take part.
+   ------------------------------------------------------------------------ */
+
+/** The material v0.2 fields on which an input differs from a brief's. */
+export function departuresV02(
+  brief: V02Input,
+  input: V02Input,
+): (keyof V02Input)[] {
+  return V02_MATERIAL.filter((k) => input[k] !== brief[k]);
+}
+
+/** A brief sets none of them. Kept as a function so a brief that one day
+ *  does set one needs no change at the call sites. */
+export function briefV02(): V02Input {
+  return { ...EMPTY_V02 };
+}
+
+export { V02_FIELD_LABEL };

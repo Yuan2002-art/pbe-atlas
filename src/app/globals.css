@@ -10021,6 +10021,34 @@ body {
 
   .sv-advanced__body { padding-bottom: 1rem; display: grid; gap: 0.875rem; }
 
+  /* ---- Framework v0.2: the three public inputs ------------------------
+     Brand Positioning, Price Point and Experience Access replaced one
+     question called Value Position. Access is a fieldset rather than a
+     select because its three parts combine — free entry with optional
+     booked slots is an ordinary answer, and one dropdown could not say
+     it. */
+  .sv-note {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(241, 240, 235, 0.5);
+    max-width: 60ch;
+  }
+  .sv-group {
+    border: 1px solid rgba(241, 240, 235, 0.14);
+    border-radius: var(--radius-md, 10px);
+    padding: 0.9rem 1rem 1rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .sv-group__legend {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(241, 240, 235, 0.62);
+    padding: 0 0.4rem;
+  }
+
   .sv-missing {
     display: grid;
     gap: 0.25rem;
@@ -10324,6 +10352,75 @@ body {
   .sb__para { font-size: 14px; line-height: 1.6; color: var(--graphite); max-width: 64ch; }
   .sb__para + .sb__para { margin-top: 0.6rem; }
   .sb__para--quiet { color: var(--pencil); font-size: 12.5px; }
+
+  /* ---- Framework v0.2 — the two readings, drawn apart -------------------
+     The rule between the two halves is the design: a direction can fit the
+     objective well and still not be ready, and the whole of OD-01 is that
+     those two answers are never averaged into one. On a phone they stack,
+     and the rule becomes the border between them. */
+  .v02 { display: grid; gap: 0.9rem; }
+  .v02__says { font-size: 14px; line-height: 1.6; color: var(--ink); max-width: 68ch; }
+  .v02__split { display: grid; gap: 1rem; }
+  @media (min-width: 720px) {
+    .v02__split { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+    .v02__half + .v02__half {
+      border-left: 1px solid var(--rule);
+      padding-left: 1.75rem;
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+  .v02__half + .v02__half { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .v02__h {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.45rem;
+  }
+  .v02__value { font-size: 15px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+  .v02__why {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--graphite);
+    margin-top: 0.45rem;
+    max-width: 62ch;
+  }
+  .v02__list {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 64ch;
+  }
+  .v02__list > li { padding-left: 0.9rem; position: relative; }
+  .v02__list > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 1px;
+    background: var(--pencil);
+  }
+  .v02__rule {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.7rem;
+    max-width: 68ch;
+  }
+  .v02__review {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--pencil);
+    font-style: italic;
+    max-width: 68ch;
+  }
 
   .sb__list { display: grid; gap: 0.5rem; }
 

@@ -13,7 +13,15 @@ import {
   missingFields,
   type StrategyInput,
 } from "@/strategy/engine/input";
-import { departures } from "@/studio/materiality";
+import {
+  BOOKING_LABEL,
+  ELIGIBILITY_LABEL,
+  EMPTY_V02,
+  encodeV02,
+  V02_FIELD_LABEL,
+  type V02Input,
+} from "@/strategy/v02/input";
+import { departures, departuresV02 } from "@/studio/materiality";
 import { needsTechnicalSubstance, technicalSubstanceOutstanding } from "@/studio/v4";
 
 /* ===========================================================================
@@ -64,6 +72,7 @@ export interface ExampleBrief {
 
 export function Refine({
   initial,
+  initialV02,
   clientQuestion,
   demo,
   example,
@@ -71,6 +80,10 @@ export function Refine({
   brands,
 }: {
   initial: StrategyInput;
+  /** Framework v0.2's three optional public inputs. They travel in the same
+   *  query string under their own keys and the frozen v0.1 Engine never
+   *  sees them. */
+  initialV02: V02Input;
   clientQuestion: string;
   /** Set when an approved demonstration brief was loaded. */
   demo: string | null;
@@ -82,6 +95,7 @@ export function Refine({
 }) {
   const router = useRouter();
   const [input, setInput] = useState<StrategyInput>(initial);
+  const [v02, setV02] = useState<V02Input>(initialV02);
   /* Eleven chips each with its own help button was still eleven of each.
      The common five show first, the rest are one control away, and the
      explanation appears once — for whichever objective is selected. */
@@ -91,6 +105,9 @@ export function Refine({
 
   const set = <K extends keyof StrategyInput>(key: K, value: StrategyInput[K]) =>
     setInput((prev) => ({ ...prev, [key]: value }));
+
+  const setV = <K extends keyof V02Input>(key: K, value: V02Input[K]) =>
+    setV02((prev) => ({ ...prev, [key]: value }));
 
   const missing = missingFields(input);
 
@@ -108,7 +125,14 @@ export function Refine({
      written about a case with no market named; typing one in is new
      strategic context, not a detail. The two fields that are genuinely
      presentation are named in `materiality.ts`, and nowhere else. */
-  const changed = example ? departures(example.values, input) : [];
+  const changed = example
+    ? [
+        ...departures(example.values, input).map((k) => FIELD_NAME[k] ?? String(k)),
+        /* An approved brief answers none of the v0.2 three, so answering
+           one is new strategic context by the same rule. */
+        ...departuresV02(EMPTY_V02, v02).map((k) => V02_FIELD_LABEL[k]),
+      ]
+    : [];
   const onExample = !!example && example.hasCase && changed.length === 0;
   const selected = objectives.find((o) => o.key === input.objective) ?? null;
   const askProof = needsTechnicalSubstance(input);
@@ -117,6 +141,7 @@ export function Refine({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams(encodeInput(input));
+    for (const [k, v] of Object.entries(encodeV02(v02))) params.set(k, v);
     if (clientQuestion.trim()) params.set("cq", clientQuestion.trim());
     /* Carried so Discover can check the context against the approved
        brief. It is an identifier, not an answer: Discover compares the
@@ -157,14 +182,17 @@ export function Refine({
             ) : example.hasCase ? (
               <>
                 <strong>A custom brief.</strong> You changed{" "}
-                {changed.map((k) => FIELD_NAME[k] ?? String(k)).join(", ")} from the{" "}
+                {changed.join(", ")} from the{" "}
                 {example.label} example, so the Decision Tool will analyse what you have
                 supplied. The developed proposal was written for the original context
                 and is not the answer to this one.
                 <button
                   type="button"
                   className="sv-demo__restore"
-                  onClick={() => setInput((p) => ({ ...p, ...example.values }))}
+                  onClick={() => {
+                    setInput((p) => ({ ...p, ...example.values }));
+                    setV02({ ...EMPTY_V02 });
+                  }}
                 >
                   Restore the example
                 </button>
@@ -347,7 +375,7 @@ export function Refine({
                   onChange={(e) => set("culturalRole", e.target.value)}
                 />
               </Field>
-              <Field label="Price stance">
+              <Field label="Price point">
                 <select
                   className="sv-box"
                   value={input.price}
@@ -355,30 +383,6 @@ export function Refine({
                 >
                   {(["unknown", "accessible", "mid", "premium"] as const).map((k) => (
                     <option key={k} value={k}>{PRICE_LABEL[k]}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Participation">
-                <select
-                  className="sv-box"
-                  value={input.paid}
-                  onChange={(e) => set("paid", e.target.value as StrategyInput["paid"])}
-                >
-                  {(["unknown", "free", "paid", "mixed"] as const).map((k) => (
-                    <option key={k} value={k}>{PAID_LABEL[k]}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Premium intent">
-                <select
-                  className="sv-box"
-                  value={input.premiumIntent}
-                  onChange={(e) =>
-                    set("premiumIntent", e.target.value as StrategyInput["premiumIntent"])
-                  }
-                >
-                  {(["unknown", "yes", "no"] as const).map((k) => (
-                    <option key={k} value={k}>{PREMIUM_LABEL[k]}</option>
                   ))}
                 </select>
               </Field>
@@ -397,6 +401,82 @@ export function Refine({
                 </select>
               </Field>
             </div>
+            <Field label="Brand positioning">
+              <input
+                className="sv-box"
+                placeholder="How the brand describes its own position"
+                value={v02.brandPositioning}
+                onChange={(e) => setV("brandPositioning", e.target.value)}
+              />
+            </Field>
+            <p className="sv-note">
+              Quoted as the brand&rsquo;s own statement, never inferred from the store,
+              the price or the culture. Where the research or an agent run already has
+              it, it is carried across rather than asked again.
+            </p>
+
+            <fieldset className="sv-group">
+              <legend className="sv-group__legend">Experience access</legend>
+              <p className="sv-note">
+                Three separate questions, not three alternatives. Free entry with
+                optional booked slots is an ordinary answer.
+              </p>
+              <div className="sv-fields">
+                <Field label="Who may take part">
+                  <select
+                    className="sv-box"
+                    value={v02.accessEligibility}
+                    onChange={(e) =>
+                      setV("accessEligibility", e.target.value as V02Input["accessEligibility"])
+                    }
+                  >
+                    {(["unknown", "open", "member", "invited", "qualified"] as const).map(
+                      (k) => (
+                        <option key={k} value={k}>{ELIGIBILITY_LABEL[k]}</option>
+                      ),
+                    )}
+                  </select>
+                </Field>
+                <Field label="How a place is reserved">
+                  <select
+                    className="sv-box"
+                    value={v02.accessBooking}
+                    onChange={(e) =>
+                      setV("accessBooking", e.target.value as V02Input["accessBooking"])
+                    }
+                  >
+                    {(["unknown", "walk-up", "booked", "both"] as const).map((k) => (
+                      <option key={k} value={k}>{BOOKING_LABEL[k]}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label="Free or paid">
+                  <select
+                    className="sv-box"
+                    value={input.paid}
+                    onChange={(e) => set("paid", e.target.value as StrategyInput["paid"])}
+                  >
+                    {(["unknown", "free", "paid", "mixed"] as const).map((k) => (
+                      <option key={k} value={k}>{PAID_LABEL[k]}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label="A premium space inside it">
+                  <select
+                    className="sv-box"
+                    value={input.premiumIntent}
+                    onChange={(e) =>
+                      set("premiumIntent", e.target.value as StrategyInput["premiumIntent"])
+                    }
+                  >
+                    {(["unknown", "yes", "no"] as const).map((k) => (
+                      <option key={k} value={k}>{PREMIUM_LABEL[k]}</option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
+            </fieldset>
+
             <Field label="Anything specific about this market">
               <textarea
                 className="sv-box sv-box--area"

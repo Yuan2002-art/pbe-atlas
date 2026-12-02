@@ -13,6 +13,10 @@ import {
   type SearchParams,
   type StrategyInput,
 } from "@/strategy/engine/input";
+import { decodeV02 } from "@/strategy/v02/input";
+import { routeV02 } from "@/strategy/v02/route";
+import { V02ReadingBlock, stateTitle } from "@/strategy/v02/Reading";
+import { departuresV02, briefV02, V02_FIELD_LABEL } from "@/studio/materiality";
 import { StrategyBoard } from "@/strategy/board/Board";
 import { CaseBoard } from "@/scenarios/CaseBoard";
 import { developedById } from "@/scenarios/developed";
@@ -65,6 +69,10 @@ export default async function Discover({
 }) {
   const params = await searchParams;
   const input = decodeInput(params);
+  /* Framework v0.2's three optional public inputs. An approved brief sets
+     none of them, so a link written before v0.2 decodes to the same empty
+     half every brief carries. */
+  const v02In = decodeV02(params);
   const cq = typeof params.cq === "string" ? params.cq : "";
   const pkg = getFramework();
 
@@ -91,7 +99,10 @@ export default async function Discover({
      again, which is the owner's instruction and falls out of comparing
      rather than remembering. */
   const brief = demoById(typeof params.demo === "string" ? params.demo : null);
-  const onBrief = !!brief && matchesBrief(brief, input);
+  const onBrief =
+    !!brief &&
+    matchesBrief(brief, input) &&
+    departuresV02(briefV02(), v02In).length === 0;
   const caseId = brief?.caseHref?.startsWith("/scenarios/")
     ? brief.caseHref.slice("/scenarios/".length)
     : null;
@@ -131,7 +142,10 @@ export default async function Discover({
      cannot list one thing and the pathway rest on another. */
   const changed =
     brief && !onBrief
-      ? departuresFrom(brief, input).map((k) => FIELD_LABEL[k] ?? String(k))
+      ? [
+          ...departuresFrom(brief, input).map((k) => FIELD_LABEL[k] ?? String(k)),
+          ...departuresV02(briefV02(), v02In).map((k) => V02_FIELD_LABEL[k]),
+        ]
       : [];
   const inspiration =
     brief && !onBrief && brief.caseHref
@@ -270,6 +284,24 @@ export default async function Discover({
 
   const objectiveName = (k: string | null) => objectiveByKey(pkg, k)?.name ?? null;
 
+  /* ---- THE v0.2 READING -------------------------------------------------
+     Two readings kept apart — does it serve the objective, and is it ready
+     to be carried out — and the output state DR-7 routes to over them. It
+     reads the SAME `Derivation` the screen below it prints; v0.1 derives,
+     v0.2 reads what was derived, and neither rewrites the other.
+
+     `reading(null)` is the honest answer where the engine returned
+     nothing: a reading of an input that produced no configuration, which
+     is Further Research with what can still be done listed under it. */
+  const reading = (d: Parameters<typeof routeV02>[2]) => routeV02(input, v02In, d);
+  const v02Block = (d: Parameters<typeof routeV02>[2]) => {
+    const r = reading(d);
+    return {
+      title: "The strategic reading",
+      body: <V02ReadingBlock r={r} />,
+    };
+  };
+
   const clientLines = [
     brandName || "Brand not supplied",
     input.market || "Market not supplied",
@@ -281,7 +313,7 @@ export default async function Discover({
     return shell(
       <StrategyBoard
         kicker={[brandName, input.market].filter(Boolean).join(" — ") || "New consultation"}
-        title="Further information required."
+        title={stateTitle(reading(null))}
         image={null}
         client={{ label: "The client", lines: clientLines }}
         objective={{ label: "The objective", lines: ["Not supplied"] }}
@@ -294,7 +326,7 @@ export default async function Discover({
         }}
         experience={null}
         measurement={null}
-        detail={[...developed, ...inspiration]}
+        detail={[v02Block(null), ...developed, ...inspiration]}
         footerRight={
           <Link href={back(input, cq, brief?.id)} className="sb__link">
             Complete the context →
@@ -312,7 +344,7 @@ export default async function Discover({
     return shell(
       <StrategyBoard
         kicker={[brandName, input.market].filter(Boolean).join(" — ")}
-        title="Further information required."
+        title={stateTitle(reading(out))}
         image={null}
         client={{ label: "The client", lines: clientLines }}
         objective={{
@@ -329,6 +361,7 @@ export default async function Discover({
         experience={null}
         measurement={null}
         detail={[
+          v02Block(out),
           {
             title: "Objectives that would resolve it",
             body: (
@@ -360,7 +393,7 @@ export default async function Discover({
     return shell(
       <StrategyBoard
         kicker={[brandName, input.market].filter(Boolean).join(" — ")}
-        title="Further information required."
+        title={stateTitle(reading(out))}
         image={null}
         client={{ label: "The client", lines: clientLines }}
         objective={{
@@ -380,6 +413,7 @@ export default async function Discover({
         experience={null}
         measurement={null}
         detail={[
+          v02Block(out),
           ...(fmt && fmt.nearest.length > 0
             ? [
                 {
@@ -426,7 +460,7 @@ export default async function Discover({
     return shell(
       <StrategyBoard
         kicker={[brandName, input.market].filter(Boolean).join(" — ")}
-        title="Further information required."
+        title={stateTitle(reading(out))}
         image={null}
         client={{ label: "The client", lines: clientLines }}
         objective={{
@@ -443,6 +477,7 @@ export default async function Discover({
         experience={null}
         measurement={null}
         detail={[
+          v02Block(out),
           {
             title: "The rule this rests on, and what would resolve it",
             body: (
@@ -496,7 +531,7 @@ export default async function Discover({
     return shell(
       <StrategyBoard
         kicker={[brandName, input.market].filter(Boolean).join(" — ")}
-        title="The framework does not fully resolve this combination."
+        title={stateTitle(reading(out))}
         image={null}
         client={{ label: "The client", lines: clientLines }}
         objective={{
@@ -513,6 +548,7 @@ export default async function Discover({
         experience={null}
         measurement={null}
         detail={[
+          v02Block(out),
           {
             title: "The limitation, stated",
             body: (
@@ -565,7 +601,12 @@ export default async function Discover({
 
   return shell(
     <StrategyBoard
-      kicker={[input.brand, input.market].filter(Boolean).join(" — ")}
+      kicker={[
+        reading(out).state,
+        [input.brand, input.market].filter(Boolean).join(" — "),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
       title={statement ? statement.text : fmt.candidates[0] ?? "Recommended direction"}
       image={null}
       client={{
@@ -628,6 +669,7 @@ export default async function Discover({
           : null
       }
       detail={[
+        v02Block(out),
         {
           title: "Why this direction",
           body: (

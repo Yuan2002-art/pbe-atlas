@@ -43,3 +43,9 @@ phase2-handoff/
 
 # ...but the committed example file is not a secret.
 !.env.example
+
+# Owner-approved Framework v0.2 authority package (owner brief t172u).
+# Same rule as the other five imports: a read-only package from a separate
+# workstream, never merged into canonical Evidence. The site renders from the
+# committed export in src/data/framework-v02.json, not from this folder.
+framework-v02-handoff/

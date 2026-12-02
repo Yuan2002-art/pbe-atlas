@@ -203,6 +203,68 @@ function main() {
     ...jsonl("04-runs", RUN_ARC, "opportunity-map.jsonl").map((o) => ({ o, run: "RUN-03-ARCTERYX-TC" })),
   ];
 
+  /* ---- Descriptions that are references, not descriptions ---------------
+     Four of the fourteen have a bare claim id where the prose should be —
+     `"description": "P04C-018"` — because the run's own map points at the
+     claim register rather than copying it. Rendering that to a reader puts
+     an internal code on a client page, which is the one thing the brief
+     forbids by name. So a description is resolved through the register: a
+     bare id becomes the claim's own sentence, and a trailing "(P03C-014)"
+     is dropped once the sentence in front of it already says the same
+     thing. The claim text is copied, never paraphrased. */
+
+  const claims = new Map<string, string>();
+  for (const run of [RUN_NIKE, RUN_HOKA, RUN_ARC]) {
+    for (const c of jsonl("04-runs", run, "claims.jsonl")) {
+      claims.set(String(c.claim_id), clean(String(c.text ?? "")));
+    }
+  }
+
+  /** A parenthesised internal reference — "(P02C-106)", "(HK-OP-01)",
+   *  "(S01-2-020, S01-2-021)". Letters, then one or more hyphenated
+   *  groups, ending in digits: close enough to catch every namespace in
+   *  this package and tight enough to leave an ordinary parenthesis
+   *  alone. */
+  const CITATION = / ?\((?:[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+(?:[,;] ?)?)+\)/g;
+
+  /** Any text from the run that a reader will see. Internal citations come
+   *  out, because the brief forbids rule codes on the client-facing
+   *  interface by name and an id in brackets is exactly that. The ids stay
+   *  in the package, which is where a reviewer looks for them. */
+  /** The same id without its brackets, cited inline: "(NSRL works with
+   *  athletes of all abilities, P02C-090)", "HK-OP-02 pack-down kit". */
+  const INLINE_ID = /\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+\b/g;
+
+  const prose = (raw: string): string =>
+    clean(raw)
+      .replace(CITATION, "")
+      .replace(INLINE_ID, "")
+      /* What the removal leaves behind: a dangling comma inside a
+         bracket, a bracket with nothing but a stray word in it, doubled
+         spaces, a space before a full stop. */
+      .replace(/\(\s*[,;]\s*/g, "(")
+      .replace(/\s*[,;]\s*\)/g, ")")
+      .replace(/\(\s*[^()]{0,8}\s*\)/g, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([.,;:)])/g, "$1")
+      .trim()
+      .replace(/^[,;:\s]+/, "")
+      .replace(/^[a-z]/, (ch) => ch.toUpperCase());
+
+  /** The sentence a reader should see. A description is sometimes not a
+   *  description at all but the id of the claim it stands for, because the
+   *  run's map points at the claim register rather than copying it. Then
+   *  the claim's own sentence is used, copied and not paraphrased. */
+  function describe(id: string, raw: string): string {
+    const text = clean(raw).trim();
+    if (/^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+$/.test(text)) {
+      const claim = claims.get(text);
+      if (!claim) throw new Error(`${id}: description is the id ${text}, which is not in the claim register`);
+      return prose(claim);
+    }
+    return prose(text) || text;
+  }
+
   const opportunities = raw.map(({ o, run }) => {
     const id = String(o.opportunity_id);
     const caseId = CASE_OF[id];
@@ -215,23 +277,25 @@ function main() {
       card: clean(String(o.card ?? "")),
       subDirection: o.sub_direction ? clean(String(o.sub_direction)) : null,
       title: clean(String(o.title)),
-      description: clean(String(o.description)),
-      objectiveServed: clean(String(o.objective_served ?? "")),
+      description: describe(id, String(o.description)),
+      objectiveServed: prose(String(o.objective_served ?? "")),
       targetGroupMatch: String(o.target_group_match ?? "unknown"),
       fitReading: String(o.fit_reading),
       outputState: String(o.output_state),
-      staysHypothesis: clean(String(o.stays_hypothesis ?? "")),
-      alternatives: ((o.alternatives as string[]) ?? []).map(clean),
-      conditions: ((o.conditions as string[]) ?? []).map(clean),
+      staysHypothesis: prose(String(o.stays_hypothesis ?? "")),
+      alternatives: ((o.alternatives as string[]) ?? []).map(prose),
+      conditions: ((o.conditions as string[]) ?? []).map(prose),
       readiness: readiness.map((r) => {
         const gapId = r.gap_id ? String(r.gap_id) : null;
         const gap = gapId ? gapById.get(gapId) : undefined;
         return {
-          requirement: clean(String(r.requirement)),
+          requirement: prose(String(r.requirement)),
           status: String(r.status),
           central: r.central === true,
           gapId,
           closureRoute: gap ? String(gap.closure_route ?? "") : null,
+          /* Not rendered anywhere a client reads, so it keeps its ids:
+             a reviewer tracing a gap needs them. */
           closingArtefact: gap ? clean(String(gap.closing_artefact ?? "")) : null,
           searched: gap ? clean(String(gap.searched ?? "")) : null,
           remaining: gap ? clean(String(gap.remaining ?? "")) : null,

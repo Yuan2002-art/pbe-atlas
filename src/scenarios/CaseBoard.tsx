@@ -1,5 +1,14 @@
 import Link from "next/link";
 
+import {
+  displayContent,
+  separateOpportunities,
+  subDirectionsFor,
+} from "@/scenarios/case-opportunities";
+import {
+  CaseDisplayContent,
+  CaseOpportunities,
+} from "@/scenarios/CaseOpportunities";
 import { Awaiting } from "@/design/Awaiting";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { JourneyScenes } from "@/design/JourneyScenes";
@@ -352,20 +361,40 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <section className="s12__sec">
           <p className="s12__label">{c.hypotheses.label}</p>
           <div className="s12__hyps">
-            {c.hypotheses.items.map((h) => (
-              <div key={h.name} className="s12__hyp">
-                <Slot slot={h.slot} frame="s12__hyp-plate" waiting="Image to come" />
-                <p className="s12__hyp-cap">
-                  <span className="s12__hyp-n">{h.n}</span>
-                  <span className="s12__hyp-name">{h.name}</span>
-                  <span className="s12__hyp-text">{h.text}</span>
-                </p>
-              </div>
-            ))}
+            {c.hypotheses.items.map((h) => {
+              /* The opportunity research names sub-directions under each
+                 card. They belong ON the card, because a sub-direction
+                 printed anywhere else reads as a fourth hypothesis. */
+              const under = subDirectionsFor(c.id, h.name);
+              return (
+                <div key={h.name} className="s12__hyp">
+                  <Slot slot={h.slot} frame="s12__hyp-plate" waiting="Image to come" />
+                  <p className="s12__hyp-cap">
+                    <span className="s12__hyp-n">{h.n}</span>
+                    <span className="s12__hyp-name">{h.name}</span>
+                    <span className="s12__hyp-text">{h.text}</span>
+                  </p>
+                  {under.length > 0 && (
+                    <ul className="s12__hyp-under">
+                      {under.map((u) => (
+                        <li key={u.id}>
+                          <span className="s12__hyp-under-name">{u.title}</span>
+                          <span className="s12__hyp-under-text">{u.description}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
           </div>
           <p className="s12__caption">{c.hypotheses.caption}</p>
         </section>
       )}
+
+      {/* What the experience shows: display content the run wrote for this
+          case. Inside the proposal, so it is not headed as an alternative. */}
+      <CaseDisplayContent items={displayContent(c.id)} />
 
       {/* ---- The spatial principle ------------------------------------
           The one rule the space has to obey. It was buried in the chain
@@ -491,6 +520,16 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           </ul>
         </section>
       )}
+
+      {/* Directions this case opens and does not contain. Last thing in the
+          proposal band, because they are read after the proposal, never
+          instead of it. */}
+      <CaseOpportunities
+        items={separateOpportunities(
+          c.id,
+          (c.hypotheses?.items ?? []).map((h) => h.name),
+        )}
+      />
 
       {/* ---- The second reading ------------------------------------------
           Everything above is the proposal. Everything below is why it is

@@ -11227,6 +11227,137 @@ body {
 
   .s12__hyp-text { font-size: 13.5px; line-height: 1.45; color: var(--graphite); }
 
+  /* ---- Sub-directions, on the card they belong to -----------------------
+     The opportunity research names two directions under each hypothesis
+     card. They sit on the card, indented from a hairline, so they read as
+     a reading OF the card and never as a fourth card. */
+  .s12__hyp-under {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0 0 0 0.75rem;
+    border-left: 1px solid var(--rule);
+    display: grid;
+    gap: 0.6rem;
+  }
+  .s12__hyp-under-name {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .s12__hyp-under-text {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+    margin-top: 0.15rem;
+  }
+
+  /* ---- Directions a case opens and does not contain ---------------------
+     Cards rather than a list, because each one carries four different
+     kinds of sentence — what it is, on what terms, what it waits on, and
+     what we would do instead — and a flat list runs them together. The
+     state leads, in the plainest words there are. */
+  .c-ops {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 60rem) {
+    .c-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .c-op {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--paper);
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+  .c-op--inline {
+    border: 0;
+    border-left: 2px solid var(--signal);
+    border-radius: 0;
+    padding: 0 0 0 0.9rem;
+    margin-top: 1rem;
+    background: transparent;
+  }
+  .c-op__state {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin: 0;
+  }
+  .c-op__name {
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+  }
+  .c-op__kind {
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.15rem 0.35rem;
+    margin-left: 0.5rem;
+    vertical-align: 0.15em;
+    white-space: nowrap;
+  }
+  .c-op__text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin: 0;
+    max-width: 68ch;
+  }
+  .c-op__line {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+    margin: 0;
+    max-width: 68ch;
+  }
+  .c-op__lead {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-bottom: 0.15rem;
+  }
+  .c-op__waits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--pencil);
+  }
+  .c-op__waits li { padding-left: 0.9rem; position: relative; max-width: 68ch; }
+  .c-op__waits li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.4rem;
+    height: 1px;
+    background: var(--pencil);
+  }
+
   /* ---- The journey --------------------------------------------------------
      Five nodes on one path and one optional node branching off it. The
      sequence is 1 → 2 → 3 → (4) → 5 → 6, so the optional node sits below the

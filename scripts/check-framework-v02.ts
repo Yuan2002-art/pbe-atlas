@@ -225,6 +225,37 @@ for (const id of covered) {
 }
 console.log(`      ${covered.length} cases carry a per-case rights reading  ok`);
 
+/* ---- 5 · No internal identifiers in anything a client reads --------------
+   The brief forbids rule codes, evidence classes and agent procedure on the
+   client-facing interface by name. The run's own prose cites claim ids in
+   brackets, and an opportunity's description is sometimes nothing but an
+   id, because the opportunity map points at the claim register rather than
+   copying it. The export resolves the one and strips the other.
+
+   This is a check and not a comment because the stripping is a regex, and a
+   regex that silently stops matching is the failure this file exists to
+   catch. It did exactly that once: a word-boundary escape written through a
+   patch script arrived as a literal control character, the pattern matched
+   nothing, and the export looked fine. */
+
+const INTERNAL_ID = /[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+/;
+let scanned = 0;
+for (const o of opportunities()) {
+  const rendered: [string, string][] = [
+    ["description", o.description],
+    ["title", o.title],
+    ...o.alternatives.map((a, i) => [`alternative ${i + 1}`, a] as [string, string]),
+    ...o.conditions.map((c, i) => [`condition ${i + 1}`, c] as [string, string]),
+    ...o.readiness.map((r) => ["requirement", r.requirement] as [string, string]),
+  ];
+  for (const [field, text] of rendered) {
+    scanned += 1;
+    const hit = INTERNAL_ID.exec(text);
+    if (hit) problems.push(`${o.id} ${field} still carries the internal id ${hit[0]}`);
+  }
+}
+console.log(`      ${scanned} client-facing strings carry no internal identifier  ok`);
+
 /* ------------------------------------------------------------------------ */
 
 if (problems.length) {

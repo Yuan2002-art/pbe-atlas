@@ -1,5 +1,5 @@
 {
-  "builtAt": "2026-12-02T03:47:39.449Z",
+  "builtAt": "2026-12-02T04:44:15.024Z",
   "package": {
     "name": "tlr-framework-v0.2-authority-claude-handoff",
     "date": "2026-12-01",
@@ -267,8 +267,8 @@
       "card": "Movement",
       "subDirection": null,
       "title": "Movement: designed around how event teams move",
-      "description": "Concepts for event-operations and ceremonies roles: freedom at shoulders, upper back and knees for reach, carry and kneel during set-up and de-rig (P02C-102), and a composed silhouette while moving in public view (P02C-103). Placed with Nike's documented motion-mapping principle.",
-      "objectiveServed": "Product Understanding (S01-2): how Nike designs for the people behind F1",
+      "description": "Concepts for event-operations and ceremonies roles: freedom at shoulders, upper back and knees for reach, carry and kneel during set-up and de-rig, and a composed silhouette while moving in public view. Placed with Nike's documented motion-mapping principle.",
+      "objectiveServed": "Product Understanding: how Nike designs for the people behind F1",
       "targetGroupMatch": "partially relevant",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
@@ -321,7 +321,7 @@
           "remaining": "Scope of marks, imagery and staff-role references; consent of any person shown"
         },
         {
-          "requirement": "Samples and approved wording (client)",
+          "requirement": "Samples and approved wording",
           "status": "unknown",
           "central": true,
           "gapId": "NF-G-05",
@@ -339,14 +339,14 @@
       "card": "Comfort",
       "subDirection": "Heat & Sweat",
       "title": "Comfort / Heat & Sweat: zoned for effort",
-      "description": "Zoned wicking and ventilation for non-protective layers where effort peaks (P02C-104), with a lighter hot-race variant of the same system (P02C-105). Principle from Nike's FIT documentation; analogy from a construction-worker uniform field trial.",
-      "objectiveServed": "Product Understanding (S01-2)",
+      "description": "Zoned wicking and ventilation for non-protective layers where effort peaks, with a lighter hot-race variant of the same system. Principle from Nike's FIT documentation; analogy from a construction-worker uniform field trial.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "analogical",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
       "staysHypothesis": "Any cooling or comfort effect; any temperature figure; that F1 staff face heat at a given race",
       "alternatives": [
-        "For Las Vegas, lead Comfort with Changing Conditions (NF-OP-03) and show Heat & Sweat as the calendar-wide side of the same system"
+        "For Las Vegas, lead Comfort with Changing Conditions and show Heat & Sweat as the calendar-wide side of the same system"
       ],
       "conditions": [
         "No protective-suit context; no temperature numbers without Nike-approved data"
@@ -393,7 +393,7 @@
           "remaining": "Scope of marks, imagery and staff-role references; consent of any person shown"
         },
         {
-          "requirement": "Samples and approved wording (client)",
+          "requirement": "Samples and approved wording",
           "status": "unknown",
           "central": true,
           "gapId": "NF-G-05",
@@ -411,8 +411,8 @@
       "card": "Comfort",
       "subDirection": "Changing Conditions",
       "title": "Comfort / Changing Conditions: afternoon to night, track to track",
-      "description": "A base, mid and outer concept stack for Las Vegas daylight set-up into night sessions (P02C-106) and a packable combinable system across a travelling calendar (P02C-107). Follows Nike's documented FIT layering logic; the previous supplier's reported shells-plus-light-layers approach is an analogy.",
-      "objectiveServed": "Product Understanding (S01-2)",
+      "description": "A base, mid and outer concept stack for Las Vegas daylight set-up into night sessions and a packable combinable system across a travelling calendar. Follows Nike's documented FIT layering logic; the previous supplier's reported shells-plus-light-layers approach is an analogy.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "partially relevant",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
@@ -465,7 +465,7 @@
           "remaining": "Scope of marks, imagery and staff-role references; consent of any person shown"
         },
         {
-          "requirement": "Samples and approved wording (client)",
+          "requirement": "Samples and approved wording",
           "status": "unknown",
           "central": true,
           "gapId": "NF-G-05",
@@ -493,8 +493,8 @@
       "card": "Function",
       "subDirection": null,
       "title": "Function: readable by role, ready for live operations",
-      "description": "Role-legible details and credential placement for crowded public areas, with a palette that avoids signal-flag yellow and red for any trackside-adjacent role (P02C-108); carry and easy-care details for live coordination and travel (P02C-109), following Nike's worker-insight approach.",
-      "objectiveServed": "Product Understanding (S01-2)",
+      "description": "Role-legible details and credential placement for crowded public areas, with a palette that avoids signal-flag yellow and red for any trackside-adjacent role; carry and easy-care details for live coordination and travel, following Nike's worker-insight approach.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "partially relevant",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
@@ -547,7 +547,7 @@
           "remaining": "Scope of marks, imagery and staff-role references; consent of any person shown"
         },
         {
-          "requirement": "Samples and approved wording (client)",
+          "requirement": "Samples and approved wording",
           "status": "unknown",
           "central": true,
           "gapId": "NF-G-05",
@@ -565,8 +565,8 @@
       "card": "Engineered for the Human (display system)",
       "subDirection": null,
       "title": "Display content: how Nike studies the human",
-      "description": "Four display modules: 'How Nike studies the human' (P02C-111), 'The people behind the race' (P02C-112), 'Materials in hand' (P02C-113) and 'Movement study' (P02C-114), each leading into the three cards. All labelled as Nike's general method and concepts, with no F1 product data.",
-      "objectiveServed": "Product Understanding (S01-2)",
+      "description": "Four display modules: 'How Nike studies the human', 'The people behind the race', 'Materials in hand' and 'Movement study', each leading into the three cards. All labelled as Nike's general method and concepts, with no F1 product data.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
       "outputState": "Opportunity Exploration",
@@ -575,7 +575,7 @@
         "Without F1 agreement: drop 'The people behind the race' and show the method on generic movement"
       ],
       "conditions": [
-        "Fit Reading is fit-reasoned because the module rests on Nike's documented method and does not depend on unknown staff needs (OD-06); Readiness is not documented, so the state stays Opportunity Exploration"
+        "Fit Reading is fit-reasoned because the module rests on Nike's documented method and does not depend on unknown staff needs; Readiness is not documented, so the state stays Opportunity Exploration"
       ],
       "readiness": [
         {
@@ -617,7 +617,7 @@
       "card": "extension",
       "subDirection": "Footwear and standing comfort",
       "title": "Extension: footwear and standing comfort",
-      "description": "Kept outside the main three cards (OD-09). A standing-comfort pair for long shifts on hard street-circuit surfaces (P02C-110).",
+      "description": "Kept outside the main three cards. A standing-comfort pair for long shifts on hard street-circuit surfaces.",
       "objectiveServed": "Possible later extension",
       "targetGroupMatch": "analogical",
       "fitReading": "fit-conditional",
@@ -649,15 +649,15 @@
       "card": "out of current scope",
       "subDirection": "F1 ACADEMY athlete insight",
       "title": "F1 ACADEMY athlete-insight content",
-      "description": "Nike's stated plan to build future F1 ACADEMY performance products from athlete insights (P02C-066). No product, athlete or research detail is published.",
+      "description": "Nike's stated plan to build future F1 ACADEMY performance products from athlete insights. No product, athlete or research detail is published.",
       "objectiveServed": "Possible later content",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-undetermined",
       "outputState": "Further Research",
       "staysHypothesis": "Everything beyond the stated plan",
       "alternatives": [
-        "Show Nike's documented athlete-insight method in general (NSRL works with athletes of all abilities and genders, P02C-090) without naming F1 ACADEMY athletes",
-        "Note the documented literature gap for female motorsport participants (pilot P02C-029) as a research question, not a claim"
+        "Show Nike's documented athlete-insight method in general (NSRL works with athletes of all abilities and genders) without naming F1 ACADEMY athletes",
+        "Note the documented literature gap for female motorsport participants as a research question, not a claim"
       ],
       "conditions": [
         "No athlete named; no product implied"
@@ -682,14 +682,14 @@
       "card": "Product Understanding",
       "subDirection": null,
       "title": "Open the Race Shoe (selected concept, carried)",
-      "description": "Modular installation inside the partner footprint (P03C-014).",
-      "objectiveServed": "Product Understanding (S02-3)",
+      "description": "Modular installation inside the partner footprint.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
       "outputState": "Opportunity Exploration",
       "staysHypothesis": "Layout; any visitor effect",
       "alternatives": [
-        "HK-OP-02 pack-down kit if the footprint is small or absent"
+        "Pack-down kit if the footprint is small or absent"
       ],
       "conditions": [
         "Product facts in HOKA's own words"
@@ -734,8 +734,8 @@
       "card": "Product Understanding",
       "subDirection": null,
       "title": "Pack-down kit (alternative, developed this run)",
-      "description": "Same cutaway sequence in a compact or partner-store setting (P03C-015).",
-      "objectiveServed": "Product Understanding (S02-3)",
+      "description": "Same cutaway sequence in a compact or partner-store setting.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
       "outputState": "Opportunity Exploration",
@@ -776,14 +776,14 @@
       "card": "Product Understanding",
       "subDirection": null,
       "title": "Guided try-on loop (conditional)",
-      "description": "Short try-on loop from the footprint on public paths (P03C-016).",
-      "objectiveServed": "Product Understanding (S02-3)",
+      "description": "Short try-on loop from the footprint on public paths.",
+      "objectiveServed": "Product Understanding",
       "targetGroupMatch": "analogical",
       "fitReading": "fit-conditional",
       "outputState": "Opportunity Exploration",
       "staysHypothesis": "That a loop is permitted; that visitors want it",
       "alternatives": [
-        "Keep the try-on inside the footprint as handling only (HK-OP-01)"
+        "Keep the try-on inside the footprint as handling only"
       ],
       "conditions": [
         "Never on the race course"
@@ -828,7 +828,7 @@
       "card": "Technical Credibility",
       "subDirection": null,
       "title": "C2 care relay (alternative)",
-      "description": "P04C-018",
+      "description": "C2 alternative: 'care relay' — repair intake at an Innsbruck partner room outside the event week, repair at the Vienna service centre, return with a care card.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
@@ -868,7 +868,7 @@
       "card": "Technical Credibility",
       "subDirection": null,
       "title": "C3 anniversary Field Notes panel (conditional)",
-      "description": "P04C-019",
+      "description": "C3 conditional: an anniversary panel in Field Notes, drawing on twenty years of clinics, if the brand supplies its archive.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-conditional",
@@ -908,7 +908,7 @@
       "card": "Product Understanding",
       "subDirection": null,
       "title": "M02 Chamonix store care moment (adjacent)",
-      "description": "P04C-020",
+      "description": "M02 adjacent direction: a race-week care moment at the Chamonix store (repair intake, wash advice), built on the documented service, if the store confirms capacity.",
       "objectiveServed": "Product Understanding",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-reasoned",
@@ -938,7 +938,7 @@
       "card": "Technical Credibility",
       "subDirection": null,
       "title": "C1 off-window year-round programme (alternative)",
-      "description": "P04C-021",
+      "description": "C1 alternative: a year-round programme timed away from the Games blackout window, athlete-independent.",
       "objectiveServed": "Technical Credibility",
       "targetGroupMatch": "unknown",
       "fitReading": "fit-conditional",

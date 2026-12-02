@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -15,19 +15,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -37,16 +94,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -56,6 +112,23 @@ th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-t
 a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 </style>
+<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 <div class="wrap">
   <p class="eyebrow">TLR visual research · Model 02 · Chamonix 2027 · Arc'teryx · S02-2</p>
   <h1>Three Layers, One Descent.</h1>
@@ -74,285 +147,579 @@ a.plain{color:var(--ink)}
       <h3 class="dir__name">Index</h3>
       <p class="dir__premise">The corner is a reference library: everything labelled, nothing dramatised, and the visitor reads down a wall at their own pace.</p>
       <dl><dt>Material</dt><dd>Birch ply, paper labels, brass pins, linoleum, a felt-lined tray.</dd><dt>Colour</dt><dd>Paper white and warm grey; the brand's colour appears only on the question rail.</dd><dt>Light</dt><dd>Even and shadowless, as a reading room is lit. The store beyond stays brighter.</dd><dt>Furniture</dt><dd>A shallow shelf run at chest height with a narrow ledge for samples; two stools at a small table.</dd><dt>Product</dt><dd>Flat and labelled, lying down rather than standing up.</dd><dt>People</dt><dd>One visitor at a time, reading. The host joins only at the table.</dd><dt>Photography</dt><dd>Overhead flat-lays and quiet detail. No people in the product frames.</dd><dt>Graphics</dt><dd>Library typography: a running head, numbered entries, a consistent label size.</dd></dl>
-      <div class="dir__strip"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy" title="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."><img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="" loading="lazy" title="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows."><img src="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" alt="" loading="lazy" title="A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks."><img src="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" alt="" loading="lazy" title="Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS."><img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="" loading="lazy" title="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" data-cap="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows. — Malbon golf store, Carmel / 22RE · Dezeen" data-src="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" aria-label="Enlarge: Malbon golf store, Carmel / 22RE">
+    <img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" data-cap="A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks. — Four signage projects / BOB Design · Dezeen" data-src="https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/" aria-label="Enlarge: Four signage projects / BOB Design">
+    <img src="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" alt="A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" data-cap="Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS. — Credit photo: ASICS" data-src="https://jai-un-pote-dans-la.com/" aria-label="Enlarge: Inside">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" alt="Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" data-cap="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator. — Rossignol" data-src="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" aria-label="Enlarge: The trail range in the store, undated">
+    <img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction B</p>
       <h3 class="dir__name">Section</h3>
       <p class="dir__premise">The wall is an architectural section through the garment, drawn and built at full size, and reading down it is the descent.</p>
       <dl><dt>Material</dt><dd>Blackened steel rod, acrylic spacers, dark felt, one mirrored return.</dd><dt>Colour</dt><dd>Graphite and bone, with each of the three layers given one colour that recurs everywhere.</dd><dt>Light</dt><dd>Raking and local: each layer lit separately so the stack reads as strata.</dd><dt>Furniture</dt><dd>Layers held apart on rods away from the wall, so you can see between them.</dd><dt>Product</dt><dd>Exploded and suspended, in section, with the mud sample at the foot of the run.</dd><dt>People</dt><dd>People crouch at the bottom of the wall. That is the point of ending low.</dd><dt>Photography</dt><dd>Side-on, raking light, shallow depth of field across the layers.</dd><dt>Graphics</dt><dd>A measured drawing as the main graphic, with the three layer colours as the key.</dd></dl>
-      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy" title="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right."><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy" title="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece."><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy" title="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="" loading="lazy" title="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph."><img src="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" alt="" loading="lazy" title="The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" data-cap="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right. — Deconstructed sneakers exhibition, Seoul · designboom" data-src="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" aria-label="Enlarge: Deconstructed sneakers exhibition, Seoul">
+    <img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" data-cap="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece. — RERY fashion and lifestyle gallery / dayuan design · designboom" data-src="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" aria-label="Enlarge: RERY fashion and lifestyle gallery / dayuan design">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" data-cap="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: A rendering of the insulation's geometry">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" data-cap="The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif. — Distance (©DISTANCE)" data-src="https://distance-store.com/en/pages/selection-running-trail" aria-label="Enlarge: The VK Challenge route, drawn in red from the valle…">
+    <img src="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" alt="The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section></div>
   <p class="counts"><span>30 references</span><span>19 from the Atlas</span><span>3 licensed</span><span>6 external, shown not stored</span><span>2 source-only</span></p>
   <h2>Case hero imagery (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer"><img src="../../public/images/cases/arcteryx-distance-aid-station/02-storefront.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/arcteryx-distance-aid-station/02-storefront.jpg" data-cap="The Arc'teryx Chamonix store dressed for the week: the lockup mounted above the window, garments on mannequins inside, and the Chamonix / Mont Blanc / Planpraz / August 24-30, 2026 strip across the glass. The only retrieved photograph of the space itself. — Distance (©DISTANCE)" data-src="https://distance-store.com/en/pages/selection-running-trail" aria-label="Enlarge: The Arc'teryx Chamonix store dressed for the week">
+    <img src="../../public/images/cases/arcteryx-distance-aid-station/02-storefront.jpg" alt="The Arc'teryx Chamonix store dressed for the week: the lockup mounted above the window, garments on mannequins inside, and the Chamonix / Mont Blanc / Planpraz / August 24-30, 2026 strip across the glass. The only retrieved photograph of the space itself." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Arc'teryx Chamonix store dressed for the week</h3>
     <p class="why">The brand's own Chamonix store dressed for race week: the exact building, the exact mechanism, already photographed.</p>
-    <p class="shows">The Arc'teryx Chamonix store dressed for the week: the lockup mounted above the window, garments on mannequins inside, and the Chamonix / Mont Blanc / Planpraz / August 24-30, 2026 strip across the glass. The only retrieved photograph of the space itself.</p>
-    <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Arc'teryx Chamonix store dressed for the week: the lockup mounted above the window, garments on mannequins inside, and the Chamonix / Mont Blanc / Planpraz / August 24-30, 2026 strip across the glass. The only retrieved photograph of the space itself.</p>
+        <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/arcteryx-distance-aid-station/02-storefront.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Product visualisation (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" data-cap="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: A rendering of the insulation's geometry">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A rendering of the insulation's geometry</h3>
     <p class="why">A brand explaining its own insulation as a drawing of the geometry rather than as a photograph of the garment.</p>
-    <p class="shows">A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph.</p>
-    <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph.</p>
+        <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/05-thermal-simulation.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/05-thermal-simulation.jpg" data-cap="The brand's own data plate: a &quot;Thermal Insulation Performance Simulation&quot; plotting thermal resistance against air-gap thickness for the multi-layered structure and a conventional product, annotated &quot;At a thickness of 100 mm, the multi-layered structure provides 10 times greater thermal insulation performance&quot;; below it, an airflow plot between a 30°C body side and a 0°C environment side. A manufacturer's claim, presented as its own chart. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: The brand's own data plate">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/05-thermal-simulation.jpg" alt="The brand's own data plate: a &quot;Thermal Insulation Performance Simulation&quot; plotting thermal resistance against air-gap thickness for the multi-layered structure and a conventional product, annotated &quot;At a thickness of 100 mm, the multi-layered structure provides 10 times greater thermal insulation performance&quot;; below it, an airflow plot between a 30°C body side and a 0°C environment side. A manufacturer's claim, presented as its own chart." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The brand's own data plate</h3>
     <p class="why">The same brand's performance plate: one claim, plotted. The ceiling for how technical a reading wall may be.</p>
-    <p class="shows">The brand's own data plate: a &quot;Thermal Insulation Performance Simulation&quot; plotting thermal resistance against air-gap thickness for the multi-layered structure and a conventional product, annotated &quot;At a thickness of 100 mm, the multi-layered structure provides 10 times greater thermal insulation performance&quot;; below it, an airflow plot between a 30°C body side and a 0°C environment side. A manufacturer's claim, presented as its own chart.</p>
-    <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The brand's own data plate: a &quot;Thermal Insulation Performance Simulation&quot; plotting thermal resistance against air-gap thickness for the multi-layered structure and a conventional product, annotated &quot;At a thickness of 100 mm, the multi-layered structure provides 10 times greater thermal insulation performance&quot;; below it, an airflow plot between a 30°C body side and a 0°C environment side. A manufacturer's claim, presented as its own chart.</p>
+        <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/goldwin-voxeloft-trail-jacket/05-thermal-simulation.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/01-voxeloft-hero.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/01-voxeloft-hero.jpg" data-cap="The header of Goldwin's Voxeloft page: the quilted black jacket on an invisible form, hood up, small against a pale gradient. A product image, not the stand. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: The header of Goldwin's Voxeloft page">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/01-voxeloft-hero.jpg" alt="The header of Goldwin's Voxeloft page: the quilted black jacket on an invisible form, hood up, small against a pale gradient. A product image, not the stand." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The header of Goldwin's Voxeloft page</h3>
     <p class="why">A garment photographed on an invisible form against a plain field: the calm register the corner needs.</p>
-    <p class="shows">The header of Goldwin's Voxeloft page: the quilted black jacket on an invisible form, hood up, small against a pale gradient. A product image, not the stand.</p>
-    <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The header of Goldwin's Voxeloft page: the quilted black jacket on an invisible form, hood up, small against a pale gradient. A product image, not the stand.</p>
+        <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/goldwin-voxeloft-trail-jacket/01-voxeloft-hero.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" data-cap="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right. — Deconstructed sneakers exhibition, Seoul · designboom" data-src="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" aria-label="Enlarge: Deconstructed sneakers exhibition, Seoul">
+    <img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Deconstructed sneakers exhibition, Seoul</h3>
     <p class="why">A product separated into its layers and shown as components. The 'three layers' idea, literally staged.</p>
-    <p class="shows">Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right.</p>
-    <p class="meta">designboom · Deconstructed sneakers exhibition, Seoul · designboom · <a href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right.</p>
+        <p class="meta">designboom · Deconstructed sneakers exhibition, Seoul · designboom · <a href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Design hypotheses (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20from%20la%20Fl%C3%A9g%C3%A8re%2C2010%2007.JPG?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20from%20la%20Fl%C3%A9g%C3%A8re%2C2010%2007.JPG?width=480" data-cap="The Chamonix valley and the Mont Blanc massif seen from la Flégère. — Ximonic, Simo Räsänen · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG" aria-label="Enlarge: The Chamonix valley and the Mont Blanc massif seen…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20from%20la%20Fl%C3%A9g%C3%A8re%2C2010%2007.JPG?width=480" alt="The Chamonix valley and the Mont Blanc massif seen from la Flégère." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Chamonix valley and the Mont Blanc massif seen…</h3>
     <p class="why">The descent itself, from above La Flégère into the valley — the terrain the three layers are read against.</p>
-    <p class="shows">The Chamonix valley and the Mont Blanc massif seen from la Flégère.</p>
-    <p class="meta">Wikimedia Commons · Ximonic, Simo Räsänen · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The Chamonix valley and the Mont Blanc massif seen from la Flégère.</p>
+        <p class="meta">Wikimedia Commons · Ximonic, Simo Räsänen · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_from_la_Fl%C3%A9g%C3%A8re%2C2010_07.JPG" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20from%20la%20Fl%C3%A9g%C3%A8re%2C2010%2007.JPG?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Spatial layout (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.running-insights.com/news/salomon-unveils-larger-newly-designed-branded-store-in-chamonix/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/salomon-brand-store-chamonix/02-interior-2022.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/salomon-brand-store-chamonix/02-interior-2022.jpg" data-cap="The outdoor apparel wall inside, from the same 2022 article. — Running Insights (no photographer credited)" data-src="https://www.running-insights.com/news/salomon-unveils-larger-newly-designed-branded-store-in-chamonix/" aria-label="Enlarge: The outdoor apparel wall inside, from the same 2022…">
+    <img src="../../public/images/cases/salomon-brand-store-chamonix/02-interior-2022.jpg" alt="The outdoor apparel wall inside, from the same 2022 article." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The outdoor apparel wall inside, from the same 2022…</h3>
     <p class="why">An ordered apparel wall in a brand store: the calm this case asks for, before anything is added to it.</p>
-    <p class="shows">The outdoor apparel wall inside, from the same 2022 article.</p>
-    <p class="meta">Atlas · Brand Store Chamonix · Running Insights (no photographer credited) · <a href="https://www.running-insights.com/news/salomon-unveils-larger-newly-designed-branded-store-in-chamonix/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The outdoor apparel wall inside, from the same 2022 article.</p>
+        <p class="meta">Atlas · Brand Store Chamonix · Running Insights (no photographer credited) · <a href="https://www.running-insights.com/news/salomon-unveils-larger-newly-designed-branded-store-in-chamonix/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/salomon-brand-store-chamonix/02-interior-2022.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.grouperossignol.com/en/rossignol-agrandit-sa-boutique-chamonix/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rossignol-store-chamonix/02-interior-2018.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rossignol-store-chamonix/02-interior-2018.jpg" data-cap="The store as announced in May 2018: backlit shelving of apparel and a glass table of footwear. This is the 2018 fit-out, before the brand made trail shoes. — Rossignol Group" data-src="https://www.grouperossignol.com/en/rossignol-agrandit-sa-boutique-chamonix/" aria-label="Enlarge: The store as announced in May 2018">
+    <img src="../../public/images/cases/rossignol-store-chamonix/02-interior-2018.jpg" alt="The store as announced in May 2018: backlit shelving of apparel and a glass table of footwear. This is the 2018 fit-out, before the brand made trail shoes." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The store as announced in May 2018</h3>
     <p class="why">A store corner with backlit shelving and a low glass table — a reading corner and a conversation table already adjacent.</p>
-    <p class="shows">The store as announced in May 2018: backlit shelving of apparel and a glass table of footwear. This is the 2018 fit-out, before the brand made trail shoes.</p>
-    <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol Group · <a href="https://www.grouperossignol.com/en/rossignol-agrandit-sa-boutique-chamonix/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The store as announced in May 2018: backlit shelving of apparel and a glass table of footwear. This is the 2018 fit-out, before the brand made trail shoes.</p>
+        <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol Group · <a href="https://www.grouperossignol.com/en/rossignol-agrandit-sa-boutique-chamonix/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rossignol-store-chamonix/02-interior-2018.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:UTMB_in_Chamonix_2.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%20in%20Chamonix%202.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%20in%20Chamonix%202.jpg?width=480" data-cap="The UTMB event in Place Balmat, Chamonix, crowds along the street. — Tiia Monto · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_in_Chamonix_2.jpg" aria-label="Enlarge: The UTMB event in Place Balmat, Chamonix, crowds al…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%20in%20Chamonix%202.jpg?width=480" alt="The UTMB event in Place Balmat, Chamonix, crowds along the street." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The UTMB event in Place Balmat, Chamonix, crowds al…</h3>
     <p class="why">The street the store stands on, during the race: how much competing attention a calm corner has to hold out against.</p>
-    <p class="shows">The UTMB event in Place Balmat, Chamonix, crowds along the street.</p>
-    <p class="meta">Wikimedia Commons · Tiia Monto · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_in_Chamonix_2.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The UTMB event in Place Balmat, Chamonix, crowds along the street.</p>
+        <p class="meta">Wikimedia Commons · Tiia Monto · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_in_Chamonix_2.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%20in%20Chamonix%202.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" data-cap="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows. — Malbon golf store, Carmel / 22RE · Dezeen" data-src="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" aria-label="Enlarge: Malbon golf store, Carmel / 22RE">
+    <img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Malbon golf store, Carmel / 22RE</h3>
     <p class="why">A small apparel shop with a calm tiled floor and the service point in a central booth — a corner inserted without a partition.</p>
-    <p class="shows">A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows.</p>
-    <p class="meta">Dezeen · Malbon golf store, Carmel / 22RE · Dezeen · <a href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows.</p>
+        <p class="meta">Dezeen · Malbon golf store, Carmel / 22RE · Dezeen · <a href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Installation design (8)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://jai-un-pote-dans-la.com/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" data-cap="Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS. — Credit photo: ASICS" data-src="https://jai-un-pote-dans-la.com/" aria-label="Enlarge: Inside">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" alt="Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside</h3>
     <p class="why">A long backlit vitrine set into a panelled wall — a reading run that costs an existing store no floor area.</p>
-    <p class="shows">Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Credit photo: ASICS · <a href="https://jai-un-pote-dans-la.com/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside: a long backlit vitrine set into a timber-panelled wall, a green floor, and the ASICS spiral filling the far wall. Also credited to ASICS.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Credit photo: ASICS · <a href="https://jai-un-pote-dans-la.com/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/06-interior.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/03-shoe-wall.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/03-shoe-wall.jpg" data-cap="The shoe wall: trail shoes held on a grid of tensioned yellow-green cords against timber, beside an illuminated ASICS mark on a grey pillar. — Martin de Alava Perez" data-src="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" aria-label="Enlarge: The shoe wall">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/03-shoe-wall.jpg" alt="The shoe wall: trail shoes held on a grid of tensioned yellow-green cords against timber, beside an illuminated ASICS mark on a grey pillar." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The shoe wall</h3>
     <p class="why">Product held on a grid of tensioned cords against timber: an index you read across rather than a shelf you shop from.</p>
-    <p class="shows">The shoe wall: trail shoes held on a grid of tensioned yellow-green cords against timber, beside an illuminated ASICS mark on a grey pillar.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The shoe wall: trail shoes held on a grid of tensioned yellow-green cords against timber, beside an illuminated ASICS mark on a grey pillar.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/03-shoe-wall.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" data-cap="An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: An upper room lined in pale timber">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" alt="An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">An upper room lined in pale timber</h3>
     <p class="why">A wall-mounted run of product under a single model name with a mark beneath it — the descent, as a wall.</p>
-    <p class="shows">An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" data-cap="A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: A black HOKA shoe mounted flat on a red panel, a ro…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" alt="A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A black HOKA shoe mounted flat on a red panel, a ro…</h3>
     <p class="why">One garment held flat on a panel beside the terrain it answers to: a layer and its reason, in one frame.</p>
-    <p class="shows">A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" data-cap="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator. — Rossignol" data-src="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" aria-label="Enlarge: The trail range in the store, undated">
+    <img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The trail range in the store, undated</h3>
     <p class="why">A single plinth of components and shoes against a flat colour field: the clearest existing picture of a parts index.</p>
-    <p class="shows">The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator.</p>
-    <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol · <a href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator.</p>
+        <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol · <a href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">The brand's announcement of an in-store service cen…</h3>
     <p class="why">The brand's own in-store service counter, built so the work is visible from the shop floor — the nearest Arc'teryx precedent for a hosted table.</p>
-    <p class="shows">The brand's announcement of an in-store service centre inside a retail space.</p>
-    <p class="meta">Arc'teryx (brand blog) · Arc'teryx (brand blog) · <a href="https://blog.arcteryx.com/news/arcteryx-opens-first-rebird-service-center-in-new-nyc-retail-location/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">The brand's announcement of an in-store service centre inside a retail space.</p>
+        <p class="meta">Arc'teryx (brand blog) · Arc'teryx (brand blog) · <a href="https://blog.arcteryx.com/news/arcteryx-opens-first-rebird-service-center-in-new-nyc-retail-location/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Durat showroom, Helsinki / Linda Bergroth</h3>
     <p class="why">Samples cut to show thickness, joint and fixing on open shelves: a reading wall where the material is the text.</p>
-    <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
-    <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
+        <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" data-cap="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece. — RERY fashion and lifestyle gallery / dayuan design · designboom" data-src="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" aria-label="Enlarge: RERY fashion and lifestyle gallery / dayuan design">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">RERY fashion and lifestyle gallery / dayuan design</h3>
     <p class="why">Modular metal display units under an exposed ceiling: the harder, more indexical version of the reading wall.</p>
-    <p class="shows">A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece.</p>
-    <p class="meta">designboom · RERY fashion and lifestyle gallery / dayuan design · designboom · <a href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece.</p>
+        <p class="meta">designboom · RERY fashion and lifestyle gallery / dayuan design · designboom · <a href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Materiality (5)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/06-quilt-macro.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/06-quilt-macro.jpg" data-cap="A close view of the quilted surface, lit to raise the grid of tufted cells out of the black. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: A close view of the quilted surface, lit to raise t…">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/06-quilt-macro.jpg" alt="A close view of the quilted surface, lit to raise the grid of tufted cells out of the black." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A close view of the quilted surface, lit to raise t…</h3>
     <p class="why">A raking close view of a quilted surface — how a layer sample has to be lit before it is worth touching.</p>
-    <p class="shows">A close view of the quilted surface, lit to raise the grid of tufted cells out of the black.</p>
-    <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A close view of the quilted surface, lit to raise the grid of tufted cells out of the black.</p>
+        <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/goldwin-voxeloft-trail-jacket/06-quilt-macro.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" data-cap="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space. — Courtesy of The North Face" data-src="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" aria-label="Enlarge: The same shoe's outsole, lugged and lettered &quot;Surfa…">
+    <img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The same shoe's outsole, lugged and lettered &quot;Surfa…</h3>
     <p class="why">An outsole shot as a technical surface with its system named — the lug half of the mud-and-lug sample.</p>
-    <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
-    <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
+        <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer"><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" data-cap="TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: TheROCKER in the same mud-dyed treatment, lettered…">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" alt="TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">TheROCKER in the same mud-dyed treatment, lettered…</h3>
     <p class="why">Mud shown deliberately, as a finish on product rather than as dirt — the mud tray's reference.</p>
-    <p class="shows">TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop.</p>
-    <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop.</p>
+        <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Published interior photography and description of a…</h3>
     <p class="why">An architectural write-up of one ReBIRD centre: curved counter, timber structures, workshop visible — the material language this case would inherit.</p>
-    <p class="shows">Published interior photography and description of an Arc'teryx service centre.</p>
-    <p class="meta">Interior Design · Interior Design · <a href="https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Published interior photography and description of an Arc'teryx service centre.</p>
+        <p class="meta">Interior Design · Interior Design · <a href="https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Tarkett atelier, London / Note Design Studio</h3>
     <p class="why">Furniture made from the product itself: a conversation table built from the membrane the wall explains.</p>
-    <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
-    <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
+        <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Experience journey (3)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/12-visitors-panel.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/12-visitors-panel.jpg" data-cap="Two visitors, one in a running pack, reading a backlit panel that carries a shoe and French text -- the exhibition in use rather than empty. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: Two visitors, one in a running pack, reading a back…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/12-visitors-panel.jpg" alt="Two visitors, one in a running pack, reading a backlit panel that carries a shoe and French text -- the exhibition in use rather than empty." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Two visitors, one in a running pack, reading a back…</h3>
     <p class="why">Two visitors reading a backlit panel in a store: proof that a reading wall holds people where a rail does not.</p>
-    <p class="shows">Two visitors, one in a running pack, reading a backlit panel that carries a shoe and French text -- the exhibition in use rather than empty.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Two visitors, one in a running pack, reading a backlit panel that carries a shoe and French text -- the exhibition in use rather than empty.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/12-visitors-panel.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.propermag.com/?p=110586" target="_blank" rel="noreferrer"><img src="../../public/images/cases/puma-nitro-lab-london/04-gallery-room.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/puma-nitro-lab-london/04-gallery-room.jpg" data-cap="A tall white room of the ICA with a curved velvet sofa, a low table of shoes and apparel, a clothing rail and the LDN mark on the wall. — Proper Magazine (no photographer credited)" data-src="https://www.propermag.com/?p=110586" aria-label="Enlarge: A tall white room of the ICA with a curved velvet s…">
+    <img src="../../public/images/cases/puma-nitro-lab-london/04-gallery-room.jpg" alt="A tall white room of the ICA with a curved velvet sofa, a low table of shoes and apparel, a clothing rail and the LDN mark on the wall." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A tall white room of the ICA with a curved velvet s…</h3>
     <p class="why">A conversation table in a store: a host, a low table and two seats, with the shop floor visible behind.</p>
-    <p class="shows">A tall white room of the ICA with a curved velvet sofa, a low table of shoes and apparel, a clothing rail and the LDN mark on the wall.</p>
-    <p class="meta">Atlas · The NITRO Lab at the ICA · Proper Magazine (no photographer credited) · <a href="https://www.propermag.com/?p=110586" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A tall white room of the ICA with a curved velvet sofa, a low table of shoes and apparel, a clothing rail and the LDN mark on the wall.</p>
+        <p class="meta">Atlas · The NITRO Lab at the ICA · Proper Magazine (no photographer credited) · <a href="https://www.propermag.com/?p=110586" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/puma-nitro-lab-london/04-gallery-room.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_La_Fl%C3%A9g%C3%A8re_and_the_Chamonix_valley_are_revealed._It_is_deliverance_for_runners-_UPLCJF.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20La%20Fl%C3%A9g%C3%A8re%20and%20the%20Chamonix%20valley%20are%20revealed.%20It%20is%20deliverance%20for%20runners-%20UPLCJF.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20La%20Fl%C3%A9g%C3%A8re%20and%20the%20Chamonix%20valley%20are%20revealed.%20It%20is%20deliverance%20for%20runners-%20UPLCJF.jpg?width=480" data-cap="The descent towards La Flégère and the Chamonix valley during UTMB 2021. — Anthospace · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_2021-_La_Fl%C3%A9g%C3%A8re_and_the_Chamonix_valley_are_revealed._It_is_deliverance_for_runners-_UPLCJF.jpg" aria-label="Enlarge: The descent towards La Flégère and the Chamonix val…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20La%20Fl%C3%A9g%C3%A8re%20and%20the%20Chamonix%20valley%20are%20revealed.%20It%20is%20deliverance%20for%20runners-%20UPLCJF.jpg?width=480" alt="The descent towards La Flégère and the Chamonix valley during UTMB 2021." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The descent towards La Flégère and the Chamonix val…</h3>
     <p class="why">Runners on the last descent into Chamonix: the moment the case's three layers are chosen for.</p>
-    <p class="shows">The descent towards La Flégère and the Chamonix valley during UTMB 2021.</p>
-    <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_La_Fl%C3%A9g%C3%A8re_and_the_Chamonix_valley_are_revealed._It_is_deliverance_for_runners-_UPLCJF.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The descent towards La Flégère and the Chamonix valley during UTMB 2021.</p>
+        <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_La_Fl%C3%A9g%C3%A8re_and_the_Chamonix_valley_are_revealed._It_is_deliverance_for_runners-_UPLCJF.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20La%20Fl%C3%A9g%C3%A8re%20and%20the%20Chamonix%20valley%20are%20revealed.%20It%20is%20deliverance%20for%20runners-%20UPLCJF.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Art direction (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer"><img src="../../public/images/cases/arcteryx-distance-aid-station/01-key-art.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/arcteryx-distance-aid-station/01-key-art.jpg" data-cap="The collaboration's key art — the Arc'teryx and D15T4NCE wordmarks over halftoned mountain imagery, with a strip reading Chamonix / Mont Blanc / Planpraz / 24-30 Aug. 2026. Graphic identity, not a photograph of the space. — Distance (©DISTANCE)" data-src="https://distance-store.com/en/pages/selection-running-trail" aria-label="Enlarge: The collaboration's key art">
+    <img src="../../public/images/cases/arcteryx-distance-aid-station/01-key-art.jpg" alt="The collaboration's key art — the Arc'teryx and D15T4NCE wordmarks over halftoned mountain imagery, with a strip reading Chamonix / Mont Blanc / Planpraz / 24-30 Aug. 2026. Graphic identity, not a photograph of the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The collaboration's key art</h3>
     <p class="why">The brand's own race-week art direction — halftone, display type and a wordmark lockup, which the doorway graphic has to sit inside.</p>
-    <p class="shows">The collaboration's key art — the Arc'teryx and D15T4NCE wordmarks over halftoned mountain imagery, with a strip reading Chamonix / Mont Blanc / Planpraz / 24-30 Aug. 2026. Graphic identity, not a photograph of the space.</p>
-    <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The collaboration's key art — the Arc'teryx and D15T4NCE wordmarks over halftoned mountain imagery, with a strip reading Chamonix / Mont Blanc / Planpraz / 24-30 Aug. 2026. Graphic identity, not a photograph of the space.</p>
+        <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/arcteryx-distance-aid-station/01-key-art.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" data-cap="The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation. — Arc'teryx — photography Carlos Blanchard" data-src="https://blog.arcteryx.com/stories/echoes/" aria-label="Enlarge: The project's title card">
+    <img src="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" alt="The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The project's title card</h3>
     <p class="why">Arc'teryx setting display type over rock with its own section words: the editorial voice for a reading wall's headings.</p>
-    <p class="shows">The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation.</p>
-    <p class="meta">Atlas · ECHOES · Arc'teryx — photography Carlos Blanchard · <a href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation.</p>
+        <p class="meta">Atlas · ECHOES · Arc'teryx — photography Carlos Blanchard · <a href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer"><img src="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" data-cap="The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif. — Distance (©DISTANCE)" data-src="https://distance-store.com/en/pages/selection-running-trail" aria-label="Enlarge: The VK Challenge route, drawn in red from the valle…">
+    <img src="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" alt="The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The VK Challenge route, drawn in red from the valle…</h3>
     <p class="why">A route drawn as a red line over a halftoned render: the brand's way of turning terrain into a diagram.</p>
-    <p class="shows">The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif.</p>
-    <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The VK Challenge route, drawn in red from the valley up to a finish mark at Planpraz over a halftoned rendering of the massif.</p>
+        <p class="meta">Atlas · Arc'teryx × Distance Aid Station · Distance (©DISTANCE) · <a href="https://distance-store.com/en/pages/selection-running-trail" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/arcteryx-distance-aid-station/03-vk-route.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" data-cap="A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks. — Four signage projects / BOB Design · Dezeen" data-src="https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/" aria-label="Enlarge: Four signage projects / BOB Design">
+    <img src="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" alt="A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Four signage projects / BOB Design</h3>
     <p class="why">A sign system built as one family of marks — what a question rail needs if the questions are to read as a set.</p>
-    <p class="shows">A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks.</p>
-    <p class="meta">Dezeen · Four signage projects / BOB Design · Dezeen · <a href="https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+        <p class="shows">A wayfinding studio's work shown as a grid of drawn figures and pictograms: a sign system built as one family of marks.</p>
+        <p class="meta">Dezeen · Four signage projects / BOB Design · Dezeen · <a href="https://www.dezeen.com/2025/07/03/bob-design-projects-secrets-successful-signage/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/07/bob-design-signage-wayfinding_dezeen_2364_col_8.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div>
   <h2>Found and not adopted (1)</h2><ul class="rejected"><li><strong>s02-2-rej-1</strong> — The Arc'teryx Echoes journal has the strongest art direction in the Atlas for this brand, but its images are motion-blurred bodies and rock. Beautiful, and the opposite of 'a calm, ordered corner' — adopted only for typography, not as a hero.</li></ul>
   <h2>What this board is</h2>

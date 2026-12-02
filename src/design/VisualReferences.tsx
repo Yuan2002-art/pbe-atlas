@@ -111,10 +111,23 @@ export function VisualReferences({
                     shows, who published it, and the Atlas record it belongs
                     to, where it can be seen in its research context. */}
                 {r.cleared ? (
-                  <figure className="vr__fig">
+                  /* The plate crops to 4:5 so the grid stays even; the
+                     uncropped original is one click away, which is why
+                     the figure is a link and not a picture on its own.
+                     A server component cannot carry a lightbox handler,
+                     so "open" means open — in its own tab, at full
+                     size. */
+                  <a
+                    className="vr__fig"
+                    href={r.src}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`Open the full image: ${r.title}`}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={r.src} alt={r.caption} loading="lazy" />
-                  </figure>
+                    <span className="vr__zoom">Enlarge</span>
+                  </a>
                 ) : (
                   <p className="vr__withheld">
                     <span>Picture not reproduced</span>
@@ -122,40 +135,58 @@ export function VisualReferences({
                   </p>
                 )}
 
-                <p className={`vr__kind vr__kind--${r.kind}`}>{REF_KIND_LABEL[r.kind]}</p>
                 <h4 className="vr__title">{r.title}</h4>
                 <p className="vr__why">{r.relevance}</p>
 
-                <dl className="vr__meta">
-                  <div>
-                    <dt>Shows</dt>
-                    <dd>{r.caption}</dd>
+                {/* Everything the record holds, one disclosure down. The
+                    owner's instruction is explicit on both halves of this:
+                    no long paragraphs beside a thumbnail, and no metadata
+                    removed. It is moved, not dropped. */}
+                <details className="vr__more">
+                  <summary>Source, credit and rights</summary>
+                  <div className="vr__more-in">
+                    <p className={`vr__kind vr__kind--${r.kind}`}>{REF_KIND_LABEL[r.kind]}</p>
+                    <dl className="vr__meta">
+                      <div>
+                        <dt>Shows</dt>
+                        <dd>{r.caption}</dd>
+                      </div>
+                      <div>
+                        <dt>Credit</dt>
+                        <dd>{r.credit}</dd>
+                      </div>
+                      <div>
+                        <dt>Usage</dt>
+                        <dd>{r.usage}</dd>
+                      </div>
+                    </dl>
+                    <p className="vr__links">
+                      <Link href={r.caseHref} className="tlr-link">
+                        {r.caseTitle} — in the Research Atlas →
+                      </Link>
+                      {r.sourceUrl && (
+                        <a
+                          href={r.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="tlr-link"
+                        >
+                          Original source →
+                        </a>
+                      )}
+                      {r.cleared && (
+                        <a
+                          href={r.src}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="tlr-link"
+                        >
+                          The full uncropped image →
+                        </a>
+                      )}
+                    </p>
                   </div>
-                  <div>
-                    <dt>Credit</dt>
-                    <dd>{r.credit}</dd>
-                  </div>
-                  <div>
-                    <dt>Usage</dt>
-                    <dd>{r.usage}</dd>
-                  </div>
-                </dl>
-
-                <p className="vr__links">
-                  <Link href={r.caseHref} className="tlr-link">
-                    {r.caseTitle} — in the Research Atlas →
-                  </Link>
-                  {r.sourceUrl && (
-                    <a
-                      href={r.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="tlr-link"
-                    >
-                      Original source →
-                    </a>
-                  )}
-                </p>
+                </details>
               </li>
             ))}
           </ul>

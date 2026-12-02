@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -15,19 +15,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -37,16 +94,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -56,6 +112,23 @@ th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-t
 a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 </style>
+<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 <div class="wrap">
   <p class="eyebrow">TLR visual research · Model 02 · Chamonix 2027 · HOKA · S02-3</p>
   <h1>Open the Race Shoe.</h1>
@@ -74,285 +147,579 @@ a.plain{color:var(--ink)}
       <h3 class="dir__name">Exploded</h3>
       <p class="dir__premise">The shoe is taken apart and held in the air: every component suspended in its own place, lit like a specimen.</p>
       <dl><dt>Material</dt><dd>Fine stainless rod, low-iron glass, matte acrylic bases, dark grey felt.</dd><dt>Colour</dt><dd>Near-black ground with the product's own colours as the only chroma.</dd><dt>Light</dt><dd>Tight local lighting per part; the room between stations is dark.</dd><dt>Furniture</dt><dd>Low plinths and rod mounts along one curve; nothing above chest height.</dd><dt>Product</dt><dd>Separated: outsole, plate, midsole, upper, each one at its own station.</dd><dt>People</dt><dd>Walking slowly, stopping six times. Hands behind backs.</dd><dt>Photography</dt><dd>Macro and raking, the component isolated against black.</dd><dt>Graphics</dt><dd>Numbered part keys and one measured section drawing per station.</dd></dl>
-      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy" title="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right."><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy" title="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy" title="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."><img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="" loading="lazy" title="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" data-cap="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right. — Deconstructed sneakers exhibition, Seoul · designboom" data-src="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" aria-label="Enlarge: Deconstructed sneakers exhibition, Seoul">
+    <img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" data-cap="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture. — HXL tool-less modular system / Super Natures · designboom" data-src="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" aria-label="Enlarge: HXL tool-less modular system / Super Natures">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" data-cap="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: A row of lit glass cases each holding a Tecton X 3,…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction B</p>
       <h3 class="dir__name">Conveyor</h3>
       <p class="dir__premise">The route is a line of production: the parts arrive at you along one rail, and the gathering bench is the end of the line.</p>
       <dl><dt>Material</dt><dd>Galvanised rail, perforated steel trays, rubber matting, ply benching.</dd><dt>Colour</dt><dd>Zinc and signal yellow, with the floor marked rather than the walls.</dd><dt>Light</dt><dd>Bright and industrial, with task lights at each tray.</dd><dt>Furniture</dt><dd>A continuous rail carrying trays, ending in low platforms with a timber top.</dd><dt>Product</dt><dd>On trays that can be lifted, turned over and put back.</dd><dt>People</dt><dd>Handling constantly. Nothing is behind glass.</dd><dt>Photography</dt><dd>Wide and square-on, the whole rail in one frame; hands in the detail frames.</dd><dt>Graphics</dt><dd>Floor tape, stencilled station numbers, a running strip of type along the rail.</dd></dl>
-      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy" title="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece."><img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="" loading="lazy" title="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt."><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" alt="" loading="lazy" title="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes."><img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" alt="" loading="lazy" title="Visitors trying shoes on at the wall, seated on low stools on the blue floor."><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" alt="" loading="lazy" title="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" data-cap="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece. — RERY fashion and lifestyle gallery / dayuan design · designboom" data-src="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" aria-label="Enlarge: RERY fashion and lifestyle gallery / dayuan design">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" data-cap="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt. — Visplay modular systems · Dezeen" data-src="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" aria-label="Enlarge: Visplay modular systems">
+    <img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" data-cap="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes. — HOKA — photography Sydney Lewis (per file name)" data-src="https://2026westernstateshokahub.splashthat.com/" aria-label="Enlarge: The FlyLab Trail itself">
+    <img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" alt="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" data-cap="Visitors trying shoes on at the wall, seated on low stools on the blue floor. — Achilles Corporation" data-src="https://www.achilles.jp/news/event/2025/0310.html" aria-label="Enlarge: Visitors trying shoes on at the wall, seated on low…">
+    <img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" alt="Visitors trying shoes on at the wall, seated on low stools on the blue floor." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" data-cap="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space. — HOKA" data-src="https://2026westernstateshokahub.splashthat.com/" aria-label="Enlarge: HOKA's key art for the week, and the only image her…">
+    <img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" alt="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section></div>
   <p class="counts"><span>30 references</span><span>19 from the Atlas</span><span>3 licensed</span><span>6 external, shown not stored</span><span>2 source-only</span></p>
   <h2>Case hero imagery (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-utmb-mont-blanc-ecosystem/04-flylab-pavilion.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-utmb-mont-blanc-ecosystem/04-flylab-pavilion.jpg" data-cap="The FlyLab in the Ultra-Trail Village: a two-storey open timber pavilion lettered HOKA, people moving past it on the street, the Aiguilles behind. The newsletter that published it captions it &quot;Hoka's FlyLab hub in Chamonix&quot;; the file carries a capture date of 24 August 2026. — The Sweat Lookbook (no photographer credited)" data-src="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" aria-label="Enlarge: The FlyLab in the Ultra-Trail Village">
+    <img src="../../public/images/cases/hoka-utmb-mont-blanc-ecosystem/04-flylab-pavilion.jpg" alt="The FlyLab in the Ultra-Trail Village: a two-storey open timber pavilion lettered HOKA, people moving past it on the street, the Aiguilles behind. The newsletter that published it captions it &quot;Hoka's FlyLab hub in Chamonix&quot;; the file carries a capture date of 24 August 2026." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The FlyLab in the Ultra-Trail Village</h3>
     <p class="why">The brand's own race-week building, open timber and two storeys — the architecture this case works inside and at a fraction of.</p>
-    <p class="shows">The FlyLab in the Ultra-Trail Village: a two-storey open timber pavilion lettered HOKA, people moving past it on the street, the Aiguilles behind. The newsletter that published it captions it &quot;Hoka's FlyLab hub in Chamonix&quot;; the file carries a capture date of 24 August 2026.</p>
-    <p class="meta">Atlas · UTMB Mont-Blanc Activation Ecosystem · The Sweat Lookbook (no photographer credited) · <a href="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The FlyLab in the Ultra-Trail Village: a two-storey open timber pavilion lettered HOKA, people moving past it on the street, the Aiguilles behind. The newsletter that published it captions it &quot;Hoka's FlyLab hub in Chamonix&quot;; the file carries a capture date of 24 August 2026.</p>
+        <p class="meta">Atlas · UTMB Mont-Blanc Activation Ecosystem · The Sweat Lookbook (no photographer credited) · <a href="https://thesweatlookbook.substack.com/p/lets-talk-about-the-fashion-week" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-utmb-mont-blanc-ecosystem/04-flylab-pavilion.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Product visualisation (5)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" data-cap="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space. — Courtesy of The North Face" data-src="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" aria-label="Enlarge: The same shoe's outsole, lugged and lettered &quot;Surfa…">
+    <img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The same shoe's outsole, lugged and lettered &quot;Surfa…</h3>
     <p class="why">An outsole photographed as a technical surface, grip system named: the Ground Display's subject.</p>
-    <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
-    <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
+        <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-basecamp-chamonix/07-offtrail-ultra-lateral.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-basecamp-chamonix/07-offtrail-ultra-lateral.jpg" data-cap="The Offtrail Ultra, the shoe the chalet existed to put on alpine terrain: orange upper with an integrated collar, peach &quot;Dreambound&quot; midsole and teal outsole. A product shot on a plain ground, not a photograph of the chalet. — Courtesy of The North Face" data-src="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" aria-label="Enlarge: The Offtrail Ultra, the shoe the chalet existed to…">
+    <img src="../../public/images/cases/the-north-face-basecamp-chamonix/07-offtrail-ultra-lateral.jpg" alt="The Offtrail Ultra, the shoe the chalet existed to put on alpine terrain: orange upper with an integrated collar, peach &quot;Dreambound&quot; midsole and teal outsole. A product shot on a plain ground, not a photograph of the chalet." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Offtrail Ultra, the shoe the chalet existed to…</h3>
     <p class="why">The same shoe in profile with its integrated upper visible — the Fit Display's subject, from the same source.</p>
-    <p class="shows">The Offtrail Ultra, the shoe the chalet existed to put on alpine terrain: orange upper with an integrated collar, peach &quot;Dreambound&quot; midsole and teal outsole. A product shot on a plain ground, not a photograph of the chalet.</p>
-    <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Offtrail Ultra, the shoe the chalet existed to put on alpine terrain: orange upper with an integrated collar, peach &quot;Dreambound&quot; midsole and teal outsole. A product shot on a plain ground, not a photograph of the chalet.</p>
+        <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-basecamp-chamonix/07-offtrail-ultra-lateral.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.nnormal.com/en_ES/content/tomir-1-vs-tomir-2-a-step-further" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week-2024/03-tomir-2-profile.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week-2024/03-tomir-2-profile.jpg" data-cap="The Tomir 2.0 in profile on white, from the brand's page comparing it with the first Tomir. The shoe this week's sessions were built around. — NNormal" data-src="https://www.nnormal.com/en_ES/content/tomir-1-vs-tomir-2-a-step-further" aria-label="Enlarge: The Tomir 2">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week-2024/03-tomir-2-profile.jpg" alt="The Tomir 2.0 in profile on white, from the brand's page comparing it with the first Tomir. The shoe this week's sessions were built around." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Tomir 2</h3>
     <p class="why">A race shoe shot flat on white: the plain plate a parts route needs between its staged ones.</p>
-    <p class="shows">The Tomir 2.0 in profile on white, from the brand's page comparing it with the first Tomir. The shoe this week's sessions were built around.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix, 2024 · NNormal · <a href="https://www.nnormal.com/en_ES/content/tomir-1-vs-tomir-2-a-step-further" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Tomir 2.0 in profile on white, from the brand's page comparing it with the first Tomir. The shoe this week's sessions were built around.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix, 2024 · NNormal · <a href="https://www.nnormal.com/en_ES/content/tomir-1-vs-tomir-2-a-step-further" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week-2024/03-tomir-2-profile.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Detailed independent photography of the shoe's mids…</h3>
     <p class="why">An independent review that photographs the named shoe's plate, foam and outsole as construction. The reference for what 'opened' means in practice.</p>
-    <p class="shows">Detailed independent photography of the shoe's midsole, plate and outsole.</p>
-    <p class="meta">Believe in the Run · Believe in the Run · <a href="https://believeintherun.com/shoe-reviews/hoka-tecton-x-4-review/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Detailed independent photography of the shoe's midsole, plate and outsole.</p>
+        <p class="meta">Believe in the Run · Believe in the Run · <a href="https://believeintherun.com/shoe-reviews/hoka-tecton-x-4-review/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" data-cap="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right. — Deconstructed sneakers exhibition, Seoul · designboom" data-src="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" aria-label="Enlarge: Deconstructed sneakers exhibition, Seoul">
+    <img src="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" alt="Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Deconstructed sneakers exhibition, Seoul</h3>
     <p class="why">Sneakers taken apart and laid out as components, each layer displayed in its own right. This case's title, already executed as an exhibition.</p>
-    <p class="shows">Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right.</p>
-    <p class="meta">designboom · Deconstructed sneakers exhibition, Seoul · designboom · <a href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">Sneakers taken apart and laid out as components on shelves, each layer separated and displayed in its own right.</p>
+        <p class="meta">designboom · Deconstructed sneakers exhibition, Seoul · designboom · <a href="https://www.designboom.com/art/deconstructed-sneakers-exhibition-seoul-exploded-nikes-custom-vans-08-17-2018/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2018/08/seoul-sneakers-exhibition-deconstructed-nike-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Design hypotheses (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20and%20Mont%20Blanc.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20and%20Mont%20Blanc.jpg?width=480" data-cap="The Chamonix valley with the Mont Blanc massif behind. — Robbie Shade · CC BY 2.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" aria-label="Enlarge: The Chamonix valley with the Mont Blanc massif behind">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20and%20Mont%20Blanc.jpg?width=480" alt="The Chamonix valley with the Mont Blanc massif behind." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Chamonix valley with the Mont Blanc massif behind</h3>
     <p class="why">The terrain the three stations are about, at the scale a visitor never sees it from.</p>
-    <p class="shows">The Chamonix valley with the Mont Blanc massif behind.</p>
-    <p class="meta">Wikimedia Commons · Robbie Shade · CC BY 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The Chamonix valley with the Mont Blanc massif behind.</p>
+        <p class="meta">Wikimedia Commons · Robbie Shade · CC BY 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_valley_and_Mont_Blanc.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20valley%20and%20Mont%20Blanc.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Spatial layout (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" data-cap="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator. — Rossignol" data-src="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" aria-label="Enlarge: The trail range in the store, undated">
+    <img src="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" alt="The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The trail range in the store, undated</h3>
     <p class="why">A single plinth of components and finished product against a flat field: a parts station with nothing around it.</p>
-    <p class="shows">The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator.</p>
-    <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol · <a href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The trail range in the store, undated: a plinth of Vezor components and shoes against a red backdrop. From the brand's store locator.</p>
+        <p class="meta">Atlas · Rossignol Store Chamonix · Rossignol · <a href="https://storefinder.rossignol.com/en-gb/outdoor/5318/rossignol-store-chamonix" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rossignol-store-chamonix/01-vezor-display.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer"><img src="../../public/images/cases/ultra-trail-village-chamonix/02-site-plan.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/ultra-trail-village-chamonix/02-site-plan.jpg" data-cap="The Village's own site plan for 2026, from the organiser's installation guide: numbered plots laid out across Place du Mont-Blanc, with the Fan Experience and the stage marked. — UTMB World Series" data-src="https://montblanc.utmb.world/fan-experience" aria-label="Enlarge: The Village's own site plan for 2026, from the orga…">
+    <img src="../../public/images/cases/ultra-trail-village-chamonix/02-site-plan.jpg" alt="The Village's own site plan for 2026, from the organiser's installation guide: numbered plots laid out across Place du Mont-Blanc, with the Fan Experience and the stage marked." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Village's own site plan for 2026, from the orga…</h3>
     <p class="why">The organiser's own plan of the village the expanded arrangement would have to fit: numbered plots, fixed footprints.</p>
-    <p class="shows">The Village's own site plan for 2026, from the organiser's installation guide: numbered plots laid out across Place du Mont-Blanc, with the Fan Experience and the stage marked.</p>
-    <p class="meta">Atlas · Ultra-Trail Village · UTMB World Series · <a href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Village's own site plan for 2026, from the organiser's installation guide: numbered plots laid out across Place du Mont-Blanc, with the Fan Experience and the stage marked.</p>
+        <p class="meta">Atlas · Ultra-Trail Village · UTMB World Series · <a href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/ultra-trail-village-chamonix/02-site-plan.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer"><img src="../../public/images/cases/ultra-trail-village-chamonix/04-booth-decoration.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/ultra-trail-village-chamonix/04-booth-decoration.jpg" data-cap="&quot;How to decorate your booth?&quot; — the rules for dressing a chalet, illustrated with photographs of real stands marked OK or NOT ALLOWED. Branding must stay inside or on the gable; nothing may extend past the chalet. — UTMB World Series" data-src="https://montblanc.utmb.world/fan-experience" aria-label="Enlarge: &quot;How to decorate your booth?&quot;">
+    <img src="../../public/images/cases/ultra-trail-village-chamonix/04-booth-decoration.jpg" alt="&quot;How to decorate your booth?&quot; — the rules for dressing a chalet, illustrated with photographs of real stands marked OK or NOT ALLOWED. Branding must stay inside or on the gable; nothing may extend past the chalet." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">&quot;How to decorate your booth?&quot;</h3>
     <p class="why">The organiser's rules for dressing a chalet — the real constraint on any expanded arrangement, with photographs of what others did.</p>
-    <p class="shows">&quot;How to decorate your booth?&quot; — the rules for dressing a chalet, illustrated with photographs of real stands marked OK or NOT ALLOWED. Branding must stay inside or on the gable; nothing may extend past the chalet.</p>
-    <p class="meta">Atlas · Ultra-Trail Village · UTMB World Series · <a href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">&quot;How to decorate your booth?&quot; — the rules for dressing a chalet, illustrated with photographs of real stands marked OK or NOT ALLOWED. Branding must stay inside or on the gable; nothing may extend past the chalet.</p>
+        <p class="meta">Atlas · Ultra-Trail Village · UTMB World Series · <a href="https://montblanc.utmb.world/fan-experience" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/ultra-trail-village-chamonix/04-booth-decoration.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Shift Space / Studio Edwards for LOWF</h3>
     <p class="why">Relocatable units on castors standing free in a room: the compact and expanded arrangements as one kit.</p>
-    <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
-    <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+        <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
+        <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Installation design (9)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" data-cap="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: A row of lit glass cases each holding a Tecton X 3,…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" alt="A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A row of lit glass cases each holding a Tecton X 3,…</h3>
     <p class="why">A row of lit glass cases each holding one shoe against a printed wall: the parts route, in its built form.</p>
-    <p class="shows">A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A row of lit glass cases each holding a Tecton X 3, against walls printed with the shoe's name. Filed as &quot;UTMB-2024-BRAND&quot;, 27 August.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/04-flylab-display.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" data-cap="A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: A black HOKA shoe mounted flat on a red panel, a ro…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" alt="A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A black HOKA shoe mounted flat on a red panel, a ro…</h3>
     <p class="why">One shoe mounted flat on a coloured panel beside the rock it was made for — a single station, fully resolved.</p>
-    <p class="shows">A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A black HOKA shoe mounted flat on a red panel, a rock face printed on the wall beside it and a text panel to the left.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/11-shoe-on-red.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" data-cap="Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;. — SetSquare Creative (no photographer credited)" data-src="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" aria-label="Enlarge: Inside the FLY LAB">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" alt="Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside the FLY LAB</h3>
     <p class="why">The demo counter with its own panel of instructions: the Fit Display's operational half.</p>
-    <p class="shows">Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://outdoormagazine.it/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" data-cap="A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph. — Martin de Alava Perez, via Outdoor Magazine" data-src="https://outdoormagazine.it/" aria-label="Enlarge: A single shoe suspended on a rail inside a glowing…">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" alt="A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A single shoe suspended on a rail inside a glowing…</h3>
     <p class="why">A shoe suspended inside a glowing ring, captioned on the display itself: a free-standing station at hand height.</p>
-    <p class="shows">A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez, via Outdoor Magazine · <a href="https://outdoormagazine.it/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez, via Outdoor Magazine · <a href="https://outdoormagazine.it/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" data-cap="Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall. — Martin de Alava Perez" data-src="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" aria-label="Enlarge: Inside">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" alt="Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside</h3>
     <p class="why">A lit disc holding one shoe with a painted floor circle beneath it — a station that defines its own ground without a wall.</p>
-    <p class="shows">Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" data-cap="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes. — HOKA — photography Sydney Lewis (per file name)" data-src="https://2026westernstateshokahub.splashthat.com/" aria-label="Enlarge: The FlyLab Trail itself">
+    <img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" alt="The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The FlyLab Trail itself</h3>
     <p class="why">An A-frame pavilion the same brand built for another race: the expanded arrangement's scale, and its timber language.</p>
-    <p class="shows">The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes.</p>
-    <p class="meta">Atlas · HOKA FlyLab Trail at Western States · HOKA — photography Sydney Lewis (per file name) · <a href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The FlyLab Trail itself: an A-frame timber pavilion under pines, &quot;FLYLAB&quot; set vertically down its gable, a corrugated canopy over an open front, panels reading &quot;Our trail story&quot; and the HOKA mark down the side. **Undated** — see the verification notes.</p>
+        <p class="meta">Atlas · HOKA FlyLab Trail at Western States · HOKA — photography Sydney Lewis (per file name) · <a href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-flylab-trail-western-states-2026/01-flylab-structure.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" data-cap="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece. — RERY fashion and lifestyle gallery / dayuan design · designboom" data-src="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" aria-label="Enlarge: RERY fashion and lifestyle gallery / dayuan design">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" alt="A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">RERY fashion and lifestyle gallery / dayuan design</h3>
     <p class="why">Modular metal display units under an exposed ceiling, with the reception treated as an interactive object: a route made of furniture.</p>
-    <p class="shows">A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece.</p>
-    <p class="meta">designboom · RERY fashion and lifestyle gallery / dayuan design · designboom · <a href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A Shanghai retail interior built from modular metal display units under an exposed ceiling, with the reception treated as an interactive piece.</p>
+        <p class="meta">designboom · RERY fashion and lifestyle gallery / dayuan design · designboom · <a href="https://www.designboom.com/architecture/dayuan-design-hybrid-retail-interiors-shanghai-modular-metal-display-units-rery-fashion-lifestyle-gallery-04-03-2025/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2025/04/rery-fashion-lifestyle-gallery-dayuan-design-shanghai-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" data-cap="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt. — Visplay modular systems · Dezeen" data-src="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" aria-label="Enlarge: Visplay modular systems">
+    <img src="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" alt="A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Visplay modular systems</h3>
     <p class="why">A reconfigurable commercial system — what the compact-to-expanded change would be specified as.</p>
-    <p class="shows">A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt.</p>
-    <p class="meta">Dezeen · Visplay modular systems · Dezeen · <a href="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A modular retail furnishing system shown as a grid of uprights and shelves in a pink-lit room, built to be reconfigured rather than rebuilt.</p>
+        <p class="meta">Dezeen · Visplay modular systems · Dezeen · <a href="https://www.dezeen.com/2026/04/01/visplay-modular-systems-retail-interiors/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2026/03/visplay-modular-systems-for-retail-interiors-euroshop-2026_dezeen_2364_col_2.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" data-cap="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture. — HXL tool-less modular system / Super Natures · designboom" data-src="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" aria-label="Enlarge: HXL tool-less modular system / Super Natures">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">HXL tool-less modular system / Super Natures</h3>
     <p class="why">Tool-less assembly, reconfigured between two states. The arrangement change, at component level.</p>
-    <p class="shows">A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture.</p>
-    <p class="meta">designboom · HXL tool-less modular system / Super Natures · designboom · <a href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+        <p class="shows">A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture.</p>
+        <p class="meta">designboom · HXL tool-less modular system / Super Natures · designboom · <a href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Materiality (3)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" data-cap="An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: An upper room lined in pale timber">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" alt="An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">An upper room lined in pale timber</h3>
     <p class="why">Pale timber lining with shoes set into it and a mark below: how a route's surfaces stay warm while staying flat.</p>
-    <p class="shows">An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">An upper room lined in pale timber: a wall of Tecton X3 shoes under the model name, a FlyLab mark below, a stair rail across the foreground.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/07-tecton-x3-room.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" data-cap="Water running fast over a bed of stones. — Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" aria-label="Enlarge: Water running fast over a bed of stones">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="Water running fast over a bed of stones." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Water running fast over a bed of stones</h3>
     <p class="why">Wet rock and moving water: the Terrain Modules' subject, and the thing a moulded sample has to be convincing against.</p>
-    <p class="shows">Water running fast over a bed of stones.</p>
-    <p class="meta">Wikimedia Commons · Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Water running fast over a bed of stones.</p>
+        <p class="meta">Wikimedia Commons · Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Durat showroom, Helsinki / Linda Bergroth</h3>
     <p class="why">Samples cut to show section and fixing at hand height: the Outsole and Midsole Parts stations.</p>
-    <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
-    <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
+        <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Experience journey (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/13-dark-corridor.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/13-dark-corridor.jpg" data-cap="Three people in the darkened display room, lit from the cases they are looking into. — Peignee Verticale (via Joel Beeby)" data-src="https://joelbeeby.com/work/tectonx3" aria-label="Enlarge: Three people in the darkened display room, lit from…">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/13-dark-corridor.jpg" alt="Three people in the darkened display room, lit from the cases they are looking into." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Three people in the darkened display room, lit from…</h3>
     <p class="why">Visitors moving between lit cases in a darkened room, lit only by what they are looking into.</p>
-    <p class="shows">Three people in the darkened display room, lit from the cases they are looking into.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Three people in the darkened display room, lit from the cases they are looking into.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · Peignee Verticale (via Joel Beeby) · <a href="https://joelbeeby.com/work/tectonx3" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/13-dark-corridor.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer"><img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" data-cap="Visitors trying shoes on at the wall, seated on low stools on the blue floor. — Achilles Corporation" data-src="https://www.achilles.jp/news/event/2025/0310.html" aria-label="Enlarge: Visitors trying shoes on at the wall, seated on low…">
+    <img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" alt="Visitors trying shoes on at the wall, seated on low stools on the blue floor." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Visitors trying shoes on at the wall, seated on low…</h3>
     <p class="why">Low gathering, done without furniture design: people seated low along a product wall while staff kneel to them.</p>
-    <p class="shows">Visitors trying shoes on at the wall, seated on low stools on the blue floor.</p>
-    <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Visitors trying shoes on at the wall, seated on low stools on the blue floor.</p>
+        <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/brooks-tokyo-marathon-expo-2025/03-trying-on.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer"><img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" data-cap="A member of staff kneels with a Brooks box while a visitor laces a shoe. — Achilles Corporation" data-src="https://www.achilles.jp/news/event/2025/0310.html" aria-label="Enlarge: A member of staff kneels with a Brooks box while a…">
+    <img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" alt="A member of staff kneels with a Brooks box while a visitor laces a shoe." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A member of staff kneels with a Brooks box while a…</h3>
     <p class="why">The try-on moment at its most ordinary — a box, a lace, two people at floor level.</p>
-    <p class="shows">A member of staff kneels with a Brooks box while a visitor laces a shoe.</p>
-    <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A member of staff kneels with a Brooks box while a visitor laces a shoe.</p>
+        <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:UTMB_2015_Starting_Line.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202015%20Starting%20Line.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202015%20Starting%20Line.jpg?width=480" data-cap="The UTMB start line in Chamonix, runners packed behind the arch. — BeatPitch · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_2015_Starting_Line.jpg" aria-label="Enlarge: The UTMB start line in Chamonix, runners packed beh…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202015%20Starting%20Line.jpg?width=480" alt="The UTMB start line in Chamonix, runners packed behind the arch." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The UTMB start line in Chamonix, runners packed beh…</h3>
     <p class="why">The race-week street outside: the crowd density a free-standing furniture route has to survive.</p>
-    <p class="shows">The UTMB start line in Chamonix, runners packed behind the arch.</p>
-    <p class="meta">Wikimedia Commons · BeatPitch · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2015_Starting_Line.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The UTMB start line in Chamonix, runners packed behind the arch.</p>
+        <p class="meta">Wikimedia Commons · BeatPitch · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2015_Starting_Line.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202015%20Starting%20Line.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Art direction (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" data-cap="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space. — HOKA" data-src="https://2026westernstateshokahub.splashthat.com/" aria-label="Enlarge: HOKA's key art for the week, and the only image her…">
+    <img src="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" alt="HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">HOKA's key art for the week, and the only image her…</h3>
     <p class="why">The brand's own race-week key art as a tiled panel of dated events: the Arrival Object's graphic register.</p>
-    <p class="shows">HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space.</p>
-    <p class="meta">Atlas · HOKA FlyLab Trail at Western States · HOKA · <a href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">HOKA's key art for the week, and the only image here that dates itself: a tiled panel headed &quot;Western States Endurance Run&quot; with &quot;June 24 - 28 / The original mountain ultra is here, and we're so ready. See our full calendar of runs and events at States.&quot; A graphic, not a photograph of the space.</p>
+        <p class="meta">Atlas · HOKA FlyLab Trail at Western States · HOKA · <a href="https://2026westernstateshokahub.splashthat.com/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-flylab-trail-western-states-2026/02-hub-key-art.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Conceptual render (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" data-cap="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph. — Goldwin" data-src="https://www.goldwin-global.com/eu/feature/voxeloft/" aria-label="Enlarge: A rendering of the insulation's geometry">
+    <img src="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" alt="A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A rendering of the insulation's geometry</h3>
     <p class="why">A brand rendering the geometry of its own material rather than photographing it — the Midsole Display's drawing problem, already solved once.</p>
-    <p class="shows">A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph.</p>
-    <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A rendering of the insulation's geometry — stacked hourglass cells in grey on white — beside the page's text on &quot;A New Layered Air Structure for Optimal Thermal Insulation&quot;. A diagram, not a photograph.</p>
+        <p class="meta">Atlas · Voxeloft Trail Jacket at the Ultra-Trail Village · Goldwin · <a href="https://www.goldwin-global.com/eu/feature/voxeloft/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/goldwin-voxeloft-trail-jacket/04-air-structure.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Independent review photography and construction ana…</h3>
     <p class="why">A second independent review of the same shoe, with different lighting and angles — useful for how many views a parts route actually needs.</p>
-    <p class="shows">Independent review photography and construction analysis of the same shoe.</p>
-    <p class="meta">Blister Review · Blister Review · <a href="https://blisterreview.com/gear-reviews/running-reviews/running-shoes/hoka-tecton-x-4" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Independent review photography and construction analysis of the same shoe.</p>
+        <p class="meta">Blister Review · Blister Review · <a href="https://blisterreview.com/gear-reviews/running-reviews/running-shoes/hoka-tecton-x-4" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div>
   <h2>Found and not adopted (1)</h2><ul class="rejected"><li><strong>s02-3-rej-1</strong> — A cutaway sample of the named shoe does not exist in any published source found. The case's own condition is that samples are client-supplied, so the board carries construction photography and a drawing reference instead of pretending a cutaway has been seen.</li></ul>
   <h2>What this board is</h2>

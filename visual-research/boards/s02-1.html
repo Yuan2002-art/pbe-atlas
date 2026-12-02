@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -15,19 +15,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -37,16 +94,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -56,6 +112,23 @@ th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-t
 a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 </style>
+<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 <div class="wrap">
   <p class="eyebrow">TLR visual research · Model 02 · Chamonix 2027 · Nike Running / ACG · S02-1</p>
   <h1>Built to Drain.</h1>
@@ -74,291 +147,597 @@ a.plain{color:var(--ink)}
       <h3 class="dir__name">Wet Room</h3>
       <p class="dir__premise">Water is clinical and under control: a bright, tiled, obviously-drained room where the condition is demonstrated rather than dramatised.</p>
       <dl><dt>Material</dt><dd>Large-format matte porcelain, stainless gullies, powder-coated steel, glass screens.</dd><dt>Colour</dt><dd>White and pale grey, with drainage lines picked out in one colour.</dd><dt>Light</dt><dd>Bright, even and cold at the wet end; warmer at Base Camp, so the shift is felt before it is seen.</dd><dt>Furniture</dt><dd>Free-standing frames on levelling feet; a slatted duckboard route through.</dd><dt>Product</dt><dd>Shoes stood in shallow trays of moving water, at hand height.</dd><dt>People</dt><dd>Visitors in their own shoes, stepping on and off the duckboards. Nobody gets wet above the ankle.</dd><dt>Photography</dt><dd>Clean, square-on, high key. Water as texture, not as drama.</dd><dt>Graphics</dt><dd>Floor-applied route marking; a drainage diagram as a wall graphic.</dd></dl>
-      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy" title="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy" title="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="" loading="lazy" title="Water running fast over a bed of stones."><img src="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" alt="" loading="lazy" title="&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" data-cap="Water running fast over a bed of stones. — Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" aria-label="Enlarge: Water running fast over a bed of stones">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="Water running fast over a bed of stones." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" data-cap="&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: &quot;Conditions Change Tour - France&quot;, a shoe standing…">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" alt="&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction B</p>
       <h3 class="dir__name">Culvert</h3>
       <p class="dir__premise">Water is dark and loud: a narrow stone channel with one light on it, and the dry room is a relief at the end.</p>
       <dl><dt>Material</dt><dd>Dark cast concrete, river cobble, blackened steel, wet-laid stone.</dd><dt>Colour</dt><dd>Near-black throughout, with the water the brightest thing in the building.</dd><dt>Light</dt><dd>A single raking light along the water. Everything else is a silhouette.</dd><dt>Furniture</dt><dd>A channel with a walkway beside it; no furniture in the wet zone at all.</dd><dt>Product</dt><dd>One shoe, lit in the water, and nothing else until Base Camp.</dd><dt>People</dt><dd>Single file. People go quiet.</dd><dt>Photography</dt><dd>Long exposure, high contrast, the figure small against the channel.</dd><dt>Graphics</dt><dd>Almost none in the wet zone. The graphics start when the light comes back.</dd></dl>
-      <div class="dir__strip"><img src="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" alt="" loading="lazy" title="A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light."><img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="" loading="lazy" title="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" alt="" loading="lazy" title="Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021."><img src="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" alt="" loading="lazy" title="The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it."><img src="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" alt="" loading="lazy" title="Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" data-cap="A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light. — Rain Room by rAndom International, Barbican · Dezeen" data-src="https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/" aria-label="Enlarge: Rain Room by rAndom International, Barbican">
+    <img src="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" alt="A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" data-cap="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa. — Circulation Retail and Repair Workshop / DDAA · ArchDaily" data-src="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" aria-label="Enlarge: Circulation Retail and Repair Workshop / DDAA">
+    <img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" data-cap="Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021. — Anthospace · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Some_runners_take_a_break_at_the_Bonatti_refuge-_2025m_UPEMPC.jpg" aria-label="Enlarge: Runners resting inside the Bonatti refuge at 2,025…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" alt="Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" data-cap="The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: The Performance Lab">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" alt="The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" data-cap="Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: Inside the same booth">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" alt="Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction C</p>
       <h3 class="dir__name">Drying Room</h3>
       <p class="dir__premise">The proposition is inverted: the room is about what happens after the water, and the evidence is dry kit and warmth.</p>
       <dl><dt>Material</dt><dd>Timber slatting, wool felt, copper pipe, hot stone.</dd><dt>Colour</dt><dd>Warm timber and oxblood, with the wet zone glimpsed as a cold slot.</dd><dt>Light</dt><dd>Warm and low, with radiant heat visible as an orange line.</dd><dt>Furniture</dt><dd>Drying racks and a long bench; the wet zone is behind you.</dd><dt>Product</dt><dd>Shoes on a drying rack with the water still on them.</dd><dt>People</dt><dd>Sitting, changing, warming. The host is pouring something.</dd><dt>Photography</dt><dd>Steam, hands, texture. Warm colour temperature throughout.</dd><dt>Graphics</dt><dd>Hand-written time cards on the drying rack: what went in and when.</dd></dl>
-      <div class="dir__strip"><img src="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" alt="" loading="lazy" title="A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood."><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy" title="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."><img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="" loading="lazy" title="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;."><img src="../../public/images/cases/enduraw-performance-center/01-testing.jpg" alt="" loading="lazy" title="The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet."><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" alt="" loading="lazy" title="Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" data-cap="A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood. — Hoyt Under Taket climbing centre / Snohetta · Dezeen" data-src="https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/" aria-label="Enlarge: Hoyt Under Taket climbing centre / Snohetta">
+    <img src="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" alt="A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" data-cap="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;. — Enduraw" data-src="https://enduraw.co/endurawperformancecenter" aria-label="Enlarge: The double-height living and recovery hall">
+    <img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/enduraw-performance-center/01-testing.jpg" data-cap="The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet. — Enduraw" data-src="https://enduraw.co/endurawperformancecenter" aria-label="Enlarge: The training and physiological testing space">
+    <img src="../../public/images/cases/enduraw-performance-center/01-testing.jpg" alt="The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" data-cap="Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: Two frames side by side on the page">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" alt="Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section></div>
   <p class="counts"><span>30 references</span><span>17 from the Atlas</span><span>4 licensed</span><span>6 external, shown not stored</span><span>3 source-only</span></p>
   <h2>Case hero imagery (1)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" data-cap="&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: &quot;Conditions Change Tour - France&quot;, a shoe standing…">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" alt="&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">&quot;Conditions Change Tour - France&quot;, a shoe standing…</h3>
     <p class="why">A brand's own picture of a shoe standing in running water, published as the argument rather than as a styling device. The nearest thing in the Atlas to this case's whole idea.</p>
-    <p class="shows">&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">&quot;Conditions Change Tour - France&quot;, a shoe standing in running water, with the line &quot;A NNormal x GORE-TEX event, in collaboration with the Kilian Jornet Foundation.&quot; No date or venue is printed on this one.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week/08-conditions-change-tour.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Product visualisation (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://outdoormagazine.it/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" data-cap="A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph. — Martin de Alava Perez, via Outdoor Magazine" data-src="https://outdoormagazine.it/" aria-label="Enlarge: A single shoe suspended on a rail inside a glowing…">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" alt="A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A single shoe suspended on a rail inside a glowing…</h3>
     <p class="why">A single shoe suspended inside a glowing ring with its name on the display itself — one product, isolated, explained.</p>
-    <p class="shows">A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez, via Outdoor Magazine · <a href="https://outdoormagazine.it/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A single shoe suspended on a rail inside a glowing disc, captioned on the display itself: &quot;Metaspeed Trail 2 prototype worn by Tom Evans in Chamonix in 2025&quot;. The exhibit dates the shoe, not the photograph.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez, via Outdoor Magazine · <a href="https://outdoormagazine.it/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/07-metaspeed-prototype.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer"><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" data-cap="TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: TheROCKER in the same mud-dyed treatment, lettered…">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" alt="TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">TheROCKER in the same mud-dyed treatment, lettered…</h3>
     <p class="why">The same treatment on a shoe: what a grip bench's sample would actually look like after the condition it is about.</p>
-    <p class="shows">TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop.</p>
-    <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">TheROCKER in the same mud-dyed treatment, lettered SATISFY across the toe. Product shot, not the shop.</p>
+        <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/satisfy-chamonix-off-road-supply/05-therocker.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" data-cap="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space. — Courtesy of The North Face" data-src="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" aria-label="Enlarge: The same shoe's outsole, lugged and lettered &quot;Surfa…">
+    <img src="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" alt="The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The same shoe's outsole, lugged and lettered &quot;Surfa…</h3>
     <p class="why">An outsole photographed as a technical surface with its grip system named — the Grip Bench's subject.</p>
-    <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
-    <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The same shoe's outsole, lugged and lettered &quot;Surface Ctrl&quot;. Product shot, not the space.</p>
+        <p class="meta">Atlas · Basecamp Chalet and Chamonix Store · Courtesy of The North Face · <a href="https://wwd.com/footwear-news/sneaker-news/the-north-face-offtrail-ultra-running-shoe-1239098416/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-basecamp-chamonix/08-offtrail-ultra-outsole.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">A materials supplier's feature on footwear technolo…</h3>
     <p class="why">A materials partner's piece on the same line. Useful for how a membrane is illustrated — not as evidence of drainage, which this case's own record leaves unresolved.</p>
-    <p class="shows">A materials supplier's feature on footwear technologies in the Nike ACG line.</p>
-    <p class="meta">GORE-TEX Studio · GORE-TEX Studio · <a href="https://www.gore-tex.com/studio/vol-5/ch-2/nike-acg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">A materials supplier's feature on footwear technologies in the Nike ACG line.</p>
+        <p class="meta">GORE-TEX Studio · GORE-TEX Studio · <a href="https://www.gore-tex.com/studio/vol-5/ch-2/nike-acg" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Design hypotheses (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer"><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" data-cap="Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: Two frames side by side on the page">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" alt="Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Two frames side by side on the page</h3>
     <p class="why">A group running a wet path, published by the brand: the condition outdoors, which the installation stages indoors.</p>
-    <p class="shows">Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from.</p>
-    <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Two frames side by side on the page: a sepia mountain dissolving into cloud, and a group running a wet path in mist. The only image on the page that shows a run; nothing states which edition it is from.</p>
+        <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/satisfy-chamonix-off-road-supply/03-mist-and-runners.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Nike's account of how ACG products are designed aro…</h3>
     <p class="why">Nike's own explanation of designing for conditions, in its own words — the tone limit for anything this case says about drainage.</p>
-    <p class="shows">Nike's account of how ACG products are designed around weather and terrain.</p>
-    <p class="meta">Nike, Inc. newsroom · Nike, Inc. newsroom · <a href="https://about.nike.com/newsroom/releases/how-acg-designs-for-all-conditions" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Nike's account of how ACG products are designed around weather and terrain.</p>
+        <p class="meta">Nike, Inc. newsroom · Nike, Inc. newsroom · <a href="https://about.nike.com/newsroom/releases/how-acg-designs-for-all-conditions" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Spatial layout (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/01-base-camp.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/01-base-camp.jpg" data-cap="HOKA Base Camp at dusk: a two-storey timber structure with slatted screens, lettered &quot;HOKA Base Camp&quot;, glazed display bays at ground level and the Aiguilles behind. From its builder's portfolio, which states no year; the file sits in the site's September 2024 upload folder. — SetSquare Creative (no photographer credited)" data-src="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" aria-label="Enlarge: HOKA Base Camp at dusk">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/01-base-camp.jpg" alt="HOKA Base Camp at dusk: a two-storey timber structure with slatted screens, lettered &quot;HOKA Base Camp&quot;, glazed display bays at ground level and the Aiguilles behind. From its builder's portfolio, which states no year; the file sits in the site's September 2024 upload folder." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">HOKA Base Camp at dusk</h3>
     <p class="why">A private, temporary two-storey timber building in the town: the venue type the condition sequence needs, and the scale of it.</p>
-    <p class="shows">HOKA Base Camp at dusk: a two-storey timber structure with slatted screens, lettered &quot;HOKA Base Camp&quot;, glazed display bays at ground level and the Aiguilles behind. From its builder's portfolio, which states no year; the file sits in the site's September 2024 upload folder.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">HOKA Base Camp at dusk: a two-storey timber structure with slatted screens, lettered &quot;HOKA Base Camp&quot;, glazed display bays at ground level and the Aiguilles behind. From its builder's portfolio, which states no year; the file sits in the site's September 2024 upload folder.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/01-base-camp.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.bigmtnbrew.co/chamonix-basecamp/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/big-mountain-basecamp-chamonix/01-basecamp.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/big-mountain-basecamp-chamonix/01-basecamp.jpg" data-cap="Big Mountain Basecamp on Avenue Ravanel le Rouge — a white alpine building carrying the Big Mountain Brewing Co. sign and a &quot;craft beer bar&quot; plate, in snow, with the massif behind it. — Big Mountain Brewing Co." data-src="https://www.bigmtnbrew.co/chamonix-basecamp/" aria-label="Enlarge: Big Mountain Basecamp on Avenue Ravanel le Rouge">
+    <img src="../../public/images/cases/big-mountain-basecamp-chamonix/01-basecamp.jpg" alt="Big Mountain Basecamp on Avenue Ravanel le Rouge — a white alpine building carrying the Big Mountain Brewing Co. sign and a &quot;craft beer bar&quot; plate, in snow, with the massif behind it." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Big Mountain Basecamp on Avenue Ravanel le Rouge</h3>
     <p class="why">A brand holding a whole alpine building on a Chamonix street — the non-village, non-event-branded option, photographed.</p>
-    <p class="shows">Big Mountain Basecamp on Avenue Ravanel le Rouge — a white alpine building carrying the Big Mountain Brewing Co. sign and a &quot;craft beer bar&quot; plate, in snow, with the massif behind it.</p>
-    <p class="meta">Atlas · Basecamp and the Big Mountain Trail Club · Big Mountain Brewing Co. · <a href="https://www.bigmtnbrew.co/chamonix-basecamp/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Big Mountain Basecamp on Avenue Ravanel le Rouge — a white alpine building carrying the Big Mountain Brewing Co. sign and a &quot;craft beer bar&quot; plate, in snow, with the massif behind it.</p>
+        <p class="meta">Atlas · Basecamp and the Big Mountain Trail Club · Big Mountain Brewing Co. · <a href="https://www.bigmtnbrew.co/chamonix-basecamp/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/big-mountain-basecamp-chamonix/01-basecamp.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Chamonix_035.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20035.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20035.jpg?width=480" data-cap="Streets in Chamonix-Mont-Blanc, alpine frontages with balconies. — Arnaud 25 · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Chamonix_035.jpg" aria-label="Enlarge: Streets in Chamonix-Mont-Blanc, alpine frontages wi…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20035.jpg?width=480" alt="Streets in Chamonix-Mont-Blanc, alpine frontages with balconies." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Streets in Chamonix-Mont-Blanc, alpine frontages wi…</h3>
     <p class="why">Chamonix's own street fabric: stone, shutters and narrow frontages, which is what a private venue has to sit inside.</p>
-    <p class="shows">Streets in Chamonix-Mont-Blanc, alpine frontages with balconies.</p>
-    <p class="meta">Wikimedia Commons · Arnaud 25 · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_035.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Streets in Chamonix-Mont-Blanc, alpine frontages with balconies.</p>
+        <p class="meta">Wikimedia Commons · Arnaud 25 · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Chamonix_035.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Chamonix%20035.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer"><img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" data-cap="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa. — Circulation Retail and Repair Workshop / DDAA · ArchDaily" data-src="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" aria-label="Enlarge: Circulation Retail and Repair Workshop / DDAA">
+    <img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Circulation Retail and Repair Workshop / DDAA</h3>
     <p class="why">Raw concrete, open racking and working surfaces in a semi-basement: a private venue that reads as working rather than retail.</p>
-    <p class="shows">A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa.</p>
-    <p class="meta">ArchDaily · Circulation Retail and Repair Workshop / DDAA · ArchDaily · <a href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa.</p>
+        <p class="meta">ArchDaily · Circulation Retail and Repair Workshop / DDAA · ArchDaily · <a href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer">source page</a> · <a href="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Installation design (8)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" data-cap="The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: The Performance Lab">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" alt="The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Performance Lab</h3>
     <p class="why">A staged test condition built open to the street, with the activity raised on a deck so it can be watched from outside.</p>
-    <p class="shows">The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it.</p>
-    <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Performance Lab: a blue-lined booth open to the street, a treadmill on a raised blue deck, lettered &quot;The Point Of Difference&quot; and carrying the brand mark, with chalets running away behind it.</p>
+        <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-chamonix-2024/01-performance-lab.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-chamonix-2024/05-shoe-test-tent.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-chamonix-2024/05-shoe-test-tent.jpg" data-cap="Inside a test tent: racked shoes floor to ceiling, people sitting to change into them, VECTIV banners either side. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: Inside a test tent">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/05-shoe-test-tent.jpg" alt="Inside a test tent: racked shoes floor to ceiling, people sitting to change into them, VECTIV banners either side." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside a test tent</h3>
     <p class="why">The fitting point, already built: racked shoes floor to ceiling and people seated to change into them.</p>
-    <p class="shows">Inside a test tent: racked shoes floor to ceiling, people sitting to change into them, VECTIV banners either side.</p>
-    <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside a test tent: racked shoes floor to ceiling, people sitting to change into them, VECTIV banners either side.</p>
+        <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-chamonix-2024/05-shoe-test-tent.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" data-cap="Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;. — SetSquare Creative (no photographer credited)" data-src="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" aria-label="Enlarge: Inside the FLY LAB">
+    <img src="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" alt="Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside the FLY LAB</h3>
     <p class="why">A demo-pair system run as a counter with its own explanatory panel — how a test is offered without a queue.</p>
-    <p class="shows">Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;.</p>
-    <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside the FLY LAB: Tecton X 3 shoes on shelves beside a panel reading &quot;Test ride Tecton X 3 — A demo pair is waiting for you at HOKA Basecamp&quot;.</p>
+        <p class="meta">Atlas · HOKA Base Camp at the Ultra-Trail Village, 2024 · SetSquare Creative (no photographer credited) · <a href="https://www.setsquarecreative.co.uk/portfolio/hoka-utmb-mont-blanc/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/hoka-base-camp-utmb-2024/03-flylab-test-ride.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" data-cap="Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall. — Martin de Alava Perez" data-src="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" aria-label="Enlarge: Inside">
+    <img src="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" alt="Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside</h3>
     <p class="why">A threshold made with a lit disc and a painted floor circle instead of a wall: how to separate wet from dry without building one.</p>
-    <p class="shows">Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall.</p>
-    <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside: dark timber walls, a lit circular disc holding a single shoe, a yellow floor circle, and a glass case of pressed flowers along the right-hand wall.</p>
+        <p class="meta">Atlas · Trail Pop-Up and Trail Camp · Martin de Alava Perez · <a href="https://outdoormagazine.it/2026/08/25/asics-trail-running-chamonix/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/asics-trail-pop-up-chamonix/02-interior.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer"><img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" data-cap="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;. — Enduraw" data-src="https://enduraw.co/endurawperformancecenter" aria-label="Enlarge: The double-height living and recovery hall">
+    <img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The double-height living and recovery hall</h3>
     <p class="why">A dry gathering room with a host and a long surface: Base Camp, built, and recognisably apart from any test area.</p>
-    <p class="shows">The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;.</p>
-    <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;.</p>
+        <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer"><img src="../../public/images/cases/enduraw-performance-center/01-testing.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/enduraw-performance-center/01-testing.jpg" data-cap="The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet. — Enduraw" data-src="https://enduraw.co/endurawperformancecenter" aria-label="Enlarge: The training and physiological testing space">
+    <img src="../../public/images/cases/enduraw-performance-center/01-testing.jpg" alt="The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The training and physiological testing space</h3>
     <p class="why">A controlled test rig against rough stone piers — the two conditions this case keeps apart, in one existing room.</p>
-    <p class="shows">The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet.</p>
-    <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The training and physiological testing space: a treadmill and a wheeled screen set against dry-stone piers under a timber ceiling, with a mannequin in Enduraw kit. The laboratory is a chalet.</p>
+        <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/enduraw-performance-center/01-testing.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" data-cap="A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light. — Rain Room by rAndom International, Barbican · Dezeen" data-src="https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/" aria-label="Enlarge: Rain Room by rAndom International, Barbican">
+    <img src="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" alt="A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Rain Room by rAndom International, Barbican</h3>
     <p class="why">Falling water as a built, controlled, walkable condition, lit so the water reads as lines of light. The Water Column's reference, and the standard it sets.</p>
-    <p class="shows">A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light.</p>
-    <p class="meta">Dezeen · Rain Room by rAndom International, Barbican · Dezeen · <a href="https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A dark hall of falling water with one figure standing in it, lit from a single side so the rain reads as lines of light.</p>
+        <p class="meta">Dezeen · Rain Room by rAndom International, Barbican · Dezeen · <a href="https://www.dezeen.com/2012/10/04/rain-room-by-random-international-at-the-barbican/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2012/10/dezeen_Rain-Room-by-rAndom-International-at-the-Barbican_5a.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + C</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Shift Space / Studio Edwards for LOWF</h3>
     <p class="why">Modular units on castors that make thresholds without walls: the wet and dry zones separated by furniture.</p>
-    <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
-    <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + C</span>
+        <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
+        <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Materiality (6)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer"><img src="../../public/images/cases/i-run-home-of-mountains/03-display.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/i-run-home-of-mountains/03-display.jpg" data-cap="A moss, fern and birch landscape built as a display in front of a &quot;PLAY HARDER&quot; graphic. Undated on the brand's page. — i-Run" data-src="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" aria-label="Enlarge: A moss, fern and birch landscape built as a display…">
+    <img src="../../public/images/cases/i-run-home-of-mountains/03-display.jpg" alt="A moss, fern and birch landscape built as a display in front of a &quot;PLAY HARDER&quot; graphic. Undated on the brand's page." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A moss, fern and birch landscape built as a display…</h3>
     <p class="why">A built landscape of moss, fern and birch used as retail display: a rough zone that is made rather than photographed.</p>
-    <p class="shows">A moss, fern and birch landscape built as a display in front of a &quot;PLAY HARDER&quot; graphic. Undated on the brand's page.</p>
-    <p class="meta">Atlas · The Home of Mountains · i-Run · <a href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A moss, fern and birch landscape built as a display in front of a &quot;PLAY HARDER&quot; graphic. Undated on the brand's page.</p>
+        <p class="meta">Atlas · The Home of Mountains · i-Run · <a href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/i-run-home-of-mountains/03-display.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer"><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" data-cap="The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: The Justice Cordura hydration vest in the mud-dyed…">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" alt="The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Justice Cordura hydration vest in the mud-dyed…</h3>
     <p class="why">Mud-dyed product shown as a finish rather than as damage — the register for a case that claims wet is normal.</p>
-    <p class="shows">The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section.</p>
-    <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section.</p>
+        <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" data-cap="Water running fast over a bed of stones. — Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" aria-label="Enlarge: Water running fast over a bed of stones">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" alt="Water running fast over a bed of stones." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Water running fast over a bed of stones</h3>
     <p class="why">Water moving over stone, close and at speed — the Water Column's reference, and the sound of it.</p>
-    <p class="shows">Water running fast over a bed of stones.</p>
-    <p class="meta">Wikimedia Commons · Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Water running fast over a bed of stones.</p>
+        <p class="meta">Wikimedia Commons · Jules Verne Times Two · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Water_running_over_stones%2C_Moinhos_da_Tramaga%2C_Ponte_de_Sor%2C_Portugal_julesvernex2.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Water%20running%20over%20stones%2C%20Moinhos%20da%20Tramaga%2C%20Ponte%20de%20Sor%2C%20Portugal%20julesvernex2.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + C</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Tarkett atelier, London / Note Design Studio</h3>
     <p class="why">A showroom whose furniture is made from the product it sells: a Grip Bench could be built from outsole compound.</p>
-    <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
-    <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + C</span>
+        <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
+        <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Durat showroom, Helsinki / Linda Bergroth</h3>
     <p class="why">Material samples cut to show section and fixing — the Rough Zone's teaching device, at a table.</p>
-    <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
-    <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
+        <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction C</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" data-cap="A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood. — Hoyt Under Taket climbing centre / Snohetta · Dezeen" data-src="https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/" aria-label="Enlarge: Hoyt Under Taket climbing centre / Snohetta">
+    <img src="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" alt="A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Hoyt Under Taket climbing centre / Snohetta</h3>
     <p class="why">Layered timber fins making a cave out of a shed: the warm, dry end of the sequence, if the dry room is to feel earned.</p>
-    <p class="shows">A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood.</p>
-    <p class="meta">Dezeen · Hoyt Under Taket climbing centre / Snohetta · Dezeen · <a href="https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction C</span>
+        <p class="shows">A climbing centre in Norway lined in layered timber fins, with climbing holds and nets read against the wood.</p>
+        <p class="meta">Dezeen · Hoyt Under Taket climbing centre / Snohetta · Dezeen · <a href="https://www.dezeen.com/2023/03/01/hoyt-under-taket-climbing-centre-snohetta/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2023/03/hoyt-under-taket-snohetta-climbing-centre-timber-norway-architecture-sq-hero_dezeen_2364_col_2.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Experience journey (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" data-cap="Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: Inside the same booth">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" alt="Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Inside the same booth</h3>
     <p class="why">The same condition in use, watched and filmed: what a wet zone produces socially, not just technically.</p>
-    <p class="shows">Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered.</p>
-    <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Inside the same booth: a runner on the treadmill being watched and filmed against a blue wall with a white disc — the treadmill analysis the agency lists among what it offered.</p>
+        <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-chamonix-2024/02-treadmill-analysis.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/01-entrance.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/01-entrance.jpg" data-cap="A garden path under bunting with a rabbit TRAIL flag, captioned by the newsletter &quot;the entrance to the rabbit clubhouse&quot;. Its author discloses a consulting engagement with rabbit. — Long Run Labs (newsletter)" data-src="https://longrunlabs.substack.com/p/what-justifies-the-space" aria-label="Enlarge: A garden path under bunting with a rabbit TRAIL fla…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/01-entrance.jpg" alt="A garden path under bunting with a rabbit TRAIL flag, captioned by the newsletter &quot;the entrance to the rabbit clubhouse&quot;. Its author discloses a consulting engagement with rabbit." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A garden path under bunting with a rabbit TRAIL fla…</h3>
     <p class="why">The street front: a planted path and a flag, with the building behind it giving nothing away.</p>
-    <p class="shows">A garden path under bunting with a rabbit TRAIL flag, captioned by the newsletter &quot;the entrance to the rabbit clubhouse&quot;. Its author discloses a consulting engagement with rabbit.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A garden path under bunting with a rabbit TRAIL flag, captioned by the newsletter &quot;the entrance to the rabbit clubhouse&quot;. Its author discloses a consulting engagement with rabbit.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/01-entrance.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Some_runners_take_a_break_at_the_Bonatti_refuge-_2025m_UPEMPC.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" data-cap="Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021. — Anthospace · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Some_runners_take_a_break_at_the_Bonatti_refuge-_2025m_UPEMPC.jpg" aria-label="Enlarge: Runners resting inside the Bonatti refuge at 2,025…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" alt="Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Runners resting inside the Bonatti refuge at 2,025…</h3>
     <p class="why">A dry gathering at a mountain refuge mid-race: the thing Base Camp is modelled on, with the warmth doing the work.</p>
-    <p class="shows">Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021.</p>
-    <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Some_runners_take_a_break_at_the_Bonatti_refuge-_2025m_UPEMPC.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Runners resting inside the Bonatti refuge at 2,025 m during UTMB 2021.</p>
+        <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Some_runners_take_a_break_at_the_Bonatti_refuge-_2025m_UPEMPC.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Some%20runners%20take%20a%20break%20at%20the%20Bonatti%20refuge-%202025m%20UPEMPC.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Assistance_zone_for_runners'_relatives_at_the_Trient_refreshment_post-_Km_143%2C5_PBAPM.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Assistance%20zone%20for%20runners'%20relatives%20at%20the%20Trient%20refreshment%20post-%20Km%20143%2C5%20PBAPM.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Assistance%20zone%20for%20runners'%20relatives%20at%20the%20Trient%20refreshment%20post-%20Km%20143%2C5%20PBAPM.jpg?width=480" data-cap="The assistance zone for runners' supporters at the Trient refreshment post, UTMB 2021. — Anthospace · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Assistance_zone_for_runners'_relatives_at_the_Trient_refreshment_post-_Km_143%2C5_PBAPM.jpg" aria-label="Enlarge: The assistance zone for runners' supporters at the…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Assistance%20zone%20for%20runners'%20relatives%20at%20the%20Trient%20refreshment%20post-%20Km%20143%2C5%20PBAPM.jpg?width=480" alt="The assistance zone for runners' supporters at the Trient refreshment post, UTMB 2021." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The assistance zone for runners' supporters at the…</h3>
     <p class="why">An assistance zone during the race: crowded, functional, and exactly the atmosphere a private venue is meant to avoid.</p>
-    <p class="shows">The assistance zone for runners' supporters at the Trient refreshment post, UTMB 2021.</p>
-    <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Assistance_zone_for_runners'_relatives_at_the_Trient_refreshment_post-_Km_143%2C5_PBAPM.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The assistance zone for runners' supporters at the Trient refreshment post, UTMB 2021.</p>
+        <p class="meta">Wikimedia Commons · Anthospace · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:UTMB_2021-_Assistance_zone_for_runners'_relatives_at_the_Trient_refreshment_post-_Km_143%2C5_PBAPM.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/UTMB%202021-%20Assistance%20zone%20for%20runners'%20relatives%20at%20the%20Trient%20refreshment%20post-%20Km%20143%2C5%20PBAPM.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Conceptual render (1)</h2><div class="grid"><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Trade coverage photographing the upper and sole of…</h3>
     <p class="why">A published first look that photographs an ACG upper as construction. A drawing reference for the Wet Zone's explanatory panel.</p>
-    <p class="shows">Trade coverage photographing the upper and sole of an ACG trail shoe.</p>
-    <p class="meta">The Sole Supplier · The Sole Supplier · <a href="https://thesolesupplier.co.uk/news/the-new-king-of-the-trail-a-first-look-at-the-nike-acg-ultrafly/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Trade coverage photographing the upper and sole of an ACG trail shoe.</p>
+        <p class="meta">The Sole Supplier · The Sole Supplier · <a href="https://thesolesupplier.co.uk/news/the-new-king-of-the-trail-a-first-look-at-the-nike-acg-ultrafly/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div>
   <h2>Found and not adopted (2)</h2><ul class="rejected"><li><strong>s02-1-rej-1</strong> — Several reviews describe drainage behaviour for ACG models other than the one this case names. Carrying one onto the board would let a different shoe's property stand in for the one whose plate description the record says is still unresolved.</li><li><strong>s02-1-rej-2</strong> — The Ultra-Trail Village stand plans in the Atlas are the clearest layout drawings available for Chamonix race week. They are village plots, and this case is explicitly a private, non-event venue — using them would illustrate the option the recommendation rejects.</li></ul>
   <h2>What this board is</h2>

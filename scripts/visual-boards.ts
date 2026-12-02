@@ -95,6 +95,12 @@ export interface Reference {
   pointer?: { url: string; publisher: string; title: string; shows: string };
   /** Which visual direction(s) on this board the reference belongs to. */
   dir?: string[];
+  /** The plate's shape. 4:5 is the default and the primary; 1:1 is the
+   *  secondary; 9:16 is for a picture that is genuinely that tall and
+   *  would lose its subject to a 4:5 crop. It changes the frame, never
+   *  the picture — nothing is ever stretched, and the uncropped original
+   *  is one click away whichever shape the plate is. */
+  ratio?: "4:5" | "1:1" | "9:16";
   /** Set where a reference was found and deliberately NOT adopted. The
    *  reason is the research, so it is kept rather than dropped. */
   rejected?: string;
@@ -302,7 +308,7 @@ const CSS = `
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -312,19 +318,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \\2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -334,16 +397,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -354,28 +416,96 @@ a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 `;
 
+/* ---- One card ------------------------------------------------------------
+   Picture first, at 4:5, then a short title, then one or two lines on why
+   it is here. Everything the register holds — the full caption, the
+   credit, the publisher, the source link, the rights line — is inside the
+   disclosure underneath. Nothing was dropped to get the card short; it
+   moved.
+
+   The plate is a button rather than a link, because what it opens is the
+   uncropped original in the lightbox, not the publisher's page. The page
+   is in the disclosure, where it belongs beside the publisher's name. */
+
+/** A concise title. No reference carries one — 331 of them were written
+ *  with `why` and a caption and nothing else — so it is derived from what
+ *  the picture shows, taking the first clause and no more. An external
+ *  reference has the publisher's own headline, which is better than
+ *  anything derivable, so that is used instead. */
+function titleOf(c: Card): string {
+  if (c.tier === "external" && c.ref.external?.title) return c.ref.external.title;
+  const first = (c.shows || c.ref.why || "").split(/[—–·:;.]/)[0].trim();
+  const t = first.length > 4 ? first : (c.shows || c.ref.why || "").trim();
+  const cut = t.length > 54 ? `${t.slice(0, 51).trimEnd()}…` : t;
+  return cut.charAt(0).toUpperCase() + cut.slice(1);
+}
+
+function plateHtml(c: Card, variant: "" | "square" = ""): string {
+  const shape =
+    variant === "square" || c.ref.ratio === "1:1"
+      ? " plate--square"
+      : c.ref.ratio === "9:16"
+        ? " plate--tall"
+        : "";
+  const cls = `plate${shape}`;
+  if (c.tier === "pointer" || !c.thumb) {
+    return `<span class="${cls} plate--none"><span class="mono">Not reproduced<br>source only</span></span>`;
+  }
+  return `<button type="button" class="${cls}" data-full="${esc(c.thumb)}" data-cap="${esc(
+    `${c.shows} — ${c.credit}`,
+  )}" data-src="${esc(c.source)}" aria-label="Enlarge: ${esc(titleOf(c))}">
+    <img src="${esc(c.thumb)}" alt="${esc(c.shows)}" loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>`;
+}
+
 function cardHtml(c: Card): string {
-  const plate =
-    c.tier === "pointer"
-      ? `<span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>`
-      : `<a class="plate" href="${esc(c.source || c.thumb)}" target="_blank" rel="noreferrer"><img src="${esc(
-          c.thumb,
-        )}" alt="" loading="lazy"></a>`;
   return `<figure class="card">
-  ${plate}
-  <div class="body">
-    <span class="tier tier--${c.tier}">${c.tier}</span>${
-      c.ref.dir?.length ? `<span class="tagstrip">direction ${c.ref.dir.join(" + ")}</span>` : ""
-    }
+  ${plateHtml(c)}
+  <figcaption class="body">
+    <h3 class="title">${esc(titleOf(c))}</h3>
     <p class="why">${esc(c.ref.why)}</p>
-    <p class="shows">${esc(c.shows)}</p>
-    <p class="meta">${esc(c.from)} · ${esc(c.credit)}${
-      c.source ? ` · <a href="${esc(c.source)}" target="_blank" rel="noreferrer">source</a>` : ""
-    }</p>
-    <p class="rights${c.cleared ? "" : " no"}">${esc(c.rights)}</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--${c.tier}">${c.tier}</span>${
+          c.ref.dir?.length ? `<span class="tagstrip">direction ${c.ref.dir.join(" + ")}</span>` : ""
+        }
+        <p class="shows">${esc(c.shows)}</p>
+        <p class="meta">${esc(c.from)} · ${esc(c.credit)}${
+          c.source ? ` · <a href="${esc(c.source)}" target="_blank" rel="noreferrer">source page</a>` : ""
+        }${
+          c.thumb && c.tier !== "pointer"
+            ? ` · <a href="${esc(c.thumb)}" target="_blank" rel="noreferrer">full image</a>`
+            : ""
+        }</p>
+        <p class="rights${c.cleared ? "" : " no"}">${esc(c.rights)}</p>
+      </div>
+    </details>
+  </figcaption>
 </figure>`;
 }
+
+/** The lightbox, and the twelve lines that drive it. Internal file, so
+ *  script is not a problem; the website's own grid does the same job with
+ *  a link, because a server component cannot carry a handler. */
+const LIGHTBOX = `<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>`;
 
 /* THE DIRECTIONS COME FIRST, ABOVE THE REFERENCES. A board that opens
    with a grid of other people's pictures invites a reader to pick one. A
@@ -391,10 +521,7 @@ function directionsHtml(b: Board, cards: Card[]): string {
     ids
       .map((id) => {
         const c = cards.find((x) => x.ref.id === id);
-        if (!c) return "";
-        return c.thumb
-          ? `<img src="${esc(c.thumb)}" alt="" loading="lazy" title="${esc(c.shows)}">`
-          : `<span title="${esc(c.shows)}"></span>`;
+        return c ? plateHtml(c, "square") : "";
       })
       .join("");
   const rows = (d: Direction) =>
@@ -440,6 +567,7 @@ function boardHtml(b: Board, cards: Card[]): string {
   return `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(b.title)} — visual research board</title><style>${CSS}</style>
+${LIGHTBOX}
 <div class="wrap">
   <p class="eyebrow">TLR visual research · ${esc(b.model)} · ${esc(b.case.toUpperCase())}</p>
   <h1>${esc(b.title)}</h1>

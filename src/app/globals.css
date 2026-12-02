@@ -15949,26 +15949,43 @@ body {
     max-width: 72ch;
   }
 
+  /* ---- The reference grid ------------------------------------------------
+     An editorial moodboard, not a bibliography. Two columns on a phone,
+     three on a tablet, four on a desk; one gutter value at every width so
+     the card edges line up down the page; and the picture takes the top
+     of every card at 4:5 with the text under it, never beside it.
+
+     The plate crops rather than stretches — `object-fit: cover` — and the
+     uncropped original is a click away on the plate itself. */
   .vr {
     margin: 1.4rem 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 1.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.9rem;
+    align-items: stretch;
   }
 
   .vr__item {
-    display: grid;
-    gap: 0.35rem;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    background: var(--paper-raised);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius-sm, 4px);
+    overflow: hidden;
+    padding-bottom: 0.6rem;
   }
 
   .vr__fig {
-    margin: 0 0 0.5rem;
-    aspect-ratio: 4 / 3;
+    margin: 0 0 0.45rem;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
+    display: block;
+    position: relative;
     background: var(--paper-sunk);
-    border: var(--hairline) solid var(--rule-strong);
+    border-bottom: var(--hairline) solid var(--rule);
   }
 
   .vr__fig img {
@@ -15978,9 +15995,48 @@ body {
     display: block;
   }
 
+  .vr__zoom {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    background: rgba(23, 23, 22, 0.76);
+    color: var(--paper);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.4rem;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  .vr__item:hover .vr__zoom,
+  .vr__fig:focus-visible .vr__zoom { opacity: 1; }
+
+  .vr__more { margin-top: auto; padding: 0.5rem 0.65rem 0; }
+
+  .vr__more > summary {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    cursor: pointer;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.45rem;
+  }
+
+  .vr__more > summary::-webkit-details-marker { display: none; }
+  .vr__more > summary::after { content: " +"; }
+  .vr__more[open] > summary::after { content: " 3"; }
+  .vr__more-in { display: grid; gap: 0.4rem; padding-top: 0.45rem; }
+
   .vr__kind {
     margin: 0;
     justify-self: start;
+    align-self: start;
     padding: 0.14rem 0.45rem;
     font-family: var(--font-mono), monospace;
     font-size: 0.58rem;
@@ -16007,12 +16063,28 @@ body {
     border-color: var(--graphite);
   }
 
-  .vr__title { margin: 0.25rem 0 0; font-size: 1.05rem; line-height: 1.2; }
+  .vr__title {
+    margin: 0;
+    padding: 0 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
 
+  /* Two lines of relevance on the card. The full caption, the credit and
+     the usage status are in the disclosure below it — compact typography
+     was the instruction, and a clamp is how a grid keeps its rhythm when
+     one reference needs more words than its neighbour. */
   .vr__why {
     margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    padding: 0 0.65rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--graphite);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .vr__meta { margin: 0.6rem 0 0; display: grid; gap: 0.4rem; }
@@ -16156,12 +16228,12 @@ body {
   }
 
   @media (min-width: 680px) {
-    .vr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .vr-key div { grid-template-columns: 13rem 1fr; gap: 0.2rem 1rem; align-items: baseline; }
   }
 
   @media (min-width: 1100px) {
-    .vr { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+    .vr { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem 1rem; }
   }
 
   .tlr-arc__marks em {

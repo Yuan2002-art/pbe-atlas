@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -15,19 +15,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -37,16 +94,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -56,6 +112,23 @@ th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-t
 a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 </style>
+<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 <div class="wrap">
   <p class="eyebrow">TLR visual research · Model 01 · Nike × Formula 1 · S01-5</p>
   <h1>Home Straight Austin</h1>
@@ -74,276 +147,564 @@ a.plain{color:var(--ink)}
       <h3 class="dir__name">Borrowed Rooms</h3>
       <p class="dir__premise">The brand is nearly invisible: a cloth, a lamp and a printed card turn somebody else's room into the session, and everything is carried in by two people.</p>
       <dl><dt>Material</dt><dd>Cotton cloth, a steel-shaded work lamp, printed card, a canvas bag. No structure at all.</dd><dt>Colour</dt><dd>The host venue's colours lead. The brand appears in one ink, on paper.</dd><dt>Light</dt><dd>One lamp brought in, plus whatever the room already has. Never a lighting rig.</dd><dt>Furniture</dt><dd>The venue's own furniture, rearranged. The only brought object is the table covering.</dd><dt>Product</dt><dd>A single garment on a hanger, or none.</dd><dt>People</dt><dd>Eight to fifteen people in a room that is obviously somebody's. The partner's staff are in shot.</dd><dt>Photography</dt><dd>Reportage, available light, the host's signage visible in frame.</dd><dt>Graphics</dt><dd>Letterpress-weight printed cards naming the partner first and the brand last.</dd></dl>
-      <div class="dir__strip"><img src="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event."><img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="" loading="lazy" title="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."><img src="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" alt="" loading="lazy" title="An essay on long tables as a device for gathering, illustrated with a single long table set outdoors."><img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="" loading="lazy" title="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred."><img src="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" alt="" loading="lazy" title="Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" data-cap="A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event. — Umedacho Community Centre / OHArchitecture · Dezeen" data-src="https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/" aria-label="Enlarge: Umedacho Community Centre / OHArchitecture">
+    <img src="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" alt="A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" data-cap="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving. — Former port warehouse, Piraeus / MPNYC · designboom" data-src="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" aria-label="Enlarge: Former port warehouse, Piraeus / MPNYC">
+    <img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" data-cap="An essay on long tables as a device for gathering, illustrated with a single long table set outdoors. — The Long Table as a Spatial Protocol · ArchDaily" data-src="https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause" aria-label="Enlarge: The Long Table as a Spatial Protocol">
+    <img src="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" alt="An essay on long tables as a device for gathering, illustrated with a single long table set outdoors." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" data-cap="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred. — Long Run Labs (newsletter)" data-src="https://longrunlabs.substack.com/p/what-justifies-the-space" aria-label="Enlarge: A timber-floored room of chairs in a circle under p…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" data-cap="Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week. — Couloir Chamonix" data-src="https://www.couloirchamonix.com/" aria-label="Enlarge: Couloir Café itself, from the café's own site">
+    <img src="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" alt="Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction B</p>
       <h3 class="dir__name">Street Kit</h3>
       <p class="dir__premise">One bright, legible object appears in four different places over four weeks, and its arrival is the signal that the session is on.</p>
       <dl><dt>Material</dt><dd>Powder-coated steel, ply, bicycle wheels, webbing straps, a fold-out top.</dd><dt>Colour</dt><dd>A single saturated colour, carried on every surface of the object and nowhere else.</dd><dt>Light</dt><dd>The object carries its own light — a strip under the fold-out lid.</dd><dt>Furniture</dt><dd>A cart that becomes a table, a bench and a sign. One object, three states.</dd><dt>Product</dt><dd>Held in the cart and handed out, not displayed.</dd><dt>People</dt><dd>Someone wheeling it in, someone else opening it. Always one person operating it.</dd><dt>Photography</dt><dd>The same object photographed in four venues, from the same angle each week.</dd><dt>Graphics</dt><dd>The cart is the graphic. Week numbers applied to it, and taken off again.</dd></dl>
-      <div class="dir__strip"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy" title="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture."><img src="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" alt="" loading="lazy" title="A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor."><img src="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" alt="" loading="lazy" title="A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here."><img src="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" alt="" loading="lazy" title="A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" data-cap="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture. — HXL tool-less modular system / Super Natures · designboom" data-src="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" aria-label="Enlarge: HXL tool-less modular system / Super Natures">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" data-cap="A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor. — Austin Bouldering Project · designboom" data-src="https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/" aria-label="Enlarge: Austin Bouldering Project">
+    <img src="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" alt="A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" data-cap="A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here. — lululemon (via RetailBoss)" data-src="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" aria-label="Enlarge: A red counter of heat presses with staff printing,…">
+    <img src="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" alt="A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" data-cap="A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;. — Retail Times (no photographer credited)" data-src="https://retailtimes.co.uk/saucony-completes-delivery-of-rush-london-programme-closing-out-marathon-week-with-a-city-wide-series-of-activations/" aria-label="Enlarge: A group run through the City in black RUSH tops, se…">
+    <img src="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" alt="A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section></div>
   <p class="counts"><span>29 references</span><span>17 from the Atlas</span><span>5 licensed</span><span>6 external, shown not stored</span><span>1 source-only</span></p>
   <h2>Case hero imagery (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week/05-breakfast-crea.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week/05-breakfast-crea.jpg" data-cap="&quot;A breakfast for those who want to explore trail running differently&quot;, over a sunlit wood, printed &quot;Thursday | 27 August | 10:00-12:30 / Location: CREA Mont-Blanc&quot;. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: &quot;A breakfast for those who want to explore trail ru…">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/05-breakfast-crea.jpg" alt="&quot;A breakfast for those who want to explore trail running differently&quot;, over a sunlit wood, printed &quot;Thursday | 27 August | 10:00-12:30 / Location: CREA Mont-Blanc&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">&quot;A breakfast for those who want to explore trail ru…</h3>
     <p class="why">A whole week of brand programming held in other people's rooms — the distributed model already run, and the closest precedent in the Atlas.</p>
-    <p class="shows">&quot;A breakfast for those who want to explore trail running differently&quot;, over a sunlit wood, printed &quot;Thursday | 27 August | 10:00-12:30 / Location: CREA Mont-Blanc&quot;.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">&quot;A breakfast for those who want to explore trail running differently&quot;, over a sunlit wood, printed &quot;Thursday | 27 August | 10:00-12:30 / Location: CREA Mont-Blanc&quot;.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week/05-breakfast-crea.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_11.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2011.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2011.jpg?width=480" data-cap="The east side of the 900 block of Colorado Street, Austin, Texas. — boklm · CC0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_11.jpg" aria-label="Enlarge: The east side of the 900 block of Colorado Street,…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2011.jpg?width=480" alt="The east side of the 900 block of Colorado Street, Austin, Texas." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The east side of the 900 block of Colorado Street,…</h3>
     <p class="why">A second Austin street view, downtown: the finale's possible setting, and the distance from it to the circuit.</p>
-    <p class="shows">The east side of the 900 block of Colorado Street, Austin, Texas.</p>
-    <p class="meta">Wikimedia Commons · boklm · CC0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_11.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The east side of the 900 block of Colorado Street, Austin, Texas.</p>
+        <p class="meta">Wikimedia Commons · boklm · CC0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_11.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2011.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Design hypotheses (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/07-what-it-includes.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/07-what-it-includes.jpg" data-cap="The brand's own diagram of what the Clubhouse includes, in five steps: Stay, Prepare, Gear Up, Connect, Celebrate — &quot;a premium hotel room experience built for runners&quot;, race-week guidance and shakeout runs, curated race-specific kit and Clubhouse-only items, welcome gatherings with rabbit athletes, and post-race recovery stations. — rabbit" data-src="https://www.runinrabbit.com/pages/rabbit-in-chamonix" aria-label="Enlarge: The brand's own diagram of what the Clubhouse inclu…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/07-what-it-includes.jpg" alt="The brand's own diagram of what the Clubhouse includes, in five steps: Stay, Prepare, Gear Up, Connect, Celebrate — &quot;a premium hotel room experience built for runners&quot;, race-week guidance and shakeout runs, curated race-specific kit and Clubhouse-only items, welcome gatherings with rabbit athletes, and post-race recovery stations." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The brand's own diagram of what the Clubhouse inclu…</h3>
     <p class="why">A programme summarised as five steps rather than as a venue: the device that holds a scattered week together.</p>
-    <p class="shows">The brand's own diagram of what the Clubhouse includes, in five steps: Stay, Prepare, Gear Up, Connect, Celebrate — &quot;a premium hotel room experience built for runners&quot;, race-week guidance and shakeout runs, curated race-specific kit and Clubhouse-only items, welcome gatherings with rabbit athletes, and post-race recovery stations.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · rabbit · <a href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The brand's own diagram of what the Clubhouse includes, in five steps: Stay, Prepare, Gear Up, Connect, Celebrate — &quot;a premium hotel room experience built for runners&quot;, race-week guidance and shakeout runs, curated race-specific kit and Clubhouse-only items, welcome gatherings with rabbit athletes, and post-race recovery stations.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · rabbit · <a href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/07-what-it-includes.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Nike's description of sport-led experiences placed…</h3>
     <p class="why">Nike's own account of fitting a sport programme to community-facing stores city by city — the mechanism, in the client's voice.</p>
-    <p class="shows">Nike's description of sport-led experiences placed in existing stores across several cities.</p>
-    <p class="meta">Nike, Inc. newsroom · Nike, Inc. newsroom · <a href="https://about.nike.com/newsroom/releases/nike-ignites-football-fandom-through-immersive-retail-experiences-designed-to-reach-more-consumers" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Nike's description of sport-led experiences placed in existing stores across several cities.</p>
+        <p class="meta">Nike, Inc. newsroom · Nike, Inc. newsroom · <a href="https://about.nike.com/newsroom/releases/nike-ignites-football-fandom-through-immersive-retail-experiences-designed-to-reach-more-consumers" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Spatial layout (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer"><img src="../../public/images/cases/amazfit-hub-chamonix/02-garden.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/amazfit-hub-chamonix/02-garden.jpg" data-cap="A session on mats in the same garden, the chalet behind. Uncaptioned; the agency also ran another brand's activations that week, so this is placed by the building, not by a caption. — Athletic Affair (no photographer credited)" data-src="https://culture.athleticaffair.co/p/monday-break-issue-195" aria-label="Enlarge: A session on mats in the same garden, the chalet be…">
+    <img src="../../public/images/cases/amazfit-hub-chamonix/02-garden.jpg" alt="A session on mats in the same garden, the chalet behind. Uncaptioned; the agency also ran another brand's activations that week, so this is placed by the building, not by a caption." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A session on mats in the same garden, the chalet be…</h3>
     <p class="why">A session kit in use in a borrowed garden — what a node looks like when the venue is not the brand's.</p>
-    <p class="shows">A session on mats in the same garden, the chalet behind. Uncaptioned; the agency also ran another brand's activations that week, so this is placed by the building, not by a caption.</p>
-    <p class="meta">Atlas · Amazfit Hub · Athletic Affair (no photographer credited) · <a href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A session on mats in the same garden, the chalet behind. Uncaptioned; the agency also ran another brand's activations that week, so this is placed by the building, not by a caption.</p>
+        <p class="meta">Atlas · Amazfit Hub · Athletic Affair (no photographer credited) · <a href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/amazfit-hub-chamonix/02-garden.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.compressport.com/inter/en/content/691-utmb-week-spend-the-week-with-compressport" target="_blank" rel="noreferrer"><img src="../../public/images/cases/compressport-couloir-base-camp/02-strava-loop.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/compressport-couloir-base-camp/02-strava-loop.jpg" data-cap="The challenge segment drawn on an aerial of Chamonix: a green loop out of the town and up into the woods, labelled &quot;Chamonix, France&quot; and &quot;2.92KM ~196D+&quot;, with the start marked at &quot;COULOIR CAFÉ&quot;. The clearest statement anywhere that the café was the door onto the challenge. — Compressport" data-src="https://www.compressport.com/inter/en/content/691-utmb-week-spend-the-week-with-compressport" aria-label="Enlarge: The challenge segment drawn on an aerial of Chamonix">
+    <img src="../../public/images/cases/compressport-couloir-base-camp/02-strava-loop.jpg" alt="The challenge segment drawn on an aerial of Chamonix: a green loop out of the town and up into the woods, labelled &quot;Chamonix, France&quot; and &quot;2.92KM ~196D+&quot;, with the start marked at &quot;COULOIR CAFÉ&quot;. The clearest statement anywhere that the café was the door onto the challenge." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The challenge segment drawn on an aerial of Chamonix</h3>
     <p class="why">A brand's whole programme sited on a local map rather than at an address: the node network stated as a graphic.</p>
-    <p class="shows">The challenge segment drawn on an aerial of Chamonix: a green loop out of the town and up into the woods, labelled &quot;Chamonix, France&quot; and &quot;2.92KM ~196D+&quot;, with the start marked at &quot;COULOIR CAFÉ&quot;. The clearest statement anywhere that the café was the door onto the challenge.</p>
-    <p class="meta">Atlas · Couloir Base Camp · Compressport · <a href="https://www.compressport.com/inter/en/content/691-utmb-week-spend-the-week-with-compressport" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The challenge segment drawn on an aerial of Chamonix: a green loop out of the town and up into the woods, labelled &quot;Chamonix, France&quot; and &quot;2.92KM ~196D+&quot;, with the start marked at &quot;COULOIR CAFÉ&quot;. The clearest statement anywhere that the café was the door onto the challenge.</p>
+        <p class="meta">Atlas · Couloir Base Camp · Compressport · <a href="https://www.compressport.com/inter/en/content/691-utmb-week-spend-the-week-with-compressport" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/compressport-couloir-base-camp/02-strava-loop.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:House_at_809_East_9th_Austin_Texas_2020.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/House%20at%20809%20East%209th%20Austin%20Texas%202020.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/House%20at%20809%20East%209th%20Austin%20Texas%202020.jpg?width=480" data-cap="A historic timber house at 809 East 9th Street, Austin, Texas. — Larry D. Moore · CC BY 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:House_at_809_East_9th_Austin_Texas_2020.jpg" aria-label="Enlarge: A historic timber house at 809 East 9th Street, Aus…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/House%20at%20809%20East%209th%20Austin%20Texas%202020.jpg?width=480" alt="A historic timber house at 809 East 9th Street, Austin, Texas." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A historic timber house at 809 East 9th Street, Aus…</h3>
     <p class="why">A historic East Austin house: the scale of the rooms a community partner actually has.</p>
-    <p class="shows">A historic timber house at 809 East 9th Street, Austin, Texas.</p>
-    <p class="meta">Wikimedia Commons · Larry D. Moore · CC BY 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:House_at_809_East_9th_Austin_Texas_2020.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A historic timber house at 809 East 9th Street, Austin, Texas.</p>
+        <p class="meta">Wikimedia Commons · Larry D. Moore · CC BY 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:House_at_809_East_9th_Austin_Texas_2020.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/House%20at%20809%20East%209th%20Austin%20Texas%202020.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" data-cap="A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor. — Austin Bouldering Project · designboom" data-src="https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/" aria-label="Enlarge: Austin Bouldering Project">
+    <img src="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" alt="A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Austin Bouldering Project</h3>
     <p class="why">A large Austin venue in an industrial shell: the city's own scale of borrowed room, and a real possible partner type.</p>
-    <p class="shows">A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor.</p>
-    <p class="meta">designboom · Austin Bouldering Project · designboom · <a href="https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A large bouldering gym in Austin, Texas: faceted walls with coloured holds under an industrial roof, matting across the floor.</p>
+        <p class="meta">designboom · Austin Bouldering Project · designboom · <a href="https://www.designboom.com/architecture/austin-bouldering-project-lilianne-steckel-texas-01-26-2016/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2016/01/austin-bouldering-project-lilianne-steckel-texas-designboom-01.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Installation design (6)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.couloirchamonix.com/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" data-cap="Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week. — Couloir Chamonix" data-src="https://www.couloirchamonix.com/" aria-label="Enlarge: Couloir Café itself, from the café's own site">
+    <img src="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" alt="Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Couloir Café itself, from the café's own site</h3>
     <p class="why">A partner's café as the host, photographed by the café — the threshold where the local name comes first.</p>
-    <p class="shows">Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week.</p>
-    <p class="meta">Atlas · Couloir Base Camp · Couloir Chamonix · <a href="https://www.couloirchamonix.com/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Couloir Café itself, from the café's own site: a barista at the machine, shot dark and close. Undated, and it shows the venue in ordinary use — not the Compressport week.</p>
+        <p class="meta">Atlas · Couloir Base Camp · Couloir Chamonix · <a href="https://www.couloirchamonix.com/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/compressport-couloir-base-camp/03-couloir-cafe.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.concretecandy.de/en/kudamm-229-berlin" target="_blank" rel="noreferrer"><img src="../../public/images/cases/zalando-runzone-berlin-2026/01-pop-kudamm-night.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/zalando-runzone-berlin-2026/01-pop-kudamm-night.jpg" data-cap="The venue at dusk: a stacked container structure on Kurfurstendamm with &quot;POP&quot; in neon across its upper floor, traffic streaking past. From the studio that built it; it dates the project 2025, so this is the building rather than the RunZone. — Concrete Candy" data-src="https://www.concretecandy.de/en/kudamm-229-berlin" aria-label="Enlarge: The venue at dusk">
+    <img src="../../public/images/cases/zalando-runzone-berlin-2026/01-pop-kudamm-night.jpg" alt="The venue at dusk: a stacked container structure on Kurfurstendamm with &quot;POP&quot; in neon across its upper floor, traffic streaking past. From the studio that built it; it dates the project 2025, so this is the building rather than the RunZone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The venue at dusk</h3>
     <p class="why">A finale floor: one temporary room holding a city-sized gathering, with the brand in the structure rather than on it.</p>
-    <p class="shows">The venue at dusk: a stacked container structure on Kurfurstendamm with &quot;POP&quot; in neon across its upper floor, traffic streaking past. From the studio that built it; it dates the project 2025, so this is the building rather than the RunZone.</p>
-    <p class="meta">Atlas · Zalando RunZone, Kurfürstendamm · Concrete Candy · <a href="https://www.concretecandy.de/en/kudamm-229-berlin" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The venue at dusk: a stacked container structure on Kurfurstendamm with &quot;POP&quot; in neon across its upper floor, traffic streaking past. From the studio that built it; it dates the project 2025, so this is the building rather than the RunZone.</p>
+        <p class="meta">Atlas · Zalando RunZone, Kurfürstendamm · Concrete Candy · <a href="https://www.concretecandy.de/en/kudamm-229-berlin" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/zalando-runzone-berlin-2026/01-pop-kudamm-night.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/lululemon-record-shop-sydney/04-mantra-wall.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/lululemon-record-shop-sydney/04-mantra-wall.jpg" data-cap="A woman writing at a wall covered in circular record-label stickers, each carrying a handwritten line, a TEMPO magazine open in her other hand. Marked &quot;Image: lululemon&quot; at the source. **Placing this at the Record Shop rather than the Print Shop is an inference** - the page captions it only as Sydney race-week activation - but the record labels and the mantras match this shop's stated idea. — lululemon, via RetailBoss" data-src="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" aria-label="Enlarge: A woman writing at a wall covered in circular recor…">
+    <img src="../../public/images/cases/lululemon-record-shop-sydney/04-mantra-wall.jpg" alt="A woman writing at a wall covered in circular record-label stickers, each carrying a handwritten line, a TEMPO magazine open in her other hand. Marked &quot;Image: lululemon&quot; at the source. **Placing this at the Record Shop rather than the Print Shop is an inference** - the page captions it only as Sydney race-week activation - but the record labels and the mantras match this shop's stated idea." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A woman writing at a wall covered in circular recor…</h3>
     <p class="why">A neighbourhood wall built from what participants wrote, one card at a time across a programme.</p>
-    <p class="shows">A woman writing at a wall covered in circular record-label stickers, each carrying a handwritten line, a TEMPO magazine open in her other hand. Marked &quot;Image: lululemon&quot; at the source. **Placing this at the Record Shop rather than the Print Shop is an inference** - the page captions it only as Sydney race-week activation - but the record labels and the mantras match this shop's stated idea.</p>
-    <p class="meta">Atlas · lululemon Record Shop, Darlinghurst · lululemon, via RetailBoss · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A woman writing at a wall covered in circular record-label stickers, each carrying a handwritten line, a TEMPO magazine open in her other hand. Marked &quot;Image: lululemon&quot; at the source. **Placing this at the Record Shop rather than the Print Shop is an inference** - the page captions it only as Sydney race-week activation - but the record labels and the mantras match this shop's stated idea.</p>
+        <p class="meta">Atlas · lululemon Record Shop, Darlinghurst · lululemon, via RetailBoss · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/lululemon-record-shop-sydney/04-mantra-wall.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" data-cap="A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here. — lululemon (via RetailBoss)" data-src="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" aria-label="Enlarge: A red counter of heat presses with staff printing,…">
+    <img src="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" alt="A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A red counter of heat presses with staff printing,…</h3>
     <p class="why">Local graphics printed on site by staff — the one piece of production that makes a node belong to its city.</p>
-    <p class="shows">A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here.</p>
-    <p class="meta">Atlas · lululemon Print Shop, Pitt Street Mall · lululemon (via RetailBoss) · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A red counter of heat presses with staff printing, shelves of Sydney 2026 graphics behind. Credited &quot;Image: lululemon.&quot;; the article's alt text says only &quot;race-week activation&quot;, and the heat presses are why it is placed here.</p>
+        <p class="meta">Atlas · lululemon Print Shop, Pitt Street Mall · lululemon (via RetailBoss) · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/lululemon-print-shop-sydney/01-print-counter.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Shift Space / Studio Edwards for LOWF</h3>
     <p class="why">A relocatable unit on castors that makes a room out of nothing: the session kit, as a product that already exists.</p>
-    <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
-    <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
+        <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" data-cap="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture. — HXL tool-less modular system / Super Natures · designboom" data-src="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" aria-label="Enlarge: HXL tool-less modular system / Super Natures">
+    <img src="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" alt="A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">HXL tool-less modular system / Super Natures</h3>
     <p class="why">A system that assembles without tools and changes what it is between uses — four weeks, four venues, one van.</p>
-    <p class="shows">A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture.</p>
-    <p class="meta">designboom · HXL tool-less modular system / Super Natures · designboom · <a href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A modular system that assembles without tools, shown reconfigured from an exhibition structure into furniture.</p>
+        <p class="meta">designboom · HXL tool-less modular system / Super Natures · designboom · <a href="https://www.designboom.com/design/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-11-09-2025/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2025/11/hxl-tool-less-modular-system-exhibition-sculpture-adaptable-furniture-super-natures-designboom-1200-1.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Materiality (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" data-cap="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred. — Long Run Labs (newsletter)" data-src="https://longrunlabs.substack.com/p/what-justifies-the-space" aria-label="Enlarge: A timber-floored room of chairs in a circle under p…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A timber-floored room of chairs in a circle under p…</h3>
     <p class="why">A Nike-adjacent community room in a borrowed building: timber, chairs and a wall map, nothing branded structurally.</p>
-    <p class="shows">A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:North_Side_600_Block_East_6th_Street_Austin_Texas_2022.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Side%20600%20Block%20East%206th%20Street%20Austin%20Texas%202022.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Side%20600%20Block%20East%206th%20Street%20Austin%20Texas%202022.jpg?width=480" data-cap="The north side of the 600 block of East 6th Street, Austin, Texas. — Larry D. Moore · CC BY 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:North_Side_600_Block_East_6th_Street_Austin_Texas_2022.jpg" aria-label="Enlarge: The north side of the 600 block of East 6th Street,…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Side%20600%20Block%20East%206th%20Street%20Austin%20Texas%202022.jpg?width=480" alt="The north side of the 600 block of East 6th Street, Austin, Texas." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The north side of the 600 block of East 6th Street,…</h3>
     <p class="why">East 6th Street, Austin: brick, awnings and painted signage — the fabric a node borrows rather than imitates.</p>
-    <p class="shows">The north side of the 600 block of East 6th Street, Austin, Texas.</p>
-    <p class="meta">Wikimedia Commons · Larry D. Moore · CC BY 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:North_Side_600_Block_East_6th_Street_Austin_Texas_2022.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The north side of the 600 block of East 6th Street, Austin, Texas.</p>
+        <p class="meta">Wikimedia Commons · Larry D. Moore · CC BY 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:North_Side_600_Block_East_6th_Street_Austin_Texas_2022.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Side%20600%20Block%20East%206th%20Street%20Austin%20Texas%202022.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_24.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2024.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2024.jpg?width=480" data-cap="An alley off East 6th Street in Austin, Texas, between brick buildings. — boklm · CC0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_24.jpg" aria-label="Enlarge: An alley off East 6th Street in Austin, Texas, betw…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2024.jpg?width=480" alt="An alley off East 6th Street in Austin, Texas, between brick buildings." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">An alley off East 6th Street in Austin, Texas, betw…</h3>
     <p class="why">An alley off East 6th Street: the back-of-house Austin a weekly node is more likely to find than a boulevard.</p>
-    <p class="shows">An alley off East 6th Street in Austin, Texas, between brick buildings.</p>
-    <p class="meta">Wikimedia Commons · boklm · CC0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_24.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">An alley off East 6th Street in Austin, Texas, between brick buildings.</p>
+        <p class="meta">Wikimedia Commons · boklm · CC0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:P01_Austin%2C_Texas_24.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/P01%20Austin%2C%20Texas%2024.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" data-cap="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving. — Former port warehouse, Piraeus / MPNYC · designboom" data-src="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" aria-label="Enlarge: Former port warehouse, Piraeus / MPNYC">
+    <img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Former port warehouse, Piraeus / MPNYC</h3>
     <p class="why">A found building made usable with reclaimed fittings: the finish level a partner venue can actually accept.</p>
-    <p class="shows">A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving.</p>
-    <p class="meta">designboom · Former port warehouse, Piraeus / MPNYC · designboom · <a href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving.</p>
+        <p class="meta">designboom · Former port warehouse, Piraeus / MPNYC · designboom · <a href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Experience journey (7)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer"><img src="../../public/images/cases/amazfit-hub-chamonix/01-industry-night.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/amazfit-hub-chamonix/01-industry-night.jpg" data-cap="An evening gathering on a garden and deck beside a chalet, an Alba Optics flag on the lawn — matching the agency's account of &quot;our Industry Night with Amazfit and Alba Optics at the hub&quot;. Uncaptioned. — Athletic Affair (no photographer credited)" data-src="https://culture.athleticaffair.co/p/monday-break-issue-195" aria-label="Enlarge: An evening gathering on a garden and deck beside a…">
+    <img src="../../public/images/cases/amazfit-hub-chamonix/01-industry-night.jpg" alt="An evening gathering on a garden and deck beside a chalet, an Alba Optics flag on the lawn — matching the agency's account of &quot;our Industry Night with Amazfit and Alba Optics at the hub&quot;. Uncaptioned." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">An evening gathering on a garden and deck beside a…</h3>
     <p class="why">An evening gathering on a deck: the social register a weekly node has to reach without a venue of its own.</p>
-    <p class="shows">An evening gathering on a garden and deck beside a chalet, an Alba Optics flag on the lawn — matching the agency's account of &quot;our Industry Night with Amazfit and Alba Optics at the hub&quot;. Uncaptioned.</p>
-    <p class="meta">Atlas · Amazfit Hub · Athletic Affair (no photographer credited) · <a href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">An evening gathering on a garden and deck beside a chalet, an Alba Optics flag on the lawn — matching the agency's account of &quot;our Industry Night with Amazfit and Alba Optics at the hub&quot;. Uncaptioned.</p>
+        <p class="meta">Atlas · Amazfit Hub · Athletic Affair (no photographer credited) · <a href="https://culture.athleticaffair.co/p/monday-break-issue-195" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/amazfit-hub-chamonix/01-industry-night.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://retailtimes.co.uk/saucony-completes-delivery-of-rush-london-programme-closing-out-marathon-week-with-a-city-wide-series-of-activations/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" data-cap="A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;. — Retail Times (no photographer credited)" data-src="https://retailtimes.co.uk/saucony-completes-delivery-of-rush-london-programme-closing-out-marathon-week-with-a-city-wide-series-of-activations/" aria-label="Enlarge: A group run through the City in black RUSH tops, se…">
+    <img src="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" alt="A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A group run through the City in black RUSH tops, se…</h3>
     <p class="why">A group run leaving from a shop: the simplest node there is, and it needs no installation at all.</p>
-    <p class="shows">A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;.</p>
-    <p class="meta">Atlas · RUSH Delivery Depot, Shoreditch · Retail Times (no photographer credited) · <a href="https://retailtimes.co.uk/saucony-completes-delivery-of-rush-london-programme-closing-out-marathon-week-with-a-city-wide-series-of-activations/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A group run through the City in black RUSH tops, several runners carrying shoeboxes taped with lime &quot;RUSH&quot; tape. The picture is uncaptioned at the source; the same article describes a &quot;BRKEDOFF Delivery Run&quot; with &quot;a surprise broke down delivery truck that left runners having to complete the delivery&quot;.</p>
+        <p class="meta">Atlas · RUSH Delivery Depot, Shoreditch · Retail Times (no photographer credited) · <a href="https://retailtimes.co.uk/saucony-completes-delivery-of-rush-london-programme-closing-out-marathon-week-with-a-city-wide-series-of-activations/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/saucony-rush-delivery-depot-london/02-delivery-run.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-chamonix-2024/06-group-briefing.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-chamonix-2024/06-group-briefing.jpg" data-cap="A crowd in matching blue kit gathered at the door of the brand's shop, listening to a briefing before a run. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: A crowd in matching blue kit gathered at the door o…">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/06-group-briefing.jpg" alt="A crowd in matching blue kit gathered at the door of the brand's shop, listening to a briefing before a run." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A crowd in matching blue kit gathered at the door o…</h3>
     <p class="why">A crowd briefed at a doorway before going out together — the finale's arrival moment, at a human scale.</p>
-    <p class="shows">A crowd in matching blue kit gathered at the door of the brand's shop, listening to a briefing before a run.</p>
-    <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A crowd in matching blue kit gathered at the door of the brand's shop, listening to a briefing before a run.</p>
+        <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-chamonix-2024/06-group-briefing.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/the-north-face-chamonix-2024/07-store-group-photo.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/the-north-face-chamonix-2024/07-store-group-photo.jpg" data-cap="A large group photographed outside the shop, arms up, under a fascia reading THE NORTH FACE. The only frame that clearly shows the permanent store this record pins. — Rheinsport (no photographer credited)" data-src="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" aria-label="Enlarge: A large group photographed outside the shop, arms u…">
+    <img src="../../public/images/cases/the-north-face-chamonix-2024/07-store-group-photo.jpg" alt="A large group photographed outside the shop, arms up, under a fascia reading THE NORTH FACE. The only frame that clearly shows the permanent store this record pins." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A large group photographed outside the shop, arms u…</h3>
     <p class="why">The group photograph that a finale produces, and that a node cannot: proof the four weeks met.</p>
-    <p class="shows">A large group photographed outside the shop, arms up, under a fascia reading THE NORTH FACE. The only frame that clearly shows the permanent store this record pins.</p>
-    <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A large group photographed outside the shop, arms up, under a fascia reading THE NORTH FACE. The only frame that clearly shows the permanent store this record pins.</p>
+        <p class="meta">Atlas · The North Face in Chamonix, 2024 — &quot;The Point Of Difference&quot; · Rheinsport (no photographer credited) · <a href="https://rheinsport.de/en/einzelprojekte/utmb-2024-x-the-north-face-x-rheinsport-2/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/the-north-face-chamonix-2024/07-store-group-photo.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas%2C_April_22%2C_2018_SkySat.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit%20of%20the%20Americas%2C%20April%2022%2C%202018%20SkySat.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit%20of%20the%20Americas%2C%20April%2022%2C%202018%20SkySat.jpg?width=480" data-cap="Satellite view of Circuit of the Americas outside Austin, Texas. — Planet Labs, Inc. · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas%2C_April_22%2C_2018_SkySat.jpg" aria-label="Enlarge: Satellite view of Circuit of the Americas outside A…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit%20of%20the%20Americas%2C%20April%2022%2C%202018%20SkySat.jpg?width=480" alt="Satellite view of Circuit of the Americas outside Austin, Texas." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Satellite view of Circuit of the Americas outside A…</h3>
     <p class="why">The circuit, from the air and at distance — drawn into the board precisely as the thing the programme stays away from.</p>
-    <p class="shows">Satellite view of Circuit of the Americas outside Austin, Texas.</p>
-    <p class="meta">Wikimedia Commons · Planet Labs, Inc. · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas%2C_April_22%2C_2018_SkySat.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Satellite view of Circuit of the Americas outside Austin, Texas.</p>
+        <p class="meta">Wikimedia Commons · Planet Labs, Inc. · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas%2C_April_22%2C_2018_SkySat.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit%20of%20the%20Americas%2C%20April%2022%2C%202018%20SkySat.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" data-cap="A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event. — Umedacho Community Centre / OHArchitecture · Dezeen" data-src="https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/" aria-label="Enlarge: Umedacho Community Centre / OHArchitecture">
+    <img src="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" alt="A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Umedacho Community Centre / OHArchitecture</h3>
     <p class="why">A community hall built so people gather without an event — the quality a node has to reach in somebody else's building.</p>
-    <p class="shows">A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event.</p>
-    <p class="meta">Dezeen · Umedacho Community Centre / OHArchitecture · Dezeen · <a href="https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A public hall wrapped in long cedar counters, glazed to the street, built so that townspeople can gather around one large table without an event.</p>
+        <p class="meta">Dezeen · Umedacho Community Centre / OHArchitecture · Dezeen · <a href="https://www.dezeen.com/2025/02/20/umedacho-community-centre-oharchitecture/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/02/oharchitecture-umedacho-community-centre-japan-hero_dezeen_2364_col_0.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause" target="_blank" rel="noreferrer"><img src="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" data-cap="An essay on long tables as a device for gathering, illustrated with a single long table set outdoors. — The Long Table as a Spatial Protocol · ArchDaily" data-src="https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause" aria-label="Enlarge: The Long Table as a Spatial Protocol">
+    <img src="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" alt="An essay on long tables as a device for gathering, illustrated with a single long table set outdoors." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Long Table as a Spatial Protocol</h3>
     <p class="why">The long table as the one object that makes a borrowed room into a gathering — the cheapest possible node.</p>
-    <p class="shows">An essay on long tables as a device for gathering, illustrated with a single long table set outdoors.</p>
-    <p class="meta">ArchDaily · The Long Table as a Spatial Protocol · ArchDaily · <a href="https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">An essay on long tables as a device for gathering, illustrated with a single long table set outdoors.</p>
+        <p class="meta">ArchDaily · The Long Table as a Spatial Protocol · ArchDaily · <a href="https://www.archdaily.com/1037477/the-long-table-as-a-spatial-protocol-designing-conditions-for-gathering-and-pause" target="_blank" rel="noreferrer">source page</a> · <a href="https://images.adsttc.com/media/images/695a/552b/07c3/d101/89dc/ace4/large_jpg/the-long-table-as-a-spatial-protocol_12.jpg?1767527730" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Art direction (4)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week/01-womens-cadi-guinguette.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week/01-womens-cadi-guinguette.jpg" data-cap="The card for the week's first session: &quot;Women's Cadi shoe test &amp; talks with Emelie Forsberg, Joyce Njeru &amp; Lucille&quot;, over runners on a rocky slope, printed &quot;Monday | 24 August | 15:00-17:00 / Location: La Guinguette&quot;. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: The card for the week's first session">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/01-womens-cadi-guinguette.jpg" alt="The card for the week's first session: &quot;Women's Cadi shoe test &amp; talks with Emelie Forsberg, Joyce Njeru &amp; Lucille&quot;, over runners on a rocky slope, printed &quot;Monday | 24 August | 15:00-17:00 / Location: La Guinguette&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The card for the week's first session</h3>
     <p class="why">One node published as a dated card naming its host and its hour: the unit a four-week programme is built from.</p>
-    <p class="shows">The card for the week's first session: &quot;Women's Cadi shoe test &amp; talks with Emelie Forsberg, Joyce Njeru &amp; Lucille&quot;, over runners on a rocky slope, printed &quot;Monday | 24 August | 15:00-17:00 / Location: La Guinguette&quot;.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The card for the week's first session: &quot;Women's Cadi shoe test &amp; talks with Emelie Forsberg, Joyce Njeru &amp; Lucille&quot;, over runners on a rocky slope, printed &quot;Monday | 24 August | 15:00-17:00 / Location: La Guinguette&quot;.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week/01-womens-cadi-guinguette.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week/02-julbo-arcus.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week/02-julbo-arcus.jpg" data-cap="&quot;NNormal shoes &amp; Julbo sunglasses test with Lucille Germain&quot;, over a runner in wraparound sunglasses, printed &quot;Tuesday | 25 August | 09:00-11:30 / Location: Arcus Coffee&quot;. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: &quot;NNormal shoes &amp; Julbo sunglasses test with Lucille…">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/02-julbo-arcus.jpg" alt="&quot;NNormal shoes &amp; Julbo sunglasses test with Lucille Germain&quot;, over a runner in wraparound sunglasses, printed &quot;Tuesday | 25 August | 09:00-11:30 / Location: Arcus Coffee&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">&quot;NNormal shoes &amp; Julbo sunglasses test with Lucille…</h3>
     <p class="why">A second node card in the same system — the local partner named, the brand small.</p>
-    <p class="shows">&quot;NNormal shoes &amp; Julbo sunglasses test with Lucille Germain&quot;, over a runner in wraparound sunglasses, printed &quot;Tuesday | 25 August | 09:00-11:30 / Location: Arcus Coffee&quot;.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">&quot;NNormal shoes &amp; Julbo sunglasses test with Lucille Germain&quot;, over a runner in wraparound sunglasses, printed &quot;Tuesday | 25 August | 09:00-11:30 / Location: Arcus Coffee&quot;.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week/02-julbo-arcus.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer"><img src="../../public/images/cases/nnormal-chamonix-race-week/06-trail-keepers-mbc.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/nnormal-chamonix-race-week/06-trail-keepers-mbc.jpg" data-cap="&quot;Trail Keepers - film premiere and roundtable&quot;, over a green forest path, printed &quot;Thursday | 27 August | 15:00-17:00 / Location: MBC Chamonix&quot;. — NNormal" data-src="https://www.eventbrite.com/o/nnormal-118270620681" aria-label="Enlarge: &quot;Trail Keepers - film premiere and roundtable&quot;, ove…">
+    <img src="../../public/images/cases/nnormal-chamonix-race-week/06-trail-keepers-mbc.jpg" alt="&quot;Trail Keepers - film premiere and roundtable&quot;, over a green forest path, printed &quot;Thursday | 27 August | 15:00-17:00 / Location: MBC Chamonix&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">&quot;Trail Keepers - film premiere and roundtable&quot;, ove…</h3>
     <p class="why">A film-and-roundtable evening card: a node that is a conversation, not a product demo.</p>
-    <p class="shows">&quot;Trail Keepers - film premiere and roundtable&quot;, over a green forest path, printed &quot;Thursday | 27 August | 15:00-17:00 / Location: MBC Chamonix&quot;.</p>
-    <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">&quot;Trail Keepers - film premiere and roundtable&quot;, over a green forest path, printed &quot;Thursday | 27 August | 15:00-17:00 / Location: MBC Chamonix&quot;.</p>
+        <p class="meta">Atlas · NNormal's race week across Chamonix · NNormal · <a href="https://www.eventbrite.com/o/nnormal-118270620681" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/nnormal-chamonix-race-week/06-trail-keepers-mbc.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/04-two-locations.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/04-two-locations.jpg" data-cap="rabbit's own locator graphic, naming both halves of the week side by side: &quot;Vendor Village Chalet&quot; over a photograph of a chalet on a roundabout, and &quot;rabbit Clubhouse at the Hotel Le Faucigny&quot; over a photograph of the hotel's terrace, each with a map pin. — rabbit" data-src="https://www.runinrabbit.com/pages/rabbit-in-chamonix" aria-label="Enlarge: Rabbit's own locator graphic, naming both halves of…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/04-two-locations.jpg" alt="rabbit's own locator graphic, naming both halves of the week side by side: &quot;Vendor Village Chalet&quot; over a photograph of a chalet on a roundabout, and &quot;rabbit Clubhouse at the Hotel Le Faucigny&quot; over a photograph of the hotel's terrace, each with a map pin." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Rabbit's own locator graphic, naming both halves of…</h3>
     <p class="why">A brand's own locator graphic naming two separate venues in one week — how a distributed programme is explained to a visitor.</p>
-    <p class="shows">rabbit's own locator graphic, naming both halves of the week side by side: &quot;Vendor Village Chalet&quot; over a photograph of a chalet on a roundabout, and &quot;rabbit Clubhouse at the Hotel Le Faucigny&quot; over a photograph of the hotel's terrace, each with a map pin.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · rabbit · <a href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">rabbit's own locator graphic, naming both halves of the week side by side: &quot;Vendor Village Chalet&quot; over a photograph of a chalet on a roundabout, and &quot;rabbit Clubhouse at the Hotel Le Faucigny&quot; over a photograph of the hotel's terrace, each with a map pin.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · rabbit · <a href="https://www.runinrabbit.com/pages/rabbit-in-chamonix" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/04-two-locations.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div>
   <h2>Found and not adopted (1)</h2><ul class="rejected"><li><strong>s01-5-rej-1</strong> — Commons holds the Circuit of the Americas logo as a public-domain SVG. The case assumes no COTA marks or access, and a logo on the board is the quickest way for a reader to assume otherwise. The aerial was kept instead, because it shows distance rather than association.</li></ul>
   <h2>What this board is</h2>

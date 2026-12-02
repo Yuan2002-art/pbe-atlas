@@ -104,6 +104,29 @@ root and open the board over http — the boards reference
 python -m http.server 8099
 ```
 
+### The board layout
+
+An editorial, image-led card grid. Four columns on a desk, three on a
+tablet, two on a phone, one gutter value at every width so the card edges
+line up down the page.
+
+- **The plate is 4:5 portrait.** Square is the secondary shape, used for a
+  direction's reference strip; 9:16 is there for a picture that is
+  genuinely that tall. A reference can name its own with `ratio`.
+- **The picture is above its text, never beside it.** The card carries a
+  concise title and two or three lines on relevance; the full caption, the
+  publisher, the credit, the source link and the rights line are in the
+  disclosure underneath. Nothing was deleted to get the card short — it
+  moved.
+- **Nothing is stretched.** The plate crops with `object-fit: cover`, and
+  the uncropped original opens in a lightbox from the plate itself, with
+  its credit and a link to the source page.
+
+The earlier layout was a row of wide, shallow thumbnails with paragraphs
+beside them, which reads as a bibliography with pictures attached. A
+moodboard is looked at before it is read, and the layout has to let that
+happen.
+
 ### What the build refuses
 
 - a reference in no tier, or in two

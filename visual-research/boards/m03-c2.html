@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1400px;margin:0 auto;padding:28px 24px 80px}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 80px}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font-weight:500}
 .eyebrow,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;
  letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -15,19 +15,76 @@ h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:.2em 0 .1em;font
 .look li{font-size:12px;border:1px solid var(--rule);border-radius:2px;padding:3px 8px;background:#fff}
 h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-monospace,monospace;
  color:var(--pencil);margin:40px 0 12px;border-top:1px solid var(--rule);padding-top:12px;font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;display:flex;flex-direction:column}
-.plate{aspect-ratio:4/3;background:#e8e6e0;display:block;position:relative}
+
+/* ---- The grid -------------------------------------------------------------
+   Two columns on a phone, three on a tablet, four on a desk. The column
+   count is declared rather than left to auto-fill, because auto-fill picks
+   it from a minimum width and a moodboard that collapses to one wide
+   column on a narrow screen is the layout this replaced. One gutter value
+   at every width, so card edges line up down the page. */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:#fff;border:1px solid var(--rule);border-radius:3px;overflow:hidden;
+ display:flex;flex-direction:column;margin:0}
+
+/* 4:5 is the primary plate; square is the secondary, used where a set
+   supports rather than leads; 9:16 is there for pictures that are
+   genuinely that tall. Nothing is stretched — the plate crops with
+   object-fit, and the uncropped original is one click away. */
+.plate{aspect-ratio:4/5;background:#e8e6e0;display:block;position:relative;
+ border:0;padding:0;width:100%;cursor:zoom-in}
+.plate--square{aspect-ratio:1/1}
+.plate--tall{aspect-ratio:9/16}
 .plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate--none{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;
- background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
-.body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;
- text-transform:uppercase;padding:2px 6px;border-radius:2px}
+ cursor:default;background:repeating-linear-gradient(45deg,#efede7,#efede7 6px,#e6e4de 6px,#e6e4de 12px)}
+.plate__zoom{position:absolute;right:6px;bottom:6px;background:rgba(23,23,22,.76);color:#fff;
+ font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+ padding:3px 6px;border-radius:2px;opacity:0;transition:opacity .12s}
+.card:hover .plate__zoom,.plate:focus-visible .plate__zoom{opacity:1}
+
+/* Text under the picture, never beside it, and short. Everything the
+   register holds is still here — one disclosure away, not deleted. */
+.body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-size:13.5px;line-height:1.25;margin:0;font-weight:500;letter-spacing:-.01em}
+.why{font-size:12px;line-height:1.4;color:var(--pencil);margin:0;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tier{display:inline-block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.11em;
+ text-transform:uppercase;padding:2px 5px;border-radius:2px;align-self:flex-start}
 .tier--atlas{background:var(--ink);color:#fff}
 .tier--commons{background:var(--signal);color:var(--ink)}
 .tier--pointer{background:#fff;color:var(--pencil);border:1px dashed var(--pencil)}
 .tier--external{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.more{margin-top:auto;border-top:1px solid var(--rule);padding-top:6px}
+.more>summary{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.11em;
+ text-transform:uppercase;color:var(--pencil);cursor:pointer;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:" +"}
+.more[open]>summary::after{content:" \2013"}
+.more__in{display:grid;gap:5px;padding-top:6px}
+.shows{font-size:11.5px;color:var(--pencil);line-height:1.45;margin:0}
+.meta{font-size:10.5px;color:var(--pencil);line-height:1.45;word-break:break-word;margin:0}
+.meta a{color:var(--pencil)}
+.rights{font-size:10px;color:var(--pencil);line-height:1.45;margin:0}
+.no{color:#a33}
+
+/* ---- The lightbox ---------------------------------------------------------
+   object-fit:contain, because the whole point of it is the uncropped
+   picture. The card crops to keep the grid even; this is where the full
+   frame lives, with its credit and a link to where it came from. */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.lb::backdrop{background:rgba(23,23,22,.9)}
+.lb__fig{margin:0;display:grid;gap:10px;justify-items:center}
+.lb__fig img{max-width:92vw;max-height:78vh;object-fit:contain;background:#fff;display:block}
+.lb__cap{color:#f4f3ef;font-size:12.5px;line-height:1.55;max-width:84ch;text-align:center}
+.lb__cap a{color:#f4f3ef}
+.lb__x{position:fixed;top:14px;right:16px;background:#fff;border:0;border-radius:2px;
+ font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+ padding:6px 10px;cursor:pointer}
+
+/* ---- Directions ---------------------------------------------------------- */
 .dirs{display:grid;gap:18px;margin:22px 0 0}
 @media(min-width:900px){.dirs{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}}
 .dir{background:#fff;border:1px solid var(--rule);border-radius:3px;padding:16px 16px 14px}
@@ -37,16 +94,15 @@ h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:ui-m
 .dir dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px;line-height:1.45}
 .dir dt{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--pencil);padding-top:2px}
 .dir dd{margin:0}
-.dir__strip{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
-.dir__strip img{width:70px;height:52px;object-fit:cover;border:1px solid var(--rule)}
-.dir__strip span{width:70px;height:52px;border:1px dashed var(--pencil);display:block}
+/* The strip was a row of 70x52 thumbnails — wide, shallow and the shape
+   this round was asked to stop using. Squares now, on a grid that lines up
+   with the card grid above it, and each one opens the same lightbox. */
+.dir__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:12px}
+@media(min-width:540px){.dir__strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dir__strip .plate{aspect-ratio:1/1;border:1px solid var(--rule)}
+.dir__strip .plate--none{border-style:dashed}
+
 .tagstrip{font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.1em;color:var(--pencil);text-transform:uppercase}
-.why{font-size:13.5px;line-height:1.45}
-.shows{font-size:12px;color:var(--pencil);line-height:1.45}
-.meta{font-size:11px;color:var(--pencil);margin-top:auto;line-height:1.45;word-break:break-word}
-.meta a{color:var(--pencil)}
-.rights{font-size:10.5px;color:var(--pencil);border-top:1px solid var(--rule);padding-top:5px}
-.no{color:#a33}
 .counts{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 0;font-size:12.5px;color:var(--pencil)}
 .rejected{max-width:80ch;font-size:12.5px;color:var(--pencil)}
 .rejected li{margin:.4em 0}
@@ -56,6 +112,23 @@ th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-t
 a.plain{color:var(--ink)}
 .note{max-width:76ch;font-size:13px;color:var(--pencil)}
 </style>
+<dialog class="lb" id="lb">
+  <form method="dialog"><button class="lb__x" value="close">Close</button></form>
+  <figure class="lb__fig"><img id="lb-img" src="" alt=""><figcaption class="lb__cap" id="lb-cap"></figcaption></figure>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'),i=document.getElementById('lb-img'),c=document.getElementById('lb-cap');
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plate[data-full]'); if(!b) return;
+    i.src=b.dataset.full; i.alt=b.getAttribute('aria-label')||'';
+    var s=b.dataset.src;
+    c.innerHTML=(b.dataset.cap||'')+(s?' · <a href="'+s+'" target="_blank" rel="noreferrer">source page</a>':'');
+    d.showModal();
+  });
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
 <div class="wrap">
   <p class="eyebrow">TLR visual research · Model 03 · Arc'teryx · climbing · M03-C2</p>
   <h1>Care &amp; Conditions</h1>
@@ -74,294 +147,588 @@ a.plain{color:var(--ink)}
       <h3 class="dir__name">Repair Table</h3>
       <p class="dir__premise">One pool of light over one bench: the work is small, precise and slow, and the room arranges itself around watching it.</p>
       <dl><dt>Material</dt><dd>Hardwood bench top, brass-topped pins, leather, steel thread spools, a felt mat.</dd><dt>Colour</dt><dd>Deep warm brown and black, with the thread colours the only brightness in the room.</dd><dt>Light</dt><dd>A single low pendant over the bench, nothing else above waist height. The rest is a dark room.</dd><dt>Furniture</dt><dd>A jeweller's-bench profile — a cut-out for the body, tools racked at eye level — with a shared table behind.</dd><dt>Product</dt><dd>Garments held open under the light, pinned, with the damage facing the room.</dd><dt>People</dt><dd>One person working, four watching, close enough to talk without raising a voice.</dd><dt>Photography</dt><dd>Tight, warm, hands and thread. The watchers only ever in soft focus.</dd><dt>Graphics</dt><dd>A hand-written repair card per item. Numbers, not names.</dd></dl>
-      <div class="dir__strip"><img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="" loading="lazy" title="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa."><img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="" loading="lazy" title="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows."><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy" title="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone."><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy" title="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material."><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" alt="" loading="lazy" title="The working bench of a goldsmith in Cologne, tools racked above and across the bench top."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" data-cap="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa. — Circulation Retail and Repair Workshop / DDAA · ArchDaily" data-src="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" aria-label="Enlarge: Circulation Retail and Repair Workshop / DDAA">
+    <img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" data-cap="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows. — Malbon golf store, Carmel / 22RE · Dezeen" data-src="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" aria-label="Enlarge: Malbon golf store, Carmel / 22RE">
+    <img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" data-cap="The working bench of a goldsmith in Cologne, tools racked above and across the bench top. — Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch.JPG" aria-label="Enlarge: The working bench of a goldsmith in Cologne, tools…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" alt="The working bench of a goldsmith in Cologne, tools racked above and across the bench top." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section><section class="dir">
       <p class="dir__id">Direction B</p>
       <h3 class="dir__name">Laundry</h3>
       <p class="dir__premise">The room is a service, not a showcase: a drop-off shelf, labelled bags, a visible queue of work, and a collection point at the end.</p>
       <dl><dt>Material</dt><dd>White tile, galvanised shelving, canvas bags, laminated card, stainless rails.</dd><dt>Colour</dt><dd>Clinical white and zinc with one tag colour that marks the stage a job is at.</dd><dt>Light</dt><dd>Even and bright throughout. Nothing is spotlit, including the work.</dd><dt>Furniture</dt><dd>A long shelf of numbered bags, a work counter, a collection rail. All of it reads as process.</dd><dt>Product</dt><dd>Bagged and tagged, hung in order of arrival — the queue is the display.</dd><dt>People</dt><dd>People drop off and come back. The social part happens at the shared table, not the bench.</dd><dt>Photography</dt><dd>Flat, documentary, the whole shelf in one frame. Labels legible.</dd><dt>Graphics</dt><dd>A numbered ticket system. Signage that is instructional rather than editorial.</dd></dl>
-      <div class="dir__strip"><img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="" loading="lazy" title="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving."><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy" title="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room."><span title="Coverage of a bespoke making service introduced inside an existing furniture store."></span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" alt="" loading="lazy" title="A shoe repair shopfront on Victoria Road, signage above the window."><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" alt="" loading="lazy" title="A cobbler repairing a boot at a street workstation."></div>
+      <div class="dir__strip"><button type="button" class="plate plate--square" data-full="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" data-cap="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving. — Former port warehouse, Piraeus / MPNYC · designboom" data-src="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" aria-label="Enlarge: Former port warehouse, Piraeus / MPNYC">
+    <img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><span class="plate plate--square plate--none"><span class="mono">Not reproduced<br>source only</span></span><button type="button" class="plate plate--square" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" data-cap="A shoe repair shopfront on Victoria Road, signage above the window. — Betty Longbottom · CC BY-SA 2.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Butterfields_Shoe_Repairs_-_Victoria_Road_-_geograph.org.uk_-_1844547.jpg" aria-label="Enlarge: A shoe repair shopfront on Victoria Road, signage a…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" alt="A shoe repair shopfront on Victoria Road, signage above the window." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button><button type="button" class="plate plate--square" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" data-cap="A cobbler repairing a boot at a street workstation. — Sir Amugi · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:A_Cobbler_mending_a_boot_in_Northern_Ghana_01.jpg" aria-label="Enlarge: A cobbler repairing a boot at a street workstation">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" alt="A cobbler repairing a boot at a street workstation." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button></div>
     </section></div>
   <p class="counts"><span>31 references</span><span>11 from the Atlas</span><span>10 licensed</span><span>6 external, shown not stored</span><span>4 source-only</span></p>
   <h2>Case hero imagery (3)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer"><img src="../../public/images/cases/i-run-home-of-mountains/02-workshop.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/i-run-home-of-mountains/02-workshop.jpg" data-cap="A customisation workshop: people at a table of sewing machines, thread and cut fabric. Undated on the brand's page, like the others. — i-Run" data-src="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" aria-label="Enlarge: A customisation workshop">
+    <img src="../../public/images/cases/i-run-home-of-mountains/02-workshop.jpg" alt="A customisation workshop: people at a table of sewing machines, thread and cut fabric. Undated on the brand's page, like the others." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A customisation workshop</h3>
     <p class="why">A repair workshop staffed and open to a room: machines, thread and cut material, with people standing around the work.</p>
-    <p class="shows">A customisation workshop: people at a table of sewing machines, thread and cut fabric. Undated on the brand's page, like the others.</p>
-    <p class="meta">Atlas · The Home of Mountains · i-Run · <a href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A customisation workshop: people at a table of sewing machines, thread and cut fabric. Undated on the brand's page, like the others.</p>
+        <p class="meta">Atlas · The Home of Mountains · i-Run · <a href="https://www.i-run.fr/entreprise/evenements-partenaires/the-home-of-mountains.html" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/i-run-home-of-mountains/02-workshop.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch.JPG" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" data-cap="The working bench of a goldsmith in Cologne, tools racked above and across the bench top. — Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch.JPG" aria-label="Enlarge: The working bench of a goldsmith in Cologne, tools…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" alt="The working bench of a goldsmith in Cologne, tools racked above and across the bench top." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The working bench of a goldsmith in Cologne, tools…</h3>
     <p class="why">A jeweller's bench with a task light over it and tools racked within reach: the clearest existing picture of this case's centre.</p>
-    <p class="shows">The working bench of a goldsmith in Cologne, tools racked above and across the bench top.</p>
-    <p class="meta">Wikimedia Commons · Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch.JPG" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">The working bench of a goldsmith in Cologne, tools racked above and across the bench top.</p>
+        <p class="meta">Wikimedia Commons · Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch.JPG" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch.JPG?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer"><img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+  <button type="button" class="plate" data-full="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" data-cap="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa. — Circulation Retail and Repair Workshop / DDAA · ArchDaily" data-src="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" aria-label="Enlarge: Circulation Retail and Repair Workshop / DDAA">
+    <img src="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" alt="A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Circulation Retail and Repair Workshop / DDAA</h3>
     <p class="why">A semi-basement rebuilt as a shop that repairs and resells: open racking, working surfaces, bare concrete. The closest built answer to this case anywhere.</p>
-    <p class="shows">A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa.</p>
-    <p class="meta">ArchDaily · Circulation Retail and Repair Workshop / DDAA · ArchDaily · <a href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+        <p class="shows">A semi-basement in Shibuya converted into a shop that repairs and resells products: open racking, work surfaces and bare concrete. Photographs by Kenta Hasegawa.</p>
+        <p class="meta">ArchDaily · Circulation Retail and Repair Workshop / DDAA · ArchDaily · <a href="https://www.archdaily.com/1023988/circulation-retail-and-repair-workshop-ddaa" target="_blank" rel="noreferrer">source page</a> · <a href="https://images.adsttc.com/media/images/6744/713c/905e/7e01/88f3/c301/large_jpg/circulation-retail-and-repair-workshop-ddaa_6.jpg?1732538705" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Product visualisation (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:A_carabiner_(mummy_clip)_with_a_broken_pin.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20carabiner%20(mummy%20clip)%20with%20a%20broken%20pin.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/A%20carabiner%20(mummy%20clip)%20with%20a%20broken%20pin.jpg?width=480" data-cap="A climbing carabiner with a broken pin. — Sima shimony · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:A_carabiner_(mummy_clip)_with_a_broken_pin.jpg" aria-label="Enlarge: A climbing carabiner with a broken pin">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20carabiner%20(mummy%20clip)%20with%20a%20broken%20pin.jpg?width=480" alt="A climbing carabiner with a broken pin." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A climbing carabiner with a broken pin</h3>
     <p class="why">A carabiner with a broken pin, photographed plainly. Worn gear shown honestly is this case's whole teaching material.</p>
-    <p class="shows">A climbing carabiner with a broken pin.</p>
-    <p class="meta">Wikimedia Commons · Sima shimony · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:A_carabiner_(mummy_clip)_with_a_broken_pin.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A climbing carabiner with a broken pin.</p>
+        <p class="meta">Wikimedia Commons · Sima shimony · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:A_carabiner_(mummy_clip)_with_a_broken_pin.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/A%20carabiner%20(mummy%20clip)%20with%20a%20broken%20pin.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Baudrier.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baudrier.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Baudrier.jpg?width=480" data-cap="A climbing harness laid out flat, waist belt and leg loops visible. — Savant-fou · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Baudrier.jpg" aria-label="Enlarge: A climbing harness laid out flat, waist belt and le…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baudrier.jpg?width=480" alt="A climbing harness laid out flat, waist belt and leg loops visible." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A climbing harness laid out flat, waist belt and le…</h3>
     <p class="why">The inspection subject itself, laid flat: a harness is mostly webbing and stitching, which is what a bench can actually assess.</p>
-    <p class="shows">A climbing harness laid out flat, waist belt and leg loops visible.</p>
-    <p class="meta">Wikimedia Commons · Savant-fou · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Baudrier.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A climbing harness laid out flat, waist belt and leg loops visible.</p>
+        <p class="meta">Wikimedia Commons · Savant-fou · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Baudrier.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Baudrier.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Design hypotheses (1)</h2><div class="grid"><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">The brand's published list of in-store and centre r…</h3>
     <p class="why">The brand's own repair scope: what a bench may promise on the day and what has to be referred on. The Referral Point's content.</p>
-    <p class="shows">The brand's published list of in-store and centre repairs.</p>
-    <p class="meta">Arc'teryx · Arc'teryx · <a href="https://arcteryx.com/rebird/repair/repair-services" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">The brand's published list of in-store and centre repairs.</p>
+        <p class="meta">Arc'teryx · Arc'teryx · <a href="https://arcteryx.com/rebird/repair/repair-services" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Spatial layout (6)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" data-cap="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred. — Long Run Labs (newsletter)" data-src="https://longrunlabs.substack.com/p/what-justifies-the-space" aria-label="Enlarge: A timber-floored room of chairs in a circle under p…">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" alt="A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A timber-floored room of chairs in a circle under p…</h3>
     <p class="why">Chairs in a circle under pendant lamps in a borrowed room — gathering made from furniture and light only.</p>
-    <p class="shows">A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A timber-floored room of chairs in a circle under pendant lamps, a Chamonix-Mont-Blanc map on the wall. Uncaptioned; placed after the author's account of an industry night at the clubhouse, so the room is inferred.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · Long Run Labs (newsletter) · <a href="https://longrunlabs.substack.com/p/what-justifies-the-space" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/03-interior.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer"><img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" data-cap="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;. — Enduraw" data-src="https://enduraw.co/endurawperformancecenter" aria-label="Enlarge: The double-height living and recovery hall">
+    <img src="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" alt="The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The double-height living and recovery hall</h3>
     <p class="why">A double-height room in an existing stone building with the equipment free-standing in it: a transportable programme's host.</p>
-    <p class="shows">The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;.</p>
-    <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The double-height living and recovery hall — stone piers, a timber mezzanine with a log-stack balustrade, windows onto the valley, and a Compex stand reading &quot;Préparation, Récupération, Anti-douleur&quot;.</p>
+        <p class="meta">Atlas · Enduraw Performance Center · Enduraw · <a href="https://enduraw.co/endurawperformancecenter" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/enduraw-performance-center/02-recovery.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:007_Diamond_workshop_in_Amsterdam.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/007%20Diamond%20workshop%20in%20Amsterdam.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/007%20Diamond%20workshop%20in%20Amsterdam.jpg?width=480" data-cap="A diamond workshop in Amsterdam, benches in a row under lights. — Marek Ślusarczyk (Tupungato) · CC BY 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:007_Diamond_workshop_in_Amsterdam.jpg" aria-label="Enlarge: A diamond workshop in Amsterdam, benches in a row u…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/007%20Diamond%20workshop%20in%20Amsterdam.jpg?width=480" alt="A diamond workshop in Amsterdam, benches in a row under lights." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A diamond workshop in Amsterdam, benches in a row u…</h3>
     <p class="why">A workshop with several benches in a row under task lights — the expanded version, if the programme ever needs one.</p>
-    <p class="shows">A diamond workshop in Amsterdam, benches in a row under lights.</p>
-    <p class="meta">Wikimedia Commons · Marek Ślusarczyk (Tupungato) · CC BY 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:007_Diamond_workshop_in_Amsterdam.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A diamond workshop in Amsterdam, benches in a row under lights.</p>
+        <p class="meta">Wikimedia Commons · Marek Ślusarczyk (Tupungato) · CC BY 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:007_Diamond_workshop_in_Amsterdam.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/007%20Diamond%20workshop%20in%20Amsterdam.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Butterfields_Shoe_Repairs_-_Victoria_Road_-_geograph.org.uk_-_1844547.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" data-cap="A shoe repair shopfront on Victoria Road, signage above the window. — Betty Longbottom · CC BY-SA 2.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Butterfields_Shoe_Repairs_-_Victoria_Road_-_geograph.org.uk_-_1844547.jpg" aria-label="Enlarge: A shoe repair shopfront on Victoria Road, signage a…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" alt="A shoe repair shopfront on Victoria Road, signage above the window." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A shoe repair shopfront on Victoria Road, signage a…</h3>
     <p class="why">A shoe-repair shopfront: the drop-off and collection relationship, in its oldest and plainest form.</p>
-    <p class="shows">A shoe repair shopfront on Victoria Road, signage above the window.</p>
-    <p class="meta">Wikimedia Commons · Betty Longbottom · CC BY-SA 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Butterfields_Shoe_Repairs_-_Victoria_Road_-_geograph.org.uk_-_1844547.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A shoe repair shopfront on Victoria Road, signage above the window.</p>
+        <p class="meta">Wikimedia Commons · Betty Longbottom · CC BY-SA 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Butterfields_Shoe_Repairs_-_Victoria_Road_-_geograph.org.uk_-_1844547.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Butterfields%20Shoe%20Repairs%20-%20Victoria%20Road%20-%20geograph.org.uk%20-%201844547.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">Published photography of a service centre's counter…</h3>
     <p class="why">An architectural account of a ReBIRD centre: an open counter format where the repair and washing are visible. The adjacency this case argues for.</p>
-    <p class="shows">Published photography of a service centre's counter, workshop and surrounding structures.</p>
-    <p class="meta">Interior Design · Interior Design · <a href="https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">Published photography of a service centre's counter, workshop and surrounding structures.</p>
+        <p class="meta">Interior Design · Interior Design · <a href="https://interiordesign.net/projects/arcteryx-rebird-service-center-jilin-city-china/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" data-cap="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows. — Malbon golf store, Carmel / 22RE · Dezeen" data-src="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" aria-label="Enlarge: Malbon golf store, Carmel / 22RE">
+    <img src="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" alt="A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Malbon golf store, Carmel / 22RE</h3>
     <p class="why">The service point set in a central booth so the work is visible from both windows — the adjacency this case argues for.</p>
-    <p class="shows">A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows.</p>
-    <p class="meta">Dezeen · Malbon golf store, Carmel / 22RE · Dezeen · <a href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A small sports-apparel shop with terracotta tiled floors, scalloped walls and the service counter set in a central, partly enclosed booth so the room reads from both windows.</p>
+        <p class="meta">Dezeen · Malbon golf store, Carmel / 22RE · Dezeen · <a href="https://www.dezeen.com/2025/03/30/malbon-carmel-golf-store-22re/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/03/malbon-golf-carmel_22re_dezeen_hero1.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Installation design (7)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer"><img src="../../public/images/cases/tracksmith-tokyo-2025/03-chain-stitching.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/tracksmith-tokyo-2025/03-chain-stitching.jpg" data-cap="A chain-stitcher at work on a navy hoodie under a lamp. Caption: 「セレクト バイ ベイクルーズ」では、フーディーにチェーンステッチで刺しゅうを入れてカスタマイズするサービスも実施 — hoodies were customised with chain-stitch embroidery. — WWD Japan" data-src="https://www.wwdjapan.com/articles/2046849" aria-label="Enlarge: A chain-stitcher at work on a navy hoodie under a lamp">
+    <img src="../../public/images/cases/tracksmith-tokyo-2025/03-chain-stitching.jpg" alt="A chain-stitcher at work on a navy hoodie under a lamp. Caption: 「セレクト バイ ベイクルーズ」では、フーディーにチェーンステッチで刺しゅうを入れてカスタマイズするサービスも実施 — hoodies were customised with chain-stitch embroidery." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A chain-stitcher at work on a navy hoodie under a lamp</h3>
     <p class="why">One machine, one lamp, one person: the smallest bench that still draws an audience in a public room.</p>
-    <p class="shows">A chain-stitcher at work on a navy hoodie under a lamp. Caption: 「セレクト バイ ベイクルーズ」では、フーディーにチェーンステッチで刺しゅうを入れてカスタマイズするサービスも実施 — hoodies were customised with chain-stitch embroidery.</p>
-    <p class="meta">Atlas · Tracksmith at SELECT by BAYCREW'S, Toranomon Hills · WWD Japan · <a href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A chain-stitcher at work on a navy hoodie under a lamp. Caption: 「セレクト バイ ベイクルーズ」では、フーディーにチェーンステッチで刺しゅうを入れてカスタマイズするサービスも実施 — hoodies were customised with chain-stitch embroidery.</p>
+        <p class="meta">Atlas · Tracksmith at SELECT by BAYCREW'S, Toranomon Hills · WWD Japan · <a href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/tracksmith-tokyo-2025/03-chain-stitching.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer"><img src="../../public/images/cases/tracksmith-tokyo-2025/05-patch-baskets.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/tracksmith-tokyo-2025/05-patch-baskets.jpg" data-cap="Stacking baskets of embroidered patches on a steel counter - &quot;Chicago&quot; in red at the back, &quot;TYO '25&quot; in purple at the front. The caption explains that the nearest is the Tokyo Marathon patch and that others exist for the other majors. — WWD Japan" data-src="https://www.wwdjapan.com/articles/2046849" aria-label="Enlarge: Stacking baskets of embroidered patches on a steel…">
+    <img src="../../public/images/cases/tracksmith-tokyo-2025/05-patch-baskets.jpg" alt="Stacking baskets of embroidered patches on a steel counter - &quot;Chicago&quot; in red at the back, &quot;TYO '25&quot; in purple at the front. The caption explains that the nearest is the Tokyo Marathon patch and that others exist for the other majors." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Stacking baskets of embroidered patches on a steel…</h3>
     <p class="why">Small parts kept in open stacking baskets on a steel counter — the Care Station's storage problem, solved in public.</p>
-    <p class="shows">Stacking baskets of embroidered patches on a steel counter - &quot;Chicago&quot; in red at the back, &quot;TYO '25&quot; in purple at the front. The caption explains that the nearest is the Tokyo Marathon patch and that others exist for the other majors.</p>
-    <p class="meta">Atlas · Tracksmith at SELECT by BAYCREW'S, Toranomon Hills · WWD Japan · <a href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">Stacking baskets of embroidered patches on a steel counter - &quot;Chicago&quot; in red at the back, &quot;TYO '25&quot; in purple at the front. The caption explains that the nearest is the Tokyo Marathon patch and that others exist for the other majors.</p>
+        <p class="meta">Atlas · Tracksmith at SELECT by BAYCREW'S, Toranomon Hills · WWD Japan · <a href="https://www.wwdjapan.com/articles/2046849" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/tracksmith-tokyo-2025/05-patch-baskets.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.hameaufaucigny-chamonix.com/en/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/rabbit-clubhouse-chamonix/09-hotel-breakfast-room.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/rabbit-clubhouse-chamonix/09-hotel-breakfast-room.jpg" data-cap="The hotel's breakfast room and bar — a long table, a wall of open shelving, red accents. The hotel's own photograph, undated, showing the venue in ordinary use rather than during race week. — Hameau Le Faucigny" data-src="https://www.hameaufaucigny-chamonix.com/en/" aria-label="Enlarge: The hotel's breakfast room and bar">
+    <img src="../../public/images/cases/rabbit-clubhouse-chamonix/09-hotel-breakfast-room.jpg" alt="The hotel's breakfast room and bar — a long table, a wall of open shelving, red accents. The hotel's own photograph, undated, showing the venue in ordinary use rather than during race week." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The hotel's breakfast room and bar</h3>
     <p class="why">A long shared table against a wall of open shelving: the gathering half of the room, with the storage visible.</p>
-    <p class="shows">The hotel's breakfast room and bar — a long table, a wall of open shelving, red accents. The hotel's own photograph, undated, showing the venue in ordinary use rather than during race week.</p>
-    <p class="meta">Atlas · Clubhouse Chamonix · Hameau Le Faucigny · <a href="https://www.hameaufaucigny-chamonix.com/en/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The hotel's breakfast room and bar — a long table, a wall of open shelving, red accents. The hotel's own photograph, undated, showing the venue in ordinary use rather than during race week.</p>
+        <p class="meta">Atlas · Clubhouse Chamonix · Hameau Le Faucigny · <a href="https://www.hameaufaucigny-chamonix.com/en/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/rabbit-clubhouse-chamonix/09-hotel-breakfast-room.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch2.JPG" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch2.JPG?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch2.JPG?width=480" data-cap="A second view of a goldsmith's bench and tools in Cologne. — Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch2.JPG" aria-label="Enlarge: A second view of a goldsmith's bench and tools in C…">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch2.JPG?width=480" alt="A second view of a goldsmith's bench and tools in Cologne." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A second view of a goldsmith's bench and tools in C…</h3>
     <p class="why">The same bench from another angle — how little surface a precise job actually needs, and how much light.</p>
-    <p class="shows">A second view of a goldsmith's bench and tools in Cologne.</p>
-    <p class="meta">Wikimedia Commons · Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch2.JPG" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A second view of a goldsmith's bench and tools in Cologne.</p>
+        <p class="meta">Wikimedia Commons · Vera de Kok · CC BY-SA 3.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_toolbanch2.JPG" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20toolbanch2.JPG?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span>
+  <figcaption class="body">
+    <h3 class="title">The brand's announcement of a store with a ReBIRD s…</h3>
     <p class="why">A service centre opened alongside a store, announced by the brand — the precedent for care as a programme rather than a counter.</p>
-    <p class="shows">The brand's announcement of a store with a ReBIRD service centre.</p>
-    <p class="meta">Arc'teryx (brand blog) · Arc'teryx (brand blog) · <a href="https://blog.arcteryx.com/news/the-bird-reborn-arcteryx-returns-to-its-roots-with-new-pinnacle-hometown-store-and-rebird-service-center-in-kitsilano/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span>
+        <p class="shows">The brand's announcement of a store with a ReBIRD service centre.</p>
+        <p class="meta">Arc'teryx (brand blog) · Arc'teryx (brand blog) · <a href="https://blog.arcteryx.com/news/the-bird-reborn-arcteryx-returns-to-its-roots-with-new-pinnacle-hometown-store-and-rebird-service-center-in-kitsilano/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" data-cap="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone. — Durat showroom, Helsinki / Linda Bergroth · Dezeen" data-src="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" aria-label="Enlarge: Durat showroom, Helsinki / Linda Bergroth">
+    <img src="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" alt="A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Durat showroom, Helsinki / Linda Bergroth</h3>
     <p class="why">Samples cut to show thickness and fixing on open shelves — a care station that teaches by section.</p>
-    <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
-    <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A material showroom where samples are cut into shapes and set on open shelves against a saturated wall, showing thicknesses, joints and fixings rather than colour alone.</p>
+        <p class="meta">Dezeen · Durat showroom, Helsinki / Linda Bergroth · Dezeen · <a href="https://www.dezeen.com/2022/07/24/durat-showroom-linda-bergroth-interior-design/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2022/07/durat-showroom-linda-bergroth-helsinki-finland-interior-design_dezeen_1704_hero.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer"><img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+  <button type="button" class="plate" data-full="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" data-cap="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room. — Shift Space / Studio Edwards for LOWF · Dezeen" data-src="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" aria-label="Enlarge: Shift Space / Studio Edwards for LOWF">
+    <img src="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" alt="A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Shift Space / Studio Edwards for LOWF</h3>
     <p class="why">Units on castors that make a room inside a room: the transportable programme, as a product.</p>
-    <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
-    <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A + B</span>
+        <p class="shows">A relocatable modular retail system: white framed units on castors with a hanging rail, standing free inside a larger room.</p>
+        <p class="meta">Dezeen · Shift Space / Studio Edwards for LOWF · Dezeen · <a href="https://www.dezeen.com/2025/11/17/studio-edwards-mobile-architecture-retail-spaces/" target="_blank" rel="noreferrer">source page</a> · <a href="https://static-2026.dezeen.com/uploads/2025/11/studio-edwards-shift-space-hero_dezeen_2364_col_0.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Materiality (5)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer"><img src="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" data-cap="The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section. — SATISFY" data-src="https://satisfyrunning.com/pages/chamonix-off-road-supply" aria-label="Enlarge: The Justice Cordura hydration vest in the mud-dyed…">
+    <img src="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" alt="The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Justice Cordura hydration vest in the mud-dyed…</h3>
     <p class="why">Mud and wear treated as a finish rather than as damage — the attitude to worn gear that this case depends on.</p>
-    <p class="shows">The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section.</p>
-    <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Justice Cordura hydration vest in the mud-dyed finish, two flasks in the chest pockets. Product shot on white, from the exclusive-products section.</p>
+        <p class="meta">Atlas · Chamonix Off-Road Supply · SATISFY · <a href="https://satisfyrunning.com/pages/chamonix-off-road-supply" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/satisfy-chamonix-off-road-supply/04-hydration-vest.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Buckles_And_Ropes_-_Flickr_-_Pentadact.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buckles%20And%20Ropes%20-%20Flickr%20-%20Pentadact.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Buckles%20And%20Ropes%20-%20Flickr%20-%20Pentadact.jpg?width=480" data-cap="Climbing buckles and ropes close up. — Tom Francis from Bath, UK · CC BY-SA 2.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Buckles_And_Ropes_-_Flickr_-_Pentadact.jpg" aria-label="Enlarge: Climbing buckles and ropes close up">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buckles%20And%20Ropes%20-%20Flickr%20-%20Pentadact.jpg?width=480" alt="Climbing buckles and ropes close up." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Climbing buckles and ropes close up</h3>
     <p class="why">Buckles and rope close up: the textures a care station is working on, at the distance it works at.</p>
-    <p class="shows">Climbing buckles and ropes close up.</p>
-    <p class="meta">Wikimedia Commons · Tom Francis from Bath, UK · CC BY-SA 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Buckles_And_Ropes_-_Flickr_-_Pentadact.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">Climbing buckles and ropes close up.</p>
+        <p class="meta">Wikimedia Commons · Tom Francis from Bath, UK · CC BY-SA 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Buckles_And_Ropes_-_Flickr_-_Pentadact.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Buckles%20And%20Ropes%20-%20Flickr%20-%20Pentadact.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Hand_touches_metal_tool_on_wooden_workbench_in_a_workshop.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hand%20touches%20metal%20tool%20on%20wooden%20workbench%20in%20a%20workshop.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Hand%20touches%20metal%20tool%20on%20wooden%20workbench%20in%20a%20workshop.jpg?width=480" data-cap="A hand reaching for a metal tool on a wooden workbench. — Shixart1985 · CC BY 2.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Hand_touches_metal_tool_on_wooden_workbench_in_a_workshop.jpg" aria-label="Enlarge: A hand reaching for a metal tool on a wooden workbench">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hand%20touches%20metal%20tool%20on%20wooden%20workbench%20in%20a%20workshop.jpg?width=480" alt="A hand reaching for a metal tool on a wooden workbench." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A hand reaching for a metal tool on a wooden workbench</h3>
     <p class="why">Hand tools on a worn bench: the honest surface, with nothing arranged for a photograph.</p>
-    <p class="shows">A hand reaching for a metal tool on a wooden workbench.</p>
-    <p class="meta">Wikimedia Commons · Shixart1985 · CC BY 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Hand_touches_metal_tool_on_wooden_workbench_in_a_workshop.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A hand reaching for a metal tool on a wooden workbench.</p>
+        <p class="meta">Wikimedia Commons · Shixart1985 · CC BY 2.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Hand_touches_metal_tool_on_wooden_workbench_in_a_workshop.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Hand%20touches%20metal%20tool%20on%20wooden%20workbench%20in%20a%20workshop.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" data-cap="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving. — Former port warehouse, Piraeus / MPNYC · designboom" data-src="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" aria-label="Enlarge: Former port warehouse, Piraeus / MPNYC">
+    <img src="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" alt="A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Former port warehouse, Piraeus / MPNYC</h3>
     <p class="why">Old tool-storage cabinets reused as display and shelving: the drop-off shelf and the care station, found rather than made.</p>
-    <p class="shows">A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving.</p>
-    <p class="meta">designboom · Former port warehouse, Piraeus / MPNYC · designboom · <a href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction B</span>
+        <p class="shows">A warehouse reworked as an adaptable cultural space, with old timber tool-storage cabinets reused as material display and shelving.</p>
+        <p class="meta">designboom · Former port warehouse, Piraeus / MPNYC · designboom · <a href="https://www.designboom.com/architecture/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2026/09/mpnyc-manhattan-projects-new-york-city-former-port-warehouse-adaptable-cultural-space-piraeus-andreas-kostopoulos-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer"><img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+  <button type="button" class="plate" data-full="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" data-cap="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material. — Tarkett atelier, London / Note Design Studio · designboom" data-src="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" aria-label="Enlarge: Tarkett atelier, London / Note Design Studio">
+    <img src="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" alt="A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">Tarkett atelier, London / Note Design Studio</h3>
     <p class="why">A showroom whose furniture is made from the product: a bench built from the same fabric it repairs.</p>
-    <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
-    <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--external">external</span><span class="tagstrip">direction A</span>
+        <p class="shows">A showroom whose furniture is made from the product itself: curved orange volumes built out of flooring material.</p>
+        <p class="meta">designboom · Tarkett atelier, London / Note Design Studio · designboom · <a href="https://www.designboom.com/architecture/note-design-studio-furniture-flooring-material-tarkett-london-showroom-09-16-2023/" target="_blank" rel="noreferrer">source page</a> · <a href="https://www.designboom.com/twitterimages/uploads/2023/09/tarkett-uk-ireland-showroom-designboom-1200.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Not cleared. Shown in this internal board only, loaded live from the publisher's own server and stored nowhere. Not for the website.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Experience journey (5)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer"><img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" data-cap="A member of staff kneels with a Brooks box while a visitor laces a shoe. — Achilles Corporation" data-src="https://www.achilles.jp/news/event/2025/0310.html" aria-label="Enlarge: A member of staff kneels with a Brooks box while a…">
+    <img src="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" alt="A member of staff kneels with a Brooks box while a visitor laces a shoe." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A member of staff kneels with a Brooks box while a…</h3>
     <p class="why">Staff kneeling to a seated visitor over the product: the unhurried, one-to-one register this case runs on.</p>
-    <p class="shows">A member of staff kneels with a Brooks box while a visitor laces a shoe.</p>
-    <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A member of staff kneels with a Brooks box while a visitor laces a shoe.</p>
+        <p class="meta">Atlas · BROOKS booth at the Tokyo Marathon EXPO · Achilles Corporation · <a href="https://www.achilles.jp/news/event/2025/0310.html" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/brooks-tokyo-marathon-expo-2025/04-fitting.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/lululemon-record-shop-sydney/02-session.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/lululemon-record-shop-sydney/02-session.jpg" data-cap="A talk in a red-lit brick hall, the audience on low stools. Credited &quot;Image: lululemon.&quot; and otherwise uncaptioned; placed here because the Record Shop hosted the week's talks — an inference. — lululemon (via RetailBoss)" data-src="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" aria-label="Enlarge: A talk in a red-lit brick hall, the audience on low…">
+    <img src="../../public/images/cases/lululemon-record-shop-sydney/02-session.jpg" alt="A talk in a red-lit brick hall, the audience on low stools. Credited &quot;Image: lululemon.&quot; and otherwise uncaptioned; placed here because the Record Shop hosted the week's talks — an inference." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A talk in a red-lit brick hall, the audience on low…</h3>
     <p class="why">A talk given to people seated low in a borrowed hall, nothing sold: the evening half of a care programme.</p>
-    <p class="shows">A talk in a red-lit brick hall, the audience on low stools. Credited &quot;Image: lululemon.&quot; and otherwise uncaptioned; placed here because the Record Shop hosted the week's talks — an inference.</p>
-    <p class="meta">Atlas · lululemon Record Shop, Darlinghurst · lululemon (via RetailBoss) · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">A talk in a red-lit brick hall, the audience on low stools. Credited &quot;Image: lululemon.&quot; and otherwise uncaptioned; placed here because the Record Shop hosted the week's talks — an inference.</p>
+        <p class="meta">Atlas · lululemon Record Shop, Darlinghurst · lululemon (via RetailBoss) · <a href="https://retailboss.co/lululemon-creates-nearly-4000-personalized-pieces-at-its-sydney-race-week-print-shop/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/lululemon-record-shop-sydney/02-session.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:Goldsmith_at_work_DSCN4626.JPG" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20at%20work%20DSCN4626.JPG?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20at%20work%20DSCN4626.JPG?width=480" data-cap="A goldsmith working at a bench. — Sokoljan · Public domain via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:Goldsmith_at_work_DSCN4626.JPG" aria-label="Enlarge: A goldsmith working at a bench">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20at%20work%20DSCN4626.JPG?width=480" alt="A goldsmith working at a bench." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A goldsmith working at a bench</h3>
     <p class="why">Someone working at the bench with the room around them: the posture gathering forms around.</p>
-    <p class="shows">A goldsmith working at a bench.</p>
-    <p class="meta">Wikimedia Commons · Sokoljan · Public domain via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_at_work_DSCN4626.JPG" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A goldsmith working at a bench.</p>
+        <p class="meta">Wikimedia Commons · Sokoljan · Public domain via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Goldsmith_at_work_DSCN4626.JPG" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/Goldsmith%20at%20work%20DSCN4626.JPG?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://commons.wikimedia.org/wiki/File:A_Cobbler_mending_a_boot_in_Northern_Ghana_01.jpg" target="_blank" rel="noreferrer"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--commons">commons</span>
+  <button type="button" class="plate" data-full="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" data-cap="A cobbler repairing a boot at a street workstation. — Sir Amugi · CC BY-SA 4.0 via Wikimedia Commons" data-src="https://commons.wikimedia.org/wiki/File:A_Cobbler_mending_a_boot_in_Northern_Ghana_01.jpg" aria-label="Enlarge: A cobbler repairing a boot at a street workstation">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" alt="A cobbler repairing a boot at a street workstation." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">A cobbler repairing a boot at a street workstation</h3>
     <p class="why">A cobbler mending a boot in the open: repair as a public act, with no counter between the work and the owner.</p>
-    <p class="shows">A cobbler repairing a boot at a street workstation.</p>
-    <p class="meta">Wikimedia Commons · Sir Amugi · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:A_Cobbler_mending_a_boot_in_Northern_Ghana_01.jpg" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--commons">commons</span>
+        <p class="shows">A cobbler repairing a boot at a street workstation.</p>
+        <p class="meta">Wikimedia Commons · Sir Amugi · CC BY-SA 4.0 via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:A_Cobbler_mending_a_boot_in_Northern_Ghana_01.jpg" target="_blank" rel="noreferrer">source page</a> · <a href="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Cobbler%20mending%20a%20boot%20in%20Northern%20Ghana%2001.jpg?width=480" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights">Licensed for reuse under the licence named on the card, with attribution to the author and a link to the file page.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
   <span class="plate plate--none"><span class="mono">Not reproduced<br>source only</span></span>
-  <div class="body">
-    <span class="tier tier--pointer">pointer</span><span class="tagstrip">direction B</span>
+  <figcaption class="body">
+    <h3 class="title">Coverage of a bespoke making service introduced ins…</h3>
     <p class="why">A furniture retailer putting a maker's workshop inside its own shop, framed as a counter to flat-pack culture. The argument this programme makes, made by someone else.</p>
-    <p class="shows">Coverage of a bespoke making service introduced inside an existing furniture store.</p>
-    <p class="meta">Dezeen · Dezeen · <a href="https://www.dezeen.com/2017/03/03/heals-tendeter-workshop-bespoke-service-counteract-flat-pack-shelf-culture/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--pointer">pointer</span><span class="tagstrip">direction B</span>
+        <p class="shows">Coverage of a bespoke making service introduced inside an existing furniture store.</p>
+        <p class="meta">Dezeen · Dezeen · <a href="https://www.dezeen.com/2017/03/03/heals-tendeter-workshop-bespoke-service-counteract-flat-pack-shelf-culture/" target="_blank" rel="noreferrer">source page</a></p>
+        <p class="rights no">Not cleared. Brand-, agency- or press-published material held as an internal research pointer. Nothing is reproduced here.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div><h2>Art direction (2)</h2><div class="grid"><figure class="card">
-  <a class="plate" href="https://culture.athleticaffair.co/p/monday-break-issue-194" target="_blank" rel="noreferrer"><img src="../../public/images/cases/amazfit-hub-chamonix/03-agenda.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/amazfit-hub-chamonix/03-agenda.jpg" data-cap="The Hub's own agenda, headed &quot;Free Activities&quot;: Tuesday 25 core activity 09:30-11:00; Wednesday 26 a breakfast and live panel with Ben Dhiman and Rod Farvard 09:00-11:00 and the MileSTONES social run, Chamo Edition, 18:00-20:00; Thursday 27 mobility 09:30-11:00; Friday 28 Amazfit Night from 19:30. Footed &quot;Agenda - Amazfit Hub&quot;. — Amazfit, via Athletic Affair" data-src="https://culture.athleticaffair.co/p/monday-break-issue-194" aria-label="Enlarge: The Hub's own agenda, headed &quot;Free Activities&quot;">
+    <img src="../../public/images/cases/amazfit-hub-chamonix/03-agenda.jpg" alt="The Hub's own agenda, headed &quot;Free Activities&quot;: Tuesday 25 core activity 09:30-11:00; Wednesday 26 a breakfast and live panel with Ben Dhiman and Rod Farvard 09:00-11:00 and the MileSTONES social run, Chamo Edition, 18:00-20:00; Thursday 27 mobility 09:30-11:00; Friday 28 Amazfit Night from 19:30. Footed &quot;Agenda - Amazfit Hub&quot;." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The Hub's own agenda, headed &quot;Free Activities&quot;</h3>
     <p class="why">A week of sessions published as one printed agenda — how a short, independent programme announces itself without event branding.</p>
-    <p class="shows">The Hub's own agenda, headed &quot;Free Activities&quot;: Tuesday 25 core activity 09:30-11:00; Wednesday 26 a breakfast and live panel with Ben Dhiman and Rod Farvard 09:00-11:00 and the MileSTONES social run, Chamo Edition, 18:00-20:00; Thursday 27 mobility 09:30-11:00; Friday 28 Amazfit Night from 19:30. Footed &quot;Agenda - Amazfit Hub&quot;.</p>
-    <p class="meta">Atlas · Amazfit Hub · Amazfit, via Athletic Affair · <a href="https://culture.athleticaffair.co/p/monday-break-issue-194" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The Hub's own agenda, headed &quot;Free Activities&quot;: Tuesday 25 core activity 09:30-11:00; Wednesday 26 a breakfast and live panel with Ben Dhiman and Rod Farvard 09:00-11:00 and the MileSTONES social run, Chamo Edition, 18:00-20:00; Thursday 27 mobility 09:30-11:00; Friday 28 Amazfit Night from 19:30. Footed &quot;Agenda - Amazfit Hub&quot;.</p>
+        <p class="meta">Atlas · Amazfit Hub · Amazfit, via Athletic Affair · <a href="https://culture.athleticaffair.co/p/monday-break-issue-194" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/amazfit-hub-chamonix/03-agenda.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure><figure class="card">
-  <a class="plate" href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer"><img src="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" alt="" loading="lazy"></a>
-  <div class="body">
-    <span class="tier tier--atlas">atlas</span>
+  <button type="button" class="plate" data-full="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" data-cap="The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation. — Arc'teryx — photography Carlos Blanchard" data-src="https://blog.arcteryx.com/stories/echoes/" aria-label="Enlarge: The project's title card">
+    <img src="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" alt="The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation." loading="lazy">
+    <span class="plate__zoom">Enlarge</span>
+  </button>
+  <figcaption class="body">
+    <h3 class="title">The project's title card</h3>
     <p class="why">Arc'teryx's own type over rock: the voice a care card and a referral note have to be written in.</p>
-    <p class="shows">The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation.</p>
-    <p class="meta">Atlas · ECHOES · Arc'teryx — photography Carlos Blanchard · <a href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer">source</a></p>
-    <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
-  </div>
+    <details class="more">
+      <summary>Source, credit and rights</summary>
+      <div class="more__in">
+        <span class="tier tier--atlas">atlas</span>
+        <p class="shows">The project's title card: &quot;ECHOES&quot; in yellow display type over dark rock, with SOUL, MIND, BODY and MOUNTAIN set around it — the four themes the journal is built on. From the published journal, not from any installation.</p>
+        <p class="meta">Atlas · ECHOES · Arc'teryx — photography Carlos Blanchard · <a href="https://blog.arcteryx.com/stories/echoes/" target="_blank" rel="noreferrer">source page</a> · <a href="../../public/images/cases/arcteryx-echoes/01-echoes-four-themes.jpg" target="_blank" rel="noreferrer">full image</a></p>
+        <p class="rights no">Brand-, organiser- or agency-published material held as a research reference. No licence is granted and it is not cleared for republication.</p>
+      </div>
+    </details>
+  </figcaption>
 </figure></div>
   <h2>Found and not adopted (2)</h2><ul class="rejected"><li><strong>m03-c2-rej-1</strong> — Commons has good photographs of the 2018 Climbing World Championships in Innsbruck. The case is explicit that the programme is held outside the Series week and uses no event names or hooks — an event photograph on the board would contradict the recommendation it sits under.</li><li><strong>m03-c2-rej-2</strong> — Several sixteenth-century Ständebuch woodcuts of craft benches came back in the workbench search. They are public domain and compositionally close, but a historic woodcut under a contemporary service proposal reads as heritage styling, which is the opposite of 'practical and unhurried'.</li></ul>
   <h2>What this board is</h2>

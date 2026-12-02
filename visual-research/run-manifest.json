@@ -1,0 +1,26 @@
+{
+  "run_id": "VISUAL-RESEARCH-LIBRARY",
+  "authority": "TLR Visual Research Agent (visual-research/AGENT.md)",
+  "generated_from": "visual-research/register.json",
+  "item_count": 331,
+  "cases": {
+    "m03-c1": 31,
+    "m03-c2": 31,
+    "m03-c3": 32,
+    "s01-1": 31,
+    "s01-2": 29,
+    "s01-3": 30,
+    "s01-4": 28,
+    "s01-5": 29,
+    "s02-1": 30,
+    "s02-2": 30,
+    "s02-3": 30
+  },
+  "answers_to_open_points": {
+    "item_schema_and_ids": "Reference ids are `<case>-NN` for found references and `<case>-eN` for external ones; they are stable and never reused. The register row is the record.",
+    "per_image_provenance": "Yes, and it is required: every reference carries credit, source url and a rights line, and the board refuses a picture without them. `asset_refs[0]` carries all three.",
+    "display_approval_field": "`labels` is sufficient. A picture is cleared or it is not, and the register's `rights` line says which in words."
+  },
+  "join": "case_id only. Neither agent records a link between one picture and one opportunity, so none is asserted.",
+  "compatibility": "confirmed"
+}

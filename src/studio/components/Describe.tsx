@@ -190,6 +190,21 @@ export function Describe({
           );
         })}
       </div>
+
+      {/* ---- What this tool does, and what it does not -------------------
+          The brief is explicit: do not simulate capabilities that are not
+          implemented. Applying the framework to what you type is live and
+          happens here. The research the framework reasons over is not: it
+          is carried out by consultants, reviewed, and installed as a
+          dated version. A tool that implied it was searching the web
+          while you waited would be claiming the second as the first. */}
+      <p className="sv-how">
+        The framework is applied to your answers here, as you go. The
+        research it reasons over is not gathered live — it is carried out
+        and reviewed by us, then installed as a dated version, so two
+        people asking the same question on the same day get the same
+        answer.
+      </p>
     </div>
   );
 }

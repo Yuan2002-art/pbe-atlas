@@ -9701,6 +9701,19 @@ body {
     margin-top: clamp(2rem, 5vw, 3rem);
   }
 
+  /* The standing note at the foot of the Decision Tool: what is applied
+     live and what is installed. Quiet, and not hidden — a disclosure that
+     has to be opened is a disclosure a reader can miss. */
+  .sv-how {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(241, 240, 235, 0.5);
+    max-width: 68ch;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(241, 240, 235, 0.12);
+  }
+
   .sv-examples {
     display: grid;
     gap: 1rem;

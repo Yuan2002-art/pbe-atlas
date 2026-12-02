@@ -18,6 +18,7 @@
     "build-portfolio": "tsx scripts/build-portfolio.ts",
     "visual-index": "tsx scripts/visual-index.ts",
     "visual-boards": "tsx scripts/visual-index.ts && tsx scripts/visual-boards.ts",
+    "shared-handoff": "tsx scripts/build-shared-handoff.ts",
     "build-framework-v02": "tsx scripts/build-framework-v02.ts",
     "check-framework-v02": "tsx scripts/check-framework-v02.ts"
   },

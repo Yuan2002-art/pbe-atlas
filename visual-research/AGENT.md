@@ -329,6 +329,35 @@ register needs.
 
 ---
 
+
+## 7b · The handoff to the Opportunity Research Agent
+
+The other internal agent delivers a run as `run-manifest.json` plus
+`shared-delivery-items.jsonl`, one item a line. Its own format document
+recorded this agent's schema as "unknown / pending" and left three open
+points, because this agent had not been specified when that package was
+written.
+
+`npm run shared-handoff` answers them. It reads `register.json` and emits
+the same two files for the visual side — **in the delivery format, by
+mapping, without renaming a single field on either agent.** Neither
+format moves; this is a third pair of files derived from the first.
+
+The three answers, which also live in the manifest:
+
+1. **Ids and schema.** `<case>-NN` for a found reference, `<case>-eN` for
+   an external one. Stable, never reused. The register row is the record.
+2. **Per-image provenance.** Required, not optional: credit, source url
+   and a rights line on every reference, or the board refuses it.
+   `asset_refs[0]` carries all three.
+3. **A display-approval field.** `labels` is enough — a picture is cleared
+   or it is not, and `rights` says which in words.
+
+**The join is the case id, and nothing tighter.** Neither agent records a
+link between one picture and one opportunity, so the handoff asserts none.
+A tighter join would be a relation invented at the seam between two
+honest records, which is exactly where one would be hardest to spot.
+
 ## 8 · The files
 
 ```

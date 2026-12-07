@@ -14517,6 +14517,220 @@ body {
     color: var(--graphite);
   }
 
+  /* ---- Opportunity Research (experimental) ------------------------------
+     On the experimental Decision Tool branch only. It looks deliberately
+     unlike a finished page: the flag at the top is the first thing read,
+     and every lead carries its source and its timestamp, because the one
+     thing this screen must never be mistaken for is the research. */
+
+  .opr-page { padding: clamp(2rem, 5vw, 4rem) 0 5rem; }
+
+  .opr__flag {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+  }
+
+  .opr__title {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h2);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-display);
+    color: var(--ink);
+  }
+
+  .opr__lede {
+    max-width: 64ch;
+    margin: 0.8rem 0 0;
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-body);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .opr__query {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2.5rem;
+    margin: 1.8rem 0 0;
+    padding: 0.9rem 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .opr__query dt {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .opr__query dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-body);
+    font-weight: 500;
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .opr__caveat,
+  .opr__empty {
+    max-width: 72ch;
+    margin: 1.4rem 0 0;
+    padding: 0.9rem 1rem;
+    background: var(--paper-sunk);
+    border-left: 3px solid var(--ink);
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--ink);
+  }
+
+  .opr__src { margin-top: 2.6rem; }
+
+  .opr__src-head h2 {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h3);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .opr__src-answers {
+    max-width: 64ch;
+    margin: 0.4rem 0 0;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .opr__src-terms {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .opr__state {
+    max-width: 72ch;
+    margin: 0.9rem 0 0;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .opr__state span {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .opr__state--failed span { color: #8c2f1f; }
+
+  .opr__leads {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  /* Dashed, like every other lead on this site. A lead drawn as a card is
+     a lead that will be read as a case. */
+  .opr__leads > li {
+    padding: 0.8rem 1rem;
+    border: 1px dashed var(--rule-strong);
+    border-radius: 6px;
+  }
+
+  .opr__leads a {
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-body);
+    font-weight: 500;
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 2px solid var(--signal);
+  }
+
+  .opr__lead-detail {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-tight);
+    color: var(--graphite);
+  }
+
+  .opr__lead-meta {
+    margin: 0.4rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .opr__back { margin-top: 3rem; }
+
+  /* The way in, from the consultation. Flagged, outside the form, and
+     saying in its own second line that it changes nothing — a step that
+     cannot alter the brief cannot quietly become evidence for it. */
+  .opr__step {
+    max-width: 48rem;
+    margin: 2.5rem auto 3.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px dashed var(--rule-strong);
+    border-radius: 8px;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .opr__step-flag {
+    justify-self: start;
+    padding: 0.2rem 0.45rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+  }
+
+  .opr__step a {
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-action);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 2px solid var(--signal);
+    justify-self: start;
+  }
+
+  .opr__step em {
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-caption);
+    font-style: normal;
+    line-height: var(--lh-tight);
+    color: var(--graphite);
+  }
+
   /* ---- Axonometric ---------------------------------------------------- */
 
   .ax {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { getAtlas } from "@/lib/queries";
 import { getFramework } from "@/strategy/framework/package";
-import { decodeInput, type SearchParams } from "@/strategy/engine/input";
+import { decodeInput, encodeInput, type SearchParams } from "@/strategy/engine/input";
 import { decodeV02 } from "@/strategy/v02/input";
 import { briefInput, demoById } from "@/studio/demos";
 import { Refine } from "@/studio/components/Refine";
@@ -54,6 +55,7 @@ export default async function StudioRefine({
   const atlas = getAtlas();
 
   return (
+    <>
     <Refine
       initial={input}
       initialV02={v02}
@@ -83,5 +85,29 @@ export default async function StudioRefine({
         .map((b) => ({ slug: b.slug, name: b.name }))
         .sort((a, b) => a.name.localeCompare(b.name))}
     />
+
+    {/* ---- The experimental step ---------------------------------------
+        EXPERIMENTAL BRANCH ONLY. Every other screen in this system
+        reasons over material that is already on the machine. This one
+        goes and looks the brief's brand and market up in two public
+        databases while the consultation is open, and returns unverified
+        leads with their urls and the moment they were retrieved.
+
+        It sits outside the form rather than inside it on purpose: it
+        changes no value, the consultation does not wait for it, and a
+        step that cannot alter the brief cannot quietly become evidence
+        for it. The link carries the context as it stands, so what is
+        looked up is what the consultant is actually looking at. */}
+    <p className="opr__step">
+        <span className="opr__step-flag">Experimental</span>
+        <Link href={`/studio/research?${encodeInput(input)}`}>
+          Look this brand and market up in public sources →
+        </Link>
+        <em>
+          Two databases, unverified leads, nothing written into the Atlas.
+          It changes nothing in this consultation.
+      </em>
+    </p>
+    </>
   );
 }

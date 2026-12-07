@@ -2,6 +2,7 @@ import { SCENES } from "../src/design/scenes";
 import { DEVELOPED } from "../src/scenarios/developed";
 import {
   baseOf,
+  centreOf,
   clusterPieces,
   formOf,
   heightOf,
@@ -10,6 +11,7 @@ import {
   toneOf,
   type Scene,
 } from "../src/design/scene";
+import { cameraFor, depthOf } from "../src/design/perspective";
 
 /* ===========================================================================
    The conceptual-scene check.
@@ -102,6 +104,37 @@ function problemsFor(scene: Scene, id: string, warnings: string[]): string[] {
     if (a.elements.length === 0) out.push(`${id}: arrangement "${a.label}" is empty`);
   }
 
+  /* ---- The view from inside -------------------------------------------
+     The eye-level view is generated, so the thing that can go wrong is
+     the standpoint: a viewer placed where most of the proposal is behind
+     them draws a picture of an empty floor, and nothing on the page would
+     say so. The camera is solved here the same way the renderer solves
+     it, and the result is counted. */
+  const cam = cameraFor(scene);
+  const named = scene.elements.filter((e) => e.name && e.tone !== "ghost");
+  const seen = named.filter((e) => {
+    const [x, y] = e.at;
+    const [w, d] = e.size;
+    return (
+      Math.max(
+        depthOf(cam, [x, y]),
+        depthOf(cam, [x + w, y]),
+        depthOf(cam, [x + w, y + d]),
+        depthOf(cam, [x, y + d]),
+      ) > 0.5
+    );
+  });
+  if (named.length > 0 && seen.length / named.length < 0.6) {
+    out.push(
+      `${id}: the eye-level view shows ${seen.length} of ${named.length} named elements — the viewer is standing in the wrong place`,
+    );
+  }
+  if (scene.people.length > 0 && !scene.people.some((p) => depthOf(cam, p) > 0.9)) {
+    out.push(
+      `${id}: nobody is in front of the viewer in the eye-level view, so the drawing has no scale reference`,
+    );
+  }
+
   return out;
 }
 
@@ -134,10 +167,15 @@ function main(): void {
       0,
       ...s.elements.filter((e) => toneOf(e) !== "ghost").map((e) => baseOf(e) + heightOf(e)),
     );
+    const cam = cameraFor(s);
+    const inView = s.elements.filter(
+      (e) => e.name && e.tone !== "ghost" && depthOf(cam, centreOf(e)) > 0.5,
+    ).length;
     console.log(
       `      ${c.id.padEnd(7)} ${String(keyOf(s.elements).length).padStart(2)} elements · ` +
         `${drawn}/${steps} steps drawn · ${(s.arrangements?.length ?? 1)} arrangement(s) · ` +
-        `tallest ${(tallest / 1.7).toFixed(1)} figures`,
+        `tallest ${(tallest / 1.7).toFixed(1)} figures · ` +
+        `${inView} in the eye-level view`,
     );
   }
 

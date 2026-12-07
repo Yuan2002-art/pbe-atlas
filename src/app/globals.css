@@ -15610,6 +15610,12 @@ body {
     vector-effect: non-scaling-stroke;
   }
 
+  /* A standing panel seen at eye level. See `SceneEye.tsx`: solid, it is
+     the one element that can hide the whole proposal behind it, and three
+     drawings were nothing but the backs of panels. A ghost panel keeps
+     its own dashed, unfilled treatment — it has no fill to soften. */
+  .ey__sheet { fill-opacity: 0.3; }
+
   .ey__horizon {
     fill: none;
     stroke: rgba(23, 23, 22, 0.35);
@@ -16751,13 +16757,23 @@ body {
     min-width: 0;
   }
 
+  /* A drawing's caption is how a reader knows which of the three views
+     they are looking at, so it is set on the scale like every other
+     label rather than at the 11px it was. */
   .sp__fig figcaption {
     margin-top: 0.7rem;
-    font: 600 0.7rem ui-monospace, monospace;
-    letter-spacing: 0.08em;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--t-caption);
+    font-weight: 500;
+    letter-spacing: var(--tr-label);
     text-transform: uppercase;
-    color: rgba(23, 23, 22, 0.5);
+    color: var(--graphite);
   }
+
+  /* The perspective runs the full width of the section. Half a column of
+     a one-point view is a picture of a wall. */
+  .sp__fig--wide { margin-top: 1.6rem; }
+  .sp__fig--wide .ey { max-height: 30rem; }
 
   .sp__arr { margin-top: 1.8rem; }
 

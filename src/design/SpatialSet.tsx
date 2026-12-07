@@ -1,6 +1,7 @@
 import { AxonKey } from "@/design/Axon";
 import { Plan } from "@/design/Plan";
 import { SceneAxon } from "@/design/SceneAxon";
+import { SceneEye } from "@/design/SceneEye";
 import { arrangementScene, keyOf, type Scene } from "@/design/scene";
 
 /* ===========================================================================
@@ -44,6 +45,25 @@ export function SpatialSet({ scene }: { scene: Scene }) {
           <figcaption>Conceptual axonometric</figcaption>
         </figure>
       </div>
+
+      {/* ---- The view from inside -------------------------------------
+          The plan says where and the axonometric says how it is put
+          together. Neither answers what a client asks in a review — what
+          is it like to stand in this — and neither makes the scale
+          correction visible: an axonometric of a display rig and an
+          axonometric of a building look alike.
+
+          The viewer stands at the room's own entry and looks at the
+          element the concept turns on. Both come out of the scene, so the
+          standpoint is read off the proposal rather than chosen to
+          flatter it. It runs full width because a perspective cropped to
+          half a column is a perspective of a wall. */}
+      <figure className="sp__fig sp__fig--wide">
+        <SceneEye scene={scene} />
+        <figcaption>
+          Conceptual view from standing height, at the entrance
+        </figcaption>
+      </figure>
 
       {/* One key for both drawings, because both are numbered from the
           same list by the same function. Two keys would be two places a

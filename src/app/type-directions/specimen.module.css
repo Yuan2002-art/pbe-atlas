@@ -137,6 +137,9 @@
 .specimen {
   padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
   border-top: 2px solid var(--ink);
+  /* The site header is sticky and this page has anchors, so jumping to
+     #direction-g landed its title underneath the nav. */
+  scroll-margin-top: 5.5rem;
 }
 
 .specimenHead {
@@ -209,6 +212,17 @@
 .dirD { --ff-head: var(--tdx-sora); --ff-body: var(--tdx-plex-sans); }
 .dirE { --ff-head: var(--tdx-space-grotesk); --ff-body: var(--tdx-geologica); }
 .dirF { --ff-head: var(--tdx-geologica); --ff-body: var(--tdx-geologica); }
+/* G is the only one with a fourth role. `--ff-read` is read through a
+   fallback at every use site rather than being declared here for the
+   others, because a declaration on `.sample` would win over these
+   single-class rules on the same element depending on source order, and
+   a typography specimen decided by source order is a specimen that lies
+   about one direction. */
+.dirG {
+  --ff-head: var(--tdx-space-grotesk);
+  --ff-body: var(--tdx-geologica);
+  --ff-read: var(--tdx-plex-sans);
+}
 /* The baseline specimen: what the site is wearing today. */
 .dirNow { --ff-head: var(--font-sans); --ff-body: var(--font-sans); }
 
@@ -311,6 +325,8 @@
 }
 
 .sectionLede {
+  /* The research register, where a direction has one. */
+  font-family: var(--ff-read, var(--ff-body)), system-ui, sans-serif;
   font-size: var(--tdx-body);
   line-height: 1.6;
   max-width: 62ch;
@@ -501,7 +517,12 @@
   margin: 0 0 0.75rem;
 }
 
-.atlasBody { font-size: var(--tdx-body-sm); line-height: 1.6; margin: 0; }
+.atlasBody {
+  font-family: var(--ff-read, var(--ff-body)), system-ui, sans-serif;
+  font-size: var(--tdx-body-sm);
+  line-height: 1.6;
+  margin: 0;
+}
 
 /* The Decision Tool */
 .toolQ {
@@ -656,3 +677,25 @@
 .trioBody { font-size: var(--tdx-body); line-height: 1.55; margin: 0 0 0.75rem; }
 
 .trioSmall { font-size: var(--tdx-body-sm); line-height: 1.6; margin: 0; color: var(--graphite); }
+
+/* ---- The chosen direction -------------------------------------------------
+   Marked, not merely listed first. This page is the record of a decision
+   and a record that does not say which way the decision went is a record
+   of a comparison. */
+
+.chosen {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chosenRule {
+  border-left: 3px solid var(--signal);
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+  margin-left: -3px;
+}

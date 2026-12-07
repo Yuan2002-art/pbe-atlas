@@ -129,7 +129,17 @@ export interface Direction {
   className: string;
   headings: string;
   body: string;
+  /** A FOURTH role, where a direction has one. Six of the seven here set
+   *  all their prose in one face; only G splits it, and the split is the
+   *  whole of what G is arguing. A direction without this field renders
+   *  its research prose in `body`, which is what the others actually do
+   *  rather than a fallback invented for them. */
+  reading?: string;
   meta: string;
+  /** The one the owner chose, and the site is now set in. Marked here
+   *  rather than written into the page's prose, so the page cannot say
+   *  one thing while the list says another. */
+  chosen?: boolean;
   /** What this direction is for, in the owner's terms. */
   character: string;
   /** The honest argument against it. Every direction has one. */
@@ -137,6 +147,21 @@ export interface Direction {
 }
 
 export const DIRECTIONS: Direction[] = [
+  {
+    id: "g",
+    letter: "G",
+    name: "Research Register",
+    className: "dirG",
+    chosen: true,
+    headings: "Space Grotesk",
+    body: "Geologica",
+    reading: "IBM Plex Sans",
+    meta: "IBM Plex Mono",
+    character:
+      "E, with a fourth voice, and the fourth voice is the research. Space Grotesk draws the titles and Geologica carries the practice's own narrative — the warm, wide, open-apertured register the reference site gets its approachability from. Then everything that is evidence rather than argument — a case analysis, a finding, a long read — is set in IBM Plex Sans, which is the mono's own sibling. So the research furniture and the research prose agree with each other, and a reader can tell at a glance whether they are being told something or shown something. No other direction on this page makes that distinction, because no other one has a face spare to make it with.",
+    against:
+      "Four families is one more than any of the six below, and every one of them is a real request on a projector in a cold room. It also asks the reader to notice a change of face between a paragraph of narrative and a paragraph of evidence, which is a fine distinction to hang on a typeface — if it goes unnoticed the site has paid for a font nobody reads as meaning anything.",
+  },
   {
     id: "a",
     letter: "A",

@@ -137,13 +137,19 @@ function Sample({ variant }: { variant: string }) {
 function Specimen({ direction }: { direction: Direction }) {
   const variant = s[direction.className] ?? "";
   return (
-    <section className={s.specimen} id={`direction-${direction.id}`}>
+    <section
+      className={`${s.specimen} ${direction.chosen ? s.chosenRule : ""}`}
+      id={`direction-${direction.id}`}
+    >
       <div className={s.specimenHead}>
         <span className={s.letter}>{direction.letter}</span>
         <h2 className={s.specimenName}>{direction.name}</h2>
         <span className={s.stack}>
-          {direction.headings} / {direction.body} / {direction.meta}
+          {[direction.headings, direction.body, direction.reading, direction.meta]
+            .filter(Boolean)
+            .join(" / ")}
         </span>
+        {direction.chosen && <span className={s.chosen}>Chosen · the site is set in this</span>}
       </div>
 
       <div className={s.verdictRow}>
@@ -176,14 +182,14 @@ export default function TypeDirectionsPage() {
       <div className={s.shell}>
         <header className={s.intro}>
           <p className={s.kicker}>Track 01 · for selection · not public</p>
-          <h1 className={s.introTitle}>Six ways the practice could speak</h1>
+          <h1 className={s.introTitle}>Seven ways the practice could speak</h1>
           <p className={s.introBody}>
             Two separate questions, kept apart so that each one can actually be
             answered. <strong>How big</strong> the type should be is settled
             once, below, by the audit and by the baseline specimen.{" "}
             <strong>Which typeface</strong> it should be set in is then asked
-            six times, with every direction at the same proposed scale — so a
-            direction cannot win for being larger.
+            seven times, with every direction at the same proposed scale — so
+            a direction cannot win for being larger.
           </p>
           <p className={s.introBody}>
             All seven families are loaded as real webfonts, the same way the
@@ -193,10 +199,20 @@ export default function TypeDirectionsPage() {
             — hero, navigation, the practice arc, the five design methods, an
             Atlas case card, the Decision Tool and a developed case proposal.
           </p>
+          {/* THIS PAGE OUTLIVED ITS OWN PURPOSE, AND THAT IS WHY IT IS
+              STILL HERE. It was built to be deleted once a direction was
+              chosen. G was chosen, the site is set in it, and deleting
+              the comparison would leave the decision with no record of
+              what it was decided against — which, for a thesis, is the
+              part worth keeping. So the page stays and the note tells
+              the truth about where things now stand, rather than going
+              on asking a question that has been answered. */}
           <p className={s.note}>
-            Nothing in Production changes until you pick one. This route is on
-            its own branch, is linked from nowhere, and is excluded from search
-            engines. Production is still serving the approved release.
+            <strong>G was chosen, and the whole site is now set in it.</strong>{" "}
+            This page stays as the record of what that decision was made
+            against: six alternatives, every one with its argument and its
+            argument against, all at one scale. It is still linked from
+            nowhere and still excluded from search engines.
           </p>
         </header>
 

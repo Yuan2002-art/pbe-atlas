@@ -8726,6 +8726,11 @@ body {
   .sc-footing__evidence a {
     display: inline-flex;
     align-items: center;
+    /* A flex container drops a whitespace-only text node and trims the
+       space at the start of each item, so "<strong>17</strong> researched
+       cases" rendered as "17researched". The gap puts the word space back
+       as layout rather than as text. */
+    column-gap: 0.3em;
     min-height: 44px;
     color: var(--ink);
     text-decoration: underline;

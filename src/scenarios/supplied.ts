@@ -79,7 +79,7 @@ export const SUPPLIED: Record<string, Slot> = {
        and the caption carries the distinction. */
     kind: "documentary",
     credit:
-      "Nike × Formula 1 announcement artwork, 19 November 2026 — the brands' own image, a render rather than a photograph of a car that races",
+      "Nike × Formula 1 announcement artwork, 19 November 2026 — the brands' own render, not a photograph of a car that races",
     sourceUrl:
       "https://about.nike.com/newsroom/releases/nike-and-formula-1-join-forces-in-long-term-global-partnership",
   },
@@ -95,7 +95,7 @@ export const SUPPLIED: Record<string, Slot> = {
        event hero on this site. */
     kind: "documentary",
     credit:
-      "UTMB Mont-Blanc 2025, Chamonix — an earlier edition than the one this model is about; supplied by the owner, original publisher not established",
+      "UTMB Mont-Blanc 2025, Chamonix — an earlier edition than the race week this model is about. Publisher not established.",
     sourceUrl: "https://montblanc.utmb.world/",
   },
 
@@ -118,8 +118,7 @@ export const SUPPLIED: Record<string, Slot> = {
     alt:
       "A pair of orange Nike ACG trail shoes on a display plinth, one upright and one tipped to show a studded black outsole, the upper printed “All Conditions Gear” and the ACG mark on the plinth behind.",
     kind: "documentary",
-    credit:
-      "Nike ACG trail shoe on a trade display — supplied by the owner, original publisher not established",
+    credit: "Nike ACG trail shoe on a trade display. Publisher not established.",
     sourceUrl: "https://www.nike.com/acg",
   },
 };

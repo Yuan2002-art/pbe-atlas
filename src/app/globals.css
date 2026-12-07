@@ -12582,7 +12582,25 @@ body {
   .m02__cols { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
 
   @media (min-width: 760px) {
-    .m02__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .m02__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* Seven rows, shared by all three columns: the picture, the brand,
+         the access, the title, the concept, the interaction, the link.
+         Without this the first supplied photograph pushed its own column
+         down by the height of its caption and the three brand names
+         stopped lining up — a comparison whose rows do not line up is
+         not reading as a comparison. Each column takes its rows from the
+         grid, so the tallest picture-and-caption sets row one for all
+         three and everything under it stays level. */
+      grid-template-rows: repeat(7, auto);
+      gap: 1.5rem;
+    }
+    .m02__col {
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      align-content: initial;
+      row-gap: 0.2rem;
+    }
     .m02__plate { aspect-ratio: 1 / 1; }
   }
 

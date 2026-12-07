@@ -158,6 +158,20 @@ export type PlateRef =
       label: string;
     }
   | {
+      /* A named piece of TLR's own artwork, drawn for one model rather
+         than generated from its scenes. The five-scene composite is a
+         comparison — it answers "how do the five differ" — and a model's
+         overview image has to answer "what is this about" first. So the
+         composite moved inside Model 01, where the comparison belongs,
+         and the overview is a drawing of the partnership itself. */
+      kind: "art";
+      art: "partnership";
+      caption: string;
+      credit: string;
+      href: string;
+      label: string;
+    }
+  | {
       kind: "licensed";
       src: string;
       caption: string;
@@ -175,6 +189,9 @@ export interface ModelPlate {
   /** Scene ids, where the plate is drawn rather than photographed. The
    *  render sites branch on this and nothing else. */
   scenes?: string[];
+  /** A named artwork, where the plate is neither a photograph nor a
+   *  generated composite. */
+  art?: "partnership";
   caption: string;
   credit: string;
   /** Where the credit links: a case page, an event page, or the licence
@@ -185,37 +202,30 @@ export interface ModelPlate {
 }
 
 export const MODEL_PLATES: Record<string, PlateRef> = {
-  /* Nike x Formula 1 — drawn, not photographed, and drawn as the model
-     rather than as one of its cases.
+  /* Nike x Formula 1 — drawn, because there is nothing to photograph.
 
-     There is no publishable photograph of this partnership, because as of
-     this writing there is no built Nike x Formula 1 experience to
-     photograph. Every candidate was a photograph of something adjacent,
-     and each one made a different false claim by sitting under the
-     model's name.
+     As of this writing no Nike x Formula 1 experience has been built, so
+     every candidate photograph was a picture of something adjacent and
+     each made a different false claim by sitting under this heading. The
+     art direction the owner selected is a white race car on black; the
+     image supplied for it shows a Nike-liveried car that does not exist
+     and cannot be published. So the direction is kept and the picture is
+     drawn: a generic open-wheel car and a person beside it at true
+     relative scale, carrying no team livery and no marks of either
+     party. See `company/PartnershipPlate.tsx`.
 
-     The first drawing replaced that with a different error: it was S01-2
-     alone, so the model's picture argued that the model is a shop in Las
-     Vegas. The model's actual claim is that five desks inside one brand
-     return five different briefs, and the five spatial answers are the
-     clearest statement of how far apart they are. So the plate is all
-     five, laid on a grid, at one scale, from one viewpoint — which is a
-     comparison a reader can make in a glance and no photograph could
-     have made at all. */
+     The five-scene composite that used to be here has moved into Model
+     01's own page, where it answers the question it actually answers:
+     how the five commissions differ from each other. */
   "model-01": {
-    kind: "drawn",
-    scenes: ["s01-1", "s01-2", "s01-3", "s01-4", "s01-5"],
+    kind: "art",
+    art: "partnership",
     caption:
-      "The five Nike x Formula 1 commissions as conceptual spatial arrangements, drawn at one scale from one viewpoint: a repeatable frame with a local edge, race-week retail, an open fan commons, a season room, and a city-wide circuit of neighbourhood nodes. Conceptual drawings by TLR — not photographs, not built spaces, and not Nike activations.",
-    credit: "TLR conceptual drawing · generated from the five approved scenes",
+      "A conceptual drawing by TLR: a generic open-wheel racing car in profile, with a person standing beside it at true relative scale. Not a photograph, not any team's car, and carrying no Nike or Formula 1 marks.",
+    credit: "TLR conceptual drawing \u00b7 the partnership, not a product",
     href: "/scenarios/model-01",
-    label: "Five commissions, one partnership — TLR's own drawings",
+    label: "One partnership, five commissions \u2014 TLR's own drawing",
   },
-  /* The Chamonix race week, from the edition's own record: the finish arch,
-     a finisher with both arms up, the crowd and the photographers around
-     him. It is the event the three brands in this model are deciding about,
-     and it reads as that in one glance. The record's caption already says
-     which edition it shows and that it is not the one the record is about. */
   "model-02": { kind: "event", event: "utmb-mont-blanc-2026" },
   "model-03": { kind: "case", case: "arcteryx-echoes", image: 0 },
 };
@@ -224,6 +234,17 @@ export const MODEL_PLATES: Record<string, PlateRef> = {
 export function modelPlate(id: string): ModelPlate | null {
   const ref = MODEL_PLATES[id];
   if (!ref) return null;
+
+  if (ref.kind === "art") {
+    return {
+      src: null,
+      art: ref.art,
+      caption: ref.caption,
+      credit: ref.credit,
+      href: ref.href,
+      label: ref.label,
+    };
+  }
 
   if (ref.kind === "drawn") {
     return {

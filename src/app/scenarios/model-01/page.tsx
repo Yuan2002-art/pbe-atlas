@@ -3,7 +3,10 @@ import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
+import { SceneAxon } from "@/design/SceneAxon";
 import { SceneCard } from "@/design/SceneCard";
+import { mergeScenes } from "@/design/compose";
+import { sceneFor } from "@/design/scenes";
 import { Flashcards } from "@/scenarios/Flashcards";
 import { M01, PERSPECTIVES } from "@/scenarios/model-01";
 
@@ -30,6 +33,18 @@ export const metadata: Metadata = {
 };
 
 export default function Model01Page() {
+  /* The five arrangements on one grid, at one scale, from one viewpoint.
+     This drawing was the model's overview image for a while and it is the
+     wrong picture for that job — an overview answers "what is this about"
+     and a composite answers "how do the five differ". Here, under the
+     heading that asks exactly that question, it is the only drawing on
+     the site that shows the five at a shared scale: the cards below are
+     each framed to their own contents, so a small arrangement and a large
+     one fill the same card. See `design/compose.ts`. */
+  const scenes = PERSPECTIVES.map((p) => sceneFor(p.back.caseId)).filter(
+    (sc): sc is NonNullable<typeof sc> => sc !== null,
+  );
+
   return (
     <div className="tlr s12-page">
       <div className="s12-shell">
@@ -83,6 +98,19 @@ export default function Model01Page() {
               are the clearest statement of how differently one partnership can be
               built.
             </p>
+
+            {scenes.length > 1 && (
+              <figure className="m01-compare">
+                <SceneAxon scene={mergeScenes(scenes, 3)} compact label={null} />
+                <figcaption>
+                  The five arrangements at one scale and one viewpoint — the same
+                  geometry the five cards below draw, on one grid so their sizes
+                  can be compared. Three across, then two: a single row of five
+                  runs so far across an isometric that each arrangement ends up
+                  too small to read. Conceptual drawing by TLR.
+                </figcaption>
+              </figure>
+            )}
 
             <ul className="sc-row sc-row--five">
               {PERSPECTIVES.map((p) => (

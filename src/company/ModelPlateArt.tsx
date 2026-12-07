@@ -1,6 +1,7 @@
 import { SceneAxon } from "@/design/SceneAxon";
 import { mergeScenes } from "@/design/compose";
 import { sceneFor } from "@/design/scenes";
+import { PartnershipPlate } from "@/company/PartnershipPlate";
 import type { ModelPlate } from "@/company/imagery";
 
 /* ===========================================================================
@@ -29,6 +30,13 @@ import type { ModelPlate } from "@/company/imagery";
    two would drift, and the drift would be invisible until somebody put the
    pages side by side. */
 export function ModelPlateArt({ plate }: { plate: ModelPlate }) {
+  if (plate.art === "partnership") {
+    return (
+      <span className="plate-art plate-art--art" role="img" aria-label={plate.caption}>
+        <PartnershipPlate />
+      </span>
+    );
+  }
   if (plate.scenes && plate.scenes.length > 0) {
     const scenes = plate.scenes
       .map((id) => sceneFor(id))

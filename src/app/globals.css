@@ -7901,6 +7901,33 @@ body {
      saturates or contrast-adjusts it: those filters exist to make
      photographs from different sources agree with each other, and there
      is only ever one of these. */
+  /* ---- The partnership drawing ------------------------------------------
+     White on black, which is the art direction the owner selected. It is
+     the one drawing on this site that inverts — everything else is dark
+     ink on paper — and that is deliberate: a model overview is not a
+     diagram of a proposal and should not be read as one. */
+
+  .plate-art--art {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .pp { display: block; width: 100%; height: auto; }
+  .pp__ground-plate { fill: #0e0e0d; }
+  .pp__car > path, .pp__fig > path, .pp__fig > circle { fill: #f4f3ef; }
+  .pp__tyre { fill: none; stroke: #f4f3ef; stroke-width: 13; }
+  .pp__hub { fill: #0e0e0d; stroke: #f4f3ef; stroke-width: 3; }
+  .pp__halo { fill: none; stroke: #f4f3ef; stroke-width: 9; stroke-linecap: round; }
+  .pp__line { stroke: var(--signal); stroke-width: 3; }
+
+  .pp__stamp {
+    fill: rgba(244, 243, 239, 0.5);
+    font-family: var(--font-mono), monospace;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+
   .plate-art--drawn {
     display: flex;
     align-items: center;
@@ -17764,6 +17791,29 @@ body {
     color: rgba(23, 23, 22, 0.6);
   }
   .s12__supplied .sx-grid { margin-top: 1rem; }
+
+  /* ---- The five arrangements compared, above the five cards ----------- */
+  /* One drawing, five scenes, one scale. It sits inside the explorations
+     section rather than in a section of its own: the cards answer "what
+     did each desk propose", this answers "how big is each next to the
+     others", and they are the same question asked twice if they are
+     separated by a heading. */
+
+  .m01-compare {
+    margin: 0 0 1.4rem;
+    padding: 1rem 1rem 0.75rem;
+    background: var(--paper-raised);
+    border: 1px solid rgba(23, 23, 22, 0.14);
+    border-radius: 12px;
+  }
+  .m01-compare svg { display: block; width: 100%; height: auto; }
+  .m01-compare figcaption {
+    margin: 0.7rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(23, 23, 22, 0.62);
+    max-width: 52rem;
+  }
 
   /* ---- Scene cards on the model landing pages ------------------------- */
 

@@ -54,13 +54,7 @@ export default function Scenarios() {
       <header className="tlr-hero tlr-hero--text">
         <div className="tlr-hero__text">
           <p className="tlr-mast__eyebrow">Strategy &amp; Design</p>
-          <h1 className="tlr-hero__title">
-            Three ways a
-            <br />
-            commission
-            <br />
-            gets framed
-          </h1>
+          <h1 className="tlr-hero__title">Three ways a commission gets framed</h1>
           <span className="tlr-mast__rule" aria-hidden />
           <p className="tlr-hero__lede">
             Each model holds one thing constant and varies another, so what changes

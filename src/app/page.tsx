@@ -126,11 +126,7 @@ export default async function CompanyProfile({
           <p className="mast__eyebrow">
             Independent research &amp; strategy consultancy
           </p>
-          <h1 className="mast__title">
-            Technical Luxury
-            <br />
-            Research
-          </h1>
+          <h1 className="mast__title">Technical Luxury Research</h1>
           <span className="mast__rule" aria-hidden />
 
           {/* The approved opening, in full and in order. */}

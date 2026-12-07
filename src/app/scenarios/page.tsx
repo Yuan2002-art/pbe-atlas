@@ -5,7 +5,9 @@ import { modelPlate } from "@/company/imagery";
 import { ModelPlateArt } from "@/company/ModelPlateArt";
 import { SPATIAL_SCALE } from "@/design/scale";
 import { getAtlas } from "@/lib/queries";
+import { commissionsFor } from "@/scenarios/commissions";
 import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@/scenarios/models";
+import { supplied } from "@/scenarios/supplied";
 
 /* ===========================================================================
    The Client Scenario Portfolio.
@@ -66,6 +68,26 @@ export default function Scenarios() {
         </div>
       </header>
 
+
+      {/* ---- The three models, as a way in -------------------------------
+          Added after a presentation rehearsal: the three chapters are
+          long, and getting from Model 01 to Model 03 in front of an
+          audience meant scrolling past two whole sections of somebody
+          else's work. These are plain anchors to sections that already
+          had ids, so a direct link into one of them works, the browser's
+          back button works, and nothing here needs JavaScript. */}
+      <nav id="models" className="tlr-shell sc-jump" aria-label="The three models">
+        {MODELS.map((model) => (
+          <a key={model.id} href={`#${model.id}`} className="sc-jump__card">
+            <span className="sc-jump__n">{model.code.replace("Model ", "")}</span>
+            <span className="sc-jump__pattern">{model.pattern}</span>
+            <span className="sc-jump__subject">
+              {model.domain ? `${model.subject} — ${model.domain}` : model.subject}
+            </span>
+          </a>
+        ))}
+      </nav>
+
       {/* ---- The scale, stated once --------------------------------------
           Written down because the first round of design exploration
           produced buildings, and the reason it produced buildings is that
@@ -100,6 +122,7 @@ export default function Scenarios() {
         const totalEvidence =
           brandCounts.reduce((n, b) => n + b.count, 0) + eventCount;
         const plate = modelPlate(model.id);
+        const commissions = commissionsFor(model);
         const zeros = brandCounts.filter((b) => b.count === 0);
 
         return (
@@ -145,43 +168,141 @@ export default function Scenarios() {
                 )}
               </div>
 
-              {/* ---- The decision-makers and their questions ------------- */}
-              {model.personas.length > 0 && (
-                <div className="sc-roles">
-                  <p className="sc-roles__title">
-                    {model.personas.length === 1
-                      ? "The decision-maker"
-                      : `${model.personas.length} candidate decision-makers`}
+              {/* ---- The commissions -----------------------------
+                  ONE CARD PER COMMISSION, NOT TWO LISTS. This used to
+                  be a list of candidate decision-makers followed by a
+                  list of their commissions, with the role and the
+                  market printed in both — five clients rendered as ten
+                  entries, and in a live reading the two had to be
+                  matched up by eye to see who asked what.
+
+                  What is held constant across the model is now stated
+                  once, above; what varies is what each card leads
+                  with. Neither is written down per model — see
+                  `commissions.ts`, which works it out by comparing the
+                  cases, so a changed objective or a fourth commission
+                  re-sorts the page instead of silently breaking the
+                  claim it makes. */}
+              {commissions.cards.length > 0 && (
+                <div className="sc-comm">
+                  <div className="sc-comm__head">
+                    <h3 className="sc-comm__title">{commissions.heading}</h3>
                     <span className="sc-mark sc-mark--hypothetical">
                       {PROVENANCE_LABEL.hypothetical}
                     </span>
-                  </p>
-                  <ul className="sc-roles__list">
-                    {model.personas.map((p) => (
-                      <li key={p.role + p.focus} className="sc-role">
-                        <span className="sc-role__name">{p.role}</span>
-                        {p.market && <span className="sc-role__market">{p.market}</span>}
-                        <span className="sc-role__focus">{p.focus}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                  </div>
 
-              {/* ---- Developed cases, with their questions --------------- */}
-              {model.cases.length > 0 && (
-                <div className="sc-cases">
-                  {model.cases.map((c) => (
-                    <Link key={c.id} href={`/scenarios/${c.id}`} className="sc-case">
-                      <span className="sc-case__code">
-                        {c.code} · {c.persona.role}
-                        {c.persona.market ? ` · ${c.persona.market}` : ""}
-                      </span>
-                      <span className="sc-case__title">{c.title}</span>
-                      {c.question && <span className="sc-case__q">{c.question}</span>}
-                      <span className="sc-case__go">Read the commission →</span>
-                    </Link>
-                  ))}
+                  {/* What the model holds still. Printed once, and only
+                      where it genuinely is identical on every case. */}
+                  {(commissions.held.client ||
+                    commissions.held.question ||
+                    commissions.held.objective) && (
+                    <dl className="sc-held">
+                      {commissions.held.client && (
+                        <div>
+                          <dt>The client</dt>
+                          <dd>
+                            {commissions.held.client}
+                            {commissions.held.role ? ` — ${commissions.held.role}` : ""}
+                            {`, ${commissions.cards[0].brand}`}
+                          </dd>
+                        </div>
+                      )}
+                      {!commissions.held.client && commissions.held.role && (
+                        <div>
+                          <dt>Every desk</dt>
+                          <dd>{commissions.held.role}</dd>
+                        </div>
+                      )}
+                      {commissions.held.question && (
+                        <div>
+                          <dt>One question, asked of each</dt>
+                          <dd className="sc-held__q">{commissions.held.question}</dd>
+                        </div>
+                      )}
+                      {commissions.held.objective && (
+                        <div>
+                          <dt>Strategic objective</dt>
+                          <dd>{commissions.held.objective}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  )}
+
+                  <ul className={`sc-comm__list sc-comm__list--${commissions.leads}`}>
+                    {commissions.cards.map((card) => {
+                      const portrait = card.portraitId
+                        ? supplied(card.portraitId, { src: null })
+                        : null;
+                      return (
+                        <li key={card.id} className="sc-comm__item">
+                          <Link href={card.href} className="sc-comm__card">
+                            <span className="sc-comm__who">
+                              {portrait && (
+                                <span className="sc-comm__portrait">
+                                  {portrait.src ? (
+                                    /* eslint-disable-next-line @next/next/no-img-element */
+                                    <img src={portrait.src} alt={portrait.alt ?? ""} />
+                                  ) : (
+                                    <span className="sc-comm__portrait-mark" aria-hidden>
+                                      {card.name
+                                        .split(" ")
+                                        .map((w) => w[0])
+                                        .join("")
+                                        .slice(0, 2)}
+                                    </span>
+                                  )}
+                                </span>
+                              )}
+                              <span className="sc-comm__names">
+                                {/* The lead line is what varies in this
+                                    model; the rest follows it. */}
+                                <span className="sc-comm__lead">
+                                  {commissions.leads === "brand"
+                                    ? card.brand
+                                    : commissions.leads === "market"
+                                      ? card.market
+                                      : card.name}
+                                </span>
+                                <span className="sc-comm__sub">
+                                  {commissions.leads === "brand"
+                                    ? `${card.name} — ${card.role}`
+                                    : commissions.leads === "market"
+                                      ? (card.occasion ?? "")
+                                      : [card.role, card.market].filter(Boolean).join(" · ")}
+                                </span>
+                              </span>
+                            </span>
+
+                            {/* The responsibility, then the question and
+                                the objective — but only the ones this
+                                model does not hold still. */}
+                            {card.focus && (
+                              <span className="sc-comm__focus">{card.focus}</span>
+                            )}
+
+                            {!commissions.held.question && card.question && (
+                              <span className="sc-comm__q">{card.question}</span>
+                            )}
+                            {!commissions.held.objective && card.objective && (
+                              <span className="sc-comm__obj">
+                                <em>Objective</em> {card.objective}
+                              </span>
+                            )}
+
+                            <span className="sc-comm__prop">
+                              <span className="sc-comm__prop-title">{card.title}</span>
+                              {card.concept && (
+                                <span className="sc-comm__prop-concept">{card.concept}</span>
+                              )}
+                            </span>
+
+                            <span className="sc-comm__go">View the full proposal &rarr;</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               )}
 
@@ -239,6 +360,13 @@ export default function Scenarios() {
                   </p>
                 )}
               </div>
+
+              {/* Back to the three, at the foot of each chapter, so a
+                  reader who has finished one does not have to scroll
+                  back through it to reach the next. */}
+              <a href="#models" className="sc-back">
+                &uarr; The three models
+              </a>
             </div>
           </section>
         );

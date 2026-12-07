@@ -49,6 +49,15 @@
    -------------------------------------------------------------------------- */
 html {
   -webkit-text-size-adjust: 100%;
+  /* The three-model jump links glide rather than teleport. In a live
+     reading the movement is what tells the room it has moved down the
+     same page rather than opened a new one — which is the whole reason
+     the nav is anchors and not links to three separate pages. */
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
@@ -8195,7 +8204,316 @@ body {
   .sc-chapter {
     padding-block: clamp(2.75rem, 6vw, 4.5rem);
     border-bottom: var(--hairline) solid var(--rule-strong);
+    /* The header is sticky and these sections are anchor targets, so a
+       jump without this lands the model's title underneath the nav. */
+    scroll-margin-top: calc(var(--header) + 1rem);
   }
+
+  /* ---- The three models, as a way in -------------------------------------
+     One row on a desktop, whatever else happens. The brief is explicit
+     about that and it is also the point: three cards that wrap are three
+     cards a presenter has to scroll between, which is the problem these
+     were added to solve. */
+
+  .sc-jump {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    scroll-margin-top: calc(var(--header) + 1rem);
+  }
+
+  @media (min-width: 52rem) {
+    .sc-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  }
+
+  .sc-jump__card {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: 10px;
+    background: var(--paper-raised);
+    text-decoration: none;
+    transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+  }
+
+  .sc-jump__card:hover,
+  .sc-jump__card:focus-visible {
+    border-color: var(--ink);
+    background: var(--signal-sunk);
+    transform: translateY(-2px);
+  }
+
+  .sc-jump__n {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    color: var(--pencil);
+  }
+
+  .sc-jump__pattern {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .sc-jump__subject {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  /* ---- What the model holds still ----------------------------------------
+     Printed once, above the cards, and only where it is genuinely
+     identical on every case — see `commissions.ts`. */
+
+  .sc-held {
+    display: grid;
+    gap: 0.85rem 2rem;
+    margin: 1.1rem 0 1.6rem;
+    padding: 1.1rem 0 0;
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  @media (min-width: 60rem) {
+    .sc-held { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sc-held > div:has(.sc-held__q) { grid-column: 1 / -1; }
+  }
+
+  .sc-held dt {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--pencil);
+  }
+
+  .sc-held dd {
+    margin: 0.25rem 0 0;
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-body-sm);
+    line-height: 1.55;
+    color: var(--ink);
+    max-width: 68ch;
+  }
+
+  .sc-held__q {
+    font-family: var(--font-serif), serif;
+    font-size: var(--t-body);
+    line-height: 1.5;
+  }
+
+  /* ---- One commission, one card -----------------------------------------
+     Five clients used to render as ten entries: a list of decision-makers
+     and a list of their commissions, with the role in both. */
+
+  .sc-comm { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
+
+  .sc-comm__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem 1rem;
+  }
+
+  .sc-comm__title {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+
+  .sc-comm__list {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: 1fr;
+  }
+
+  /* Three-up where there are three; the five-client model stays two-up so
+     a card never gets narrower than its own question. */
+  @media (min-width: 52rem) {
+    .sc-comm__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sc-comm__list--brand,
+    .sc-comm__list--market { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 76rem) {
+    .sc-comm__list--person { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .sc-comm__item { display: grid; }
+
+  .sc-comm__card {
+    /* Flex rather than grid, so the proposal band can be pushed to the
+       bottom with margin-top:auto and three cards in a row end on the
+       same line. Under grid with align-content:start that margin does
+       nothing, and the band floated wherever the focus text left it. */
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    height: 100%;
+    padding: 1.1rem 1.15rem 1.25rem;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: 10px;
+    background: var(--paper-raised);
+    text-decoration: none;
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  .sc-comm__card:hover,
+  .sc-comm__card:focus-visible {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .sc-comm__who {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .sc-comm__portrait {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--paper-sunk);
+    border: var(--hairline) solid var(--rule-strong);
+  }
+
+  .sc-comm__portrait > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The reserved portrait is initials, not a hatched box: at this size a
+     hatch reads as a loading failure, and these five people are invented
+     anyway — there is no photograph missing. */
+  .sc-comm__portrait-mark {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: 0.04em;
+    color: var(--graphite);
+  }
+
+  .sc-comm__names { display: grid; gap: 0.1rem; min-width: 0; }
+
+  .sc-comm__lead {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .sc-comm__sub {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .sc-comm__focus {
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-body-sm);
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .sc-comm__q {
+    font-family: var(--font-serif), serif;
+    font-size: var(--t-body-sm);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .sc-comm__obj {
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-caption);
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  .sc-comm__obj em {
+    font-family: var(--font-mono), monospace;
+    font-style: normal;
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--pencil);
+    margin-right: 0.35rem;
+  }
+
+  /* The proposal is the bottom of every card and sits on the same line
+     across a row, so three cards read as three answers to one question
+     rather than three paragraphs of different lengths. */
+  .sc-comm__prop {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .sc-comm__prop-title {
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .sc-comm__prop-concept {
+    font-family: var(--font-serif), serif;
+    font-size: var(--t-body-sm);
+    line-height: 1.45;
+    color: var(--graphite);
+  }
+
+  .sc-comm__go {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--signal-deep);
+  }
+
+  .sc-back {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+    text-decoration: none;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    padding-bottom: 0.15rem;
+  }
+
+  .sc-back:hover,
+  .sc-back:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
 
   .sc-chapter--sunk { background: var(--paper-sunk); }
 

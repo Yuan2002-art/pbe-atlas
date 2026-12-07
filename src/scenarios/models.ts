@@ -197,6 +197,12 @@ export interface Model {
   code: string;
   pattern: string;
   subject: string;
+  /** Where or what the model is about, where the subject alone does not
+   *  say it. “UTMB” is a race series and the commissions are all in one
+   *  town; “Arc’teryx” is a brand and the commissions are all about one
+   *  sport. Shown beside the subject in the register’s jump nav, which
+   *  is read at a glance and has no room for a sentence. */
+  domain?: string;
   /** What the model demonstrates about the method. */
   premise: string;
   /** Real-world footing, stated as such. */
@@ -382,6 +388,7 @@ export const MODELS: Model[] = [
     code: "Model 02",
     pattern: "One Event, Multiple Brands",
     subject: "UTMB",
+    domain: "Chamonix",
     premise:
       "One race week, one question, one objective — and three brands whose answers differ because their access to the event does. Nike ACG has no partner relationship and no venue; Arc'teryx has a store it already controls; HOKA is the title partner. What stays the same is held still on purpose, so what changes can be traced to what changed.",
     realWorld:
@@ -402,6 +409,7 @@ export const MODELS: Model[] = [
     code: "Model 03",
     pattern: "One Client, Multiple Opportunities",
     subject: "Arc'teryx",
+    domain: "Climbing",
     premise:
       "One brand, one director, several possible commissions. Holding the client constant and changing the opportunity is what shows that the framework is answering the question rather than describing the brand.",
     realWorld:

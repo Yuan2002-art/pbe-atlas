@@ -13,6 +13,7 @@ import { Awaiting } from "@/design/Awaiting";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { JourneyScenes } from "@/design/JourneyScenes";
 import { SpatialSet } from "@/design/SpatialSet";
+import { SpatialSpec } from "@/design/SpatialSpec";
 import { sceneFor } from "@/design/scenes";
 import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
@@ -431,6 +432,13 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           about relationships and a client asked to look at a proposal
           should be looking at the space. */}
       {scene && <SpatialSet scene={scene} />}
+
+      {/* ---- Materials, furniture and light -----------------------------
+          The three questions that follow the drawings in every design
+          review, answered as a specification rather than as a rendering.
+          Every row is derived from the same scene, so it cannot describe
+          an arrangement the drawings above do not have. */}
+      {scene && <SpatialSpec scene={scene} />}
 
       {/* The handoff's own drawings, where it supplied any — except the
           programme-adjacency flowcharts, which are matrices and go to the

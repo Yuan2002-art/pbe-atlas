@@ -14222,6 +14222,301 @@ body {
      is the bug that put white text on a light card once already.
      ===================================================================== */
 
+  /* ---- Materials, furniture and light ----------------------------------
+     The specification under the drawings. It is a reading surface, not a
+     diagram, so it is set on the reading face at reading sizes — the one
+     thing this section must not become is a dense technical table a
+     client skips. The swatches carry the only drawn marks in it. */
+
+  .spec__lede {
+    max-width: 62ch;
+    margin: 0.4rem 0 0;
+    font-family: var(--font-sans), sans-serif;
+    font-size: var(--t-body);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .spec__h {
+    margin: 2.2rem 0 0.9rem;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h4);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .spec__mats {
+    display: grid;
+    gap: 1.4rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 52rem) {
+    .spec__mats { grid-template-columns: 1fr 1fr; }
+  }
+
+  .spec__mat {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .spec__mat-name {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-body);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .spec__mat-is {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--ink);
+  }
+
+  .spec__mat-finish {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .spec__mat-why {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  /* ---- The swatches ----------------------------------------------------
+     Drawn, never photographed. A photograph of birch ply is a promise
+     about a sample nobody has held. */
+
+  .sw {
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .sw__face { stroke: rgba(23, 23, 22, 0.35); stroke-width: 1.5; }
+  .sw--none .sw__face { stroke-dasharray: 5 4; }
+
+  .sw__bg { fill: #efeee9; }
+  .sw__bg--warm { fill: #e8e0cf; }
+  .sw__bg--cool { fill: #e4e5e4; }
+  .sw__bg--dark { fill: #35352f; }
+  .sw__bg--clear { fill: #e9efe0; }
+
+  .sw__ink { fill: none; stroke: rgba(23, 23, 22, 0.4); stroke-width: 1; }
+  .sw__ink--fine { stroke-width: 0.6; stroke: rgba(23, 23, 22, 0.3); }
+  .sw--mill .sw__ink { stroke: rgba(23, 23, 22, 0.22); }
+  .sw__dot { fill: rgba(240, 240, 235, 0.55); }
+
+  /* ---- The height bands -------------------------------------------------
+     Explained once above the table. Printed per row, one band's sentence
+     appeared six times on a single case. */
+
+  .spec__bands {
+    display: grid;
+    gap: 0.5rem 1.6rem;
+    margin: 0 0 1.3rem;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 52rem) {
+    .spec__bands { grid-template-columns: 1fr 1fr; }
+  }
+
+  .spec__bands > li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .spec__band-label {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .spec__band-use {
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-tight);
+    color: var(--graphite);
+  }
+
+  /* ---- The schedule ----------------------------------------------------- */
+
+  .spec__scroll { overflow-x: auto; }
+
+  .spec__table {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .spec__table th {
+    padding: 0 0.9rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    font-weight: 500;
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+
+  .spec__table td {
+    padding: 0.65rem 0.9rem 0.65rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-tight);
+    color: var(--ink);
+  }
+
+  .spec__n,
+  .spec__num {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+
+  .spec__piece span {
+    display: block;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 500;
+    letter-spacing: var(--tr-title);
+  }
+
+  .spec__piece em {
+    display: block;
+    margin-top: 0.1rem;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    font-style: normal;
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .spec__use { color: var(--graphite); }
+
+  .spec__row--on td { background: color-mix(in srgb, var(--signal) 14%, transparent); }
+  .spec__row--on .spec__piece span { color: var(--signal-deep); }
+
+  /* ---- Light ------------------------------------------------------------ */
+
+  .spec__light {
+    display: grid;
+    gap: 1.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spec__light > li {
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    gap: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .spec__light-n {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .spec__light-label {
+    margin: 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h4);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .spec__light-what {
+    margin: 0.25rem 0 0;
+    max-width: 62ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--ink);
+  }
+
+  .spec__light-why {
+    margin: 0.4rem 0 0;
+    max-width: 62ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .spec__light-on {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .spec__light-on span {
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .spec__note {
+    margin: 0.8rem 0 0;
+    max-width: 62ch;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tr-label);
+    color: var(--graphite);
+  }
+
+  .spec__basis {
+    margin: 2rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--ink);
+    max-width: 72ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
   /* ---- Axonometric ---------------------------------------------------- */
 
   .ax {

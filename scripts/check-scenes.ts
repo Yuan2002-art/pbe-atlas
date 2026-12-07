@@ -12,6 +12,8 @@ import {
   type Scene,
 } from "../src/design/scene";
 import { cameraFor, depthOf } from "../src/design/perspective";
+import { BRAND_LANGUAGES, LANGUAGE_LIMITS, languageFor } from "../src/design/brand-language";
+import { MATERIALS, materialFor } from "../src/design/materials";
 
 /* ===========================================================================
    The conceptual-scene check.
@@ -138,9 +140,57 @@ function problemsFor(scene: Scene, id: string, warnings: string[]): string[] {
   return out;
 }
 
+/* ---- The brand material languages -----------------------------------------
+   The whole value of the second layer is that it is SMALL: one added
+   material, at most two kinds of element changed, and the practice's
+   palette doing everything else. Held in prose that is a hope; held here
+   it is a limit. The numbers come from `LANGUAGE_LIMITS`, so this check
+   and the sentence the page prints cannot disagree.
+
+   It also checks that every case a language claims actually exists, that
+   no case is claimed twice, and that an override names a material that
+   resolves. A typo in a material id would otherwise throw at render time
+   on one case page, which is the worst place to find out. */
+function languageProblems(): string[] {
+  const out: string[] = [];
+  const seen = new Map<string, string>();
+
+  for (const lang of BRAND_LANGUAGES) {
+    if (lang.overrides.length > LANGUAGE_LIMITS.overrides) {
+      out.push(
+        `${lang.id}: ${lang.overrides.length} form overrides. A material language may change at most ` +
+          `${LANGUAGE_LIMITS.overrides} kinds of element \u2014 past that it is arguing for a different ` +
+          `practice, which is a conversation and not an edit.`,
+      );
+    }
+
+    const known = new Set([...MATERIALS.map((m) => m.id), lang.addition.id]);
+    for (const o of lang.overrides) {
+      if (!known.has(o.material)) {
+        out.push(`${lang.id}: override for "${o.form}" names material "${o.material}", which does not exist`);
+      }
+    }
+    if (MATERIALS.some((m) => m.id === lang.addition.id)) {
+      out.push(
+        `${lang.id}: adds a material with the id "${lang.addition.id}", which the practice's own palette ` +
+          `already uses. A language may add to the palette, never redefine a material the other cases share.`,
+      );
+    }
+
+    for (const id of lang.cases) {
+      if (!SCENES[id]) out.push(`${lang.id}: claims case "${id}", which has no conceptual scene`);
+      const other = seen.get(id);
+      if (other) out.push(`${id} is claimed by two languages, ${other} and ${lang.id}`);
+      seen.set(id, lang.id);
+    }
+  }
+  return out;
+}
+
 function main(): void {
   console.log("\n  Conceptual scenes\n");
   const problems: string[] = [];
+  problems.push(...languageProblems());
 
   for (const c of DEVELOPED) {
     if (!SCENES[c.id]) {
@@ -177,6 +227,29 @@ function main(): void {
         `tallest ${(tallest / 1.7).toFixed(1)} figures · ` +
         `${inView} in the eye-level view`,
     );
+  }
+
+  /* What the languages actually do to the eleven, counted from the scenes
+     rather than stated. A language that changes nothing on a case is a
+     language that is not earning its block on that page. */
+  console.log("\n  Brand material languages\n");
+  for (const lang of BRAND_LANGUAGES) {
+    const touched = lang.cases.map((id) => {
+      const s = SCENES[id];
+      if (!s) return `${id} ?`;
+      const n = s.elements.filter(
+        (e) => e.name && materialFor(e, lang).id !== materialFor(e, null).id,
+      ).length;
+      return `${id} ${n}`;
+    });
+    console.log(
+      `      ${lang.id.padEnd(10)} +1 material \u00b7 ${lang.overrides.length} form(s) \u00b7 ` +
+        `pieces changed: ${touched.join(" \u00b7 ")}`,
+    );
+  }
+  const unlanguaged = Object.keys(SCENES).filter((id) => !languageFor(id));
+  if (unlanguaged.length) {
+    console.log(`\n      No language yet: ${unlanguaged.join(" \u00b7 ")}`);
   }
 
   if (problems.length) {

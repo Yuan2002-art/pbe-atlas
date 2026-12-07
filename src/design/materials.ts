@@ -1,3 +1,4 @@
+import type { BrandLanguage } from "@/design/brand-language";
 import { baseOf, formOf, heightOf, toneOf, type Element, type Form, type Scene } from "@/design/scene";
 
 /* ===========================================================================
@@ -42,8 +43,26 @@ export interface Material {
   why: string;
   /** How the swatch is drawn: the mark, not a photograph. A photograph of
    *  a material is a promise about a sample nobody has held. */
-  hatch: "grain" | "mesh" | "mill" | "grit" | "cast" | "none";
+  hatch: Hatch;
 }
+
+/* The four at the end belong to brand languages rather than to the
+   practice’s own palette — see `brand-language.ts`. They live in the same
+   union because a swatch is drawn by one component, and a second drawing
+   function for “brand materials” is how two swatches on one page end up
+   not matching. */
+export type Hatch =
+  | "grain"
+  | "mesh"
+  | "mill"
+  | "grit"
+  | "cast"
+  | "none"
+  | "strap"
+  | "perf"
+  | "cut"
+  | "worn";
+
 
 /* The palette is short on purpose. One metal, one timber, one textile,
    one resilient floor, one cast translucent — five, plus the absence of
@@ -148,11 +167,21 @@ const BY_FORM: Record<Form, string> = {
    coming out as cast resin, and a comparison rail as tensioned fabric.
    Both were the mapping being right about the form and wrong about the
    object. */
-export function materialFor(e: Element): Material {
+export function materialFor(e: Element, lang?: BrandLanguage | null): Material {
   if (toneOf(e) === "ghost") return materialById("venue");
 
   const form = formOf(e);
   const top = baseOf(e) + heightOf(e);
+
+  /* THE BRAND LANGUAGE, IF THERE IS ONE, AND BEFORE THE EXCEPTIONS BELOW.
+     It is the more specific statement: a HOKA display that is handled all
+     day is still a cut section, because the section is the whole concept.
+     A language may change at most two forms and add at most one material,
+     so what follows still does the work everywhere it is silent. */
+  if (lang) {
+    const o = lang.overrides.find((x) => x.form === form);
+    if (o) return resolve(o.material, lang);
+  }
 
   /* The element the concept turns on is the one being handled all day,
      so its top is the sheet steel rather than the ply. */
@@ -173,10 +202,24 @@ export function materialFor(e: Element): Material {
 /** The materials this proposal actually calls for, in palette order.
  *  Computed from the scene, so the board under a drawing can never list a
  *  material the drawing does not contain. */
-export function materialsIn(scene: Scene): Material[] {
-  const used = new Set(scene.elements.map((e) => materialFor(e).id));
+export function materialsIn(scene: Scene, lang?: BrandLanguage | null): Material[] {
+  const used = new Set(scene.elements.map((e) => materialFor(e, lang).id));
   if (scene.rooms.length > 0) used.add("venue");
-  return MATERIALS.filter((m) => used.has(m.id));
+  const palette = MATERIALS.filter((m) => used.has(m.id));
+  /* The brand’s own material goes first when the proposal uses it: it is
+     the thing that makes this room that brand’s, and burying it at
+     position four of a palette listed in the practice’s order would be
+     the page quietly disagreeing with the argument above it. */
+  if (lang && used.has(lang.addition.id)) return [lang.addition, ...palette];
+  return palette;
+}
+
+/** A material id, looked up in the brand’s addition first and then in the
+ *  practice’s palette. Ordered that way so a language can only ever add to
+ *  the palette, never quietly redefine a material the other ten cases use. */
+function resolve(id: string, lang?: BrandLanguage | null): Material {
+  if (lang && lang.addition.id === id) return lang.addition;
+  return materialById(id);
 }
 
 /* ---- Height bands ---------------------------------------------------------
@@ -222,7 +265,7 @@ export interface Piece {
   footprint: string;
 }
 
-export function scheduleFor(scene: Scene): Piece[] {
+export function scheduleFor(scene: Scene, lang?: BrandLanguage | null): Piece[] {
   let n = 0;
   const out: Piece[] = [];
   for (const el of scene.elements) {
@@ -233,7 +276,7 @@ export function scheduleFor(scene: Scene): Piece[] {
       el,
       form: formOf(el),
       band: bandFor(el),
-      material: materialFor(el),
+      material: materialFor(el, lang),
       footprint: `${fmt(el.size[0])} × ${fmt(el.size[1])}`,
     });
   }

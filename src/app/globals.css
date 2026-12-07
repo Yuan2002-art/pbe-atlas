@@ -14327,6 +14327,15 @@ body {
   .sw--mill .sw__ink { stroke: rgba(23, 23, 22, 0.22); }
   .sw__dot { fill: rgba(240, 240, 235, 0.55); }
 
+  /* The four brand-language marks. Each is the OPPOSITE of the practice
+     mark nearest it, so two swatches side by side can never be confused:
+     `perf` is voids in a field where `grit` is dots on one, and `cut`
+     is lit from behind where `cast` is empty. */
+  .sw__bg--lit { fill: #f7f3e4; }
+  .sw__band { fill: rgba(23, 23, 22, 0.42); }
+  .sw__void { fill: #f1f0eb; stroke: rgba(23, 23, 22, 0.3); stroke-width: 0.6; }
+  .sw__scar { fill: none; stroke: rgba(23, 23, 22, 0.45); stroke-width: 1.1; stroke-linecap: round; }
+
   /* ---- The height bands -------------------------------------------------
      Explained once above the table. Printed per row, one band's sentence
      appeared six times on a single case. */
@@ -14511,6 +14520,173 @@ body {
     padding-top: 0.9rem;
     border-top: 2px solid var(--ink);
     max-width: 72ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  /* ---- The brand's material language ------------------------------------
+     Sits above the palette and is drawn as a block rather than as more
+     prose, because it is the one part of the specification that is an
+     argument about this brand rather than a statement about the
+     practice. The Signal Green rule down its left edge is the same mark
+     the site uses everywhere for "this is the thing that turns". */
+
+  .lang {
+    margin: 1.6rem 0 0;
+    padding: 1.3rem 0 1.3rem 1.3rem;
+    border-left: 3px solid var(--signal);
+    background: var(--paper-raised);
+    border-radius: 0 10px 10px 0;
+  }
+
+  .lang__who {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .lang__headline {
+    margin: 0.45rem 0 0;
+    max-width: 30ch;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h3);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .lang__argument {
+    margin: 0.7rem 2rem 0 0;
+    max-width: 66ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body);
+    line-height: var(--lh-read);
+    color: var(--ink);
+  }
+
+  .lang__grid {
+    display: grid;
+    gap: 1.1rem 2rem;
+    margin: 1.4rem 1.3rem 0 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 52rem) {
+    .lang__grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .lang__k {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .lang__v {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-body);
+    font-weight: 500;
+    line-height: var(--lh-title);
+    letter-spacing: var(--tr-title);
+    color: var(--ink);
+  }
+
+  .lang__v--plain {
+    font-family: var(--font-reading), serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: var(--lh-read);
+  }
+
+  .lang__why {
+    display: block;
+    margin: 0.35rem 0 0;
+    max-width: 48ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  .lang__ovr {
+    margin: 0.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .lang__form {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--ink);
+    background: var(--paper-sunk);
+  }
+
+  .lang__atmos {
+    margin: 1.3rem 1.3rem 0 0;
+    max-width: 66ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body);
+    line-height: var(--lh-read);
+    color: var(--ink);
+  }
+
+  .lang__atmos span {
+    display: block;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .lang__basis {
+    margin: 1.1rem 1.3rem 0 0;
+    max-width: 72ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--graphite);
+  }
+
+  /* The brand's own material, marked in the palette so a reader can see
+     at a glance that exactly one of the six is this brand's. */
+  .spec__mat--brand .sw { box-shadow: 0 0 0 2px var(--signal); }
+
+  .spec__mat-tag {
+    margin-left: 0.5rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 3px;
+    background: var(--signal-sunk);
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    font-weight: 400;
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--signal-deep);
+    white-space: nowrap;
+  }
+
+  .spec__sub {
+    margin: -0.5rem 0 1rem;
+    max-width: 62ch;
     font-family: var(--font-reading), serif;
     font-size: var(--t-body-sm);
     line-height: var(--lh-read);

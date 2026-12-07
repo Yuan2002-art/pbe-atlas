@@ -1,0 +1,452 @@
+/* ===========================================================================
+   The typography specimen — scoped to /type-directions and nowhere else.
+
+   WHY THIS IS A CSS MODULE AND NOT PART OF globals.css
+
+   The project's rule is that component CSS lives in `@layer components`,
+   because anything written outside a layer beats every layer whatever its
+   specificity. That rule exists to stop a stylesheet quietly winning against
+   a Tailwind utility somewhere else on the site. This file cannot do that:
+   every class in it is hashed by the CSS Modules compiler and appears on
+   exactly one route, which uses no utilities. Keeping it out of globals.css
+   is also the point — nothing here may leak into Production before a
+   direction is chosen.
+
+   THE SCALE IS DECLARED ONCE, ON THE WRAPPER
+
+   Each specimen sets only three custom properties: the heading family, the
+   body family and the mono. Every size comes from the shared scale below, so
+   the four specimens differ by letterform and by nothing else.
+   =========================================================================== */
+
+.page {
+  /* ---- The proposed scale. One source for all four specimens. ---------- */
+  --tdx-hero: clamp(2.75rem, 8.5vw, 6rem);
+  --tdx-h2: clamp(2rem, 3.6vw, 3.25rem);
+  --tdx-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --tdx-h4: clamp(1.3125rem, 1.6vw, 1.5rem);
+  --tdx-body: clamp(1.125rem, 1.15vw, 1.25rem);
+  --tdx-body-sm: clamp(1rem, 1vw, 1.125rem);
+  --tdx-nav: clamp(0.9375rem, 0.9vw, 1rem);
+  --tdx-eyebrow: clamp(0.875rem, 0.9vw, 1rem);
+  --tdx-action: clamp(0.9375rem, 0.9vw, 1rem);
+  --tdx-caption: clamp(0.8125rem, 0.8vw, 0.875rem);
+  --tdx-meta: clamp(0.75rem, 0.75vw, 0.8125rem);
+
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+/* ---- The page's own furniture ------------------------------------------ */
+
+.intro {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.kicker {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin: 0 0 1rem;
+}
+
+.introTitle {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  max-width: 20ch;
+}
+
+.introBody {
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.introBody strong { font-weight: 600; }
+
+.note {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--signal-sunk);
+  border-left: 3px solid var(--signal-deep);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+/* ---- The audit table ---------------------------------------------------- */
+
+.tableWrap { overflow-x: auto; padding: clamp(2rem, 4vw, 3rem) 0; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 720px;
+}
+
+.table th {
+  text-align: left;
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  font-weight: 500;
+  padding: 0 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.table td:first-child { font-weight: 600; white-space: nowrap; }
+
+.num {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.bad { color: var(--red); }
+.ok { color: var(--signal-deep); }
+
+.verdict { color: var(--graphite); font-size: 0.875rem; }
+
+/* ---- One specimen ------------------------------------------------------- */
+
+.specimen {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
+  border-top: 2px solid var(--ink);
+}
+
+.specimenHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.letter {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.3rem 0.55rem;
+  background: var(--ink);
+  color: var(--signal);
+}
+
+.specimenName {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.stack {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.8125rem;
+  color: var(--graphite);
+  letter-spacing: 0.02em;
+}
+
+.readings {
+  display: grid;
+  gap: 1rem 2.5rem;
+  margin: 0 0 2rem;
+  max-width: 100ch;
+}
+
+@media (min-width: 900px) {
+  .readings { grid-template-columns: 1fr 1fr; }
+}
+
+.reading { margin: 0; font-size: 1rem; line-height: 1.6; }
+
+.readingLabel {
+  display: block;
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 0.3rem;
+}
+
+/* ---- The sample page itself -------------------------------------------- */
+
+.sample {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  padding: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* The three families each direction sets. Everything below reads these. */
+.dirA { --ff-head: var(--tdx-space-grotesk); --ff-body: var(--tdx-plex-sans); }
+.dirB { --ff-head: var(--tdx-space-grotesk); --ff-body: var(--tdx-manrope); }
+.dirC { --ff-head: var(--tdx-jost); --ff-body: var(--tdx-manrope); }
+.dirD { --ff-head: var(--tdx-sora); --ff-body: var(--tdx-plex-sans); }
+/* The baseline specimen: what the site is wearing today. */
+.dirNow { --ff-head: var(--font-sans); --ff-body: var(--font-sans); }
+
+.sample { font-family: var(--ff-body), system-ui, sans-serif; }
+
+.sampleNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.wordmark {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: calc(var(--tdx-nav) * 1.35);
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+
+.navLink {
+  font-size: var(--tdx-nav);
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.navLink:first-of-type {
+  border-bottom: 2px solid var(--signal);
+  padding-bottom: 2px;
+}
+
+.eyebrow {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-eyebrow);
+  letter-spacing: 0.04em;
+  color: var(--graphite);
+  margin: 0 0 1rem;
+}
+
+.heroTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: var(--tdx-hero);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.5rem;
+  max-width: 14ch;
+}
+
+.lede {
+  font-size: var(--tdx-body);
+  line-height: 1.55;
+  max-width: 58ch;
+  margin: 0 0 1rem;
+}
+
+.helps {
+  font-size: var(--tdx-body-sm);
+  line-height: 1.6;
+  max-width: 58ch;
+  margin: 0 0 1.75rem;
+  color: var(--graphite);
+}
+
+.action {
+  display: inline-block;
+  font-size: var(--tdx-action);
+  font-weight: 600;
+  padding: 0.7rem 1.2rem;
+  background: var(--ink);
+  color: var(--paper);
+  line-height: 1.2;
+}
+
+.divider {
+  height: 1px;
+  background: var(--rule);
+  margin: clamp(2rem, 4vw, 3.5rem) 0;
+}
+
+.sectionNumber {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+  margin: 0 0 0.5rem;
+}
+
+.sectionTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h2);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  max-width: 18ch;
+}
+
+.sectionLede {
+  font-size: var(--tdx-body);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+}
+
+.cards { display: grid; gap: 1.5rem; }
+
+@media (min-width: 820px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+}
+
+.card { border-top: 2px solid var(--ink); padding-top: 1rem; }
+
+.cardNumber {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  letter-spacing: 0.1em;
+  color: var(--graphite);
+  margin: 0 0 0.6rem;
+}
+
+/* The subsection step, which nothing else on the sample page exercises. */
+.subTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h3);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+  max-width: 24ch;
+}
+
+.cardTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h4);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+
+.cardRole {
+  font-size: var(--tdx-body);
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 0.6rem;
+}
+
+.cardBody {
+  font-size: var(--tdx-body-sm);
+  line-height: 1.6;
+  margin: 0;
+  color: var(--graphite);
+}
+
+.plateRow {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .plateRow { grid-template-columns: 1.2fr 1fr; gap: 2.5rem; }
+}
+
+.caption {
+  font-size: var(--tdx-caption);
+  line-height: 1.5;
+  margin: 0 0 0.35rem;
+}
+
+.credit {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  color: var(--graphite);
+  margin: 0;
+}
+
+.metaList { margin: 0; display: grid; gap: 0.55rem; }
+
+.metaRow {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.5rem;
+}
+
+.metaKey {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  letter-spacing: 0.08em;
+  color: var(--graphite);
+  margin: 0;
+}
+
+.metaValue { font-size: var(--tdx-body-sm); margin: 0; }
+
+/* ---- The baseline specimen, at today's real sizes ----------------------- */
+/* Every value here was read out of globals.css. Nothing is estimated. */
+
+.now .wordmark { font-size: 15px; }
+.now .navLink { font-family: var(--tdx-plex-mono), monospace; font-size: 13px; }
+.now .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.now .heroTitle { font-size: clamp(2.5rem, 8.5vw, 5.75rem); letter-spacing: -0.042em; }
+.now .lede { font-family: var(--font-serif), serif; font-size: clamp(1.0625rem, 2.1vw, 1.375rem); }
+.now .helps { font-size: 15.5px; }
+.now .action { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.now .sectionTitle { font-size: clamp(1.5rem, 4vw, 2.75rem); letter-spacing: -0.038em; }
+.now .sectionNumber { font-size: 10px; letter-spacing: 0.16em; }
+.now .sectionLede { font-size: 15.5px; }
+.now .cardNumber { font-size: 10px; letter-spacing: 0.16em; }
+.now .subTitle { font-size: clamp(1.25rem, 2.6vw, 1.625rem); letter-spacing: -0.03em; }
+.now .cardTitle { font-size: 14px; letter-spacing: 0; }
+.now .cardRole { font-size: 12.5px; font-weight: 400; }
+.now .cardBody { font-size: 12.5px; }
+.now .caption { font-size: 10px; }
+.now .credit { font-size: 9px; }
+.now .metaKey { font-size: 9.5px; letter-spacing: 0.1em; }
+.now .metaValue { font-size: 12px; }
+
+/* ---- Argument blocks ---------------------------------------------------- */
+
+.verdictRow {
+  display: grid;
+  gap: 1.25rem 2.5rem;
+  margin-top: 1.75rem;
+  max-width: 100ch;
+}
+
+@media (min-width: 900px) { .verdictRow { grid-template-columns: 1fr 1fr; } }
+
+.against { border-left: 3px solid var(--rule-strong); padding-left: 1rem; }
+.for { border-left: 3px solid var(--signal); padding-left: 1rem; }

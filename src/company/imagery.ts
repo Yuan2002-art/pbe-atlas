@@ -139,12 +139,19 @@ export type PlateRef =
   | { kind: "case"; case: string; image: number }
   | { kind: "event"; event: string }
   | {
-      /** TLR's own conceptual drawing, generated from a case's approved
-       *  scene. No src, because there is no file: the page renders the
-       *  scene with the same component the case page renders it with. */
+      /** TLR's own conceptual drawing, generated from the model's own
+       *  approved scenes. No src, because there is no file: the page
+       *  renders the scenes with the same components the case pages
+       *  render them with. */
       kind: "drawn";
-      /** The case id the scene is registered under in `design/scenes`. */
-      scene: string;
+      /** THE WHOLE MODEL, NOT ONE OF ITS CASES. A model is a claim about
+       *  difference — one partnership read from five desks returns five
+       *  briefs — so the picture at its head has to be the five. Showing
+       *  one case's drawing made the model look like that case, which is
+       *  the same mistake as a photograph of the wrong race week, in a
+       *  different direction. The scenes are laid on a grid and drawn as
+       *  one picture; see `design/compose.ts`. */
+      scenes: string[];
       caption: string;
       credit: string;
       href: string;
@@ -165,9 +172,9 @@ export type PlateRef =
 export interface ModelPlate {
   /** A photograph. Null on a drawn plate, which has no file. */
   src: string | null;
-  /** A scene id, where the plate is drawn rather than photographed. The
+  /** Scene ids, where the plate is drawn rather than photographed. The
    *  render sites branch on this and nothing else. */
-  scene?: string;
+  scenes?: string[];
   caption: string;
   credit: string;
   /** Where the credit links: a case page, an event page, or the licence
@@ -178,25 +185,31 @@ export interface ModelPlate {
 }
 
 export const MODEL_PLATES: Record<string, PlateRef> = {
-  /* Nike x Formula 1 — drawn, not photographed.
+  /* Nike x Formula 1 — drawn, not photographed, and drawn as the model
+     rather than as one of its cases.
 
      There is no publishable photograph of this partnership, because as of
      this writing there is no built Nike x Formula 1 experience to
      photograph. Every candidate was a photograph of something adjacent,
-     and each one made a different false claim by sitting under the model's
-     name. This is the commission itself — S01-2, race-week retail in the
-     existing Nike store in Las Vegas — drawn from its own approved scene
-     by the renderer the case page uses, with the venue ghost and the
-     figures measured. It states what TLR would put on that floor, which is
-     the only thing about this model that is TLR's to state. */
+     and each one made a different false claim by sitting under the
+     model's name.
+
+     The first drawing replaced that with a different error: it was S01-2
+     alone, so the model's picture argued that the model is a shop in Las
+     Vegas. The model's actual claim is that five desks inside one brand
+     return five different briefs, and the five spatial answers are the
+     clearest statement of how far apart they are. So the plate is all
+     five, laid on a grid, at one scale, from one viewpoint — which is a
+     comparison a reader can make in a glance and no photograph could
+     have made at all. */
   "model-01": {
     kind: "drawn",
-    scene: "s01-2",
+    scenes: ["s01-1", "s01-2", "s01-3", "s01-4", "s01-5"],
     caption:
-      "S01-2, race-week retail inside the existing Nike store in Las Vegas: the introduction panel, the discovery table and the material samples, with the store drawn ghost because it is not ours. A conceptual drawing by TLR — not a photograph, not a built space, and not a Nike activation.",
-    credit: "TLR conceptual drawing · generated from the approved scene",
-    href: "/scenarios/s01-2",
-    label: "S01-2 Race-Week Retail — TLR's own drawing, not a photograph",
+      "The five Nike x Formula 1 commissions as conceptual spatial arrangements, drawn at one scale from one viewpoint: a repeatable frame with a local edge, race-week retail, an open fan commons, a season room, and a city-wide circuit of neighbourhood nodes. Conceptual drawings by TLR — not photographs, not built spaces, and not Nike activations.",
+    credit: "TLR conceptual drawing · generated from the five approved scenes",
+    href: "/scenarios/model-01",
+    label: "Five commissions, one partnership — TLR's own drawings",
   },
   /* The Chamonix race week, from the edition's own record: the finish arch,
      a finisher with both arms up, the crowd and the photographers around
@@ -215,7 +228,7 @@ export function modelPlate(id: string): ModelPlate | null {
   if (ref.kind === "drawn") {
     return {
       src: null,
-      scene: ref.scene,
+      scenes: ref.scenes,
       caption: ref.caption,
       credit: ref.credit,
       href: ref.href,

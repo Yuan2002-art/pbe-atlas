@@ -168,7 +168,7 @@ export default function Model02Page() {
             <div className="m02__cols">
               {COMPARISON.map((c) => (
                 <Link key={c.id} href={c.href} className="m02__col">
-                  <Plate id={`m02-product-${c.id}`} slot={c.product} waiting="Product image to come" />
+                  <Plate id={`m02-product-${c.id}`} slot={c.product} waiting={c.brand} />
                   <p className="m02__brand">{c.brand}</p>
                   <p className="m02__access">
                     {c.code} / {c.access}

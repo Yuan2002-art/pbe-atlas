@@ -114,8 +114,12 @@ function Card({ p }: { p: Perspective }) {
                 <img src={portrait.src} alt={portrait.alt ?? ""} />
               ) : (
                 <span className="fc__portrait-label">
-                  Portrait slot
-                  <span>fictional persona · image to come</span>
+                  {p.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .join("")
+                    .slice(0, 2)}
+                  <span>fictional persona</span>
                 </span>
               )}
             </span>

@@ -10,11 +10,12 @@ import {
   CaseOpportunities,
 } from "@/scenarios/CaseOpportunities";
 import { Awaiting } from "@/design/Awaiting";
-import { supplied } from "@/scenarios/supplied";
+import { supplied as suppliedPicture } from "@/scenarios/supplied";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { JourneyScenes } from "@/design/JourneyScenes";
 import { SpatialSet } from "@/design/SpatialSet";
 import { SpatialSpec } from "@/design/SpatialSpec";
+import { SceneEye } from "@/design/SceneEye";
 import { sceneFor } from "@/design/scenes";
 import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
@@ -143,6 +144,8 @@ function Slot({
   frame,
   waiting,
   note,
+  fallback,
+  fallbackNote,
 }: {
   /** The slot's own name, as `npm run slots` prints it. A picture the
    *  owner has supplied under this id wins over the reserved frame. */
@@ -151,21 +154,43 @@ function Slot({
   frame: string;
   waiting: string;
   note?: string;
+  /* What fills the frame while no picture has been supplied. The hero
+     passes the case's own eye-level drawing; everything else passes
+     nothing and keeps the reserved box. */
+  fallback?: React.ReactNode;
+  /** The caption to use when the fallback is showing. */
+  fallbackNote?: string;
 }) {
-  const picture = supplied(id, slot);
+  const picture = suppliedPicture(id, slot);
+  /* THREE STATES, IN THIS ORDER, AND THE ORDER IS THE POINT.
+
+     An owner-supplied file always wins. Where there is none and the
+     caller has a drawing to offer, the drawing shows rather than an
+     empty hatched box — eleven blank rectangles is not a presentation.
+     Where there is neither, the reserved frame stands, because a gap
+     the site cannot fill honestly is still a gap it should show. */
+  const showing: "picture" | "fallback" | "reserved" = picture.src
+    ? "picture"
+    : fallback
+      ? "fallback"
+      : "reserved";
   const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
   return (
     <figure className="s12__slot">
-      <span className={frame}>
-        {picture.src ? (
+      <span className={`${frame}${showing === "fallback" ? " s12__hero--drawn" : ""}`}>
+        {showing === "picture" ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={picture.src} alt={picture.alt ?? ""} />
+          <img src={picture.src ?? ""} alt={picture.alt ?? ""} />
+        ) : showing === "fallback" ? (
+          fallback
         ) : (
           <span className="s12__slot-label">{waiting}</span>
         )}
       </span>
       <figcaption className="s12__slot-cap">
-        {[label, picture.credit, note].filter(Boolean).join(" · ")}
+        {showing === "fallback"
+          ? fallbackNote
+          : [label, picture.credit, note].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );
@@ -177,7 +202,7 @@ function SlotRow({ slots, frame }: { slots: NamedSlot[]; frame: string }) {
     <div className={slots.length > 2 ? "s12__hyps" : "s12__spatial"}>
       {slots.map((sp) => (
         <div key={sp.id} className={slots.length > 2 ? "s12__hyp" : "s12__spatial-item"}>
-          <Slot id={sp.id} slot={sp.slot} frame={frame} waiting="Image to come" />
+          <Slot id={sp.id} slot={sp.slot} frame={frame} waiting={sp.name} />
           <p className="s12__hyp-cap">
             <span className="s12__hyp-name">{sp.name}</span>
             {sp.note && <span className="s12__hyp-text">{sp.note}</span>}
@@ -282,12 +307,20 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         </span>
       </header>
 
+      {/* The hero, with the case's own eye-level drawing standing in
+          until a picture is supplied. It is the same scene the three
+          drawings below are made from, so the page opens on the thing it
+          is about rather than on a hatched rectangle — and the caption
+          says plainly that it is a drawing. The moment a file is added
+          under this slot id it takes the frame instead. */}
       <Slot
         id={`${c.id}-hero`}
         slot={c.hero.slot}
         frame="s12__hero"
         waiting={c.hero.waiting}
         note={c.hero.note}
+        fallback={scene ? <SceneEye scene={scene} compact label={null} /> : null}
+        fallbackNote="Conceptual illustration — the proposal seen from standing height. Drawn by TLR; not a photograph and not a built space."
       />
 
       <p className="s12__kicker">{c.kicker.text}</p>
@@ -380,7 +413,7 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
                     id={`${c.id}-hyp-${h.n}`}
                     slot={h.slot}
                     frame="s12__hyp-plate"
-                    waiting="Image to come"
+                    waiting={h.name}
                   />
                   <p className="s12__hyp-cap">
                     <span className="s12__hyp-n">{h.n}</span>

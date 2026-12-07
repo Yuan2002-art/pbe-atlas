@@ -207,6 +207,8 @@
 .dirB { --ff-head: var(--tdx-space-grotesk); --ff-body: var(--tdx-manrope); }
 .dirC { --ff-head: var(--tdx-jost); --ff-body: var(--tdx-manrope); }
 .dirD { --ff-head: var(--tdx-sora); --ff-body: var(--tdx-plex-sans); }
+.dirE { --ff-head: var(--tdx-space-grotesk); --ff-body: var(--tdx-geologica); }
+.dirF { --ff-head: var(--tdx-geologica); --ff-body: var(--tdx-geologica); }
 /* The baseline specimen: what the site is wearing today. */
 .dirNow { --ff-head: var(--font-sans); --ff-body: var(--font-sans); }
 
@@ -450,3 +452,207 @@
 
 .against { border-left: 3px solid var(--rule-strong); padding-left: 1rem; }
 .for { border-left: 3px solid var(--signal); padding-left: 1rem; }
+
+
+/* ---- The extra specimen blocks the brief asks to see -------------------- */
+
+.block { margin-top: clamp(2rem, 4vw, 3.5rem); }
+
+.blockLabel {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin: 0 0 0.75rem;
+}
+
+.pair { display: grid; gap: 1.5rem; }
+
+@media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+
+/* An Atlas case card */
+.atlasCard { border: 1px solid var(--rule); padding: 1.25rem; background: var(--paper); }
+
+.status {
+  display: inline-block;
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-meta);
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--rule-strong);
+  color: var(--graphite);
+  margin-bottom: 0.75rem;
+}
+
+.atlasTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h4);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+}
+
+.atlasPlace {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: var(--tdx-caption);
+  color: var(--graphite);
+  margin: 0 0 0.75rem;
+}
+
+.atlasBody { font-size: var(--tdx-body-sm); line-height: 1.6; margin: 0; }
+
+/* The Decision Tool */
+.toolQ {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h3);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.9rem;
+}
+
+.toolA {
+  display: inline-block;
+  font-size: var(--tdx-body);
+  font-weight: 600;
+  background: var(--signal);
+  padding: 0.35rem 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.toolRule {
+  font-size: var(--tdx-body-sm);
+  line-height: 1.6;
+  margin: 0 0 0.75rem;
+  color: var(--graphite);
+}
+
+.toolWithheld {
+  font-size: var(--tdx-body-sm);
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--red);
+}
+
+/* A developed case proposal */
+.proposal { border-top: 2px solid var(--ink); padding-top: 1rem; }
+
+.proposalRec {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h3);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.9rem;
+}
+
+.proposalConcept {
+  font-size: var(--tdx-body);
+  font-style: italic;
+  margin: 0 0 0.6rem;
+}
+
+.proposalPrinciple { font-size: var(--tdx-body-sm); line-height: 1.6; margin: 0; }
+
+/* Five ways to design an experience */
+.methods { display: grid; gap: 0.9rem; margin: 0; }
+
+@media (min-width: 760px) {
+  .methods { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+}
+
+.method { border-top: 1px solid var(--rule-strong); padding-top: 0.6rem; }
+
+.methodName {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--tdx-h4);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.3rem;
+}
+
+.methodAsk { font-size: var(--tdx-body-sm); line-height: 1.45; margin: 0; color: var(--graphite); }
+
+/* ---- The baseline's real values for the new blocks ---------------------- */
+
+.now .status { font-size: 9.5px; }
+.now .atlasTitle { font-size: 14px; letter-spacing: 0; }
+.now .atlasPlace { font-size: 10px; }
+.now .atlasBody { font-size: 12.5px; }
+.now .toolQ { font-size: clamp(1.25rem, 2.6vw, 1.625rem); }
+.now .toolA { font-size: 13px; }
+.now .toolRule { font-size: 12.5px; }
+.now .toolWithheld { font-size: 12.5px; }
+.now .proposalRec { font-size: clamp(1.25rem, 2.6vw, 1.625rem); }
+.now .proposalConcept { font-size: 15.5px; }
+.now .proposalPrinciple { font-size: 12.5px; }
+.now .methodName { font-size: 13px; letter-spacing: 0; }
+.now .methodAsk { font-size: 11px; }
+.now .blockLabel { font-size: 10px; letter-spacing: 0.16em; }
+
+/* ---- The focused three-way comparison ----------------------------------- */
+
+.trio { display: grid; gap: 2rem; }
+
+@media (min-width: 1100px) {
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}
+
+.trioCol { min-width: 0; }
+
+.trioHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.trioLetter {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.15rem 0.4rem;
+  background: var(--ink);
+  color: var(--signal);
+}
+
+.trioName { font-size: 1rem; font-weight: 600; margin: 0; }
+
+.trioStack {
+  font-family: var(--tdx-plex-mono), monospace;
+  font-size: 0.6875rem;
+  color: var(--graphite);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+
+.trioSample { font-family: var(--ff-body), system-ui, sans-serif; }
+
+.trioTitle {
+  font-family: var(--ff-head), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 2.6vw, 2.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.75rem;
+}
+
+.trioNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: var(--tdx-nav);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.trioBody { font-size: var(--tdx-body); line-height: 1.55; margin: 0 0 0.75rem; }
+
+.trioSmall { font-size: var(--tdx-body-sm); line-height: 1.6; margin: 0; color: var(--graphite); }

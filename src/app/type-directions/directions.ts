@@ -1,5 +1,5 @@
 /* ===========================================================================
-   The four typography directions, and the one type scale they are all set in.
+   The six typography directions, and the one type scale they are all set in.
 
    WHY THEY ALL USE THE SAME SCALE
 
@@ -7,7 +7,7 @@
    separately or neither gets judged. One is that the site's type is too
    small; the other is which typeface family the practice should speak in.
    If each direction were shown at its own sizes, a direction would win for
-   being bigger. So all four are set in the proposed scale below, with the
+   being bigger. So all six are set in the proposed scale below, with the
    same words in the same places, and the only variable left is the
    letterform.
 
@@ -148,7 +148,7 @@ export const DIRECTIONS: Direction[] = [
     character:
       "The closest to what the site already is, read louder. Space Grotesk's cut corners and single-storey g give the headings a drawn, technical edge; Plex Sans underneath is IBM's reading face and is the same design family as the mono, so the research furniture and the prose agree with each other.",
     against:
-      "The most conservative of the four. It will not read as a change of direction so much as a correction, which is either the point or the problem.",
+      "The most conservative of the six. It will not read as a change of direction so much as a correction, which is either the point or the problem.",
   },
   {
     id: "b",
@@ -172,9 +172,35 @@ export const DIRECTIONS: Direction[] = [
     body: "Manrope",
     meta: "IBM Plex Mono",
     character:
-      "Geometric, athletic, closest to the sportswear brands the Atlas studies. Jost is the licensed Futura relative the brief asks for: circular bowls, high waist, a capital R with a straight leg. At hero size it is the most confident of the four.",
+      "Geometric, athletic, closest to the sportswear brands the Atlas studies. Jost is the licensed Futura relative the brief asks for: circular bowls, high waist, a capital R with a straight leg. At hero size it is the most confident of the six.",
     against:
       "Geometric faces lose legibility fastest as they get smaller, and this site has a lot of small text even after the rescale. It is also the most borrowed-looking — Futura is what performance brands already use, so it says athletic rather than independent.",
+  },
+  {
+    id: "e",
+    letter: "E",
+    name: "Human Performance",
+    className: "dirE",
+    headings: "Space Grotesk",
+    body: "Geologica",
+    meta: "IBM Plex Mono",
+    character:
+      "The reference site's own combination, not an approximation of it. whatsub.equal2.app loads Space Grotesk, Geologica and IBM Plex Mono, and this is those three in the roles it uses them in. Geologica is a wide, low-contrast grotesque with very open apertures — it is what makes that page read as friendly without reading as soft, and it holds that quality at 18px on a projector better than Manrope does.",
+    against:
+      "Geologica is a young face with thin language coverage and a large variable file, and its wide set means the same paragraph runs longer — a 62-character measure becomes a wider column, which the research pages have to absorb somewhere.",
+  },
+  {
+    id: "f",
+    letter: "F",
+    name: "Geometric Intelligence",
+    className: "dirF",
+    headings: "Geologica",
+    body: "Geologica",
+    meta: "IBM Plex Mono",
+    character:
+      "One family doing both jobs, with the mono as the only other voice. The hierarchy then comes from size and weight rather than from a change of face, which is the most disciplined option on this page and the one that will age best — nothing can drift out of step with itself.",
+    against:
+      "It gives up the thing Space Grotesk was doing: the headings stop being a separate, drawn, technical voice and become large body text. On a practice whose identity rests on a research register, that may be one voice too few.",
   },
   {
     id: "d",
@@ -234,6 +260,37 @@ export const SPECIMEN = {
         "Every indicator in this system is planned. Nothing has been built, nobody has been surveyed, and no commercial performance has been demonstrated.",
     },
   ],
+  atlasCard: {
+    status: "PARTIALLY-VERIFIED",
+    title: "HOKA Base Camp",
+    place: "Chamonix-Mont-Blanc, France",
+    form: "Activation",
+    body:
+      "A two-storey timber structure on the square for race week, with a FLY LAB demo room and a history wall running the Tecton X line back to its 2022 debut.",
+  },
+  tool: {
+    label: "Decision Tool",
+    question: "What should this experience be built to prove?",
+    answer: "Product understanding",
+    rule: "Framework rule — an objective of product understanding with documented technical substance returns an Experience Recommendation.",
+    withheld:
+      "The current Framework does not specify a recommendation for this combination.",
+  },
+  proposal: {
+    label: "S02-3 · Developed case proposal",
+    recommendation:
+      "Build the demonstration around what the shoe is made of, not around who wore it.",
+    concept: "Cutaway Lab",
+    principle:
+      "One object, opened, lit from inside, with the explanation on the surface behind it.",
+  },
+  methods: [
+    ["The Product", "What makes it different?"],
+    ["The Person", "Who is it for?"],
+    ["The Brand", "What does it stand for?"],
+    ["The Setting", "Where does it happen?"],
+    ["The Connection", "What does it ask of you?"],
+  ] as [string, string][],
   caption:
     "HOKA Base Camp at dusk, UTMB Mont-Blanc 2024. From its builder's portfolio, which states no year.",
   credit: "SetSquare Creative · via joelbeeby.com",

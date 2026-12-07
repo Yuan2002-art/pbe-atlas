@@ -13,6 +13,7 @@
    =========================================================================== */
 
 import {
+  Geologica,
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   Jost,
@@ -58,7 +59,19 @@ export const manrope = Manrope({
   display: "swap",
 });
 
-/* Metadata — all four. Kept in every direction on purpose: the monospaced
+/* Body — E, and both roles in F.
+
+   NOT A GUESS. The reference site the owner pointed at, whatsub.equal2.app,
+   was opened and its loaded font list read: Space Grotesk, Geologica and
+   IBM Plex Mono. Geologica is the body face in the personality she liked, so
+   it is here as itself rather than as the nearest free relative. */
+export const geologica = Geologica({
+  subsets: ["latin"],
+  variable: "--tdx-geologica",
+  display: "swap",
+});
+
+/* Metadata — all six. Kept in every direction on purpose: the monospaced
    label is what says "research document", and it predates the identity
    rather than being applied over it. */
 export const plexMono = IBM_Plex_Mono({
@@ -71,6 +84,7 @@ export const plexMono = IBM_Plex_Mono({
 /** Every font variable, for the wrapper that holds all four specimens. */
 export const ALL_FONT_VARS = [
   spaceGrotesk.variable,
+  geologica.variable,
   jost.variable,
   sora.variable,
   plexSans.variable,

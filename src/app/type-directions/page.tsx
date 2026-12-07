@@ -74,6 +74,48 @@ function Sample({ variant }: { variant: string }) {
         ))}
       </div>
 
+      <div className={s.block}>
+        <p className={s.blockLabel}>Five ways to design an experience</p>
+        <div className={s.methods}>
+          {SPECIMEN.methods.map(([name, ask]) => (
+            <div key={name} className={s.method}>
+              <p className={s.methodName}>{name}</p>
+              <p className={s.methodAsk}>{ask}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={`${s.block} ${s.pair}`}>
+        <div>
+          <p className={s.blockLabel}>Research Atlas — case card</p>
+          <div className={s.atlasCard}>
+            <span className={s.status}>{SPECIMEN.atlasCard.status}</span>
+            <p className={s.atlasTitle}>{SPECIMEN.atlasCard.title}</p>
+            <p className={s.atlasPlace}>
+              {SPECIMEN.atlasCard.place} · {SPECIMEN.atlasCard.form}
+            </p>
+            <p className={s.atlasBody}>{SPECIMEN.atlasCard.body}</p>
+          </div>
+        </div>
+        <div>
+          <p className={s.blockLabel}>{SPECIMEN.tool.label}</p>
+          <p className={s.toolQ}>{SPECIMEN.tool.question}</p>
+          <span className={s.toolA}>{SPECIMEN.tool.answer}</span>
+          <p className={s.toolRule}>{SPECIMEN.tool.rule}</p>
+          <p className={s.toolWithheld}>{SPECIMEN.tool.withheld}</p>
+        </div>
+      </div>
+
+      <div className={s.block}>
+        <p className={s.blockLabel}>{SPECIMEN.proposal.label}</p>
+        <div className={s.proposal}>
+          <p className={s.proposalRec}>{SPECIMEN.proposal.recommendation}</p>
+          <p className={s.proposalConcept}>{SPECIMEN.proposal.concept}</p>
+          <p className={s.proposalPrinciple}>{SPECIMEN.proposal.principle}</p>
+        </div>
+      </div>
+
       <div className={s.plateRow}>
         <div>
           <p className={s.caption}>{SPECIMEN.caption}</p>
@@ -121,6 +163,11 @@ function Specimen({ direction }: { direction: Direction }) {
   );
 }
 
+/** The three the brief asks to be set against each other directly. */
+const TRIO: Direction[] = ["b", "e", "f"]
+  .map((id) => DIRECTIONS.find((d) => d.id === id))
+  .filter((d): d is Direction => d !== undefined);
+
 export default function TypeDirectionsPage() {
   const tooSmall = SCALE.filter((step) => step.verdict !== null).length;
 
@@ -129,20 +176,22 @@ export default function TypeDirectionsPage() {
       <div className={s.shell}>
         <header className={s.intro}>
           <p className={s.kicker}>Track 01 · for selection · not public</p>
-          <h1 className={s.introTitle}>Four ways the practice could speak</h1>
+          <h1 className={s.introTitle}>Six ways the practice could speak</h1>
           <p className={s.introBody}>
             Two separate questions, kept apart so that each one can actually be
             answered. <strong>How big</strong> the type should be is settled
             once, below, by the audit and by the baseline specimen.{" "}
             <strong>Which typeface</strong> it should be set in is then asked
-            four times, with every direction at the same proposed scale — so a
+            six times, with every direction at the same proposed scale — so a
             direction cannot win for being larger.
           </p>
           <p className={s.introBody}>
-            All six families are loaded as real webfonts, the same way the site
-            loads its own three. The words, the line lengths and the awkward
-            long nouns are taken from the live home page rather than written for
-            the specimen.
+            All seven families are loaded as real webfonts, the same way the
+            site loads its own three. The words, the line lengths and the
+            awkward long nouns come from the live home page rather than being
+            written for the specimen, and the sample runs the whole way through
+            — hero, navigation, the practice arc, the five design methods, an
+            Atlas case card, the Decision Tool and a developed case proposal.
           </p>
           <p className={s.note}>
             Nothing in Production changes until you pick one. This route is on
@@ -208,6 +257,44 @@ export default function TypeDirectionsPage() {
           <Sample variant={`${s.dirNow} ${s.now}`} />
         </section>
 
+        <section className={s.specimen}>
+          <h2 className={s.specimenName}>B, E and F, side by side</h2>
+          <p className={s.introBody}>
+            The three the brief asks to be compared directly, in one row, at
+            the same sizes. B reaches for the reference site&rsquo;s
+            personality with the nearest free relative; E is the reference
+            site&rsquo;s actual combination; F lets one family do both jobs.
+            Full specimens for all six follow.
+          </p>
+          <div style={{ height: "1.5rem" }} />
+          <div className={s.trio}>
+            {TRIO.map((direction) => {
+              const variant = s[direction.className] ?? "";
+              return (
+                <div key={direction.id} className={`${s.trioCol} ${variant}`}>
+                  <div className={s.trioHead}>
+                    <span className={s.trioLetter}>{direction.letter}</span>
+                    <p className={s.trioName}>{direction.name}</p>
+                  </div>
+                  <p className={s.trioStack}>
+                    {direction.headings} / {direction.body} / {direction.meta}
+                  </p>
+                  <div className={s.trioSample}>
+                    <div className={s.trioNav}>
+                      {SPECIMEN.nav.map((item) => (
+                        <span key={item}>{item}</span>
+                      ))}
+                    </div>
+                    <p className={s.trioTitle}>{SPECIMEN.title}</p>
+                    <p className={s.trioBody}>{SPECIMEN.lede}</p>
+                    <p className={s.trioSmall}>{SPECIMEN.stages[0].body}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {DIRECTIONS.map((direction) => (
           <Specimen key={direction.id} direction={direction} />
         ))}
@@ -220,7 +307,7 @@ export default function TypeDirectionsPage() {
             them component by component — shared components and inner pages
             included, not page-specific overrides. The chosen families replace
             Inter Tight and, if you want it, Newsreader in{" "}
-            <code>layout.tsx</code>. IBM Plex Mono stays in all four
+            <code>layout.tsx</code>. IBM Plex Mono stays in all six
             directions; whether Newsreader stays for the editorial ledes is a
             separate decision and I have kept it in the baseline so you can see
             what would be lost.

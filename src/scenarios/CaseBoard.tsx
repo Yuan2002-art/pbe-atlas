@@ -10,6 +10,7 @@ import {
   CaseOpportunities,
 } from "@/scenarios/CaseOpportunities";
 import { Awaiting } from "@/design/Awaiting";
+import { supplied } from "@/scenarios/supplied";
 import { JourneyDiagram } from "@/design/JourneyDiagram";
 import { JourneyScenes } from "@/design/JourneyScenes";
 import { SpatialSet } from "@/design/SpatialSet";
@@ -137,29 +138,34 @@ function Ref({ s }: { s: Item }) {
    unlabelled by someone forgetting to write the label. */
 
 function Slot({
+  id,
   slot,
   frame,
   waiting,
   note,
 }: {
+  /** The slot's own name, as `npm run slots` prints it. A picture the
+   *  owner has supplied under this id wins over the reserved frame. */
+  id: string;
   slot: SlotType;
   frame: string;
   waiting: string;
   note?: string;
 }) {
-  const label = slot.src && slot.kind ? ASSET_KIND_LABEL[slot.kind] : null;
+  const picture = supplied(id, slot);
+  const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
   return (
     <figure className="s12__slot">
       <span className={frame}>
-        {slot.src ? (
+        {picture.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={slot.src} alt={slot.alt ?? ""} />
+          <img src={picture.src} alt={picture.alt ?? ""} />
         ) : (
           <span className="s12__slot-label">{waiting}</span>
         )}
       </span>
       <figcaption className="s12__slot-cap">
-        {[label, slot.credit, note].filter(Boolean).join(" · ")}
+        {[label, picture.credit, note].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );
@@ -171,7 +177,7 @@ function SlotRow({ slots, frame }: { slots: NamedSlot[]; frame: string }) {
     <div className={slots.length > 2 ? "s12__hyps" : "s12__spatial"}>
       {slots.map((sp) => (
         <div key={sp.id} className={slots.length > 2 ? "s12__hyp" : "s12__spatial-item"}>
-          <Slot slot={sp.slot} frame={frame} waiting="Image to come" />
+          <Slot id={sp.id} slot={sp.slot} frame={frame} waiting="Image to come" />
           <p className="s12__hyp-cap">
             <span className="s12__hyp-name">{sp.name}</span>
             {sp.note && <span className="s12__hyp-text">{sp.note}</span>}
@@ -277,6 +283,7 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       </header>
 
       <Slot
+        id={`${c.id}-hero`}
         slot={c.hero.slot}
         frame="s12__hero"
         waiting={c.hero.waiting}
@@ -369,7 +376,12 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
               const under = subDirectionsFor(c.id, h.name);
               return (
                 <div key={h.name} className="s12__hyp">
-                  <Slot slot={h.slot} frame="s12__hyp-plate" waiting="Image to come" />
+                  <Slot
+                    id={`${c.id}-hyp-${h.n}`}
+                    slot={h.slot}
+                    frame="s12__hyp-plate"
+                    waiting="Image to come"
+                  />
                   <p className="s12__hyp-cap">
                     <span className="s12__hyp-n">{h.n}</span>
                     <span className="s12__hyp-name">{h.name}</span>

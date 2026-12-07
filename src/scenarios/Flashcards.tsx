@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
 import type { Perspective } from "@/scenarios/model-01";
+import { supplied } from "@/scenarios/supplied";
 
 /* ===========================================================================
    The client flashcards.
@@ -71,6 +72,11 @@ function Card({ p }: { p: Perspective }) {
   const [flipped, setFlipped] = useState(false);
   const titleId = `fc-${p.id}-title`;
   const principle = principleById(p.principle);
+  /* A portrait the owner has supplied wins over the reserved frame. These
+     five clients are fictional, so the picture under one is conceptual by
+     definition — a real face under an invented name and job title would
+     be a claim about that person. */
+  const portrait = supplied(`m01-portrait-${p.id}`, p.portrait);
 
   /* The face that turns away goes inert, which means the control the
      reader just pressed stops existing for the keyboard. Focus has to
@@ -103,9 +109,9 @@ function Card({ p }: { p: Perspective }) {
             onClick={() => setFlipped(true)}
           >
             <span className="fc__portrait">
-              {p.portrait.src ? (
+              {portrait.src ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.portrait.src} alt={p.portrait.alt ?? ""} />
+                <img src={portrait.src} alt={portrait.alt ?? ""} />
               ) : (
                 <span className="fc__portrait-label">
                   Portrait slot

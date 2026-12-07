@@ -10,6 +10,7 @@ import { developedById } from "@/scenarios/developed";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
 import { modelPlate } from "@/company/imagery";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
+import { supplied } from "@/scenarios/supplied";
 import { Compare } from "@/scenarios/model-02/Compare";
 import {
   COMPARISON,
@@ -60,20 +61,21 @@ export const metadata: Metadata = {
     "Three brands, one race week and one question: how Nike ACG, Arc'teryx and HOKA would each make a trail shoe understood at Chamonix in 2027.",
 };
 
-function Plate({ slot, waiting }: { slot: SlotType; waiting: string }) {
-  const label = slot.src && slot.kind ? ASSET_KIND_LABEL[slot.kind] : null;
+function Plate({ id, slot, waiting }: { id: string; slot: SlotType; waiting: string }) {
+  const picture = supplied(id, slot);
+  const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
   return (
     <figure className="s12__slot">
       <span className="m02__plate">
-        {slot.src ? (
+        {picture.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={slot.src} alt={slot.alt ?? ""} />
+          <img src={picture.src} alt={picture.alt ?? ""} />
         ) : (
           <span className="s12__slot-label">{waiting}</span>
         )}
       </span>
       <figcaption className="s12__slot-cap">
-        {[label, slot.credit].filter(Boolean).join(" · ")}
+        {[label, picture.credit].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );
@@ -166,7 +168,7 @@ export default function Model02Page() {
             <div className="m02__cols">
               {COMPARISON.map((c) => (
                 <Link key={c.id} href={c.href} className="m02__col">
-                  <Plate slot={c.product} waiting="Product image to come" />
+                  <Plate id={`m02-product-${c.id}`} slot={c.product} waiting="Product image to come" />
                   <p className="m02__brand">{c.brand}</p>
                   <p className="m02__access">
                     {c.code} / {c.access}

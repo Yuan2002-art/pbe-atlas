@@ -105,18 +105,51 @@ export const ATLAS_STRIP: [string, number][] = [
      are the right evidence for the case and the wrong picture for a model
      entry: a reader meets a diagram where the subject is a race.
 
-   So a model plate may now be drawn from three places, and the kind is
+   So a model plate may now be drawn from four places, and the kind is
    named rather than inferred. What does not change is where the words come
    from: a case or an event plate still reads its caption, credit and source
-   from the record at render time. Only the third kind writes them here, and
+   from the record at render time. The `licensed` kind writes them here, and
    it is the same exception the masthead already makes — a Wikimedia Commons
    photograph under a Creative Commons licence, which is the one class of
    image this site can publish without a rights conversation. Its label says
    on the page that it is context rather than an Atlas record, because the
-   thing a photograph does best is look like evidence. */
+   thing a photograph does best is look like evidence.
+
+   AND THE FOURTH KIND IS NOT A PHOTOGRAPH AT ALL.
+
+   Model 01 had no honest photograph available and it has now had two wrong
+   ones: a PUMA storefront, and then a Las Vegas Grand Prix night shot that
+   showed a race week Nike has no activation at. A third search would have
+   found a third photograph of something else. The owner's instruction ends
+   the search — use the selected asset where publication is permitted,
+   otherwise develop an original conceptual visual — and publication is not
+   permitted for the supplied asset: it depicts a Nike-liveried Formula 1
+   car, which does not exist (Nike replaces PUMA as the sport's uniform
+   supplier from 2027 and is aligned with no team), it is uncredited, and
+   the article it was taken from does not contain it.
+
+   So `drawn` serves TLR's own conceptual drawing of the commission the
+   model names, generated from the case's own approved scene by the same
+   renderer the case page uses. It cannot show an arrangement the proposal
+   does not, it needs no rights conversation because the practice drew it,
+   and nobody can mistake a line drawing with a conceptual stamp inside its
+   own viewBox for documentary evidence. That last property is the one the
+   other two kinds had to be labelled into. */
 export type PlateRef =
   | { kind: "case"; case: string; image: number }
   | { kind: "event"; event: string }
+  | {
+      /** TLR's own conceptual drawing, generated from a case's approved
+       *  scene. No src, because there is no file: the page renders the
+       *  scene with the same component the case page renders it with. */
+      kind: "drawn";
+      /** The case id the scene is registered under in `design/scenes`. */
+      scene: string;
+      caption: string;
+      credit: string;
+      href: string;
+      label: string;
+    }
   | {
       kind: "licensed";
       src: string;
@@ -130,7 +163,11 @@ export type PlateRef =
 
 /** A model entry's picture, resolved. */
 export interface ModelPlate {
-  src: string;
+  /** A photograph. Null on a drawn plate, which has no file. */
+  src: string | null;
+  /** A scene id, where the plate is drawn rather than photographed. The
+   *  render sites branch on this and nothing else. */
+  scene?: string;
   caption: string;
   credit: string;
   /** Where the credit links: a case page, an event page, or the licence
@@ -141,22 +178,25 @@ export interface ModelPlate {
 }
 
 export const MODEL_PLATES: Record<string, PlateRef> = {
-  /* Nike x Formula 1. Not the partnership — no Nike x F1 or F1 ACADEMY
-     picture is published under a licence this site can use, and the one
-     F1 ACADEMY photograph on Commons carries a PUMA mark across the
-     sidepod, which is the fault we are fixing rather than a fix for it.
-     This is the race week in the market the model names: the F1 mark and
-     the words LAS VEGAS GRAND PRIX on the Sphere, the street circuit in
-     front of it. Context, labelled as context. */
+  /* Nike x Formula 1 — drawn, not photographed.
+
+     There is no publishable photograph of this partnership, because as of
+     this writing there is no built Nike x Formula 1 experience to
+     photograph. Every candidate was a photograph of something adjacent,
+     and each one made a different false claim by sitting under the model's
+     name. This is the commission itself — S01-2, race-week retail in the
+     existing Nike store in Las Vegas — drawn from its own approved scene
+     by the renderer the case page uses, with the venue ghost and the
+     figures measured. It states what TLR would put on that floor, which is
+     the only thing about this model that is TLR's to state. */
   "model-01": {
-    kind: "licensed",
-    src: "/images/company/las-vegas-grand-prix-2024.jpg",
+    kind: "drawn",
+    scene: "s01-2",
     caption:
-      "The 2024 Las Vegas Grand Prix at night: the Sphere carrying the Formula 1 mark and the words LAS VEGAS GRAND PRIX, the street circuit's seventh and eighth turns below it. The race week this model is set in, photographed in 2024 — not a Nike activation and not an Atlas record. Cropped from the original.",
-    credit: "Nascar9919 · CC BY 4.0 · Wikimedia Commons",
-    sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
-    label: "Las Vegas Grand Prix 2024 — context, not an Atlas record",
+      "S01-2, race-week retail inside the existing Nike store in Las Vegas: the introduction panel, the discovery table and the material samples, with the store drawn ghost because it is not ours. A conceptual drawing by TLR — not a photograph, not a built space, and not a Nike activation.",
+    credit: "TLR conceptual drawing · generated from the approved scene",
+    href: "/scenarios/s01-2",
+    label: "S01-2 Race-Week Retail — TLR's own drawing, not a photograph",
   },
   /* The Chamonix race week, from the edition's own record: the finish arch,
      a finisher with both arms up, the crowd and the photographers around
@@ -171,6 +211,17 @@ export const MODEL_PLATES: Record<string, PlateRef> = {
 export function modelPlate(id: string): ModelPlate | null {
   const ref = MODEL_PLATES[id];
   if (!ref) return null;
+
+  if (ref.kind === "drawn") {
+    return {
+      src: null,
+      scene: ref.scene,
+      caption: ref.caption,
+      credit: ref.credit,
+      href: ref.href,
+      label: ref.label,
+    };
+  }
 
   if (ref.kind === "licensed") {
     return {

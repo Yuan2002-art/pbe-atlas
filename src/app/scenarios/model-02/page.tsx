@@ -8,6 +8,7 @@ import { SceneAxon } from "@/design/SceneAxon";
 import { sceneFor } from "@/design/scenes";
 import { developedById } from "@/scenarios/developed";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
+import { modelPlate } from "@/company/imagery";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
 import { Compare } from "@/scenarios/model-02/Compare";
 import {
@@ -101,14 +102,34 @@ export default function Model02Page() {
             <span className="s12__model">{M02.pattern}</span>
           </header>
 
-          <figure className="s12__slot">
-            <span className="s12__hero">
-              <span className="s12__slot-label">Model hero image to come</span>
-            </span>
-            <figcaption className="s12__slot-cap">
-              conceptual (labelled) or documentary (licensed) · no event marks
-            </figcaption>
-          </figure>
+          {/* ---- The model hero --------------------------------------
+              It was a reserved slot waiting for a picture, and the
+              picture already existed: the edition's own hero, in the
+              Atlas, credited and licensed. The register at /scenarios has
+              been showing it for a while, so a reader meeting this page
+              first was the only one who got a hatched box.
+
+              It is read through `modelPlate` rather than named here, so
+              the caption and the credit come off the event record at
+              render time and this page cannot recredit the photograph by
+              accident. The caption leads with the year, because it shows
+              an earlier running of the same race — the standing
+              compromise the picture rule writes down. */}
+          {(() => {
+            const hero = modelPlate("model-02");
+            if (!hero?.src) return null;
+            return (
+              <figure className="s12__slot">
+                <span className="s12__hero">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hero.src} alt={hero.caption} />
+                </span>
+                <figcaption className="s12__slot-cap">
+                  {hero.caption} · {hero.credit}
+                </figcaption>
+              </figure>
+            );
+          })()}
 
           <p className="s12__kicker">Chamonix / Race week 2027</p>
           <h1 className="s12__title">Same event. Different opportunities.</h1>

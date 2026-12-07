@@ -7880,6 +7880,38 @@ body {
 
   .tlr-model:hover .tlr-model__plate img { filter: saturate(1.05) contrast(1.02); }
 
+  /* ---- A plate that is drawn rather than photographed --------------------
+     Model 01 has no publishable photograph and will not get one, so its
+     plate is the case's own conceptual axonometric. The aspect ratio has
+     to move from the picture to the frame: `object-fit: cover` crops a
+     photograph to a box, and an SVG with a viewBox has no pixels to crop
+     — it is fitted instead. Same box, two mechanisms.
+
+     It sits on sunk paper rather than on a photograph's own darkness so
+     that a line drawing reads as a line drawing at card size, and nothing
+     saturates or contrast-adjusts it: those filters exist to make
+     photographs from different sources agree with each other, and there
+     is only ever one of these. */
+  .plate-art--drawn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    background: var(--paper-sunk);
+    padding: clamp(0.5rem, 1.6vw, 1.1rem);
+  }
+
+  .plate-art--drawn .ax {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .tlr-model__plate .plate-art--drawn { aspect-ratio: 5 / 4; }
+  .sc-chapter__plate .plate-art--drawn { aspect-ratio: 3 / 2; }
+
   .tlr-model__credit {
     position: absolute;
     left: 0;

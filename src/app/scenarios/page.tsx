@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { modelPlate } from "@/company/imagery";
+import { ModelPlateArt } from "@/company/ModelPlateArt";
 import { SPATIAL_SCALE } from "@/design/scale";
 import { getAtlas } from "@/lib/queries";
 import { MODELS, PROVENANCE_LABEL, PROVENANCE_MEANING, type Provenance } from "@/scenarios/models";
@@ -127,11 +128,10 @@ export default function Scenarios() {
 
                 {plate && (
                   <figure className="sc-chapter__plate">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={plate.src} alt={plate.caption} loading="lazy" />
+                    <ModelPlateArt plate={plate} />
                     <figcaption>
                       {/* A licensed photograph links out to its own licence
-                          page; a case or an edition links into the Atlas. */}
+                          page; a case, an edition or a drawing links in. */}
                       {plate.href.startsWith("http") ? (
                         <a href={plate.href} target="_blank" rel="noreferrer noopener">
                           {plate.label}

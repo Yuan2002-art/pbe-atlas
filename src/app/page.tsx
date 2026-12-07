@@ -26,6 +26,7 @@ import {
   plates,
   type Plate,
 } from "@/company/imagery";
+import { ModelPlateArt } from "@/company/ModelPlateArt";
 import { FILTER_GROUPS } from "@/lib/filters";
 import { researchedCount } from "@/lib/queries";
 
@@ -477,8 +478,7 @@ export default async function CompanyProfile({
                 <Link key={m.code} href={m.href} className="tlr-model">
                   {plate && (
                     <span className="tlr-model__plate">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={plate.src} alt={plate.caption} loading="lazy" />
+                      <ModelPlateArt plate={plate} />
                       <span className="tlr-model__credit">{plate.credit}</span>
                     </span>
                   )}

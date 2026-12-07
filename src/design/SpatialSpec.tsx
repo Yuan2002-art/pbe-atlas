@@ -1,4 +1,4 @@
-import { LANGUAGE_BASIS, languageFor, type BrandLanguage } from "@/design/brand-language";
+import { languageBasis, languageFor, type BrandLanguage } from "@/design/brand-language";
 import {
   BANDS,
   LIGHT,
@@ -69,14 +69,16 @@ export function SpatialSpec({ scene }: { scene: Scene }) {
           <li
             key={m.id}
             className={
-              lang && m.id === lang.addition.id ? "spec__mat spec__mat--brand" : "spec__mat"
+              lang?.additions.some((a) => a.id === m.id)
+                ? "spec__mat spec__mat--brand"
+                : "spec__mat"
             }
           >
             <Swatch material={m} />
             <div className="spec__mat-body">
               <p className="spec__mat-name">
                 {m.name}
-                {lang && m.id === lang.addition.id && (
+                {lang?.additions.some((a) => a.id === m.id) && (
                   <span className="spec__mat-tag">{lang.brand}</span>
                 )}
               </p>
@@ -204,11 +206,13 @@ export function SpatialSpec({ scene }: { scene: Scene }) {
    the case's own approved principle (quoted), then the one material it
    adds, what it changes, and how the room is lit, furnished and felt.
 
-   The limits are printed, not just enforced. A reader who can see that a
-   language may add one material and change two kinds of element can tell
-   at a glance that the rest of the specification below is the practice's
-   and unchanged — which is the only thing that keeps this from reading
-   as eleven unconnected mood boards. */
+   WHAT IT ADDS AND CHANGES IS COUNTED AND PRINTED. A reader who can see
+   that this language adds one material and remakes two kinds of element
+   can tell at a glance that the rest of the specification below is the
+   practice's and unchanged — which is the only thing that keeps this
+   from reading as eleven unconnected mood boards. The counts come from
+   the language rather than from a sentence somebody typed, so a brand
+   that earns a third override is reported as having one. */
 
 function Language({ lang }: { lang: BrandLanguage }) {
   return (
@@ -219,13 +223,21 @@ function Language({ lang }: { lang: BrandLanguage }) {
 
       <div className="lang__grid">
         <div className="lang__cell">
-          <p className="lang__k">Adds one material</p>
-          <p className="lang__v">{lang.addition.name}</p>
-          <p className="lang__why">{lang.addition.why}</p>
+          <p className="lang__k">
+            {lang.additions.length === 1 ? "Adds one material" : `Adds ${lang.additions.length} materials`}
+          </p>
+          {lang.additions.map((a) => (
+            <div key={a.id}>
+              <p className="lang__v">{a.name}</p>
+              <p className="lang__why">{a.why}</p>
+            </div>
+          ))}
         </div>
         <div className="lang__cell">
           <p className="lang__k">
-            {lang.overrides.length === 1 ? "Changes one kind of element" : "Changes two kinds of element"}
+            {lang.overrides.length === 1
+              ? "Changes one kind of element"
+              : `Changes ${lang.overrides.length} kinds of element`}
           </p>
           <ul className="lang__ovr">
             {lang.overrides.map((o) => (
@@ -254,7 +266,7 @@ function Language({ lang }: { lang: BrandLanguage }) {
       <p className="lang__atmos">
         <span>Atmosphere</span> {lang.atmosphere}
       </p>
-      <p className="lang__basis">{LANGUAGE_BASIS}</p>
+      <p className="lang__basis">{languageBasis(lang)}</p>
     </div>
   );
 }

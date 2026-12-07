@@ -12,7 +12,7 @@ import {
   type Scene,
 } from "../src/design/scene";
 import { cameraFor, depthOf } from "../src/design/perspective";
-import { BRAND_LANGUAGES, LANGUAGE_LIMITS, languageFor } from "../src/design/brand-language";
+import { BRAND_LANGUAGES, languageFor } from "../src/design/brand-language";
 import { MATERIALS, materialFor } from "../src/design/materials";
 
 /* ===========================================================================
@@ -141,40 +141,42 @@ function problemsFor(scene: Scene, id: string, warnings: string[]): string[] {
 }
 
 /* ---- The brand material languages -----------------------------------------
-   The whole value of the second layer is that it is SMALL: one added
-   material, at most two kinds of element changed, and the practice's
-   palette doing everything else. Held in prose that is a hope; held here
-   it is a limit. The numbers come from `LANGUAGE_LIMITS`, so this check
-   and the sentence the page prints cannot disagree.
+   HOW FAR A LANGUAGE GOES IS NOT CHECKED HERE ANY MORE. This check used
+   to fail a language that added a second material or changed a third kind
+   of element. The owner's ruling (December 2026) is that those numbers
+   were an implementation constraint, not an approved creative
+   restriction, and that differentiation may go further where it serves
+   the brand's identity. The counts are printed at the foot of this
+   script instead, and the sentence each case page prints is computed from
+   the language — so growth is visible without being forbidden.
 
-   It also checks that every case a language claims actually exists, that
-   no case is claimed twice, and that an override names a material that
-   resolves. A typo in a material id would otherwise throw at render time
-   on one case page, which is the worst place to find out. */
+   What stays a failure is what is actually wrong: an override naming a
+   material that does not resolve (a typo would otherwise throw at render
+   time on one case page, which is the worst place to find out), a
+   language redefining a palette material the other cases share, a case
+   that does not exist, and a case claimed by two languages. */
 function languageProblems(): string[] {
   const out: string[] = [];
   const seen = new Map<string, string>();
 
   for (const lang of BRAND_LANGUAGES) {
-    if (lang.overrides.length > LANGUAGE_LIMITS.overrides) {
-      out.push(
-        `${lang.id}: ${lang.overrides.length} form overrides. A material language may change at most ` +
-          `${LANGUAGE_LIMITS.overrides} kinds of element \u2014 past that it is arguing for a different ` +
-          `practice, which is a conversation and not an edit.`,
-      );
-    }
-
-    const known = new Set([...MATERIALS.map((m) => m.id), lang.addition.id]);
+    const known = new Set([...MATERIALS.map((m) => m.id), ...lang.additions.map((a) => a.id)]);
     for (const o of lang.overrides) {
       if (!known.has(o.material)) {
         out.push(`${lang.id}: override for "${o.form}" names material "${o.material}", which does not exist`);
       }
     }
-    if (MATERIALS.some((m) => m.id === lang.addition.id)) {
-      out.push(
-        `${lang.id}: adds a material with the id "${lang.addition.id}", which the practice's own palette ` +
-          `already uses. A language may add to the palette, never redefine a material the other cases share.`,
-      );
+    for (const a of lang.additions) {
+      if (MATERIALS.some((m) => m.id === a.id)) {
+        out.push(
+          `${lang.id}: adds a material with the id "${a.id}", which the practice's own palette ` +
+            `already uses. A language may add to the palette, never redefine a material the other cases share.`,
+        );
+      }
+    }
+    const ids = lang.additions.map((a) => a.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${lang.id}: two of its added materials share an id`);
     }
 
     for (const id of lang.cases) {
@@ -243,7 +245,8 @@ function main(): void {
       return `${id} ${n}`;
     });
     console.log(
-      `      ${lang.id.padEnd(10)} +1 material \u00b7 ${lang.overrides.length} form(s) \u00b7 ` +
+      `      ${lang.id.padEnd(10)} +${lang.additions.length} material(s) \u00b7 ` +
+        `${lang.overrides.length} form(s) \u00b7 ` +
         `pieces changed: ${touched.join(" \u00b7 ")}`,
     );
   }

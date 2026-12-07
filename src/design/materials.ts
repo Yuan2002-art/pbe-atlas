@@ -210,15 +210,16 @@ export function materialsIn(scene: Scene, lang?: BrandLanguage | null): Material
      the thing that makes this room that brand’s, and burying it at
      position four of a palette listed in the practice’s order would be
      the page quietly disagreeing with the argument above it. */
-  if (lang && used.has(lang.addition.id)) return [lang.addition, ...palette];
-  return palette;
+  const added = (lang?.additions ?? []).filter((m) => used.has(m.id));
+  return [...added, ...palette];
 }
 
 /** A material id, looked up in the brand’s addition first and then in the
  *  practice’s palette. Ordered that way so a language can only ever add to
  *  the palette, never quietly redefine a material the other ten cases use. */
 function resolve(id: string, lang?: BrandLanguage | null): Material {
-  if (lang && lang.addition.id === id) return lang.addition;
+  const own = lang?.additions.find((m) => m.id === id);
+  if (own) return own;
   return materialById(id);
 }
 

@@ -15,18 +15,35 @@ import type { Form } from "@/design/scene";
 
    So the practice's palette stays as the floor — it is what makes the
    proposals one body of work — and each brand gets a language on top of
-   it. A language may do exactly two things:
+   it. A language does two things:
 
-     · ADD ONE MATERIAL. One, because the second is how a palette becomes
-       a mood board.
-     · OVERRIDE AT MOST TWO FORMS. The form is what an element already
-       is; overriding it changes every element of that kind in the room,
-       which is what a material language is, and leaves the rest of the
-       palette doing its job.
+     · ADDS MATERIALS the practice's palette does not carry.
+     · OVERRIDES FORMS. The form is what an element already is; overriding
+       it changes every element of that kind in the room, which is what a
+       material language is, and leaves the rest of the palette doing its
+       job.
 
-   `npm run validate` holds both limits. A language that needs a third
-   override is a language arguing for a different practice, which is a
-   conversation and not an edit.
+   HOW FAR A LANGUAGE MAY GO IS A DESIGN DECISION, NOT A CHECK. The first
+   version of this file allowed exactly one addition and two overrides and
+   had `npm run validate` fail past either. The owner's ruling (December
+   2026) is that those numbers were an implementation constraint written
+   as though it were an approved creative restriction, and that
+   differentiation may go further where it genuinely serves the brand's
+   identity and the experience concept.
+
+   So the numbers are now DESCRIBED rather than imposed: `validate` prints
+   what each language adds and changes, and fails only on the things that
+   are actually wrong — a material id that does not resolve, a language
+   redefining a palette material the other cases share, a case claimed
+   twice, a case that does not exist. The sentence the page prints is
+   computed from the language itself (`languageBasis`), so a fifth
+   override cannot leave a page claiming there are two. Rule 10's
+   corollary: a standing claim about the data comes from the data.
+
+   The restraint the numbers were protecting is still the right instinct —
+   the practice's palette has to be visible under every one of these or
+   they stop being one body of work. It is now held by judgement and by a
+   printed count, which is where a design decision belongs.
 
    WHERE THE ARGUMENT COMES FROM
 
@@ -61,9 +78,10 @@ export interface BrandLanguage {
   headline: string;
   /** Why it follows from the approved principle, which it quotes. */
   argument: string;
-  /** One material this language adds to the practice's palette. */
-  addition: Material;
-  /** At most two. */
+  /** What this language adds to the practice's palette. Usually one —
+   *  the thing that makes the room this brand's. */
+  additions: Material[];
+  /** Which forms it remakes. */
   overrides: FormOverride[];
   light: { temperature: string; character: string; why: string };
   furniture: { posture: string; why: string };
@@ -90,15 +108,17 @@ export const BRAND_LANGUAGES: BrandLanguage[] = [
     headline: "Everything arrives in a case, and the case is the furniture.",
     argument:
       "Four of the five approved principles describe something that comes and goes: a core that repeats in every city with a different edge around it, a season room that is “packed away between rounds”, a circuit of four neighbourhood nodes, a race week. Nothing here is built in. So the crate is not packaging that gets hidden on the first morning — it opens out and becomes the thing. Strapped ply with aluminium edge protection, stencilled identification on every piece, and no fixing into anything the host owns.",
-    addition: {
-      id: "case",
-      name: "Strapped ply flight case",
-      is: "Birch ply box on aluminium edge extrusion, webbing straps, stencilled identification.",
-      finish: "Ply oiled, extrusion clear anodised, strap webbing and hardware left raw.",
-      why:
-        "A piece that must travel, be found in a loading bay and be rebuilt by people who did not build it the first time. The identification is stencilled because a label falls off and a stencil does not, and the strap is visible because the strap is what makes it credible that this leaves on Monday.",
-      hatch: "strap",
-    },
+    additions: [
+      {
+        id: "case",
+        name: "Strapped ply flight case",
+        is: "Birch ply box on aluminium edge extrusion, webbing straps, stencilled identification.",
+        finish: "Ply oiled, extrusion clear anodised, strap webbing and hardware left raw.",
+        why:
+          "A piece that must travel, be found in a loading bay and be rebuilt by people who did not build it the first time. The identification is stencilled because a label falls off and a stencil does not, and the strap is visible because the strap is what makes it credible that this leaves on Monday.",
+        hatch: "strap",
+      },
+    ],
     overrides: [
       {
         form: "block",
@@ -143,15 +163,17 @@ export const BRAND_LANGUAGES: BrandLanguage[] = [
     headline: "Nothing in the room holds water.",
     argument:
       "The approved principle is “thresholds of condition: street, wet, rough, dry gathering … wet and dry kept apart”, and the record is explicit that the containment is drawn rather than assumed. So the language is drainage, stated in the material: everything stands clear of the floor on feet, every horizontal surface is perforated and falls to a tray, and nothing is upholstered, carpeted or closed underneath. A visitor can arrive wet, and the room does not mind.",
-    addition: {
-      id: "tray",
-      name: "Perforated aluminium tray floor",
-      is: "Raised perforated sheet on feet, over a shallow collection tray.",
-      finish: "Mill aluminium, unsealed. Water goes straight through it.",
-      why:
-        "The wet zone has to be a surface a person stands on while something drains away underneath, and it has to be visibly that — the proposal's claim is about drainage, and a claim about drainage made on a flat mat is a claim nobody believes.",
-      hatch: "perf",
-    },
+    additions: [
+      {
+        id: "tray",
+        name: "Perforated aluminium tray floor",
+        is: "Raised perforated sheet on feet, over a shallow collection tray.",
+        finish: "Mill aluminium, unsealed. Water goes straight through it.",
+        why:
+          "The wet zone has to be a surface a person stands on while something drains away underneath, and it has to be visibly that — the proposal's claim is about drainage, and a claim about drainage made on a flat mat is a claim nobody believes.",
+        hatch: "perf",
+      },
+    ],
     overrides: [
       {
         form: "plate",
@@ -196,15 +218,17 @@ export const BRAND_LANGUAGES: BrandLanguage[] = [
     headline: "Everything is shown in section, including the furniture.",
     argument:
       "The approved principle is “a route through a section, made of furniture”, and the concept opens a race shoe to show what it is made of. A room that argues for the cut face and is itself made of closed, finished boxes is arguing against itself. So every piece is cut and left cut: cores exposed, laminations unmasked, edges unlaminated, and the inside of the object lit so the section is the brightest thing in it.",
-    addition: {
-      id: "section",
-      name: "Cut section block, lit inside",
-      is: "A block opened on one face, its core left exposed and its interior lit.",
-      finish: "The cut face is the finish. Nothing is capped, edged or filled.",
-      why:
-        "The shoe is the subject and the shoe is being opened. The furniture doing the showing has to be made the same way or the room contradicts its own concept — which is the one thing a conceptual proposal cannot afford to do.",
-      hatch: "cut",
-    },
+    additions: [
+      {
+        id: "section",
+        name: "Cut section block, lit inside",
+        is: "A block opened on one face, its core left exposed and its interior lit.",
+        finish: "The cut face is the finish. Nothing is capped, edged or filled.",
+        why:
+          "The shoe is the subject and the shoe is being opened. The furniture doing the showing has to be made the same way or the room contradicts its own concept — which is the one thing a conceptual proposal cannot afford to do.",
+        hatch: "cut",
+      },
+    ],
     overrides: [
       {
         form: "block",
@@ -243,15 +267,17 @@ export const BRAND_LANGUAGES: BrandLanguage[] = [
     headline: "Serviceable, and allowed to show its wear.",
     argument:
       "The approved principles read as a set: “an index of decisions … a calm, ordered corner”, “the working bench is the centre of the room and gathering forms around the work”, a route kept clear of panels and furniture. All four are about looking closely at something and deciding. So every fixing is visible and reachable, every working face is replaceable on its own, and a scarred top is not a fault to be refinished — it is the evidence that the bench is used, which is the whole argument the brand's repair programme makes about a jacket.",
-    addition: {
-      id: "worktop",
-      name: "Replaceable hardwood work-top",
-      is: "A solid top bolted down through visible fixings, over a bolted frame.",
-      finish: "Oiled, unsealed, and expected to mark. Replaced rather than refinished.",
-      why:
-        "A bench that is the centre of the room gets cut, scraped and dripped on, and a lacquered one looks wrong within a week. Bolting the top down means the one surface that wears is the one piece anybody can change, which is the same argument the brand makes about a replaceable component on a garment.",
-      hatch: "worn",
-    },
+    additions: [
+      {
+        id: "worktop",
+        name: "Replaceable hardwood work-top",
+        is: "A solid top bolted down through visible fixings, over a bolted frame.",
+        finish: "Oiled, unsealed, and expected to mark. Replaced rather than refinished.",
+        why:
+          "A bench that is the centre of the room gets cut, scraped and dripped on, and a lacquered one looks wrong within a week. Bolting the top down means the one surface that wears is the one piece anybody can change, which is the same argument the brand makes about a replaceable component on a garment.",
+        hatch: "worn",
+      },
+    ],
     overrides: [
       {
         form: "block",
@@ -291,8 +317,25 @@ export function languageById(id: string): BrandLanguage | null {
   return BRAND_LANGUAGES.find((l) => l.id === id) ?? null;
 }
 
-/** The limits, as numbers, so the check and the prose cannot disagree. */
-export const LANGUAGE_LIMITS = { additions: 1, overrides: 2 };
+const COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven"];
 
-export const LANGUAGE_BASIS =
-  "A design response by TLR to this case's approved spatial principle, which it quotes. It adds one material to the practice's palette and changes what at most two kinds of element are made of; everything else in the specification below is the practice's, unchanged. It states nothing about what this brand has actually built, and it is not part of any approved handoff.";
+function count(n: number, one: string, many: string): string {
+  return `${COUNT[n] ?? n} ${n === 1 ? one : many}`;
+}
+
+/** What this language does, in a sentence, counted from the language.
+ *
+ *  Written down, this sentence said "one material" and "at most two kinds
+ *  of element" — true when it was written and a false claim the moment a
+ *  language gained a third override. Counted, it cannot go stale, and the
+ *  restraint it reports is a real figure a reader can check against the
+ *  specification underneath it. */
+export function languageBasis(lang: BrandLanguage): string {
+  return (
+    "A design response by TLR to this case's approved spatial principle, which it quotes. It adds " +
+    count(lang.additions.length, "material", "materials") +
+    " to the practice's palette and changes what " +
+    count(lang.overrides.length, "kind of element is", "kinds of element are") +
+    " made of; everything else in the specification below is the practice's, unchanged. It states nothing about what this brand has actually built, and it is not part of any approved handoff."
+  );
+}

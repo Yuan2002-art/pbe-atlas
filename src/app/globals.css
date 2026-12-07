@@ -12884,6 +12884,10 @@ body {
 
   .sv-group--open { border-color: rgba(241, 240, 235, 0.3); }
 
+  /* The row is a plain box now, not a button: it holds a link to the
+     model's own page and a button that opens the examples, and an anchor
+     cannot live inside a button. Everything about the row itself — the
+     height, the padding, the gaps, the type — is unchanged. */
   .sv-group__head {
     display: flex;
     flex-wrap: wrap;
@@ -12894,10 +12898,63 @@ body {
     padding: 0.9rem 1rem;
     background: transparent;
     border: 0;
-    cursor: pointer;
     text-align: left;
     color: rgba(241, 240, 235, 0.92);
     font-family: var(--font-sans), sans-serif;
+  }
+
+  /* The two controls share the row's type rather than each setting their
+     own, so neither can drift from it. */
+  .sv-group__title,
+  .sv-group__open,
+  .sv-group__plate {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .sv-group__title {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+  /* The arrow is the whole hover signal: it is there at rest, dimmed, and
+     brightens and steps right when the title is pointed at or focused.
+     A rule under the title would have had to beat the row's own hover
+     state and would have shouted; this is the quietest mark that still
+     says the words are a destination. */
+  .sv-group__go {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    color: var(--signal);
+    opacity: 0.45;
+    transform: translateX(0);
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .sv-group__title:hover .sv-group__label,
+  .sv-group__title:focus-visible .sv-group__label {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .sv-group__title:hover .sv-group__go,
+  .sv-group__title:focus-visible .sv-group__go {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+
+  /* The rest of the row opens the examples, and takes the width that is
+     left so the +N stays hard right where it has always been. */
+  .sv-group__open {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 0.9rem;
+    min-height: 44px;
   }
 
   /* The model's own hero, small, at the head of its sample card. Same

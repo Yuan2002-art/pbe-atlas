@@ -58,6 +58,10 @@ export default async function StudioDescribe({
       examples={[]}
       groups={DEMO_GROUPS.map((g) => ({
         ...g,
+        /* The group ids are the model ids, so this is the same path the
+           Strategy & Design register's "Open Model 0X" link uses. Built
+           the same way in both places rather than written down twice. */
+        href: `/scenarios/${g.id}`,
         /* A group is one model, and the group ids are the model ids, so
            the sample card shows the same picture as that model's page
            and its entry in the register. Null where no hero has been

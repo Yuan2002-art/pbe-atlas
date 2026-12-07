@@ -12005,6 +12005,36 @@ body {
     color: var(--graphite);
   }
 
+  /* ---- The way on, at the foot of a methodology page -------------------
+     A single call to action, set apart by a rule and nothing else. It is
+     not a section of content: no heading hierarchy, no explanation, one
+     line of context and one control, so the page still ends with the
+     methods rather than with an argument about what to do next. */
+
+  .s12__next {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--ink);
+  }
+  .s12__next-label {
+    margin: 0;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .s12__next-lead {
+    margin: 0;
+    max-width: 44rem;
+    font-size: var(--t-body);
+    line-height: 1.5;
+  }
+
   .s12__foot {
     display: flex;
     flex-wrap: wrap;

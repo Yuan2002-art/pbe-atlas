@@ -165,6 +165,29 @@ export default function MethodsPage() {
             </p>
           </section>
 
+          {/* ---- Out of the methodology, into the tool ------------------
+              A way on, not another screen. The four-stage consultancy
+              workflow is Research → Strategy → Experience → Space and it
+              is not reordered by this: the presentation sequence and the
+              methodology sequence are different things, and this link
+              serves the first. It is the last thing on the page, after
+              the methods and the demonstration, so a reader who has
+              finished the vocabulary steps straight into the tool that
+              uses it rather than going back out through the register.
+
+              The Decision Tool's other entry points are unchanged — the
+              masthead, the practice arc's Strategy stage, and the nav. */}
+          <section className="s12__next">
+            <p className="s12__next-label">Next</p>
+            <p className="s12__next-lead">
+              These five are where a designer starts. The Decision Tool is where
+              the strategy they translate comes from.
+            </p>
+            <Link href="/studio" className="btn-primary">
+              Explore the Decision Tool →
+            </Link>
+          </section>
+
           <footer className="s12__foot">
             <span>TLR / Design system · Experience Translation</span>
             <Link href="/scenarios" className="s12b__link">

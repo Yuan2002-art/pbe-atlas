@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { DEVELOPED } from "../src/scenarios/developed";
 import { PERSPECTIVES } from "../src/scenarios/model-01";
 import { COMPARISON } from "../src/scenarios/model-02";
+import { MODELS } from "../src/scenarios/models";
+import { modelHeroSlot } from "../src/company/imagery";
 import { OPPORTUNITIES } from "../src/scenarios/model-03";
 import { SUPPLIED, SUPPLIED_DIR } from "../src/scenarios/supplied";
 import type { Slot } from "../src/scenarios/case-types";
@@ -89,6 +91,20 @@ function rows(): Row[] {
       where: "model-02 · comparison column",
       spec: `${c.brand} — the reference product`,
       reserved: c.product,
+    });
+  }
+
+  /* One hero per model, and it is one slot rather than three because the
+     same file has to serve the register, the model's own page and the
+     Decision Tool's sample card. A model that got its picture from three
+     places would eventually show three different pictures, which is how
+     a reader learns that a model is not one thing. */
+  for (const m of MODELS) {
+    out.push({
+      id: modelHeroSlot(m.id),
+      where: `${m.id} · overview hero (register · model page · Decision Tool card)`,
+      spec: `${m.subject} — the whole model, not one of its commissions`,
+      reserved: { src: null },
     });
   }
 

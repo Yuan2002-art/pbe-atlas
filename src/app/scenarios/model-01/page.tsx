@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { modelPlate } from "@/company/imagery";
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
 import { SceneAxon } from "@/design/SceneAxon";
 import { SceneCard } from "@/design/SceneCard";
@@ -57,6 +58,29 @@ export default function Model01Page() {
             <span className="s12__series">{M01.code} / {M01.subject}</span>
             <span className="s12__model">{M01.pattern}</span>
           </header>
+
+          {/* ---- The model hero ----------------------------------------
+              Read through `modelPlate`, which reads the owner's
+              `model-01-hero` slot, so this page, the Strategy & Design
+              register and the Decision Tool's sample card are the same
+              picture by construction rather than by three people
+              remembering. The caption and the credit come off the slot;
+              this page writes neither. */}
+          {(() => {
+            const hero = modelPlate("model-01");
+            if (!hero?.src) return null;
+            return (
+              <figure className="s12__slot">
+                <span className="s12__hero">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hero.src} alt={hero.caption} />
+                </span>
+                <figcaption className="s12__slot-cap">
+                  {hero.caption} · {hero.credit}
+                </figcaption>
+              </figure>
+            );
+          })()}
 
           <p className="s12__kicker">Nike × Formula 1 · Las Vegas 2027</p>
           <h1 className="s12__title">{M01.headline}</h1>

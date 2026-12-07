@@ -45,6 +45,12 @@ export interface Group {
   label: string;
   sub: string;
   blurb: string;
+  /** The model's own hero, resolved on the server from the owner's
+   *  `model-0X-hero` slot. Passed in rather than looked up here: this is
+   *  a client component, and `modelPlate` reaches the Atlas and therefore
+   *  `node:fs`. The shape is `Example`'s, so the two kinds of card show a
+   *  picture the same way. */
+  image: { src: string; credit: string } | null;
   options: {
     id: string;
     label: string;
@@ -162,6 +168,12 @@ export function Describe({
                 aria-expanded={open}
                 onClick={() => setOpenGroup(open ? null : g.id)}
               >
+                {g.image && (
+                  <span className="sv-group__plate">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={g.image.src} alt="" />
+                  </span>
+                )}
                 <span className="sv-group__label">{g.label}</span>
                 <span className="sv-group__sub">{g.sub}</span>
                 <span className="sv-group__count" aria-hidden>

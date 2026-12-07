@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { modelPlate } from "@/company/imagery";
 import { getFramework } from "@/strategy/framework/package";
 import { Describe } from "@/studio/components/Describe";
 import { DEMO_GROUPS, demosInGroup } from "@/studio/demos";
@@ -57,6 +58,14 @@ export default async function StudioDescribe({
       examples={[]}
       groups={DEMO_GROUPS.map((g) => ({
         ...g,
+        /* A group is one model, and the group ids are the model ids, so
+           the sample card shows the same picture as that model's page
+           and its entry in the register. Null where no hero has been
+           supplied; the card has always worked without one. */
+        image: (() => {
+          const plate = modelPlate(g.id);
+          return plate?.src ? { src: plate.src, credit: plate.credit } : null;
+        })(),
         options: demosInGroup(g.id).map((d) => ({
           id: d.id,
           label: d.label,

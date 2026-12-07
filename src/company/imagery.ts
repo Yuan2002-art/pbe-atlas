@@ -1,3 +1,4 @@
+import { supplied } from "@/scenarios/supplied";
 import { getCase, getEvent } from "@/lib/queries";
 import type { CaseImage } from "@/lib/schema";
 
@@ -201,6 +202,38 @@ export interface ModelPlate {
   label: string;
 }
 
+/* ---------------------------------------------------------------------------
+   ONE OWNER SLOT PER MODEL, AND IT WINS.
+
+   Each model now has a picture slot of its own — `model-01-hero`,
+   `model-02-hero`, `model-03-hero` — filled from `scenarios/supplied.ts`
+   like every other slot on the site. `modelPlate` reads it before it reads
+   anything below, so one line in one file changes the picture in all four
+   places a model appears: the Strategy & Design register, the model's own
+   page, the Decision Tool's sample card, and anything added later that
+   asks `modelPlate` rather than reaching for a file of its own.
+
+   THE ENTRIES BELOW DID NOT BECOME DEAD WHEN THE SLOTS WERE FILLED. They
+   are the fallback, and keeping them is the point: pull a file and the
+   model goes back to the Atlas record or to TLR's own drawing rather than
+   to a hole in the page.
+
+   The label lives here rather than in `supplied.ts` because it is the link
+   text under the picture — editorial, not provenance. The caption, the
+   credit and the source all come off the slot, so this file cannot
+   recredit an owner's photograph by accident. */
+const MODEL_HERO_LABEL: Record<string, string> = {
+  "model-01": "Nike × Formula 1 — the partnership, announced",
+  "model-02": "UTMB Mont-Blanc — the Chamonix finish",
+  "model-03": "Arc'teryx — climbing",
+};
+
+/** The slot id for a model's own hero. Named once, so the page, the
+ *  inventory script and the check cannot spell it three ways. */
+export function modelHeroSlot(id: string): string {
+  return `${id}-hero`;
+}
+
 export const MODEL_PLATES: Record<string, PlateRef> = {
   /* Nike x Formula 1 — drawn, because there is nothing to photograph.
 
@@ -232,6 +265,19 @@ export const MODEL_PLATES: Record<string, PlateRef> = {
 
 /** The plate for one model, or null where the record behind it has gone. */
 export function modelPlate(id: string): ModelPlate | null {
+  /* The owner's own picture first. It carries its own caption, credit and
+     source, and `npm run validate` refuses it without them. */
+  const own = supplied(modelHeroSlot(id), { src: null });
+  if (own.src) {
+    return {
+      src: own.src,
+      caption: own.alt ?? "",
+      credit: own.credit ?? "",
+      href: own.sourceUrl ?? `/scenarios/${id}`,
+      label: MODEL_HERO_LABEL[id] ?? id,
+    };
+  }
+
   const ref = MODEL_PLATES[id];
   if (!ref) return null;
 

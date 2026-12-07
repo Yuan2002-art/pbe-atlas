@@ -12882,6 +12882,32 @@ body {
     font-family: var(--font-sans), sans-serif;
   }
 
+  /* The model's own hero, small, at the head of its sample card. Same
+     treatment as the ungrouped example plates a few rules above: dark
+     ground, desaturated until the card is touched, so three photographs
+     of three different subjects still read as one row of controls
+     rather than as a picture gallery inside a form. */
+  .sv-group__plate {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 68px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #2a2a2a;
+  }
+  .sv-group__plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.08);
+    transition: filter 160ms ease;
+  }
+  .sv-group__head:hover .sv-group__plate img,
+  .sv-group--open .sv-group__plate img {
+    filter: grayscale(0.25) contrast(1.04);
+  }
+
   .sv-group__label { font-size: 1rem; font-weight: 500; }
 
   .sv-group__sub {

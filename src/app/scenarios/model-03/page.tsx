@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BackLink } from "@/components/ui/BackLink";
+import { modelPlate } from "@/company/imagery";
 import { Plan } from "@/design/Plan";
 import { sceneFor } from "@/design/scenes";
 import {
@@ -46,6 +47,26 @@ export default function Model03Page() {
             </span>
             <span className="s12__model">{M03.pattern}</span>
           </header>
+
+          {/* The model hero, from the owner's `model-03-hero` slot
+              through `modelPlate` — the same picture the register and
+              the Decision Tool card show, with its caption and credit
+              read off the slot rather than written here. */}
+          {(() => {
+            const hero = modelPlate("model-03");
+            if (!hero?.src) return null;
+            return (
+              <figure className="s12__slot">
+                <span className="s12__hero">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hero.src} alt={hero.caption} />
+                </span>
+                <figcaption className="s12__slot-cap">
+                  {hero.caption} · {hero.credit}
+                </figcaption>
+              </figure>
+            );
+          })()}
 
           <p className="s12__kicker">Climbing · 2027–2028</p>
           <h1 className="s12__title">{M03.headline}</h1>

@@ -57,22 +57,71 @@ import type { Slot } from "@/scenarios/case-types";
 /** Slot id → the supplied picture. Add a line; delete a line to go back
  *  to the reserved frame. The ids are the ones `npm run slots` prints. */
 export const SUPPLIED: Record<string, Slot> = {
-  /* Example of the shape, kept commented so the first real entry has
-     something to copy. Delete it once two or three are in.
+  /* ---- The three model heroes -------------------------------------------
+     One file per model, and `modelPlate` reads these before anything else,
+     so each picture appears on the Strategy & Design register, on the
+     model's own page and on the Decision Tool's sample card from this one
+     line. All four were resized once with the `sharp` already in
+     node_modules and written as webp; the originals were a 4.7 MB PNG and
+     three webp/PNG files up to 1960px wide. */
 
-  "s01-2-hero": {
-    src: "/images/supplied/s01-2-hero.jpg",
-    alt: "A long low case, open, with garments laid out across its lid.",
-    kind: "conceptual",
+  "model-01-hero": {
+    src: "/images/supplied/m01-hero.webp",
+    alt:
+      "Nike and Formula 1's partnership announcement image: an all-white Formula 1 car in profile on black, stamped SAMPLE · PROPERTY OF NIKE · NOT FOR RESALE in the manner of a Nike sample shoe, with the Swoosh and the F1 mark locked up above it.",
+    /* DOCUMENTARY, AND THE CAR IS NOT. The distinction matters enough to
+       write down: this is a real, dated, first-party publication by the
+       two parties, which is the fact the Atlas records. What it depicts
+       is a render in a sample-shoe livery, not a car that has raced in
+       it, and the credit says so rather than leaving a reader to assume
+       a photograph. The project's picture rule covers exactly this case:
+       brand-published visuals are used where the brand generated them,
+       and the caption carries the distinction. */
+    kind: "documentary",
+    credit:
+      "Nike × Formula 1 announcement artwork, 19 November 2026 — the brands' own image, a render rather than a photograph of a car that races",
+    sourceUrl:
+      "https://about.nike.com/newsroom/releases/nike-and-formula-1-join-forces-in-long-term-global-partnership",
   },
 
-  "m01-portrait-s01-2": {
-    src: "/images/supplied/m01-portrait-s01-2.jpg",
-    alt: "An abstract portrait mark standing in for a fictional client.",
-    kind: "conceptual",
+  "model-02-hero": {
+    src: "/images/supplied/m02-hero.webp",
+    alt:
+      "A runner reaching the UTMB Mont-Blanc finish arch in Chamonix at the head of the valley, crowds either side, with the Mont Blanc massif and the Bossons glacier behind.",
+    /* THE YEAR IS READ OFF THE ARCH, not inferred: the banner says 2025
+       on both sides. Model 02 is about the 2027 race week, so this is an
+       earlier running of the same race and the caption leads with that
+       — the standing compromise the picture rule writes down for every
+       event hero on this site. */
+    kind: "documentary",
+    credit:
+      "UTMB Mont-Blanc 2025, Chamonix — an earlier edition than the one this model is about; supplied by the owner, original publisher not established",
+    sourceUrl: "https://montblanc.utmb.world/",
   },
 
-  */
+  "model-03-hero": {
+    src: "/images/supplied/m03-hero.webp",
+    alt:
+      "A climber in a red jacket spread across a steep granite slab on a wooded crag, rope running out below, with the Arc'teryx archaeopteryx mark and wordmark set on a black panel at the left.",
+    kind: "documentary",
+    credit: "Arc'teryx brand artwork — the brand's own climbing imagery, carrying its mark",
+    sourceUrl: "https://arcteryx.com/",
+  },
+
+  /* ---- Model 02's reference products ------------------------------------
+     The column that compares three brands at one race week. Each is a
+     picture of the product the proposal is built around, not of the
+     proposal. */
+
+  "m02-product-s02-1": {
+    src: "/images/supplied/m02-product-s02-1.webp",
+    alt:
+      "A pair of orange Nike ACG trail shoes on a display plinth, one upright and one tipped to show a studded black outsole, the upper printed “All Conditions Gear” and the ACG mark on the plinth behind.",
+    kind: "documentary",
+    credit:
+      "Nike ACG trail shoe on a trade display — supplied by the owner, original publisher not established",
+    sourceUrl: "https://www.nike.com/acg",
+  },
 };
 
 /** The picture for a slot, if one has been supplied, and the reserved

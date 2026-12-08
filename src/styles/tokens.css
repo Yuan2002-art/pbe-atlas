@@ -69,6 +69,55 @@
   --glass-lift:     0 12px 34px -12px rgba(22, 22, 26, 0.24),
                     0 2px 8px -2px rgba(22, 22, 26, 0.10);
 
+  /* --- The type scale -----------------------------------------------------
+     ELEVEN STEPS, NAMED BY ROLE, AND THIS IS WHERE THEY LIVE.
+
+     Before this block there were 1,104 separate font-size declarations in
+     `globals.css` and no scale at all, so there was nothing to adjust —
+     only individual numbers, 503 of which were 12.5px or smaller and none
+     of which set body text above 15.5px. A step is named for what a piece
+     of text IS, so a component asks for `--t-body` rather than for 15.5px
+     and the whole site moves together when the step does.
+
+     EVERY STEP IS A clamp(), AND THE MIDDLE TERM IS THE ARGUMENT. The low
+     value is the phone, the high value is a presentation screen, and the
+     vw term decides how fast it travels between them. Display steps travel
+     fast because a hero has room; reading steps barely travel at all,
+     because 18px is 18px whether the window is wide or not and a paragraph
+     that grows with the viewport is a paragraph nobody set a measure for.
+
+     THE FLOOR IS 12px AND IT IS A FLOOR. Nothing on this site may be
+     smaller, monospaced labels included — that rule is the whole point of
+     `--t-meta`, and it is why the credit line went from 9px to 13px. */
+  --t-hero:     clamp(2.75rem, 8.5vw, 6rem);        /* 44 → 96  */
+  --t-h2:       clamp(2rem, 3.6vw, 3.25rem);        /* 32 → 52  */
+  --t-h3:       clamp(1.5rem, 2.4vw, 2.25rem);      /* 24 → 36  */
+  --t-h4:       clamp(1.3125rem, 1.6vw, 1.5rem);    /* 21 → 24  */
+  --t-body:     clamp(1.125rem, 1.15vw, 1.25rem);   /* 18 → 20  */
+  --t-body-sm:  clamp(1rem, 1vw, 1.125rem);         /* 16 → 18  */
+  --t-nav:      clamp(0.9375rem, 0.9vw, 1rem);      /* 15 → 16  */
+  --t-eyebrow:  clamp(0.875rem, 0.9vw, 1rem);       /* 14 → 16  */
+  --t-action:   clamp(0.9375rem, 0.9vw, 1rem);      /* 15 → 16  */
+  --t-caption:  clamp(0.8125rem, 0.8vw, 0.875rem);  /* 13 → 14  */
+  --t-meta:     clamp(0.75rem, 0.75vw, 0.8125rem);  /* 12 → 13  */
+
+  /* Line height goes with the step, not with the element. Display type is
+     set tight because the letters are large enough to find each other;
+     reading type is set open because it is read in lines rather than seen
+     as a shape. */
+  --lh-display: 1.04;
+  --lh-title:   1.14;
+  --lh-read:    1.62;
+  --lh-tight:   1.4;
+
+  /* Tracking. Display sizes need negative tracking or they read loose;
+     small monospaced labels need a little positive. The 0.16em that was
+     scattered through the stylesheet is gone — at 10px it made a label
+     wider and harder to read at the same time. */
+  --tr-display: -0.035em;
+  --tr-title:   -0.025em;
+  --tr-label:   0.06em;
+
   /* --- Rules, edges & grid ---------------------------------------------- */
   --rule:         #dddbd3;  /* hairline rules, card borders                  */
   --rule-strong:  #c0beb5;  /* section dividers                              */

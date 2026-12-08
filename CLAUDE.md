@@ -728,6 +728,21 @@ uses; there is deliberately no second copy of the rules.
   ban does not lift it. No crawling an account, no walking a hashtag, no
   scripted downloads across many posts.
 
+  **Owner-supplied pictures go in one place.** `src/scenarios/supplied.ts`
+  maps a slot id to a file in `public/images/supplied/`, and every picture
+  renderer resolves through `supplied(id, reserved)` — so filling a slot is
+  one line in one file rather than a TypeScript edit inside a case module
+  full of approved handoff text. `npm run slots` prints every slot, its id
+  and what the page says it must show, **derived from the modules the pages
+  render** rather than written down. `npm run validate` refuses an id that
+  matches no slot, a file that is not on disk, missing alt text, a missing
+  `kind`, or a documentary photograph with no credit. The caption is
+  assembled from `kind`, which is what stops an unlabelled conceptual image
+  being produced by somebody forgetting to label one. Model 03's three
+  opportunity plates are deliberately not owner slots: they are the approved
+  principle drawings, and an override there would be a way to replace
+  approved content with a photograph.
+
   **Pictures must be visible where people browse.** The card carries
   `heroImage` (the first image) and `CaseThumb` draws it in the register, the
   shared list row, the event comparison table and the map preview card. For a
@@ -835,6 +850,7 @@ just falls back to its pins.
 ```bash
 npm run dev          # http://localhost:3000
 npm run validate     # check every file in data/ and report problems in plain language
+npm run slots        # every picture slot on the site, and which are still waiting
 npm run new-case     # npm run new-case -- <brand-slug> "<Title>"
 npm run map-style    # rebuild the map style + worker after changing colours
 npm run build        # production build; also type-checks

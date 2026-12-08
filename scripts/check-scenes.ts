@@ -2,6 +2,7 @@ import { SCENES } from "../src/design/scenes";
 import { DEVELOPED } from "../src/scenarios/developed";
 import {
   baseOf,
+  centreOf,
   clusterPieces,
   formOf,
   heightOf,
@@ -10,6 +11,9 @@ import {
   toneOf,
   type Scene,
 } from "../src/design/scene";
+import { cameraFor, depthOf } from "../src/design/perspective";
+import { BRAND_LANGUAGES, languageFor } from "../src/design/brand-language";
+import { MATERIALS, materialFor } from "../src/design/materials";
 
 /* ===========================================================================
    The conceptual-scene check.
@@ -102,12 +106,93 @@ function problemsFor(scene: Scene, id: string, warnings: string[]): string[] {
     if (a.elements.length === 0) out.push(`${id}: arrangement "${a.label}" is empty`);
   }
 
+  /* ---- The view from inside -------------------------------------------
+     The eye-level view is generated, so the thing that can go wrong is
+     the standpoint: a viewer placed where most of the proposal is behind
+     them draws a picture of an empty floor, and nothing on the page would
+     say so. The camera is solved here the same way the renderer solves
+     it, and the result is counted. */
+  const cam = cameraFor(scene);
+  const named = scene.elements.filter((e) => e.name && e.tone !== "ghost");
+  const seen = named.filter((e) => {
+    const [x, y] = e.at;
+    const [w, d] = e.size;
+    return (
+      Math.max(
+        depthOf(cam, [x, y]),
+        depthOf(cam, [x + w, y]),
+        depthOf(cam, [x + w, y + d]),
+        depthOf(cam, [x, y + d]),
+      ) > 0.5
+    );
+  });
+  if (named.length > 0 && seen.length / named.length < 0.6) {
+    out.push(
+      `${id}: the eye-level view shows ${seen.length} of ${named.length} named elements — the viewer is standing in the wrong place`,
+    );
+  }
+  if (scene.people.length > 0 && !scene.people.some((p) => depthOf(cam, p) > 0.9)) {
+    out.push(
+      `${id}: nobody is in front of the viewer in the eye-level view, so the drawing has no scale reference`,
+    );
+  }
+
+  return out;
+}
+
+/* ---- The brand material languages -----------------------------------------
+   HOW FAR A LANGUAGE GOES IS NOT CHECKED HERE ANY MORE. This check used
+   to fail a language that added a second material or changed a third kind
+   of element. The owner's ruling (December 2026) is that those numbers
+   were an implementation constraint, not an approved creative
+   restriction, and that differentiation may go further where it serves
+   the brand's identity. The counts are printed at the foot of this
+   script instead, and the sentence each case page prints is computed from
+   the language — so growth is visible without being forbidden.
+
+   What stays a failure is what is actually wrong: an override naming a
+   material that does not resolve (a typo would otherwise throw at render
+   time on one case page, which is the worst place to find out), a
+   language redefining a palette material the other cases share, a case
+   that does not exist, and a case claimed by two languages. */
+function languageProblems(): string[] {
+  const out: string[] = [];
+  const seen = new Map<string, string>();
+
+  for (const lang of BRAND_LANGUAGES) {
+    const known = new Set([...MATERIALS.map((m) => m.id), ...lang.additions.map((a) => a.id)]);
+    for (const o of lang.overrides) {
+      if (!known.has(o.material)) {
+        out.push(`${lang.id}: override for "${o.form}" names material "${o.material}", which does not exist`);
+      }
+    }
+    for (const a of lang.additions) {
+      if (MATERIALS.some((m) => m.id === a.id)) {
+        out.push(
+          `${lang.id}: adds a material with the id "${a.id}", which the practice's own palette ` +
+            `already uses. A language may add to the palette, never redefine a material the other cases share.`,
+        );
+      }
+    }
+    const ids = lang.additions.map((a) => a.id);
+    if (new Set(ids).size !== ids.length) {
+      out.push(`${lang.id}: two of its added materials share an id`);
+    }
+
+    for (const id of lang.cases) {
+      if (!SCENES[id]) out.push(`${lang.id}: claims case "${id}", which has no conceptual scene`);
+      const other = seen.get(id);
+      if (other) out.push(`${id} is claimed by two languages, ${other} and ${lang.id}`);
+      seen.set(id, lang.id);
+    }
+  }
   return out;
 }
 
 function main(): void {
   console.log("\n  Conceptual scenes\n");
   const problems: string[] = [];
+  problems.push(...languageProblems());
 
   for (const c of DEVELOPED) {
     if (!SCENES[c.id]) {
@@ -134,11 +219,40 @@ function main(): void {
       0,
       ...s.elements.filter((e) => toneOf(e) !== "ghost").map((e) => baseOf(e) + heightOf(e)),
     );
+    const cam = cameraFor(s);
+    const inView = s.elements.filter(
+      (e) => e.name && e.tone !== "ghost" && depthOf(cam, centreOf(e)) > 0.5,
+    ).length;
     console.log(
       `      ${c.id.padEnd(7)} ${String(keyOf(s.elements).length).padStart(2)} elements · ` +
         `${drawn}/${steps} steps drawn · ${(s.arrangements?.length ?? 1)} arrangement(s) · ` +
-        `tallest ${(tallest / 1.7).toFixed(1)} figures`,
+        `tallest ${(tallest / 1.7).toFixed(1)} figures · ` +
+        `${inView} in the eye-level view`,
     );
+  }
+
+  /* What the languages actually do to the eleven, counted from the scenes
+     rather than stated. A language that changes nothing on a case is a
+     language that is not earning its block on that page. */
+  console.log("\n  Brand material languages\n");
+  for (const lang of BRAND_LANGUAGES) {
+    const touched = lang.cases.map((id) => {
+      const s = SCENES[id];
+      if (!s) return `${id} ?`;
+      const n = s.elements.filter(
+        (e) => e.name && materialFor(e, lang).id !== materialFor(e, null).id,
+      ).length;
+      return `${id} ${n}`;
+    });
+    console.log(
+      `      ${lang.id.padEnd(10)} +${lang.additions.length} material(s) \u00b7 ` +
+        `${lang.overrides.length} form(s) \u00b7 ` +
+        `pieces changed: ${touched.join(" \u00b7 ")}`,
+    );
+  }
+  const unlanguaged = Object.keys(SCENES).filter((id) => !languageFor(id));
+  if (unlanguaged.length) {
+    console.log(`\n      No language yet: ${unlanguaged.join(" \u00b7 ")}`);
   }
 
   if (problems.length) {

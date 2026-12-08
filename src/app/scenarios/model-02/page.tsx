@@ -8,7 +8,9 @@ import { SceneAxon } from "@/design/SceneAxon";
 import { sceneFor } from "@/design/scenes";
 import { developedById } from "@/scenarios/developed";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
+import { modelPlate } from "@/company/imagery";
 import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
+import { supplied } from "@/scenarios/supplied";
 import { Compare } from "@/scenarios/model-02/Compare";
 import {
   COMPARISON,
@@ -59,20 +61,21 @@ export const metadata: Metadata = {
     "Three brands, one race week and one question: how Nike ACG, Arc'teryx and HOKA would each make a trail shoe understood at Chamonix in 2027.",
 };
 
-function Plate({ slot, waiting }: { slot: SlotType; waiting: string }) {
-  const label = slot.src && slot.kind ? ASSET_KIND_LABEL[slot.kind] : null;
+function Plate({ id, slot, waiting }: { id: string; slot: SlotType; waiting: string }) {
+  const picture = supplied(id, slot);
+  const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
   return (
     <figure className="s12__slot">
       <span className="m02__plate">
-        {slot.src ? (
+        {picture.src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={slot.src} alt={slot.alt ?? ""} />
+          <img src={picture.src} alt={picture.alt ?? ""} />
         ) : (
           <span className="s12__slot-label">{waiting}</span>
         )}
       </span>
       <figcaption className="s12__slot-cap">
-        {[label, slot.credit].filter(Boolean).join(" · ")}
+        {[label, picture.credit].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );
@@ -101,14 +104,34 @@ export default function Model02Page() {
             <span className="s12__model">{M02.pattern}</span>
           </header>
 
-          <figure className="s12__slot">
-            <span className="s12__hero">
-              <span className="s12__slot-label">Model hero image to come</span>
-            </span>
-            <figcaption className="s12__slot-cap">
-              conceptual (labelled) or documentary (licensed) · no event marks
-            </figcaption>
-          </figure>
+          {/* ---- The model hero --------------------------------------
+              It was a reserved slot waiting for a picture, and the
+              picture already existed: the edition's own hero, in the
+              Atlas, credited and licensed. The register at /scenarios has
+              been showing it for a while, so a reader meeting this page
+              first was the only one who got a hatched box.
+
+              It is read through `modelPlate` rather than named here, so
+              the caption and the credit come off the event record at
+              render time and this page cannot recredit the photograph by
+              accident. The caption leads with the year, because it shows
+              an earlier running of the same race — the standing
+              compromise the picture rule writes down. */}
+          {(() => {
+            const hero = modelPlate("model-02");
+            if (!hero?.src) return null;
+            return (
+              <figure className="s12__slot">
+                <span className="s12__hero">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={hero.src} alt={hero.caption} />
+                </span>
+                <figcaption className="s12__slot-cap">
+                  {hero.caption} · {hero.credit}
+                </figcaption>
+              </figure>
+            );
+          })()}
 
           <p className="s12__kicker">Chamonix / Race week 2027</p>
           <h1 className="s12__title">Same event. Different opportunities.</h1>
@@ -145,7 +168,7 @@ export default function Model02Page() {
             <div className="m02__cols">
               {COMPARISON.map((c) => (
                 <Link key={c.id} href={c.href} className="m02__col">
-                  <Plate slot={c.product} waiting="Product image to come" />
+                  <Plate id={`m02-product-${c.id}`} slot={c.product} waiting={c.brand} />
                   <p className="m02__brand">{c.brand}</p>
                   <p className="m02__access">
                     {c.code} / {c.access}

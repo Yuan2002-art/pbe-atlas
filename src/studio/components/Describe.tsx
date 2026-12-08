@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -45,6 +46,16 @@ export interface Group {
   label: string;
   sub: string;
   blurb: string;
+  /** The model's own overview page. Passed in rather than built from the
+   *  id here, so this card and the register's "Open Model 0X" link are
+   *  the same destination by construction. */
+  href: string;
+  /** The model's own hero, resolved on the server from the owner's
+   *  `model-0X-hero` slot. Passed in rather than looked up here: this is
+   *  a client component, and `modelPlate` reaches the Atlas and therefore
+   *  `node:fs`. The shape is `Example`'s, so the two kinds of card show a
+   *  picture the same way. */
+  image: { src: string; credit: string } | null;
   options: {
     id: string;
     label: string;
@@ -156,20 +167,58 @@ export function Describe({
           const open = openGroup === g.id;
           return (
             <div key={g.id} className={`sv-group${open ? " sv-group--open" : ""}`}>
-              <button
-                type="button"
-                className="sv-group__head"
-                aria-expanded={open}
-                onClick={() => setOpenGroup(open ? null : g.id)}
-              >
-                <span className="sv-group__label">{g.label}</span>
-                <span className="sv-group__sub">{g.sub}</span>
-                <span className="sv-group__count" aria-hidden>
-                  {open ? "−" : `+${g.options.length}`}
-                </span>
-              </button>
+              {/* TWO CONTROLS IN ONE ROW, AND THEY DO DIFFERENT THINGS.
+                  The head used to be a single button. The title is now a
+                  link to the model's own page — the same destination
+                  the register's "Open Model 0X" link uses — and the
+                  rest of the row still opens the examples. An anchor
+                  cannot live inside a button, so the row is a plain box
+                  with the two controls side by side; nothing about its
+                  type, spacing or picture changed.
+
+                  The picture stays a toggle because it always was one,
+                  and it is hidden from assistive technology and from the
+                  tab order: it is a redundant pointer target for a
+                  control that is also reachable as text, and offering it
+                  twice to a screen reader would be offering two ways to
+                  do one thing. */}
+              <div className="sv-group__head">
+                {g.image && (
+                  <button
+                    type="button"
+                    className="sv-group__plate"
+                    tabIndex={-1}
+                    aria-hidden
+                    onClick={() => setOpenGroup(open ? null : g.id)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={g.image.src} alt="" />
+                  </button>
+                )}
+
+                <Link href={g.href} className="sv-group__title">
+                  <span className="sv-group__label">{g.label}</span>
+                  <span className="sv-group__go" aria-hidden>
+                    &rarr;
+                  </span>
+                </Link>
+
+                <button
+                  type="button"
+                  className="sv-group__open"
+                  aria-expanded={open}
+                  aria-controls={`group-${g.id}`}
+                  aria-label={`${open ? "Hide" : "Show"} the ${g.options.length} ${g.label} examples`}
+                  onClick={() => setOpenGroup(open ? null : g.id)}
+                >
+                  <span className="sv-group__sub">{g.sub}</span>
+                  <span className="sv-group__count" aria-hidden>
+                    {open ? "−" : `+${g.options.length}`}
+                  </span>
+                </button>
+              </div>
               {open && (
-                <div className="sv-group__body">
+                <div className="sv-group__body" id={`group-${g.id}`}>
                   <p className="sv-group__blurb">{g.blurb}</p>
                   <div className="sv-group__opts">
                     {g.options.map((o) => (

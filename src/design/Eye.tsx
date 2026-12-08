@@ -33,12 +33,14 @@ import type { ReactNode } from "react";
 
 export type Tone = "base" | "module" | "added" | "ground" | "ghost";
 
-/** Standing eye height, in scene units. The horizon is here. */
-const EYE = 1.62;
-/** Camera distance in front of the scene origin. */
-const CAM = 4.2;
-/** Focal length, in screen units. */
-const F = 430;
+/* THE THREE NUMBERS LIVE IN `perspective.ts` NOW, AND THEY HAVE TO.
+
+   A hand-authored eye-level view of the HOKA rig and a generated one of
+   the Nike store have to put the horizon in the same place, or the two
+   drawings make different claims about how tall a person is. This file
+   draws from a camera bolted to the origin; `SceneEye.tsx` draws from a
+   camera computed per scene. Different cameras, one eye height. */
+import { CAM, EYE, F } from "@/design/perspective";
 
 /** One-point perspective. x is across, y is depth into the picture, z up. */
 export function eye(x: number, y: number, z: number): [number, number] {

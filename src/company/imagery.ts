@@ -1,3 +1,4 @@
+import { supplied } from "@/scenarios/supplied";
 import { getCase, getEvent } from "@/lib/queries";
 import type { CaseImage } from "@/lib/schema";
 
@@ -105,18 +106,72 @@ export const ATLAS_STRIP: [string, number][] = [
      are the right evidence for the case and the wrong picture for a model
      entry: a reader meets a diagram where the subject is a race.
 
-   So a model plate may now be drawn from three places, and the kind is
+   So a model plate may now be drawn from four places, and the kind is
    named rather than inferred. What does not change is where the words come
    from: a case or an event plate still reads its caption, credit and source
-   from the record at render time. Only the third kind writes them here, and
+   from the record at render time. The `licensed` kind writes them here, and
    it is the same exception the masthead already makes — a Wikimedia Commons
    photograph under a Creative Commons licence, which is the one class of
    image this site can publish without a rights conversation. Its label says
    on the page that it is context rather than an Atlas record, because the
-   thing a photograph does best is look like evidence. */
+   thing a photograph does best is look like evidence.
+
+   AND THE FOURTH KIND IS NOT A PHOTOGRAPH AT ALL.
+
+   Model 01 had no honest photograph available and it has now had two wrong
+   ones: a PUMA storefront, and then a Las Vegas Grand Prix night shot that
+   showed a race week Nike has no activation at. A third search would have
+   found a third photograph of something else. The owner's instruction ends
+   the search — use the selected asset where publication is permitted,
+   otherwise develop an original conceptual visual — and publication is not
+   permitted for the supplied asset: it depicts a Nike-liveried Formula 1
+   car, which does not exist (Nike replaces PUMA as the sport's uniform
+   supplier from 2027 and is aligned with no team), it is uncredited, and
+   the article it was taken from does not contain it.
+
+   So `drawn` serves TLR's own conceptual drawing of the commission the
+   model names, generated from the case's own approved scene by the same
+   renderer the case page uses. It cannot show an arrangement the proposal
+   does not, it needs no rights conversation because the practice drew it,
+   and nobody can mistake a line drawing with a conceptual stamp inside its
+   own viewBox for documentary evidence. That last property is the one the
+   other two kinds had to be labelled into. */
 export type PlateRef =
   | { kind: "case"; case: string; image: number }
   | { kind: "event"; event: string }
+  | {
+      /** TLR's own conceptual drawing, generated from the model's own
+       *  approved scenes. No src, because there is no file: the page
+       *  renders the scenes with the same components the case pages
+       *  render them with. */
+      kind: "drawn";
+      /** THE WHOLE MODEL, NOT ONE OF ITS CASES. A model is a claim about
+       *  difference — one partnership read from five desks returns five
+       *  briefs — so the picture at its head has to be the five. Showing
+       *  one case's drawing made the model look like that case, which is
+       *  the same mistake as a photograph of the wrong race week, in a
+       *  different direction. The scenes are laid on a grid and drawn as
+       *  one picture; see `design/compose.ts`. */
+      scenes: string[];
+      caption: string;
+      credit: string;
+      href: string;
+      label: string;
+    }
+  | {
+      /* A named piece of TLR's own artwork, drawn for one model rather
+         than generated from its scenes. The five-scene composite is a
+         comparison — it answers "how do the five differ" — and a model's
+         overview image has to answer "what is this about" first. So the
+         composite moved inside Model 01, where the comparison belongs,
+         and the overview is a drawing of the partnership itself. */
+      kind: "art";
+      art: "partnership";
+      caption: string;
+      credit: string;
+      href: string;
+      label: string;
+    }
   | {
       kind: "licensed";
       src: string;
@@ -130,7 +185,14 @@ export type PlateRef =
 
 /** A model entry's picture, resolved. */
 export interface ModelPlate {
-  src: string;
+  /** A photograph. Null on a drawn plate, which has no file. */
+  src: string | null;
+  /** Scene ids, where the plate is drawn rather than photographed. The
+   *  render sites branch on this and nothing else. */
+  scenes?: string[];
+  /** A named artwork, where the plate is neither a photograph nor a
+   *  generated composite. */
+  art?: "partnership";
   caption: string;
   credit: string;
   /** Where the credit links: a case page, an event page, or the licence
@@ -140,37 +202,106 @@ export interface ModelPlate {
   label: string;
 }
 
+/* ---------------------------------------------------------------------------
+   ONE OWNER SLOT PER MODEL, AND IT WINS.
+
+   Each model now has a picture slot of its own — `model-01-hero`,
+   `model-02-hero`, `model-03-hero` — filled from `scenarios/supplied.ts`
+   like every other slot on the site. `modelPlate` reads it before it reads
+   anything below, so one line in one file changes the picture in all four
+   places a model appears: the Strategy & Design register, the model's own
+   page, the Decision Tool's sample card, and anything added later that
+   asks `modelPlate` rather than reaching for a file of its own.
+
+   THE ENTRIES BELOW DID NOT BECOME DEAD WHEN THE SLOTS WERE FILLED. They
+   are the fallback, and keeping them is the point: pull a file and the
+   model goes back to the Atlas record or to TLR's own drawing rather than
+   to a hole in the page.
+
+   The label lives here rather than in `supplied.ts` because it is the link
+   text under the picture — editorial, not provenance. The caption, the
+   credit and the source all come off the slot, so this file cannot
+   recredit an owner's photograph by accident. */
+const MODEL_HERO_LABEL: Record<string, string> = {
+  "model-01": "Nike × Formula 1 — the partnership, announced",
+  "model-02": "UTMB Mont-Blanc — the Chamonix finish",
+  "model-03": "Arc'teryx — climbing",
+};
+
+/** The slot id for a model's own hero. Named once, so the page, the
+ *  inventory script and the check cannot spell it three ways. */
+export function modelHeroSlot(id: string): string {
+  return `${id}-hero`;
+}
+
 export const MODEL_PLATES: Record<string, PlateRef> = {
-  /* Nike x Formula 1. Not the partnership — no Nike x F1 or F1 ACADEMY
-     picture is published under a licence this site can use, and the one
-     F1 ACADEMY photograph on Commons carries a PUMA mark across the
-     sidepod, which is the fault we are fixing rather than a fix for it.
-     This is the race week in the market the model names: the F1 mark and
-     the words LAS VEGAS GRAND PRIX on the Sphere, the street circuit in
-     front of it. Context, labelled as context. */
+  /* Nike x Formula 1 — drawn, because there is nothing to photograph.
+
+     As of this writing no Nike x Formula 1 experience has been built, so
+     every candidate photograph was a picture of something adjacent and
+     each made a different false claim by sitting under this heading. The
+     art direction the owner selected is a white race car on black; the
+     image supplied for it shows a Nike-liveried car that does not exist
+     and cannot be published. So the direction is kept and the picture is
+     drawn: a generic open-wheel car and a person beside it at true
+     relative scale, carrying no team livery and no marks of either
+     party. See `company/PartnershipPlate.tsx`.
+
+     The five-scene composite that used to be here has moved into Model
+     01's own page, where it answers the question it actually answers:
+     how the five commissions differ from each other. */
   "model-01": {
-    kind: "licensed",
-    src: "/images/company/las-vegas-grand-prix-2024.jpg",
+    kind: "art",
+    art: "partnership",
     caption:
-      "The 2024 Las Vegas Grand Prix at night: the Sphere carrying the Formula 1 mark and the words LAS VEGAS GRAND PRIX, the street circuit's seventh and eighth turns below it. The race week this model is set in, photographed in 2024 — not a Nike activation and not an Atlas record. Cropped from the original.",
-    credit: "Nascar9919 · CC BY 4.0 · Wikimedia Commons",
-    sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
-    label: "Las Vegas Grand Prix 2024 — context, not an Atlas record",
+      "A conceptual drawing by TLR: a generic open-wheel racing car in profile, with a person standing beside it at true relative scale. Not a photograph, not any team's car, and carrying no Nike or Formula 1 marks.",
+    credit: "TLR conceptual drawing \u00b7 the partnership, not a product",
+    href: "/scenarios/model-01",
+    label: "One partnership, five commissions \u2014 TLR's own drawing",
   },
-  /* The Chamonix race week, from the edition's own record: the finish arch,
-     a finisher with both arms up, the crowd and the photographers around
-     him. It is the event the three brands in this model are deciding about,
-     and it reads as that in one glance. The record's caption already says
-     which edition it shows and that it is not the one the record is about. */
   "model-02": { kind: "event", event: "utmb-mont-blanc-2026" },
   "model-03": { kind: "case", case: "arcteryx-echoes", image: 0 },
 };
 
 /** The plate for one model, or null where the record behind it has gone. */
 export function modelPlate(id: string): ModelPlate | null {
+  /* The owner's own picture first. It carries its own caption, credit and
+     source, and `npm run validate` refuses it without them. */
+  const own = supplied(modelHeroSlot(id), { src: null });
+  if (own.src) {
+    return {
+      src: own.src,
+      caption: own.alt ?? "",
+      credit: own.credit ?? "",
+      href: own.sourceUrl ?? `/scenarios/${id}`,
+      label: MODEL_HERO_LABEL[id] ?? id,
+    };
+  }
+
   const ref = MODEL_PLATES[id];
   if (!ref) return null;
+
+  if (ref.kind === "art") {
+    return {
+      src: null,
+      art: ref.art,
+      caption: ref.caption,
+      credit: ref.credit,
+      href: ref.href,
+      label: ref.label,
+    };
+  }
+
+  if (ref.kind === "drawn") {
+    return {
+      src: null,
+      scenes: ref.scenes,
+      caption: ref.caption,
+      credit: ref.credit,
+      href: ref.href,
+      label: ref.label,
+    };
+  }
 
   if (ref.kind === "licensed") {
     return {

@@ -16,9 +16,7 @@ import {
   COMPARISON,
   COMPARISON_TABLE,
   EXPRESSION_ROWS,
-  HELD_CONSTANT,
   M02,
-  OPEN_ITEMS,
 } from "@/scenarios/model-02";
 import {
   CONVERGENCE,
@@ -340,6 +338,37 @@ export default function Model02Page() {
               </div>
             </div>
 
+            {/* THE REGISTER, VISIBLE. It used to sit behind "Explore
+                comparative research & methodology" with two methodological
+                accordions beside it. The owner struck the accordion on the
+                December 2026 review: the eight dimensions are the useful
+                part of a brand comparison and a reader should not have to
+                open anything to reach them. The two methodological panels
+                went with it — the data is untouched, the page prints
+                less. */}
+            <p className="s12__label m02__reg-label">The eight dimensions, side by side</p>
+            <div className="s12b__tablewrap">
+              <table className="s12b__table">
+                <thead>
+                  <tr>
+                    {COMPARISON_TABLE.head.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON_TABLE.rows.map((r) => (
+                    <tr key={r[0]}>
+                      <th scope="row">{r[0]}</th>
+                      {r.slice(1).map((c, i) => (
+                        <td key={i}>{c}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             <p className="s12__note">
               A comparative consultancy demonstration, not a controlled experiment:
               brand identity is not isolated as the sole variable, because access
@@ -364,82 +393,6 @@ export default function Model02Page() {
                 <p className="m02__decision-note">{PORTFOLIO_PRIORITY.note}</p>
               </div>
             </div>
-          </section>
-
-          {/* ---- Layer B --------------------------------------------------- */}
-          <section className="s12b" aria-label="Comparative research and methodology">
-            <p className="s12b__title">Explore comparative research &amp; methodology</p>
-            <p className="s12b__intro">
-              The full side-by-side register, what was held constant, and the items
-              the research leaves open. Each case page carries its own sources,
-              framework assessment, programme and rights position.
-            </p>
-
-            <details className="s12b__d">
-              <summary>
-                The eight dimensions, side by side
-                <span aria-hidden>+</span>
-              </summary>
-              <div className="s12b__body">
-                <div className="s12b__tablewrap">
-                  <table className="s12b__table">
-                    <thead>
-                      <tr>
-                        {COMPARISON_TABLE.head.map((h) => (
-                          <th key={h}>{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {COMPARISON_TABLE.rows.map((r) => (
-                        <tr key={r[0]}>
-                          <th scope="row">{r[0]}</th>
-                          {r.slice(1).map((c, i) => (
-                            <td key={i}>{c}</td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
-
-            <details className="s12b__d">
-              <summary>
-                What was held constant
-                <span aria-hidden>+</span>
-              </summary>
-              <div className="s12b__body">
-                <dl className="s12b__prog">
-                  {HELD_CONSTANT.map((h) => (
-                    <div key={h.label}>
-                      <dt>{h.label}</dt>
-                      <dd>{h.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </details>
-
-            <details className="s12b__d">
-              <summary>
-                Open items ({OPEN_ITEMS.length})
-                <span aria-hidden>+</span>
-              </summary>
-              <div className="s12b__body">
-                <ul className="s12b__list">
-                  {OPEN_ITEMS.map((o) => (
-                    <li key={o.slice(0, 24)}>{o}</li>
-                  ))}
-                </ul>
-                <p className="s12b__quiet">
-                  Carried from the research rather than resolved for tidiness. A minor
-                  owner-decision delta is expected from the research team and will be
-                  applied on top of this package.
-                </p>
-              </div>
-            </details>
           </section>
 
           <footer className="s12__foot">

@@ -49,3 +49,11 @@ phase2-handoff/
 # workstream, never merged into canonical Evidence. The site renders from the
 # committed export in src/data/framework-v02.json, not from this folder.
 framework-v02-handoff/
+
+# The hero-image production pack, written by `npm run hero-pack`. It is
+# derived — eleven folders of drawings re-rendered from the approved scenes,
+# the specifications read out of `materials.ts`, and the prompts copied from
+# HERO-IMAGE-PROMPTS.md. Regenerate it rather than committing six megabytes
+# of PNGs that the repository can already draw.
+tlr-hero-pack/
+tlr-hero-pack.zip

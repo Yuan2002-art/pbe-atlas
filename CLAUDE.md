@@ -540,6 +540,28 @@ navigation and surface, not content: nothing above was put back.
   and the five cards share `--m01-cols` and `--m01-gap`, so card 03 is always
   under drawing 03. Widening only the drawings leaves the tinted band
   stepped, which is what this replaced.
+- **Model 02's comparative accordion is gone.** "Explore comparative research
+  & methodology" held three panels: the eight-dimension register, what was held
+  constant, and the open items. The register is the useful part of a brand
+  comparison, so it now prints directly on the page under *The eight
+  dimensions, side by side*; the two methodological panels do not print at
+  all. `COMPARISON_TABLE`, `HELD_CONSTANT` and `OPEN_ITEMS` are all still in
+  `scenarios/model-02/index.ts` — the data is untouched, the page prints less.
+  This is the same move as Layer B on a case page, and **it is not to be
+  replaced by another accordion.**
+- **`npm run hero-pack` writes the hero-image production pack.** Eleven
+  folders, the four priority cases first, each holding the case's plan,
+  axonometric and eye-level view as SVG and as a 2048px PNG, plus the slot id,
+  the target filename, the prompt, the material palette, the furniture
+  schedule, the lighting specification and any visual references. Nothing in
+  it is authored: `scripts/export-hero-pack.tsx` renders the site's own
+  components and reads the approved scenes, and `scripts/drawing-css.ts`
+  inlines the site's own stylesheet into each SVG so a standalone file is not
+  a page of unstyled black paths. The pack and its ZIP are gitignored, because
+  the repository can already draw them. **The export is sized with an inline
+  style, not with width/height attributes** — the inlined `.pl { width: 100% }`
+  and `.ax { max-height: … }` rules beat a presentation attribute, which is why
+  the first export came out at the viewBox's own pixel size.
 - **The entourage was redrawn a second time**, because the first pass did not
   read as different at the sizes the site actually draws it. The head is
   smaller (0.058 across against a 0.092 shoulder) and sits on an open neck,
@@ -971,6 +993,7 @@ just falls back to its pins.
 npm run dev          # http://localhost:3000
 npm run validate     # check every file in data/ and report problems in plain language
 npm run slots        # every picture slot on the site, and which are still waiting
+npm run hero-pack    # the eleven-folder production pack for the hero images
 npm run new-case     # npm run new-case -- <brand-slug> "<Title>"
 npm run map-style    # rebuild the map style + worker after changing colours
 npm run build        # production build; also type-checks

@@ -12861,6 +12861,13 @@ body {
      Wide registers scroll inside their own box rather than pushing the page
      sideways. */
 
+  /* The eight-dimension register on Model 02 sits directly on the page
+     now rather than inside an accordion, so it needs the breathing room a
+     `<details>` used to give it. */
+  .m02__reg-label {
+    margin-top: 2.2rem;
+  }
+
   .s12b__tablewrap {
     margin-top: 0.75rem;
     overflow-x: auto;

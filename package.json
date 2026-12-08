@@ -9,6 +9,7 @@
     "start": "next start",
     "validate": "tsx scripts/validate-data.ts && tsx scripts/check-fixture-isolation.ts && tsx scripts/check-strategy-engine.ts && tsx scripts/check-demonstration.ts && tsx scripts/check-public-runtime.ts && tsx scripts/check-portfolio.ts && tsx scripts/check-scenes.ts && tsx scripts/check-studio-paths.ts && tsx scripts/check-framework-v02.ts && tsx scripts/image-slots.ts --quiet",
     "slots": "tsx scripts/image-slots.ts",
+    "hero-pack": "tsx scripts/export-hero-pack.tsx tlr-hero-pack",
     "new-case": "tsx scripts/new-case.ts",
     "map-style": "node scripts/build-map-style.mjs",
     "export-public-runtime": "tsx scripts/export-public-runtime.ts",

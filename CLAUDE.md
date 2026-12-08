@@ -503,6 +503,52 @@ and what to know before putting any of it back:
 - **`(held constant)` is stripped on the way to a case page** in
   `portfolio.ts`, not in the data.
 
+### The December 2026 navigation and CTA pass
+
+A second owner instruction, after the reduction and on the same branch. It is
+navigation and surface, not content: nothing above was put back.
+
+- **The Decision Tool leads on the homepage.** The hero's first control is a
+  Signal Green pill with an arrow; Research Atlas and Strategy & Design are
+  neutral translucent pills beside it. The order of the four-stage workflow —
+  Research → Strategy → Experience → Space — is unchanged; what changed is
+  which door is offered first. `.mast__btn--lead` / `.mast__btn--quiet` in
+  `globals.css`, with an `@supports not (backdrop-filter…)` fallback that
+  swaps the translucency for solid fills, because the pills carry the only
+  contrast the type has.
+- **`/studio` has a Back control, and it may only go back into this site.**
+  `StudioBack` in `Describe.tsx` renders a plain link to the homepage unless
+  it can prove the previous history entry is ours. `history.length` cannot
+  prove that — it counts other sites' entries too — so two signals are read:
+  the Navigation API's `currentEntry.index > 0`, which is what catches an
+  in-app client-side link, and a same-origin `document.referrer`, which
+  catches a full page load. Neither available means the homepage link stands.
+  The TLR word mark beside it still goes to the homepage, as before.
+- **Experience Translation is reachable, never required.** Two optional links
+  — one above "Or explore an example" on Describe, one at the foot of a
+  finished analysis — point at `/scenarios/methods`. The analysis result has
+  two paths (the developed example rendered by `CaseBoard`, and the engine's
+  own `StrategyBoard`) and **both carry the link**, so the presentation flow
+  does not depend on which one a brief resolves to. The engine's withheld and
+  no-recommendation boards deliberately do not: an onward step out of a
+  non-answer reads as an answer.
+- **A fourth card under the three sample groups** links straight to
+  `/scenarios`. It is the group cards' own markup, not expandable, and it is
+  the last thing on the page.
+- **Model 01's comparison is one field.** The breakout is on the section
+  (`.s12__sec--board`), not on the row inside it, and the five axonometrics
+  and the five cards share `--m01-cols` and `--m01-gap`, so card 03 is always
+  under drawing 03. Widening only the drawings leaves the tinted band
+  stepped, which is what this replaced.
+- **The entourage was redrawn a second time**, because the first pass did not
+  read as different at the sizes the site actually draws it. The head is
+  smaller (0.058 across against a 0.092 shoulder) and sits on an open neck,
+  the coat is 0.060 at the hem, arms are drawn outside the silhouette, every
+  leg ends in a short foot that gives the figure a direction, and `heightAt`
+  varies the height figure by figure. The reference sheet is reproducible:
+  render `POSES` at a large size and look at it, rather than trusting that a
+  component exists.
+
 The line the reduction does not cross: everything above is a change to what
 the public pages **print**. Nothing was deleted from the research records,
 the handoffs, the framework or the validation data, and `npm run validate`

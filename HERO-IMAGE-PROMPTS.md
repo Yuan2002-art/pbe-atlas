@@ -271,3 +271,54 @@ The Atlas's own researched records are the documentary reference for what
 these brands have actually built — `/brands/nike-running-acg`,
 `/brands/arcteryx`, `/brands/hoka` and the UTMB Mont-Blanc editions. Those are
 research; the eleven proposals are not, and an image must never blur the two.
+
+---
+
+## The production checklist
+
+One pass per image. Eleven images, four of them first.
+
+**Before generating**
+
+- [ ] Open `/scenarios/<id>` and look at that case's **eye-level view**. That
+      drawing is the composition brief: same standpoint, same thing in the
+      foreground, same relationship between the people and the installation.
+- [ ] Paste the standing prompt, then the case's own paragraph, then the
+      lighting line from that case's Materials, Furniture & Light section.
+- [ ] Set the output to 16:9, at least 1600px wide.
+
+**Before installing**
+
+- [ ] Does it read as an **installation inside somebody else's venue** — not a
+      building, not a shop fit-out, not an architectural interior?
+- [ ] Are the **people taller than everything** except a standing panel, and is
+      each of them doing something?
+- [ ] Is there **no legible text, no logo, no brand mark** anywhere in frame?
+- [ ] Could anyone mistake it for a **photograph of a built activation**? If
+      yes, it is wrong — regenerate it, do not caption around it.
+- [ ] Is it **horizontal**, eye-level, and quiet enough to sit under a title?
+
+**Installing**
+
+- [ ] Resize to ≤2000px wide with `sharp` if it is larger.
+- [ ] Save as `public/images/supplied/<slot-id>.jpg`.
+- [ ] Add the entry to `src/scenarios/supplied.ts` with `kind: "conceptual"`
+      and alt text describing **what the picture shows**, not what it means.
+- [ ] `npm.cmd run validate` — it refuses a missing file, missing alt text or a
+      missing `kind`.
+- [ ] `npm.cmd run slots` — the slot should move from *waiting* to *supplied*.
+- [ ] Load the case page and check the printed caption reads
+      *Concept visualisation by TLR.*
+
+**The four to do first**
+
+| Order | Case | Slot id | Filename |
+|---|---|---|---|
+| 1 | Engineered for the Human. | `s01-2-hero` | `public/images/supplied/s01-2-hero.jpg` |
+| 2 | Season One | `s01-4-hero` | `public/images/supplied/s01-4-hero.jpg` |
+| 3 | Open the Race Shoe. (Cutaway Lab) | `s02-3-hero` | `public/images/supplied/s02-3-hero.jpg` |
+| 4 | Care & Conditions | `m03-c2-hero` | `public/images/supplied/m03-c2-hero.jpg` |
+
+The remaining seven, in portfolio order: `s01-1-hero`, `s01-3-hero`,
+`s01-5-hero`, `s02-1-hero`, `s02-2-hero`, `m03-c1-hero`, `m03-c3-hero` — all
+under `public/images/supplied/`, same extension as the file you save.

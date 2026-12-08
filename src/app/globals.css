@@ -10905,6 +10905,22 @@ body {
     text-underline-offset: 3px;
   }
 
+  /* One line out of the analysis and into the Five Ways. Sits above the
+     footer rule, not inside it: it is a destination, not metadata. */
+  .sb__onward {
+    margin-top: 2rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 3px solid var(--signal);
+    background: var(--paper-sunk);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .sb__onward-line {
+    margin: 0;
+    font-size: var(--t-body);
+    line-height: 1.5;
+  }
+
   .sb__foot {
     display: flex;
     flex-wrap: wrap;
@@ -12035,6 +12051,23 @@ body {
     line-height: 1.5;
   }
 
+  .s12__next-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.6rem;
+    margin: 0;
+  }
+
+  .s12__next-alt {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    color: var(--signal-deep);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .s12__foot {
     display: flex;
     flex-wrap: wrap;
@@ -12984,6 +13017,81 @@ body {
   }
 
   .sv-group__label { font-size: 1rem; font-weight: 500; }
+
+  /* ---- The fourth card: a destination, not a disclosure -----------------
+     Same shell as the three sample groups so the row reads as one set of
+     controls, but it is a single link: one row, no picture, no +N. */
+  .sv-group--all {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+    min-height: 56px;
+    padding: 0.9rem 1rem;
+    text-decoration: none;
+    color: rgba(241, 240, 235, 0.92);
+    transition: border-color 160ms ease;
+  }
+  .sv-group--all:hover,
+  .sv-group--all:focus-visible { border-color: rgba(166, 230, 59, 0.5); }
+  .sv-group--all .sv-group__go { margin-left: auto; }
+  .sv-group--all:hover .sv-group__go,
+  .sv-group--all:focus-visible .sv-group__go {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  .sv-group--all:hover .sv-group__label,
+  .sv-group--all:focus-visible .sv-group__label {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /* ---- Back, and the left end of the Decision Tool bar ------------------ */
+  .sv-bar__left {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+  }
+
+  .sv-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 0.1rem;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(241, 240, 235, 0.5);
+    transition: color 160ms ease;
+  }
+  .sv-back:hover,
+  .sv-back:focus-visible { color: rgba(241, 240, 235, 0.92); }
+
+  /* ---- One quiet line out to the Five Ways ------------------------------ */
+  .sv-aside {
+    margin-top: clamp(1.1rem, 3vw, 1.6rem);
+    font-size: var(--t-caption);
+  }
+  .sv-aside__link {
+    color: rgba(241, 240, 235, 0.62);
+    text-decoration: underline;
+    text-decoration-color: rgba(166, 230, 59, 0.45);
+    text-underline-offset: 4px;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+  .sv-aside__link:hover,
+  .sv-aside__link:focus-visible {
+    color: rgba(241, 240, 235, 0.95);
+    text-decoration-color: var(--signal);
+  }
 
   .sv-group__sub {
     font-family: var(--font-mono), monospace;
@@ -16920,37 +17028,110 @@ body {
     margin: 1.7rem 0 1.5rem;
   }
 
+  /* ---- THE MASTHEAD CONTROLS ------------------------------------------
+     One geometry for all three — a pill, 44px of touch target, mono caps —
+     and two weights on it. The lead is Signal Green and glass; the other
+     two are neutral glass over the photograph.
+
+     THIS IS THE SAME MATERIAL AS `.glass`, NOT A FROSTED PANEL. Close to
+     clear through the middle, the work done at the rim: a bright specular
+     edge above, a muted return below, and saturation lifted because
+     blurring averages colours together and drains them. On a photograph
+     that reads as a lens; a uniform milky fill reads as plastic.
+
+     THE BLUR IS AN ENHANCEMENT AND THE COLOUR IS NOT. Every background
+     below is a real translucent colour that stands on its own, so a
+     browser without `backdrop-filter` gets a slightly flatter button
+     rather than an unreadable one — and the @supports block below raises
+     the opacity there so contrast is kept. */
+
   .mast__btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    padding: 0.65rem 1.25rem;
-    border: 1px solid var(--signal);
-    background: var(--signal);
-    color: var(--ink);
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
     font-family: var(--font-mono), monospace;
     font-size: var(--t-caption);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
     text-decoration: none;
+    -webkit-backdrop-filter: blur(14px) saturate(185%);
+    backdrop-filter: blur(14px) saturate(185%);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
   }
 
-  .mast__btn:hover { background: transparent; color: var(--signal); }
+  /* ---- The lead: Signal Green, glass, one arrow ----------------------- */
+  .mast__btn--lead {
+    background: rgba(184, 243, 68, 0.86);
+    border-color: rgba(184, 243, 68, 0.9);
+    color: var(--ink);
+    font-weight: 500;
+    /* Edge first, depth second: a hairline of light along the top inside
+       edge, a muted return along the bottom, and one shallow shadow to
+       seat it on the photograph. No glow. */
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(23, 23, 22, 0.14),
+      0 1px 10px rgba(23, 23, 22, 0.18);
+  }
 
+  .mast__btn--lead:hover,
+  .mast__btn--lead:focus-visible {
+    background: rgba(199, 246, 104, 0.94);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -1px 0 rgba(23, 23, 22, 0.16),
+      0 2px 14px rgba(23, 23, 22, 0.22);
+  }
+
+  .mast__btn-go {
+    font-size: 0.95em;
+    transform: translateX(0);
+    transition: transform 180ms ease;
+  }
+
+  .mast__btn--lead:hover .mast__btn-go,
+  .mast__btn--lead:focus-visible .mast__btn-go { transform: translateX(3px); }
+
+  /* ---- The secondary pair: neutral glass ------------------------------ */
   .mast__btn--quiet {
-    background: transparent;
-    border-color: rgba(247, 246, 242, 0.55);
+    background: rgba(247, 246, 242, 0.1);
+    border-color: rgba(247, 246, 242, 0.42);
     color: var(--paper-raised);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
-  .mast__btn--quiet:hover {
-    border-color: var(--paper-raised);
-    background: rgba(247, 246, 242, 0.1);
+  .mast__btn--quiet:hover,
+  .mast__btn--quiet:focus-visible {
+    background: rgba(247, 246, 242, 0.18);
+    border-color: rgba(247, 246, 242, 0.72);
     color: var(--paper-raised);
   }
 
   .mast__btn:focus-visible {
     outline: 2px solid var(--paper-raised);
     outline-offset: 3px;
+  }
+
+  /* No blur available: the translucency alone would sit on whatever the
+     photograph happens to be under it, so both weights go more opaque. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mast__btn--lead { background: rgba(184, 243, 68, 0.97); }
+    .mast__btn--quiet { background: rgba(23, 23, 22, 0.55); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mast__btn,
+    .mast__btn-go { transition: none; }
+    .mast__btn--lead:hover .mast__btn-go { transform: none; }
   }
 
   .mast__standing {
@@ -17853,13 +18034,19 @@ body {
     border: 1px solid rgba(23, 23, 22, 0.14);
     border-radius: 12px;
   }
-  /* ---- Model 01: the five spatial explorations, one row ----------------
-     The owner selected the five-column row in December 2026, over the
-     three-plus-two composite that was here. Five isometrics in a row need
-     more width than the 64rem reading shell, so the row breaks out of it
-     — and it breaks out with `width` and a negative margin rather than
-     with a transform, because a transform would take the row out of flow
-     and the section below it would slide underneath.
+  /* ---- Model 01: the five spatial explorations, one board --------------
+     The owner selected the five-column row in December 2026 over the
+     three-plus-two composite, and then corrected the half-measure that
+     followed it: the drawings were widened on their own and the heading
+     and the cards were left behind in the reading column, so the tinted
+     band came out stepped.
+
+     THE SECTION BREAKS OUT, NOT THE ROW. `.s12__sec--board` widens the
+     whole field — heading, lead, drawings, labels and cards — and the two
+     grids inside it share one column definition and one gap, so a card
+     sits under its own drawing. It breaks out with `width` and a margin
+     rather than a transform, because a transform would take it out of
+     flow and the footer would slide underneath.
 
      THE SHARED SCALE IS CARRIED IN THE SVG, NOT IN THE CSS. Every drawing
      is handed the same viewBox size (`axonExtent` in the page), so equal
@@ -17867,34 +18054,31 @@ body {
      letting each svg frame itself would look identical and compare
      nothing. */
 
+  .s12__sec--board { --m01-cols: repeat(2, minmax(0, 1fr)); --m01-gap: 1rem; }
+
+  @media (min-width: 64rem) {
+    .s12__sec--board {
+      --m01-cols: repeat(5, minmax(0, 1fr));
+      --m01-gap: clamp(0.9rem, 1.6vw, 1.6rem);
+      width: min(94vw, 92rem);
+      margin-left: calc(50% - min(47vw, 46rem));
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.6vw, 2.25rem);
+    }
+  }
+
   .m01-axons {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.4rem;
+    grid-template-columns: var(--m01-cols);
+    gap: 1.1rem var(--m01-gap);
     margin: 1.4rem 0 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (min-width: 64rem) {
-    .m01-axons {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1.6rem;
-      width: min(94vw, 90rem);
-      margin-left: calc(50% - min(47vw, 45rem));
-      /* The row escapes the section's own padded band, so it carries the
-         band's colour out with it. Without this the leftmost drawing sits
-         on bare paper and the strip looks like a layout bug rather than a
-         deliberate wide plate. */
-      padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1rem, 3vw, 2rem);
-      background: var(--paper-sunk);
-    }
-  }
-
   .m01-axons__item {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .m01-axons__n {
@@ -17903,13 +18087,16 @@ body {
     color: var(--signal-deep);
   }
 
+  /* The aspect ratio is set inline, from the shared viewBox. Only the
+     fallback lives here, for the single-scene case where no uniform box
+     is computed. */
   .m01-axons__plate {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--paper-sunk);
+    background: var(--paper);
     border-radius: 8px;
-    padding: 0.5rem;
+    padding: 0.3rem;
     aspect-ratio: 4 / 3;
     overflow: hidden;
   }
@@ -17922,8 +18109,15 @@ body {
 
   .m01-axons__name {
     font-size: var(--t-caption);
-    line-height: 1.35;
+    line-height: 1.3;
     color: rgba(23, 23, 22, 0.78);
+  }
+
+  /* The cards take the board's own grid, so card 03 is under drawing 03. */
+  .s12__sec--board .sc-row--five {
+    grid-template-columns: var(--m01-cols);
+    gap: var(--m01-gap);
+    margin-top: clamp(1.4rem, 3vw, 2.2rem);
   }
 
   /* ---- Scene cards on the model landing pages ------------------------- */
@@ -18142,7 +18336,14 @@ body {
   .sx-example__engine {
     border-top: 1px solid rgba(23, 23, 22, 0.14);
     margin-top: 2.4rem;
-    padding: 1.4rem 0 3rem;
+    padding: 1.4rem 0 1.6rem;
+  }
+
+  /* The optional step out of a finished analysis. Same mark as the one on
+     the engine's own result board, so the two paths through the Decision
+     Tool end the same way. */
+  .sx-example__onward {
+    margin-bottom: 3rem;
   }
   .sx-example__headline {
     font-size: clamp(1.05rem, 2.2vw, 1.35rem);

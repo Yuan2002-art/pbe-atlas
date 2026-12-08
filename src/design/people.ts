@@ -94,124 +94,150 @@ export interface PoseGeometry {
    row of them does not repeat.
    ------------------------------------------------------------------------ */
 
-const HEAD = { rx: 0.042, ry: 0.054 };
+/* THE HEAD IS SMALL, AND IT SITS ON A NECK. At four head-widths of
+   shoulder the first version's head was 78% of the shoulder line, which
+   enlarged read as a lollipop rather than as a person. It is now 0.058
+   across against a 0.092 shoulder — under two thirds — and the gap
+   between the jaw and the shoulders is left open, because the neck is
+   what separates an entourage figure from a pictogram. */
+const HEAD = { rx: 0.029, ry: 0.040 };
 
 /* THE PROPORTIONS, ONCE, SO A POSE CANNOT DISAGREE WITH ITS NEIGHBOUR.
 
-   A standing figure: crown at -1, head centre at -0.944, shoulders at
-   -0.878, hem of the coat at -0.46, feet on 0. Legs are therefore 46% of
+   A standing figure: crown at -1, head centre at -0.956, shoulders at
+   -0.880, hem of the coat at -0.500, feet on 0. Legs are therefore half
    the figure, which is longer than a body actually is and is what makes
    an entourage figure read as drawn rather than as measured.
 
+   THE TORSO WAS TOO WIDE AND THE ARMS WERE INSIDE IT. The first version
+   ran the coat out to 0.086 either side — four head-widths — and hung the
+   arms at 0.071, which is inside that. Every figure came out as a bell
+   with two legs and no gesture, which is what the owner saw. The coat is
+   now 0.060 at the hem, a little over three head-widths, and every arm is
+   drawn OUTSIDE the silhouette it belongs to, because the body is painted
+   over the limbs and an arm inside the coat is an arm nobody will see.
+
    A SEATED FIGURE IS NOT A STANDING ONE SQUASHED. Its hips drop to seat
-   height — 0.26 of standing — and its torso keeps its own length, so the
-   crown lands at about 0.80. The first version of this file drew a seated
-   figure at 0.93 and it came out as tall as the person standing next to
-   it, which is exactly the scale failure `scale.ts` exists to prevent. */
+   height — 0.265 of standing, a 450mm seat under a 1.7m person — and its
+   torso keeps its own length, so the crown lands at 0.78. An early
+   version drew a seated figure at 0.93 and it came out as tall as the
+   person standing next to it, which is exactly the scale failure
+   `scale.ts` exists to prevent.
+
+   EVERY LEG ENDS IN A SHORT FOOT, forward along +x. It is 0.028 long —
+   one and a half head-widths — and it is there because a leg that stops
+   dead on the ground line reads as a pin and gives the figure no
+   direction. Two rows of figures facing the same way is also what tells
+   a reader which way a route runs, which the coat alone cannot say. */
 
 export const POSES: Record<Pose, PoseGeometry> = {
-  /* Weight on the left leg, shoulders level, arms hanging. The baseline
-     the other nine are departures from. */
+  /* Weight slightly to one side, shoulders level, arms hanging clear of
+     the coat. The baseline the other nine are departures from. */
   stand: {
-    head: { cx: 0, cy: -0.944, ...HEAD },
+    head: { cx: 0, cy: -0.956, ...HEAD },
     body:
-      "M-0.043 -0.878 C-0.063 -0.798 -0.079 -0.640 -0.086 -0.462 " +
-      "L0.089 -0.456 C0.085 -0.640 0.069 -0.798 0.045 -0.878 Z",
+      "M-0.045 -0.880 C-0.053 -0.800 -0.058 -0.660 -0.059 -0.500 " +
+      "L0.060 -0.500 C0.061 -0.660 0.056 -0.800 0.047 -0.880 Z",
     limbs:
-      "M-0.033 -0.462 L-0.039 0 M0.035 -0.457 L0.046 0 " +
-      "M-0.051 -0.846 L-0.071 -0.556 M0.052 -0.846 L0.077 -0.574",
+      "M-0.024 -0.500 L-0.031 0 L-0.003 0 M0.026 -0.500 L0.035 0 L0.063 0 " +
+      "M-0.047 -0.868 C-0.064 -0.790 -0.072 -0.680 -0.074 -0.596 " +
+      "M0.049 -0.868 C0.066 -0.790 0.074 -0.680 0.077 -0.602",
     crown: 1,
   },
 
-  /* Mid-stride: the back foot has left the ground, the leading arm is
-     forward. A walking figure is what makes a route read as a route
-     rather than as a line on a floor. */
+  /* Mid-stride: a real stride, front foot well forward and the back heel
+     off the ground, arms swinging opposite. A walking figure is what
+     makes a route read as a route rather than as a line on a floor. */
   walk: {
-    head: { cx: 0.015, cy: -0.943, ...HEAD },
+    head: { cx: 0.016, cy: -0.954, ...HEAD },
     body:
-      "M-0.029 -0.876 C-0.057 -0.796 -0.077 -0.638 -0.093 -0.464 " +
-      "L0.081 -0.452 C0.079 -0.638 0.067 -0.796 0.055 -0.876 Z",
+      "M-0.030 -0.878 C-0.044 -0.800 -0.054 -0.660 -0.062 -0.500 " +
+      "L0.057 -0.500 C0.060 -0.660 0.055 -0.800 0.050 -0.878 Z",
     limbs:
-      "M-0.023 -0.464 L-0.122 -0.030 L-0.156 -0.014 " +
-      "M0.029 -0.456 L0.105 -0.036 L0.131 0 " +
-      "M0.055 -0.844 L0.119 -0.664 M-0.049 -0.844 L-0.103 -0.648",
+      "M0.004 -0.500 L0.086 -0.012 L0.118 0 " +
+      "M-0.010 -0.500 L-0.078 -0.034 L-0.108 -0.020 " +
+      "M0.048 -0.866 C0.072 -0.800 0.090 -0.726 0.098 -0.664 " +
+      "M-0.044 -0.866 C-0.068 -0.800 -0.086 -0.726 -0.094 -0.662",
     crown: 1,
   },
 
-  /* Seated: hips at seat height, thighs forward, shins down, one hand on
-     the table. Short, and short on purpose — see the note above. */
+  /* Seated: hips at seat height, thighs forward, shins down, one arm out
+     onto the table. Short, and short on purpose — see the note above. */
   sit: {
-    head: { cx: 0.026, cy: -0.742, ...HEAD },
+    head: { cx: 0.024, cy: -0.740, ...HEAD },
     body:
-      "M-0.035 -0.676 C-0.053 -0.590 -0.067 -0.420 -0.073 -0.272 " +
-      "L0.083 -0.264 C0.077 -0.420 0.061 -0.590 0.041 -0.676 Z",
+      "M-0.036 -0.665 C-0.044 -0.590 -0.050 -0.420 -0.052 -0.270 " +
+      "L0.056 -0.270 C0.057 -0.420 0.052 -0.590 0.044 -0.665 Z",
     limbs:
-      "M-0.010 -0.268 L0.157 -0.262 M0.157 -0.262 L0.165 -0.006 L0.203 0 " +
-      "M-0.029 -0.272 L0.131 -0.288 M0.131 -0.288 L0.139 -0.006 " +
-      "M0.045 -0.648 L0.101 -0.420 L0.149 -0.300",
-    crown: 0.796,
+      "M0.000 -0.268 L0.150 -0.262 L0.158 -0.004 L0.186 -0.002 " +
+      "M-0.012 -0.276 L0.124 -0.290 L0.132 -0.004 L0.160 -0.002 " +
+      "M0.044 -0.650 C0.082 -0.566 0.118 -0.432 0.140 -0.332 " +
+      "M-0.042 -0.650 C-0.058 -0.560 -0.058 -0.420 -0.048 -0.330",
+    crown: 0.78,
   },
 
-  /* Stopped, head inclined, both hands up at a sheet held at chest
-     height. The sheet is drawn because a figure holding nothing with its
-     hands at that height reads as a figure checking a phone. */
+  /* Stopped, head inclined, both hands up at a sheet held out in front.
+     The sheet is drawn because a figure holding nothing with its hands
+     at that height reads as a figure checking a phone. */
   read: {
-    head: { cx: 0.018, cy: -0.938, ...HEAD },
+    head: { cx: 0.020, cy: -0.951, ...HEAD },
     body:
-      "M-0.041 -0.876 C-0.061 -0.796 -0.077 -0.638 -0.084 -0.462 " +
-      "L0.091 -0.456 C0.087 -0.638 0.071 -0.796 0.047 -0.876 Z",
+      "M-0.042 -0.878 C-0.050 -0.800 -0.055 -0.660 -0.056 -0.500 " +
+      "L0.063 -0.500 C0.064 -0.660 0.059 -0.800 0.050 -0.878 Z",
     limbs:
-      "M-0.031 -0.462 L-0.036 0 M0.037 -0.457 L0.049 0 " +
-      "M-0.049 -0.844 L-0.056 -0.690 L0.004 -0.638 " +
-      "M0.051 -0.844 L0.086 -0.706 L0.070 -0.644",
+      "M-0.021 -0.500 L-0.028 0 L0.000 0 M0.029 -0.500 L0.038 0 L0.066 0 " +
+      "M-0.046 -0.866 C-0.058 -0.800 -0.048 -0.744 -0.010 -0.712 " +
+      "M0.050 -0.866 C0.074 -0.804 0.082 -0.748 0.056 -0.716",
     /* Held out in front and tilted, not flat against the chest: a white
        rectangle on the body reads as a logo panel, which is the one
        thing a silhouette must not have. */
-    holds: "M0.000 -0.672 L0.082 -0.654 L0.088 -0.586 L0.006 -0.604 Z",
+    holds: "M-0.006 -0.734 L0.084 -0.710 L0.090 -0.638 L0.000 -0.662 Z",
     crown: 1,
   },
 
   /* Looking up and across at something on a panel: one arm folded to the
-     chest, the other hanging, chin raised. The pose for every element
-     that is read standing rather than handled. */
+     opposite elbow, the other hanging, chin raised. The pose for every
+     element that is read standing rather than handled. */
   observe: {
-    head: { cx: -0.012, cy: -0.946, ...HEAD },
+    head: { cx: -0.012, cy: -0.958, ...HEAD },
     body:
-      "M-0.045 -0.878 C-0.064 -0.798 -0.080 -0.640 -0.087 -0.462 " +
-      "L0.088 -0.456 C0.084 -0.640 0.068 -0.798 0.044 -0.878 Z",
+      "M-0.048 -0.880 C-0.055 -0.800 -0.060 -0.660 -0.060 -0.500 " +
+      "L0.059 -0.500 C0.059 -0.660 0.053 -0.800 0.044 -0.880 Z",
     limbs:
-      "M-0.035 -0.462 L-0.043 0 M0.034 -0.457 L0.043 0 " +
-      "M0.050 -0.848 L0.086 -0.734 L0.014 -0.778 " +
-      "M-0.050 -0.848 L-0.072 -0.560",
+      "M-0.030 -0.500 L-0.038 0 L-0.010 0 M0.027 -0.500 L0.036 0 L0.064 0 " +
+      "M0.048 -0.868 C0.072 -0.808 0.082 -0.752 0.058 -0.722 L-0.014 -0.708 " +
+      "M-0.047 -0.868 C-0.064 -0.790 -0.072 -0.680 -0.074 -0.600",
     crown: 1,
   },
 
-  /* One arm out at counter height toward a product. The only pose whose
-     silhouette breaks its own column, which is the point: a person
-     reaching is a person who has arrived at something. */
+  /* One arm straight out at counter height toward a product. The only
+     pose whose silhouette breaks its own column, which is the point: a
+     person reaching is a person who has arrived at something. */
   reach: {
-    head: { cx: 0.022, cy: -0.941, ...HEAD },
+    head: { cx: 0.024, cy: -0.953, ...HEAD },
     body:
-      "M-0.035 -0.876 C-0.057 -0.796 -0.075 -0.638 -0.086 -0.462 " +
-      "L0.088 -0.456 C0.084 -0.638 0.070 -0.796 0.051 -0.876 Z",
+      "M-0.038 -0.878 C-0.046 -0.800 -0.052 -0.660 -0.056 -0.500 " +
+      "L0.063 -0.500 C0.064 -0.660 0.059 -0.800 0.052 -0.878 Z",
     limbs:
-      "M-0.027 -0.462 L-0.045 0 M0.038 -0.457 L0.056 0 " +
-      "M0.052 -0.846 L0.196 -0.812 " +
-      "M-0.049 -0.846 L-0.068 -0.588",
+      "M-0.026 -0.500 L-0.042 0 L-0.014 0 M0.029 -0.500 L0.050 0 L0.078 0 " +
+      "M0.050 -0.866 C0.086 -0.856 0.112 -0.842 0.134 -0.822 C0.158 -0.800 0.180 -0.788 0.200 -0.784 " +
+      "M-0.045 -0.866 C-0.062 -0.790 -0.070 -0.680 -0.072 -0.600",
     crown: 1,
   },
 
   /* Both hands down on a worktop: the posture of somebody doing
-     something rather than looking at it. */
+     something rather than looking at it. Both arms come forward and
+     clear the coat on the same side, because an arm crossing the torso
+     is an arm the fill swallows. */
   interact: {
-    head: { cx: 0.028, cy: -0.934, ...HEAD },
+    head: { cx: 0.028, cy: -0.949, ...HEAD },
     body:
-      "M-0.038 -0.872 C-0.059 -0.792 -0.076 -0.636 -0.087 -0.462 " +
-      "L0.087 -0.456 C0.083 -0.636 0.069 -0.792 0.049 -0.872 Z",
+      "M-0.040 -0.876 C-0.048 -0.798 -0.054 -0.660 -0.057 -0.500 " +
+      "L0.062 -0.500 C0.063 -0.660 0.058 -0.798 0.051 -0.876 Z",
     limbs:
-      "M-0.029 -0.462 L-0.042 0 M0.036 -0.457 L0.052 0 " +
-      "M0.050 -0.842 L0.142 -0.726 L0.166 -0.664 " +
-      "M-0.046 -0.842 L0.038 -0.716 L0.064 -0.660",
+      "M-0.028 -0.500 L-0.040 0 L-0.012 0 M0.030 -0.500 L0.046 0 L0.074 0 " +
+      "M0.050 -0.864 C0.092 -0.800 0.120 -0.700 0.126 -0.604 " +
+      "M-0.045 -0.864 C-0.054 -0.780 -0.006 -0.676 0.082 -0.614",
     crown: 1,
   },
 
@@ -221,29 +247,29 @@ export const POSES: Record<Pose, PoseGeometry> = {
      each other is a conversation and three is a gathering, without a
      separate "group" figure that only works at one spacing. */
   talk: {
-    head: { cx: 0.019, cy: -0.942, ...HEAD },
+    head: { cx: 0.020, cy: -0.954, ...HEAD },
     body:
-      "M-0.038 -0.876 C-0.062 -0.796 -0.082 -0.638 -0.091 -0.462 " +
-      "L0.083 -0.456 C0.081 -0.638 0.067 -0.796 0.049 -0.876 Z",
+      "M-0.040 -0.878 C-0.048 -0.800 -0.054 -0.660 -0.058 -0.500 " +
+      "L0.061 -0.500 C0.062 -0.660 0.057 -0.800 0.050 -0.878 Z",
     limbs:
-      "M-0.030 -0.462 L-0.047 0 M0.035 -0.457 L0.045 0 " +
-      "M0.050 -0.844 L0.134 -0.766 L0.109 -0.692 " +
-      "M-0.047 -0.844 L-0.070 -0.574",
+      "M-0.028 -0.500 L-0.046 0 L-0.018 0 M0.030 -0.500 L0.042 0 L0.070 0 " +
+      "M0.050 -0.866 C0.090 -0.832 0.116 -0.790 0.106 -0.726 " +
+      "M-0.045 -0.866 C-0.062 -0.790 -0.070 -0.680 -0.072 -0.600",
     crown: 1,
   },
 
   /* Down on one knee at something underfoot or at seat height — a tray,
      a low plinth, a mat. The shortest pose in the library. */
   crouch: {
-    head: { cx: 0.036, cy: -0.566, ...HEAD },
+    head: { cx: 0.034, cy: -0.560, ...HEAD },
     body:
-      "M-0.029 -0.510 C-0.045 -0.438 -0.057 -0.320 -0.063 -0.208 " +
-      "L0.089 -0.202 C0.083 -0.320 0.067 -0.438 0.045 -0.510 Z",
+      "M-0.030 -0.505 C-0.038 -0.440 -0.044 -0.320 -0.046 -0.205 " +
+      "L0.052 -0.205 C0.053 -0.320 0.048 -0.440 0.040 -0.505 Z",
     limbs:
-      "M0.010 -0.206 L0.139 -0.196 L0.147 -0.004 " +
-      "M-0.027 -0.210 L-0.059 -0.006 L-0.099 0 " +
-      "M0.049 -0.488 L0.125 -0.330 L0.159 -0.236",
-    crown: 0.62,
+      "M0.008 -0.205 L0.120 -0.196 L0.128 -0.004 L0.156 -0.002 " +
+      "M-0.024 -0.208 L-0.070 -0.010 L-0.104 0 " +
+      "M0.042 -0.492 C0.082 -0.420 0.120 -0.320 0.138 -0.238",
+    crown: 0.60,
   },
 
   /* A wheelchair user, drawn the same way everybody else is. Present in
@@ -252,16 +278,36 @@ export const POSES: Record<Pose, PoseGeometry> = {
      caption is a reach nobody checked. The chair is one wheel and a
      footplate, added by the caller — not a medical diagram. */
   wheel: {
-    head: { cx: 0.018, cy: -0.756, ...HEAD },
+    head: { cx: 0.018, cy: -0.760, ...HEAD },
     body:
-      "M-0.033 -0.696 C-0.049 -0.610 -0.063 -0.440 -0.069 -0.292 " +
-      "L0.079 -0.284 C0.073 -0.440 0.057 -0.610 0.039 -0.696 Z",
+      "M-0.034 -0.680 C-0.042 -0.600 -0.048 -0.430 -0.050 -0.285 " +
+      "L0.054 -0.285 C0.055 -0.430 0.050 -0.600 0.042 -0.680 Z",
     limbs:
-      "M-0.006 -0.288 L0.149 -0.280 M0.149 -0.280 L0.157 -0.096 L0.191 -0.088 " +
-      "M0.043 -0.666 L0.097 -0.456 L0.143 -0.320",
-    crown: 0.81,
+      "M0.000 -0.283 L0.146 -0.276 L0.154 -0.092 L0.182 -0.090 " +
+      "M-0.012 -0.292 L0.120 -0.300 L0.128 -0.094 L0.156 -0.092 " +
+      "M0.042 -0.664 C0.076 -0.580 0.100 -0.470 0.106 -0.392",
+    crown: 0.80,
   },
 };
+
+/* ---------------------------------------------------------------------------
+   No two people are the same height.
+
+   A row of figures all drawn at exactly 1.7 reads as one figure repeated,
+   which is the other half of what made the first set look like a symbol
+   rather than an entourage. This is a fixed sequence rather than a random
+   one, so the same drawing renders identically every time; and it stays
+   inside the range of adult heights, because the figure is still the only
+   scale reference these drawings have.
+   ------------------------------------------------------------------------ */
+
+const HEIGHTS = [1, 0.955, 1.035, 0.98, 1.015, 0.94, 1.02, 0.965];
+
+/** A multiplier on the standing height for the nth figure in a drawing —
+ *  1.60m to 1.76m against a 1.7m default. */
+export function heightAt(i: number): number {
+  return HEIGHTS[Math.abs(i) % HEIGHTS.length];
+}
 
 /* ---------------------------------------------------------------------------
    Which pose, and why that one.

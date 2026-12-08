@@ -134,12 +134,21 @@ export default async function CompanyProfile({
           <p className="mast__lede">{INTRODUCTION.lede}</p>
           <p className="mast__helps">{INTRODUCTION.helps}</p>
 
+          {/* THE DECISION TOOL LEADS. It was the Research Atlas, in solid
+              Signal Green, with the tool beside it in outline. The Atlas is
+              the research this practice stands on; the Decision Tool is the
+              way into what it sells, and the owner's December 2026 ruling is
+              that the masthead should say so. The Atlas keeps its place and
+              loses the green. */}
           <nav className="mast__links" aria-label="Main">
-            <Link href="/atlas" className="mast__btn">
-              Research Atlas
-            </Link>
-            <Link href="/studio" className="mast__btn mast__btn--quiet">
+            <Link href="/studio" className="mast__btn mast__btn--lead">
               Decision Tool
+              <span className="mast__btn-go" aria-hidden>
+                →
+              </span>
+            </Link>
+            <Link href="/atlas" className="mast__btn mast__btn--quiet">
+              Research Atlas
             </Link>
             <Link href="/scenarios" className="mast__btn mast__btn--quiet">
               Strategy &amp; Design

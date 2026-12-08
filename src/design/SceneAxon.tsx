@@ -1,6 +1,6 @@
 import { Axon, Edge, Figure, Panel, Plate, Shape, Slab } from "@/design/Axon";
 import { bandFor, poseForPoint } from "@/design/materials";
-import { poseAt } from "@/design/people";
+import { heightAt, poseAt } from "@/design/people";
 import { iso, K, ribbon, type P3 } from "@/design/projection";
 import {
   anchorOf,
@@ -89,6 +89,7 @@ export function SceneAxon({
           at={[p[0], p[1], 0]}
           flip={i % 2 === 1}
           pose={poseForPoint(scene, p, i)}
+          h={1.7 * heightAt(i)}
         />
       ))}
 

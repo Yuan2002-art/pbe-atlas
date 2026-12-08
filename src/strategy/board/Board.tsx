@@ -78,6 +78,10 @@ export interface BoardProps {
   detail?: { title: string; body: React.ReactNode }[];
   footerLeft?: string;
   footerRight?: React.ReactNode;
+  /** One line out of the analysis, where the board actually resolved to a
+   *  recommendation. Not part of the consultation: the Decision Tool ends
+   *  at the recommendation, and this says where that becomes a space. */
+  onward?: React.ReactNode;
 }
 
 /** Two digits, so the section numbers read as a register rather than as a
@@ -225,6 +229,8 @@ export function StrategyBoard(props: BoardProps) {
           ))}
         </div>
       )}
+
+      {props.onward && <div className="sb__onward">{props.onward}</div>}
 
       <footer className="sb__foot">
         <span>{props.footerLeft ?? "TLR / Strategy"}</span>

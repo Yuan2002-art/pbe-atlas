@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { poseForPoint } from "@/design/materials";
-import type { Pose } from "@/design/people";
+import { heightAt, type Pose } from "@/design/people";
 import { Silhouette } from "@/design/Entourage";
 import {
   cameraFor,
@@ -98,6 +98,7 @@ export function SceneEye({
           cam={cam}
           flip={i % 2 === 1}
           pose={poseForPoint(scene, p, i)}
+          tall={1.72 * heightAt(i)}
         />
       ),
     })),
@@ -520,15 +521,19 @@ function Person({
   cam,
   flip,
   pose = "stand",
+  /* This person's own standing height in scene units. Not a style: a row
+     of figures all drawn at one height reads as one figure repeated. */
+  tall: standing = 1.72,
 }: {
   at: Pt2;
   cam: Camera;
   flip?: boolean;
   pose?: Pose;
+  tall?: number;
 }) {
   const project = projector(cam);
   const [fx, fy] = project([at[0], at[1], 0]);
-  const [, hy] = project([at[0], at[1], 1.72]);
+  const [, hy] = project([at[0], at[1], standing]);
   const tall = fy - hy;
   if (tall < 7) return null;
   const r = (n: number) => Math.round(n * 100) / 100;

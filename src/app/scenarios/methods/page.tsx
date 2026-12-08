@@ -183,9 +183,20 @@ export default function MethodsPage() {
               These five are where a designer starts. The Decision Tool is where
               the strategy they translate comes from.
             </p>
-            <Link href="/studio" className="btn-primary">
-              Explore the Decision Tool →
-            </Link>
+            {/* TWO WAYS ON, and the second is the presentation path: a
+                presenter who has just introduced the five methods goes
+                straight into the three models rather than back out
+                through the Describe screen. Equal weight is wrong — the
+                Decision Tool is still the lead — so the second is a
+                quiet link beside the button. */}
+            <p className="s12__next-pair">
+              <Link href="/studio" className="btn-primary">
+                Explore the Decision Tool →
+              </Link>
+              <Link href="/scenarios" className="s12__next-alt">
+                Explore all projects →
+              </Link>
+            </p>
           </section>
 
           <footer className="s12__foot">

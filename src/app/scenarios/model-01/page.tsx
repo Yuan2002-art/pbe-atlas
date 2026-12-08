@@ -123,11 +123,14 @@ export default function Model01Page() {
           </section>
 
           {/* ---- The five spatial explorations -------------------------
-              Visual first, in the owner's words: five conceptual plans,
-              one per desk, each linking to its own proposal. Drawn from
-              the cases' own scenes, so this row cannot show an
-              arrangement a case page does not. */}
-          <section className="s12__sec s12__sec--major">
+              ONE WIDE BOARD, not a wide row inside a narrow one. The
+              drawings were widened first and the heading, the lead and
+              the cards were left in the 64rem reading column, which left
+              the tinted band stepped — a wide strip of drawings hanging
+              off a narrow block. The whole section breaks out now, so
+              the heading, the five drawings, their labels and the five
+              cards all sit on one field at one width and one grid. */}
+          <section className="s12__sec s12__sec--major s12__sec--board">
             <p className="s12__label">Five desks, five spatial explorations</p>
             <p className="s12__lead">
               What each commission would put on a floor. Read across, the five plans
@@ -140,7 +143,14 @@ export default function Model01Page() {
                 {drawings.map(({ p, scene }, i) => (
                   <li key={p.id} className="m01-axons__item">
                     <span className="m01-axons__n">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="m01-axons__plate">
+                    {/* The plate takes the UNIFORM box's own proportion. A
+                        fixed 4:3 letterboxed every drawing by whatever the
+                        shared box did not match, which is whitespace that
+                        makes the drawings smaller for nothing. */}
+                    <span
+                      className="m01-axons__plate"
+                      style={{ aspectRatio: `${uniform.w} / ${uniform.h}` }}
+                    >
                       <SceneAxon scene={scene} compact label={null} uniform={uniform} />
                     </span>
                     <span className="m01-axons__name">{p.concept}</span>

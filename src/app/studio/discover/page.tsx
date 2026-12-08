@@ -277,6 +277,16 @@ export default async function Discover({
               </p>
             )}
           </details>
+
+          {/* The one optional step out of the Decision Tool and into the
+              design vocabulary. It is a link, not a stage: nothing in the
+              analysis depends on it having been followed. */}
+          <p className="sb__onward sb__onward-line sx-example__onward">
+            From strategy to experience.{" "}
+            <Link href="/scenarios/methods" className="sb__link">
+              Explore the Five Ways →
+            </Link>
+          </p>
         </div>
       </div>
     );
@@ -760,6 +770,18 @@ export default async function Discover({
         },
         ...developed,
       ]}
+      /* The transition the presenter uses: the tool has produced a
+         strategic direction, and the Five Ways is how that direction
+         becomes something physical. Optional, and after the analysis —
+         it is not a step in the consultation. */
+      onward={
+        <p className="sb__onward-line">
+          From strategy to experience.{" "}
+          <Link href="/scenarios/methods" className="sb__link">
+            Explore the Five Ways →
+          </Link>
+        </p>
+      }
       footerRight={
         <Link href={back(input, cq, brief?.id)} className="sb__link">
           ← Edit the context

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { encodeInput, type StrategyInput } from "@/strategy/engine/input";
 import { EMPTY_INPUT } from "@/studio/demos";
@@ -65,6 +65,95 @@ export interface Group {
   }[];
 }
 
+/* ---------------------------------------------------------------------------
+   Back, from the first screen of the Decision Tool.
+
+   `document.referrer`, NOT `history.length`. The shared `BackLink` asks the
+   history length, which answers "is there anywhere to go back to" and not
+   "is it ours" — somebody arriving from a search result has a history of
+   two, and `router.back()` would take them off the site. The referrer is
+   the only thing that says where they actually came from, so a same-origin
+   referrer steps back and everything else is a link to the homepage.
+
+   The homepage link is what renders until the effect has run, so the
+   control is never missing and never points somewhere it should not.
+   ------------------------------------------------------------------------ */
+
+/* ---------------------------------------------------------------------------
+   BACK, AND WHERE IT IS ALLOWED TO GO.
+
+   The owner's requirement is exact: step back to the previous page on
+   this site, and if there is no previous page on this site, go to the
+   company homepage. Never out of the website — a Back control that lands
+   a client in whatever they were reading before the presentation is worse
+   than no Back control.
+
+   `history.length` cannot answer that question: it counts every entry in
+   the tab, including the ones that belong to other sites. So two signals
+   are read, and the control only becomes a real back step if one of them
+   says the previous entry is ours:
+
+     the Navigation API   `navigation.entries()` lists only same-origin
+                          entries, so a currentEntry index above 0 means
+                          the entry behind this one is on this site. This
+                          is the signal that covers an in-app link, which
+                          is a client-side navigation and leaves
+                          `document.referrer` untouched.
+
+     the referrer         for a full page load — a typed URL, a reload, a
+                          link followed from another tab. Same-origin and
+                          more than one entry in the tab.
+
+   Where neither says so — a first visit, a browser without the Navigation
+   API, a referrer the browser withheld — the control renders as an
+   ordinary link to the homepage. That is the fallback the owner asked
+   for, and it is also the safe one: the worst case is a client being sent
+   to the front page of the site they are already on.
+   ------------------------------------------------------------------------ */
+
+interface NavEntries {
+  currentEntry?: { index?: number } | null;
+}
+
+function StudioBack() {
+  const router = useRouter();
+  const [internal, setInternal] = useState(false);
+
+  useEffect(() => {
+    const nav = (window as unknown as { navigation?: NavEntries }).navigation;
+    const i = nav?.currentEntry?.index;
+    if (typeof i === "number" && i > 0) {
+      setInternal(true);
+      return;
+    }
+    try {
+      const ref = document.referrer;
+      if (!ref) return;
+      if (new URL(ref).origin !== window.location.origin) return;
+      if (window.history.length <= 1) return;
+      setInternal(true);
+    } catch {
+      /* A malformed referrer is no referrer. */
+    }
+  }, []);
+
+  if (!internal) {
+    return (
+      <Link href="/" className="sv-back" aria-label="Back to the TLR homepage">
+        <span aria-hidden>&larr;</span>
+        <span className="sv-back__label">Back</span>
+      </Link>
+    );
+  }
+
+  return (
+    <button type="button" className="sv-back" onClick={() => router.back()} aria-label="Go back">
+      <span aria-hidden>&larr;</span>
+      <span className="sv-back__label">Back</span>
+    </button>
+  );
+}
+
 export function Describe({
   examples,
   groups = [],
@@ -91,7 +180,13 @@ export function Describe({
   return (
     <div className="sv-dark">
       <header className="sv-bar">
-        <a href="/" className="sv-word">TLR.</a>
+        {/* Back first, then the wordmark. The wordmark still goes home —
+            it always did — but nobody should have to use a logo as a back
+            button, which is what this screen asked of them. */}
+        <span className="sv-bar__left">
+          <StudioBack />
+          <a href="/" className="sv-word">TLR.</a>
+        </span>
         <span className="sv-bar__right">
           Decision Studio
           <i className="sv-dot" aria-hidden />
@@ -135,6 +230,15 @@ export function Describe({
             </button>
           </div>
         </form>
+
+        {/* One line, out of the way. The Five Ways page is the bridge from
+            a strategic direction to a physical experience, and a presenter
+            wants it one click from here — not as another section. */}
+        <p className="sv-aside">
+          <Link href="/scenarios/methods" className="sv-aside__link">
+            How we translate strategy into experience &rarr;
+          </Link>
+        </p>
 
         <p className="sv-or">Or explore an example</p>
 
@@ -238,6 +342,18 @@ export function Describe({
             </div>
           );
         })}
+
+        {/* THE FOURTH CARD, AND IT IS NOT A GROUP. The three above open
+            into briefs; this one is a destination. So it is a plain link
+            in the same card shell rather than a disclosure with nothing
+            to disclose — same border, same head row, no +N control. */}
+        <Link href="/scenarios" className="sv-group sv-group--all">
+          <span className="sv-group__label">Explore all projects</span>
+          <span className="sv-group__sub">Three models &middot; Eleven commissions</span>
+          <span className="sv-group__go" aria-hidden>
+            &rarr;
+          </span>
+        </Link>
       </div>
 
       {/* ---- What this tool does, and what it does not -------------------

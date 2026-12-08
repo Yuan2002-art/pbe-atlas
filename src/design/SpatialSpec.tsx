@@ -1,8 +1,6 @@
-import { languageBasis, languageFor, type BrandLanguage } from "@/design/brand-language";
+import { languageFor, type BrandLanguage } from "@/design/brand-language";
 import {
-  BANDS,
   LIGHT,
-  SPEC_BASIS,
   lightingFor,
   materialsIn,
   scheduleFor,
@@ -12,113 +10,78 @@ import {
 import type { Scene } from "@/design/scene";
 
 /* ===========================================================================
-   Materiality, furniture and light — the specification under the drawing.
+   Materials, furniture and light — the specification under the drawing.
 
-   WHAT A CLIENT GETS FROM THIS THAT THEY DO NOT GET FROM THE DRAWINGS
+   A SPECIFICATION, NOT AN ESSAY
 
-   The three views say where things are, how they go together and what it
-   is like to stand there. None of them says what anything is made of, how
-   high it is in the terms a body uses, or what is lit. Those are the next
-   three questions in every design review, and answering them in a
-   rendering would be answering them with a picture of a finish nobody has
-   specified.
+   The three views say where things are and what it is like to stand
+   there. None of them says what anything is made of, what the furniture
+   is, or what is lit. Those are the next questions in every design
+   review, and this section answers them in the shortest form that is
+   still useful: a material language in one line, a palette, a furniture
+   schedule, lighting, atmosphere.
 
-   So they are answered as a specification: a short palette, a schedule of
-   every piece, and three lighting conditions. Every row is derived from
-   the scene — see `materials.ts` — so this section cannot describe an
-   arrangement the drawings above it do not have.
+   WHAT WAS HERE UNTIL DECEMBER 2026, AND WHY IT IS NOT
+
+   Every row used to carry its own justification — why this material, why
+   this override, why this light, what the section does not claim, what
+   each height band means, how many materials the brand language adds.
+   The owner struck all of it on the editorial review: a specification
+   that argues with itself on every line is a research note, not a
+   specification. The reasoning is unchanged in `materials.ts` and
+   `brand-language.ts`, where it belongs; it is no longer printed.
 
    THE SWATCHES ARE DRAWN, NOT PHOTOGRAPHED. A photograph of birch ply is
    a promise about a sample nobody has held, and this project has already
    learned once what a convincing photograph does to a claim. A hatch says
    "mill-finished metal" without claiming to be a particular piece of it.
+
+   NOTHING HERE HAS BEEN MEASURED. Lighting levels are proposed targets
+   and are printed as such; footprints are proportions in the drawings'
+   own units.
    =========================================================================== */
 
 export function SpatialSpec({ scene }: { scene: Scene }) {
-  /* The brand's language, if this case has one. Everything below is
-     derived with it, so the palette, the schedule and the swatches cannot
-     describe a material the argument above them did not make. */
   const lang = languageFor(scene.caseId);
   const materials = materialsIn(scene, lang);
   const schedule = scheduleFor(scene, lang);
   const lighting = lightingFor(scene);
-  /* The height bands this proposal uses, in the order a body meets them,
-     and only those. */
-  const bands = BANDS.filter((b) => schedule.some((p) => p.band.id === b.id));
+  const added = (m: Material) => Boolean(lang?.additions.some((a) => a.id === m.id));
 
   return (
     <section className="s12__sec s12__sec--major spec">
       <p className="s12__label">Materials, furniture and light</p>
-      <p className="spec__lede">
-        What the proposal is made of, how high each piece stands in the terms
-        a body uses, and what is lit. A specification rather than a rendering:
-        it says what kind of thing each part is and why that follows from what
-        the part does.
-      </p>
 
-      {lang && <Language lang={lang} />}
+      {lang && (
+        <p className="spec__lang">
+          <span className="spec__lang-k">Material language</span>
+          {lang.headline}
+        </p>
+      )}
 
-      {/* ---- The palette -------------------------------------------------
-          Listed after the language, because what the room is made of is
-          now partly an argument about this brand and partly the
-          practice's standing palette, and the reader needs to know which
-          is which before reading six materials. */}
-      <h3 className="spec__h">The palette</h3>
+      <h3 className="spec__h">Material palette</h3>
       <ul className="spec__mats">
         {materials.map((m) => (
-          <li
-            key={m.id}
-            className={
-              lang?.additions.some((a) => a.id === m.id)
-                ? "spec__mat spec__mat--brand"
-                : "spec__mat"
-            }
-          >
+          <li key={m.id} className={added(m) ? "spec__mat spec__mat--brand" : "spec__mat"}>
             <Swatch material={m} />
             <div className="spec__mat-body">
               <p className="spec__mat-name">
                 {m.name}
-                {lang?.additions.some((a) => a.id === m.id) && (
-                  <span className="spec__mat-tag">{lang.brand}</span>
-                )}
+                {added(m) && lang && <span className="spec__mat-tag">{lang.brand}</span>}
               </p>
-              <p className="spec__mat-is">{m.is}</p>
               <p className="spec__mat-finish">{m.finish}</p>
-              <p className="spec__mat-why">{m.why}</p>
             </div>
           </li>
         ))}
       </ul>
 
-      {/* ---- The schedule ------------------------------------------------
+      {/* ---- Furniture ---------------------------------------------------
           Numbered from the same list, by the same function, as the key
           under the drawings. Two numberings of one set of elements is one
-          numbering nobody can follow. */}
-      <h3 className="spec__h">Every piece, and how high it stands</h3>
-
-      {/* NOTHING IN THIS TABLE IS EXPLAINED PER ROW. The band sentences
-          are printed once above it, and there is no Finish column at
-          all — both for the same reason, and the reason is worth
-          keeping.
-
-          Printed per row, one band's sentence ("handled standing,
-          without stooping") appeared six times on a single case. The
-          Finish column was what replaced it, and the moment a brand
-          language made most of a room one material it repeated the same
-          way: three consecutive rows of "oiled, unsealed, and expected
-          to mark". A finish belongs to a material rather than to a
-          piece, and the palette directly above gives it once. The
-          Material column repeating is not the same problem — it IS the
-          finding, that the room is made of one thing. */}
-      <ul className="spec__bands">
-        {bands.map((b) => (
-          <li key={b.id}>
-            <span className="spec__band-label">{b.label}</span>
-            <span className="spec__band-use">{b.use}</span>
-          </li>
-        ))}
-      </ul>
-
+          numbering nobody can follow. No Finish column: a finish belongs
+          to a material, and the palette directly above gives it once. */}
+      <h3 className="spec__h">Furniture</h3>
+      {lang && <p className="spec__one">{lang.furniture.posture}</p>}
       <div className="spec__scroll">
         <table className="spec__table">
           <thead>
@@ -146,128 +109,41 @@ export function SpatialSpec({ scene }: { scene: Scene }) {
           </tbody>
         </table>
       </div>
-      {/* The footprints are proportions, not measurements, and the column
-          would read as a survey without this. The same sentence the plan
-          and the axonometric carry inside their own viewBoxes. */}
-      <p className="spec__note">
-        Footprints are conceptual proportions in the drawings&rsquo; own units,
-        not dimensions. Nothing on this page has been measured on a site.
-      </p>
 
-      {/* ---- Light --------------------------------------------------------
-          These three say WHAT is lit; the brand language above says what
-          the light is LIKE. Two statements about lighting on one page
-          read as a contradiction unless the page says which is which,
-          so the sub-line does. */}
-      <h3 className="spec__h">Three lighting conditions</h3>
+      <h3 className="spec__h">Lighting</h3>
       {lang && (
-        <p className="spec__sub">
-          Which elements are lit, and how much is being done to the venue&rsquo;s
-          own scheme. The character of that light &mdash; its temperature and
-          where it comes from &mdash; is set by {lang.brand}&rsquo;s material
-          language above.
+        <p className="spec__one">
+          {lang.light.temperature} · {lang.light.character}
         </p>
       )}
-      <ol className="spec__light">
-        {lighting.map(({ condition, elements }, i) => (
+      <ul className="spec__light">
+        {lighting.map(({ condition, elements }) => (
           <li key={condition.id}>
-            <span className="spec__light-n">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <p className="spec__light-label">{condition.label}</p>
-              <p className="spec__light-what">{condition.what}</p>
-              <p className="spec__light-why">{condition.why}</p>
-              <p className="spec__light-on">
-                <span>Applies to</span> {elements.join(" · ")}
-              </p>
-            </div>
+            <p className="spec__light-label">{condition.label}</p>
+            <p className="spec__light-what">{condition.what}</p>
+            <p className="spec__light-target">{condition.target}</p>
+            <p className="spec__light-on">
+              <span>Applies to</span> {elements.join(" · ")}
+            </p>
           </li>
         ))}
-      </ol>
+      </ul>
+      {/* Rule 10's corollary: the count comes from the data, not from a
+          sentence somebody typed. */}
       {lighting.length < LIGHT.length && (
-        <p className="spec__note">
+        <p className="spec__one spec__one--quiet">
           {LIGHT.length - lighting.length === 1
-            ? "One condition is not used in this proposal, because nothing in it calls for that kind of light."
-            : `${LIGHT.length - lighting.length} conditions are not used in this proposal, because nothing in it calls for that kind of light.`}
+            ? "One of the three conditions is not used here."
+            : `${LIGHT.length - lighting.length} of the three conditions are not used here.`}
         </p>
       )}
 
-      <p className="spec__basis">{SPEC_BASIS}</p>
+      {lang && (
+        <p className="spec__atmos">
+          <span>Atmosphere</span> {lang.atmosphere}
+        </p>
+      )}
     </section>
-  );
-}
-
-/* ---- The brand's material language ------------------------------------------
-   The practice's palette makes eleven proposals one body of work. Run
-   across four brands on its own it also made four rooms out of the same
-   six things, which is the opposite of what a brand argues about itself.
-
-   So this block goes FIRST, above the palette, and it is an argument
-   before it is a specification: the headline, then why it follows from
-   the case's own approved principle (quoted), then the one material it
-   adds, what it changes, and how the room is lit, furnished and felt.
-
-   WHAT IT ADDS AND CHANGES IS COUNTED AND PRINTED. A reader who can see
-   that this language adds one material and remakes two kinds of element
-   can tell at a glance that the rest of the specification below is the
-   practice's and unchanged — which is the only thing that keeps this
-   from reading as eleven unconnected mood boards. The counts come from
-   the language rather than from a sentence somebody typed, so a brand
-   that earns a third override is reported as having one. */
-
-function Language({ lang }: { lang: BrandLanguage }) {
-  return (
-    <div className="lang">
-      <p className="lang__who">{lang.brand} — material language</p>
-      <p className="lang__headline">{lang.headline}</p>
-      <p className="lang__argument">{lang.argument}</p>
-
-      <div className="lang__grid">
-        <div className="lang__cell">
-          <p className="lang__k">
-            {lang.additions.length === 1 ? "Adds one material" : `Adds ${lang.additions.length} materials`}
-          </p>
-          {lang.additions.map((a) => (
-            <div key={a.id}>
-              <p className="lang__v">{a.name}</p>
-              <p className="lang__why">{a.why}</p>
-            </div>
-          ))}
-        </div>
-        <div className="lang__cell">
-          <p className="lang__k">
-            {lang.overrides.length === 1
-              ? "Changes one kind of element"
-              : `Changes ${lang.overrides.length} kinds of element`}
-          </p>
-          <ul className="lang__ovr">
-            {lang.overrides.map((o) => (
-              <li key={o.form}>
-                <span className="lang__form">{o.form}</span>
-                <span className="lang__why">{o.why}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="lang__cell">
-          <p className="lang__k">Light</p>
-          <p className="lang__v">{lang.light.temperature}</p>
-          <p className="lang__v lang__v--plain">{lang.light.character}</p>
-          <p className="lang__why">{lang.light.why}</p>
-        </div>
-        <div className="lang__cell">
-          <p className="lang__k">Furniture</p>
-          <p className="lang__v">{lang.furniture.posture}</p>
-          <p className="lang__why">{lang.furniture.why}</p>
-        </div>
-      </div>
-
-      {/* Atmosphere is the one line here that is not a specification, and
-          it is kept to one line for exactly that reason. */}
-      <p className="lang__atmos">
-        <span>Atmosphere</span> {lang.atmosphere}
-      </p>
-      <p className="lang__basis">{languageBasis(lang)}</p>
-    </div>
   );
 }
 

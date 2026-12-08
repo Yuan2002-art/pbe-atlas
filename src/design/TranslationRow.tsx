@@ -46,14 +46,17 @@ export function TranslationRow({ selection }: { selection: MethodSelection }) {
           closed rather than printed: the row says which methods, and a
           reader who wants to know why is one click away. */}
       <details className="xt__why">
-        <summary>
-          Why these methods
-          <Link href="/scenarios/methods" className="xt__link">
-            the five methods →
-          </Link>
-        </summary>
+        <summary>Why these methods</summary>
         <p>{selection.note}</p>
       </details>
+      {/* OUTSIDE the summary. Inside it the two ran together — "Why these
+          methodsthe five methods →" — because a summary lays its children
+          out inline and the marker takes the first line box. */}
+      <p className="xt__more">
+        <Link href="/scenarios/methods" className="xt__link">
+          the five methods →
+        </Link>
+      </p>
     </div>
   );
 }

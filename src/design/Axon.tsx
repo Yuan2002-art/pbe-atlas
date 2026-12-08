@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { poseByIndex, type Pose } from "@/design/people";
+import { Silhouette } from "@/design/Entourage";
 import { box, d, d2, iso, K, panel, plate, type P2, type P3 } from "@/design/projection";
 
 /* ===========================================================================
@@ -253,35 +255,46 @@ export function Figure({
   flip,
   size = 1,
   h = 1.7,
+  pose = "stand",
 }: {
   at: P3;
   flip?: boolean;
   size?: number;
   h?: number;
+  /** What this person is doing. See `people.ts`; the default is the
+   *  figure that was here before, standing. */
+  pose?: Pose;
 }) {
   const [sx, sy] = iso(at);
-  // Foot to crown is s * 1.76 in the geometry below.
-  const s = ((h * K) / 1.76) * size;
-  const f = flip ? -1 : 1;
+  /* A vertical of length h projects to h * K screen units — the z term of
+     `iso` is linear and unscaled by the 30° rotation — so the standing
+     height the silhouette needs is that, directly. */
   return (
-    <g className="ax__fig" transform={`translate(${round(sx)} ${round(sy)})`}>
-      <circle cx={0} cy={round(-s * 1.55)} r={round(s * 0.21)} />
-      <path
-        d={`M0 ${round(-s * 1.34)} L0 ${round(-s * 0.62)} M0 ${round(-s * 1.16)} L${round(
-          f * s * 0.34,
-        )} ${round(-s * 0.86)} M0 ${round(-s * 0.62)} L${round(-s * 0.26)} 0 M0 ${round(
-          -s * 0.62,
-        )} L${round(s * 0.3)} 0`}
-      />
-    </g>
+    <Silhouette x={sx} y={sy} h={h * K * size} pose={pose} flip={flip} />
   );
 }
 
-export function Crowd({ points, size }: { points: readonly P3[]; size?: number }) {
+export function Crowd({
+  points,
+  size,
+  poses,
+}: {
+  points: readonly P3[];
+  size?: number;
+  /** One pose per point, where a caller has them. Short lists repeat, so
+   *  a two-pose conversation can be handed to a crowd of four. */
+  poses?: readonly Pose[];
+}) {
   return (
     <>
       {points.map((p, i) => (
-        <Figure key={i} at={p} flip={i % 2 === 1} size={size} />
+        <Figure
+          key={i}
+          at={p}
+          flip={i % 2 === 1}
+          size={size}
+          pose={poses?.length ? poses[i % poses.length] : poseByIndex(i)}
+        />
       ))}
     </>
   );

@@ -127,7 +127,12 @@ export default function Model02Page() {
                   <img src={hero.src} alt={hero.caption} />
                 </span>
                 <figcaption className="s12__slot-cap">
-                  {hero.caption} · {hero.credit}
+                  {/* The LABEL, not the alt text. `modelPlate` sets
+                      `caption` to the slot's alt — a full visual
+                      description for a screen reader, four lines long
+                      printed under the picture. The register page always
+                      used the label; these three did not. */}
+                  {hero.label} · {hero.credit}
                 </figcaption>
               </figure>
             );

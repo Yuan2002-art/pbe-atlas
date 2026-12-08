@@ -60,11 +60,7 @@ export function CaseOpportunities({ items }: { items: CaseOpportunity[] }) {
   return (
     <section className="s12__sec">
       <p className="s12__label">Other directions this opens</p>
-      <p className="s12__body">
-        These came out of the same research as the proposal above, and none
-        of them is part of it. Each is a direction of its own, with what we
-        would do with it today and what it is waiting on.
-      </p>
+      <p className="s12__body">Directions this research opens. None is part of the proposal above.</p>
       <ul className="c-ops">
         {items.map((o) => (
           <Card key={o.id} o={o} />

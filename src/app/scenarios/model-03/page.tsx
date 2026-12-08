@@ -62,7 +62,12 @@ export default function Model03Page() {
                   <img src={hero.src} alt={hero.caption} />
                 </span>
                 <figcaption className="s12__slot-cap">
-                  {hero.caption} · {hero.credit}
+                  {/* The LABEL, not the alt text. `modelPlate` sets
+                      `caption` to the slot's alt — a full visual
+                      description for a screen reader, four lines long
+                      printed under the picture. The register page always
+                      used the label; these three did not. */}
+                  {hero.label} · {hero.credit}
                 </figcaption>
               </figure>
             );
@@ -230,15 +235,15 @@ export default function Model03Page() {
             <p className="ar__caveat">{ROUTES_CAVEAT}</p>
           </section>
 
-          <section className="s12__sec">
-            <p className="s12__label">What is real here</p>
-            <p className="s12__note s12__note--wide">{M03.realWorld}</p>
-            <p className="tlr-more">
-              <Link href="/strategy/demonstration" className="tlr-link">
-                The approved Arc&rsquo;teryx demonstration →
-              </Link>
-            </p>
-          </section>
+          {/* "What is real here" was struck on the owner's December 2026
+              review — the register page already carries the same sentence
+              for all three models. The link out to the approved
+              demonstration is the part a reader uses, so it stays. */}
+          <p className="tlr-more">
+            <Link href="/strategy/demonstration" className="tlr-link">
+              The approved Arc&rsquo;teryx demonstration →
+            </Link>
+          </p>
 
           <footer className="s12__foot">
             <span>

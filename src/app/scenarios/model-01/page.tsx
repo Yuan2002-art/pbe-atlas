@@ -4,9 +4,8 @@ import Link from "next/link";
 import { BackLink } from "@/components/ui/BackLink";
 import { modelPlate } from "@/company/imagery";
 import { PrincipleMark, principleById } from "@/design/PrincipleMark";
-import { SceneAxon } from "@/design/SceneAxon";
+import { SceneAxon, axonExtent } from "@/design/SceneAxon";
 import { SceneCard } from "@/design/SceneCard";
-import { mergeScenes } from "@/design/compose";
 import { sceneFor } from "@/design/scenes";
 import { Flashcards } from "@/scenarios/Flashcards";
 import { M01, PERSPECTIVES } from "@/scenarios/model-01";
@@ -34,16 +33,24 @@ export const metadata: Metadata = {
 };
 
 export default function Model01Page() {
-  /* The five arrangements on one grid, at one scale, from one viewpoint.
-     This drawing was the model's overview image for a while and it is the
-     wrong picture for that job — an overview answers "what is this about"
-     and a composite answers "how do the five differ". Here, under the
-     heading that asks exactly that question, it is the only drawing on
-     the site that shows the five at a shared scale: the cards below are
-     each framed to their own contents, so a small arrangement and a large
-     one fill the same card. See `design/compose.ts`. */
-  const scenes = PERSPECTIVES.map((p) => sceneFor(p.back.caseId)).filter(
-    (sc): sc is NonNullable<typeof sc> => sc !== null,
+  /* The five arrangements as five drawings, in one row, at ONE scale.
+     This was a single composite on a three-plus-two grid until the owner
+     selected the five-column row in December 2026. Five columns need the
+     shared scale to be carried deliberately: each drawing is framed to
+     its own contents by default, so a small arrangement and a large one
+     would fill the same column and the comparison would be a lie. The
+     largest box across the five is computed here and handed to every one
+     of them. */
+  const drawings = PERSPECTIVES.map((p) => ({ p, scene: sceneFor(p.back.caseId) })).filter(
+    (d): d is { p: (typeof PERSPECTIVES)[number]; scene: NonNullable<ReturnType<typeof sceneFor>> } =>
+      d.scene !== null,
+  );
+  const uniform = drawings.reduce(
+    (acc, d) => {
+      const e = axonExtent(d.scene, true);
+      return { w: Math.max(acc.w, e.w), h: Math.max(acc.h, e.h) };
+    },
+    { w: 0, h: 0 },
   );
 
   return (
@@ -76,7 +83,12 @@ export default function Model01Page() {
                   <img src={hero.src} alt={hero.caption} />
                 </span>
                 <figcaption className="s12__slot-cap">
-                  {hero.caption} · {hero.credit}
+                  {/* The LABEL, not the alt text. `modelPlate` sets
+                      `caption` to the slot's alt — a full visual
+                      description for a screen reader, four lines long
+                      printed under the picture. The register page always
+                      used the label; these three did not. */}
+                  {hero.label} · {hero.credit}
                 </figcaption>
               </figure>
             );
@@ -123,17 +135,18 @@ export default function Model01Page() {
               built.
             </p>
 
-            {scenes.length > 1 && (
-              <figure className="m01-compare">
-                <SceneAxon scene={mergeScenes(scenes, 3)} compact label={null} />
-                <figcaption>
-                  The five arrangements at one scale and one viewpoint — the same
-                  geometry the five cards below draw, on one grid so their sizes
-                  can be compared. Three across, then two: a single row of five
-                  runs so far across an isometric that each arrangement ends up
-                  too small to read. Conceptual drawing by TLR.
-                </figcaption>
-              </figure>
+            {drawings.length > 1 && (
+              <ol className="m01-axons">
+                {drawings.map(({ p, scene }, i) => (
+                  <li key={p.id} className="m01-axons__item">
+                    <span className="m01-axons__n">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="m01-axons__plate">
+                      <SceneAxon scene={scene} compact label={null} uniform={uniform} />
+                    </span>
+                    <span className="m01-axons__name">{p.concept}</span>
+                  </li>
+                ))}
+              </ol>
             )}
 
             <ul className="sc-row sc-row--five">
@@ -150,41 +163,6 @@ export default function Model01Page() {
             </ul>
 
 
-          </section>
-
-          {/* ---- The five principles, compared ------------------------- */}
-          <section className="s12__sec s12__sec--major">
-            <p className="s12__label">Five desks, five spatial principles</p>
-            <p className="s12__lead">
-              One rule each — the constraint the space would have to obey. Read across,
-              the five are the clearest statement of how far apart these commissions are.
-            </p>
-
-            <ul className="pr-row">
-              {PERSPECTIVES.map((p) => {
-                const pr = principleById(p.principle);
-                return (
-                  <li key={p.id} className="pr-row__item">
-                    <span className="pr-row__mark">
-                      <PrincipleMark id={p.principle} size="plate" />
-                    </span>
-                    <p className="pr-row__label">{pr.label}</p>
-                    <p className="pr-row__who">
-                      {p.n} · {p.name}
-                    </p>
-                    <p className="pr-row__concept">{p.concept}</p>
-                    <p className="pr-row__test">{pr.test}</p>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <p className="s12__note">{M01.principleNote}</p>
-          </section>
-
-          <section className="s12__sec">
-            <p className="s12__label">What is real here</p>
-            <p className="s12__note s12__note--wide">{M01.realWorld}</p>
           </section>
 
           <footer className="s12__foot">

@@ -20,7 +20,6 @@ import { sceneFor } from "@/design/scenes";
 import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
 import { VisualReferences } from "@/design/VisualReferences";
-import { LADDER } from "@/company/terms";
 import {
   ASSET_KIND_LABEL,
   KIND_MEANING,
@@ -31,8 +30,6 @@ import {
   type Slot as SlotType,
   type StatementKind,
 } from "@/scenarios/case-types";
-import { proposalBlocks } from "@/scenarios/drawing-record";
-import { briefHref, demoById } from "@/studio/demos";
 
 /* ===========================================================================
    The Strategy Board — one renderer for every developed case.
@@ -111,23 +108,6 @@ function Statement({ s }: { s: Item }) {
       {s.scope && <p className="s12b__scope">{s.scope}</p>}
       {s.note && <p className="s12b__note">{s.note}</p>}
     </div>
-  );
-}
-
-/** Layer A's source annotation: the ids alone, small, linked to the
- *  appendix. The kind is carried by the sentence's own wording — an
- *  interpretation says so — rather than by a chip on every line. */
-function Ref({ s }: { s: Item }) {
-  const ids = s.sources ?? s.basis ?? [];
-  if (ids.length === 0) return null;
-  return (
-    <span className="s12__ref">
-      {ids.map((id) => (
-        <a key={id} href={`#src-${id}`} title={`Source ${id}`}>
-          {id.startsWith("TLR-SRC-") ? id.replace("TLR-SRC-", "") : "Atlas"}
-        </a>
-      ))}
-    </span>
   );
 }
 
@@ -278,12 +258,6 @@ function sentence(s: string): string {
 /* ---- The page ------------------------------------------------------------ */
 
 export function CaseBoard({ c }: { c: DevelopedCase }) {
-  /* The same brief the Studio's own example card loads, from the same
-     definition — so the engine sees exactly the context this case was
-     framed with, and recognises it as the approved brief at the far end. */
-  const demo = c.demoId ? demoById(c.demoId) : null;
-  const studioHref = demo ? briefHref(demo) : "/studio";
-
   /* The conceptual scene this case is drawn from. One per case, and the
      plan, the axonometric and the journey vignettes all come out of it —
      see `design/scene.ts` for why that is one object and not three. */
@@ -320,7 +294,7 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         waiting={c.hero.waiting}
         note={c.hero.note}
         fallback={scene ? <SceneEye scene={scene} compact label={null} /> : null}
-        fallbackNote="Conceptual illustration — the proposal seen from standing height. Drawn by TLR; not a photograph and not a built space."
+        fallbackNote="Concept visualisation by TLR."
       />
 
       <p className="s12__kicker">{c.kicker.text}</p>
@@ -333,7 +307,13 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {!c.subtitle.text.startsWith(c.recommendation.head.replace(/\.$/, "")) && (
         <p className="s12__subtitle">{c.subtitle.text}</p>
       )}
-      <p className="s12__disclosure">{c.disclosure.text}</p>
+      {/* ONE label, the same on all eleven. The handoffs write the
+          disclosure as a paragraph of varying length — fictional client,
+          unpublished brief, not an engine output — and printed under the
+          title on every case it read as a page apologising for itself.
+          The approved sentence is unchanged in `c.disclosure.text`; what
+          the page prints is the status, once. */}
+      <p className="s12__disclosure">Hypothetical project — a TLR proposal, not a commissioned or built work.</p>
 
       {/* ---- 01 · The commission ---------------------------------------
           The client, their question and the objective — quoted from the
@@ -491,7 +471,7 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.spatial && supplied.length > 0 && (
         <details className="s12__supplied" id="spatial-exploration">
           <summary>
-            The diagrams supplied with the approved handoff ({supplied.length})
+            Supplied diagrams ({supplied.length})
           </summary>
           <p className="s12__note">{sentence(c.spatial.scale)}</p>
           <ul className="sx-grid">
@@ -540,7 +520,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <div className="s12__outcome-main">
           <p className="s12__label">{c.outcome.label}</p>
           <p className="s12__outcome-name">{c.outcome.name}</p>
-          <p className="s12__outcome-status">{c.outcome.status}</p>
         </div>
         {c.outcome.side && (
           <div className="s12__outcome-side">
@@ -551,29 +530,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       </section>
 
 
-      {/* ---- Project notes -----------------------------------------------
-          Everything a client would have to act on before this could be
-          built: a product approval, a rights check, a venue, a safety
-          review. They were a paragraph under the strategy panel and a
-          second copy inside the spatial section; collected here they read
-          as what they are — requirements of the proposal rather than
-          footnotes to it. The wording is the handoff's own. */}
-      {(c.conditions?.length || c.condition.text) && (
-        <section className="s12__sec s12__notes">
-          <p className="s12__label">Project notes</p>
-          {/* The list and the section-8 condition run say the same things
-              in two shapes. Where the list exists it is the clearer one;
-              where it does not, the run is all there is. */}
-          <ul className="s12__notes-list">
-            {(c.conditions?.length ? c.conditions : [c.condition.text])
-              .filter(Boolean)
-              .map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-          </ul>
-        </section>
-      )}
-
       {/* Directions this case opens and does not contain. Last thing in the
           proposal band, because they are read after the proposal, never
           instead of it. */}
@@ -583,18 +539,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           (c.hypotheses?.items ?? []).map((h) => h.name),
         )}
       />
-
-      {/* ---- The second reading ------------------------------------------
-          Everything above is the proposal. Everything below is why it is
-          that proposal: the brand reading it rests on, the research, the
-          chain from objective to programme and the references. The drawing
-          specifications and the programme relations are not here either —
-          they are in the archive, with the other ten cases. A client reads the first band; a reviewer reads
-          both. The divider is the only thing that tells them which is
-          which, so it is a heading and not a rule. */}
-      <section className="s12__sec s12__turn">
-        <p className="s12__turn-label">The research and the method behind it</p>
-      </section>
 
       {/* ---- 03 · Brand identity and expression ------------------------- */}
       {c.brandIdentity && (
@@ -623,12 +567,10 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
               <p className="s12__col-sub">{i.sub}</p>
               <p className="s12__col-text">
                 {i.item.text}
-                <Ref s={i.item} />
               </p>
               {i.also && (
                 <p className="s12__col-text s12__col-text--second">
                   {i.also.text}
-                  <Ref s={i.also} />
                 </p>
               )}
             </div>
@@ -638,45 +580,14 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         {c.opportunity.note && <p className="s12__note">{c.opportunity.note.text}</p>}
       </section>
 
-      {/* ---- 08 · What the experience offers, enables and intends --------
-          Three different claims, and the third is the one that has to stay
-          separate: an intention is not a result, and nothing here has been
-          built, let alone measured. */}
-      <section className="s12__sec">
-        <p className="s12__label">What this proposes</p>
-        <ol className="s12__ladder">
-          <li className="s12__rung">
-            <p className="s12__rung-label">{LADDER.offered.label}</p>
-            <p className="s12__rung-meaning">{LADDER.offered.meaning}</p>
-            <p className="s12__rung-value">
-              {c.offered?.text ??
-                (c.concept ? c.concept.item.text : c.recommendation.head)}
-            </p>
-          </li>
-          <li className="s12__rung">
-            <p className="s12__rung-label">{LADDER.enabled.label}</p>
-            <p className="s12__rung-meaning">{LADDER.enabled.meaning}</p>
-            {/* The handoff states Experience Enabled as its own sentence in
-                section 8. Where a case carries it, that is the rung; the
-                four hand-authored cases predate the field and use the rest
-                of the recommendation sentence, as they always have. */}
-            <p className="s12__rung-value">
-              {c.outcome.supporting.text || c.recommendation.rest}
-            </p>
-          </li>
-          <li className="s12__rung s12__rung--intent">
-            <p className="s12__rung-label">{LADDER.intended.label}</p>
-            <p className="s12__rung-meaning">{LADDER.intended.meaning}</p>
-            <p className="s12__rung-value">
-              {c.outcome.name} — {c.outcome.status}
-            </p>
-          </li>
-        </ol>
-        <p className="s12__note">
-          An intention is not a result: nothing here has been built, let alone
-          measured.
-        </p>
-      </section>
+      {/* ---- 08 · The offered / enabled / intended ladder --------------
+          STRUCK on the owner's December 2026 editorial review. The three
+          rungs were a real distinction and on the page they were a third
+          printing of one sentence: Experience Offered and Experience
+          Enabled resolve to the same approved text on most of the eleven,
+          and Intended Outcome is its own section two screens above. The
+          ladder itself is unchanged in `company/terms.ts` and the values
+          are unchanged on the case; neither is printed here any more. */}
 
       {/* ---- 07 · Strategy to space -------------------------------------
           The major section of the board, because it is the only part that
@@ -688,20 +599,8 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
           <p className="s12__label">Strategy to space</p>
           <StrategyToSpace
             objective={c.frame.objective.text}
-            move={c.recommendation.head}
-            methods={
-              c.translation ?? {
-                status: "awaiting",
-                ids: [],
-                note: "No Experience Translation assignment has been supplied for this case.",
-              }
-            }
             identity={c.brandIdentity}
             context={c.situation?.text ?? null}
-            behaviour={c.behaviour?.text ?? null}
-            principles={c.spatialPrinciples ?? null}
-            nodes={c.journey.nodes}
-            exploration={c.exploration ?? null}
           />
         </section>
       )}
@@ -713,97 +612,6 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
       {c.references && (
         <VisualReferences refs={c.references.items} intro={c.references.intro} />
       )}
-
-      {/* ---- Layer B ----------------------------------------------------- */}
-      <section className="s12b" aria-label="Research, programme and methodology">
-        <p className="s12b__title">{c.layerB.title}</p>
-        <p className="s12b__intro">{c.layerB.intro}</p>
-
-        {/* The handoff's drawing-specification block is not among them —
-            see `drawing-record.ts`. It is an instruction to a draughtsman
-            and it renders in full in the archive. */}
-        {proposalBlocks(c).map((b, n) => (
-          <Block key={`${b.title}-${n}`} b={b} />
-        ))}
-
-        {/* THE DRAWING RECORD IS NOT ON THIS PAGE AT ALL — see
-            `/methodology/drawings`. The written specifications and the
-            programme-relation matrix were a section on the proposal, then
-            a disclosure here, and both readings were wrong in the same
-            way: a specification is an instruction to a draughtsman and a
-            matrix is a research table. Neither is the proposal, and a
-            collapsed apparatus is still apparatus on the page. They are
-            kept in full in the archive, for all eleven cases at once,
-            where a reviewer can compare them. */}
-
-        <Disclose title={`${c.layerB.sourcesTitle} (${c.layerB.sources.length})`}>
-          {c.layerB.sourcesIntro && (
-            <p className="s12b__quiet">{c.layerB.sourcesIntro}</p>
-          )}
-          <ol className="s12b__srcs">
-            {c.layerB.sources.map((s) => (
-              <li key={s.id} id={`src-${s.id}`}>
-                <p className="s12b__src-id">
-                  {s.id}
-                  <span>{s.publicClass}</span>
-                  <span>{s.official}</span>
-                </p>
-                <p className="s12b__src-title">
-                  {s.url ? (
-                    <a href={s.url} target="_blank" rel="noreferrer noopener">
-                      {s.title}
-                    </a>
-                  ) : (
-                    s.title
-                  )}
-                </p>
-                <p className="s12b__src-meta">
-                  {s.publisher} · {s.pageDate}
-                  {s.fetched ? ` · read ${s.fetched}` : ""}
-                </p>
-                {s.note && <p className="s12b__src-note">{s.note}</p>}
-              </li>
-            ))}
-          </ol>
-        </Disclose>
-
-        <Disclose title="What this page is, and what it is built from">
-          {c.layerB.closing.map((p) => (
-            <p key={p.slice(0, 24)} className="s12b__para">
-              {p}
-            </p>
-          ))}
-          <p className="s12b__para">
-            The recommendation is the research team&rsquo;s, arrived at by reading the
-            approved framework. It is not an engine output.{" "}
-            <Link href={studioHref} className="s12b__link">
-              Run the same context through the Studio
-            </Link>{" "}
-            to see what the framework itself returns — a separate answer, derived
-            rather than authored.
-          </p>
-          <ul className="s12b__list">
-            {c.layerB.provenance.map((p) => (
-              <li key={p.label}>
-                <strong>{p.label}</strong> — {p.value}
-              </li>
-            ))}
-          </ul>
-          <p className="s12b__quiet">{c.layerB.provenanceNote}</p>
-          {/* A pointer, not the record. The drawing specifications and the
-              programme relations are kept off every case page and held in
-              one archive instead, so they can be compared across the
-              eleven rather than read one page at a time. */}
-          <p className="s12b__para">
-            The drawing specifications and the programme relations behind this
-            layout are kept in the{" "}
-            <Link href="/methodology/drawings" className="s12b__link">
-              drawing and programme archive
-            </Link>
-            , with the other ten cases.
-          </p>
-        </Disclose>
-      </section>
 
       <footer className="s12__foot">
         <span>

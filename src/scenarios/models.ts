@@ -333,7 +333,7 @@ export const MODELS: Model[] = [
     premise:
       "One partnership, read from five different desks. The same real-world situation produces different briefs depending on who is asking, and the framework returns different answers because the objectives genuinely differ — not because the method is unstable.",
     realWorld:
-      "The Nike × Formula 1 partnership is real. The Research Core holds no Formula 1 records, so every scenario in this model rests on separately sourced client intelligence rather than on Atlas evidence.",
+      "The Nike × Formula 1 partnership is real. The clients and the commissions are hypothetical.",
     atlasBrands: [],
     atlasEvent: null,
     personas: [
@@ -392,7 +392,7 @@ export const MODELS: Model[] = [
     premise:
       "One race week, one question, one objective — and three brands whose answers differ because their access to the event does. Nike ACG has no partner relationship and no venue; Arc'teryx has a store it already controls; HOKA is the title partner. What stays the same is held still on purpose, so what changes can be traced to what changed.",
     realWorld:
-      "UTMB Mont-Blanc is a real event with real editions, and the Atlas holds researched records of branded spaces built around them. Those records are research; the commissions in this model are not.",
+      "UTMB Mont-Blanc is a real event with real editions, and the Atlas holds researched records of branded spaces built around them. The commissions are hypothetical.",
     atlasBrands: [
       { slug: "nike-running-acg", label: "Nike ACG" },
       { slug: "arcteryx", label: "Arc'teryx" },

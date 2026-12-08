@@ -1,4 +1,5 @@
 import type { BrandLanguage } from "@/design/brand-language";
+import { poseAt, poseByIndex, type Pose } from "@/design/people";
 import { baseOf, formOf, heightOf, toneOf, type Element, type Form, type Scene } from "@/design/scene";
 
 /* ===========================================================================
@@ -253,6 +254,47 @@ export function bandFor(e: Element): Band {
   return BANDS.find((b) => top <= b.max) ?? BANDS[BANDS.length - 1];
 }
 
+/* ---- What the people in a drawing are doing -------------------------------
+   The entourage is not decoration and it is not only scale: a figure
+   sitting at a bench says the bench is for sitting at. So the pose is
+   read off the nearest element — its height band and its form — rather
+   than chosen per drawing. The drawing therefore cannot show somebody
+   sitting at a counter it drew at standing height, which is the same
+   discipline the schedule and the lighting already follow.
+
+   "Nearest" is measured to the element's own footprint rather than to its
+   centre, because a person standing at the end of a four-unit bench is at
+   the bench. Past `REACH` from everything, nobody is attending to
+   anything and the figure walks. */
+
+const REACH = 1.4;
+
+function distanceTo(e: Element, [x, y]: readonly [number, number]): number {
+  const dx = Math.max(e.at[0] - x, 0, x - (e.at[0] + e.size[0]));
+  const dy = Math.max(e.at[1] - y, 0, y - (e.at[1] + e.size[1]));
+  return Math.hypot(dx, dy);
+}
+
+/** The pose for a person standing at this point in this scene. */
+export function poseForPoint(
+  scene: Scene,
+  at: readonly [number, number],
+  i = 0,
+): Pose {
+  let best: Element | null = null;
+  let bestD = REACH;
+  for (const e of scene.elements) {
+    if (!e.name || toneOf(e) === "ghost") continue;
+    const d = distanceTo(e, at);
+    if (d < bestD) {
+      bestD = d;
+      best = e;
+    }
+  }
+  if (!best) return poseByIndex(i);
+  return poseAt(bandFor(best).id, formOf(best));
+}
+
 /** The furniture schedule for one scene: every named element, what it is,
  *  how tall, what it is made of and what somebody does there. Entirely
  *  derived — there is no second place any of it is written. */
@@ -306,6 +348,11 @@ export interface LightCondition {
   label: string;
   what: string;
   why: string;
+  /** A concise intended level. No illuminance has been measured anywhere in
+   *  this project, so anything numeric here is a PROPOSED target and the
+   *  page prints it as one. Where no number is meaningful — the venue's own
+   *  light is whatever it is — the target is relative. */
+  target: string;
 }
 
 export const LIGHT: LightCondition[] = [
@@ -315,6 +362,7 @@ export const LIGHT: LightCondition[] = [
     what: "The venue's own light, unchanged. Nothing is added, nothing is switched off.",
     why:
       "It is the host's room and their lighting is part of their brand, not a background to ours. It also means the installation works on the first morning, in whatever light the venue happens to have, rather than depending on a rig somebody has to commission.",
+    target: "Venue level, as found. No target set.",
   },
   {
     id: "task",
@@ -323,6 +371,7 @@ export const LIGHT: LightCondition[] = [
       "Low-level task light on the surfaces a visitor handles something at — counter and table height, aimed down, never across.",
     why:
       "The one thing venue lighting reliably fails to do is light a small object in somebody's hands without putting a reflection across it. Aimed down and kept under eye height, it lights the work and never the person looking at it.",
+    target: "Proposed 300–500 lux at the handled surface.",
   },
   {
     id: "internal",
@@ -331,6 +380,7 @@ export const LIGHT: LightCondition[] = [
       "The element the concept turns on is lit internally, so it is the brightest thing in the room without a spotlight pointing at it.",
     why:
       "A spotlight announces that something is important; an object that glows is simply the thing your eye goes to. It is also the only way to light a translucent cast block, which is lit through rather than onto.",
+    target: "Proposed two to three times the surrounding surface brightness.",
   },
 ];
 

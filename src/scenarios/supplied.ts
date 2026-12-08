@@ -79,7 +79,7 @@ export const SUPPLIED: Record<string, Slot> = {
        and the caption carries the distinction. */
     kind: "documentary",
     credit:
-      "Nike × Formula 1 announcement artwork, 19 November 2026 — the brands' own render, not a photograph of a car that races",
+      "Nike × Formula 1 announcement artwork, 19 November 2026 — the brands' own render.",
     sourceUrl:
       "https://about.nike.com/newsroom/releases/nike-and-formula-1-join-forces-in-long-term-global-partnership",
   },
@@ -95,7 +95,7 @@ export const SUPPLIED: Record<string, Slot> = {
        event hero on this site. */
     kind: "documentary",
     credit:
-      "UTMB Mont-Blanc 2025, Chamonix — an earlier edition than the race week this model is about. Publisher not established.",
+      "UTMB Mont-Blanc 2025, Chamonix — an earlier edition. Publisher not established.",
     sourceUrl: "https://montblanc.utmb.world/",
   },
 

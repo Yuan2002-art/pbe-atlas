@@ -26,7 +26,7 @@
 export const SPATIAL_SCALE = {
   label: "The scale we design at",
   statement:
-    "TLR designs the branded experience inside a venue that already exists. What is proposed is the installation, the display system, the interaction points, the furniture, the sequence between them, and the materials and light they are made of — not the building they stand in.",
+    "TLR designs the branded experience inside a venue that already exists. What is proposed is the installation, the display system, the interaction points, the furniture, the sequence between them, and the materials and light they are made of.",
   designs: [
     "Installations and display systems",
     "Interaction points and the surfaces a visitor touches",

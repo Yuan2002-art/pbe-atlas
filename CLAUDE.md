@@ -335,7 +335,7 @@ already and is drawn **ghost** in every view — that one mark carries the whole
 correction, and a proposal that needs a solid venue is a proposal that has
 drifted.
 
-Two things enforce it rather than merely stating it:
+Three things enforce it rather than merely stating it:
 
 - **`Figure` takes a height in scene units**, defaulting to 1.7. The first
   version drew every figure at a fixed 13px whatever the drawing, so a person
@@ -349,6 +349,21 @@ Two things enforce it rather than merely stating it:
   Every option is drawn both ways, and the drawing test is in `scale.ts` —
   the people are taller than the proposal, or it is clearly furniture beside
   them.
+- **The people are an entourage, not stick figures.** `design/people.ts` holds
+  ten poses as pure geometry in a unit box (ground at y=0, standing crown at
+  y=-1) and `design/Entourage.tsx` holds the one component that draws one:
+  minimal black silhouette, small head, slender limbs, no face. The owner
+  replaced the circular-head stick figures in December 2026, naming the SANAA
+  entourage as the direction. Two things in it are load-bearing. **A pose
+  carries its own `crown`** — a seated figure is 0.796 of a standing one, a
+  crouching one 0.62 — because the first version seated a person at the same
+  height as the person beside them, which is precisely the scale failure
+  `scale.ts` exists to prevent. And **limb stroke has a pixel floor**
+  (`LIMB_MIN_PX`), because stroke-width is in the local coordinate system and
+  a figure drawn 50px tall rendered its legs at 0.8px — a head and a coat
+  standing on nothing. Poses are never chosen per drawing: `poseForPoint` in
+  `materials.ts` reads what a person is standing at and gives them the pose
+  that thing is for.
 
 Four tones carry the whole legend, the same four everywhere: carbon is fixed,
 outlined is movable, Signal Green is the element the concept turns on, dashed
@@ -361,9 +376,18 @@ Three rules the layer exists to keep:
 
 1. **A matrix states adjacency; a drawing never states a dimension.** The
    organisation diagram has no boundary, no footprint and no scale — zones are
-   circles and what is drawn between them is the relationship. Every drawing
-   carries its conceptual stamp *inside the viewBox*, because a caption can be
-   cropped out of a screenshot and a line in the picture cannot.
+   circles and what is drawn between them is the relationship.
+
+   **The in-viewBox conceptual stamp is gone, by owner instruction.** Every
+   drawing used to carry its own stamp inside the picture, on the argument
+   that a caption can be cropped out of a screenshot and a line in the picture
+   cannot. The owner struck those stamps on the December 2026 editorial review
+   — the figure title above each drawing already says *Conceptual plan* /
+   *Conceptual axonometric* / *Conceptual view from standing height*, and a
+   second copy in the corner of every drawing on every case read as the site
+   arguing with itself. `PLAN_STAMP`, `AXON_STAMP` and `EYE_STAMP` still exist
+   in `scene.ts` and `SceneEye.tsx`; nothing renders them. The caption is now
+   the one statement. Do not reinstate them without asking.
 2. **Options house the approved journey; they do not rewrite it.** The three
    HOKA installations import `S02_3.journey.nodes` and differ only in where
    each approved step happens. That is what makes them comparable and what
@@ -433,6 +457,56 @@ expression comparison, **no reserved rows**) and `/scenarios/model-03`
 (**three developed proposals** with each one's access-route position).
 Every value on all three is read from the portfolio export, so a landing
 page cannot drift from the case page it links to.
+
+### The December 2026 editorial reduction
+
+The owner's ruling, with annotated screenshots: the public site was *"too
+long, too repetitive, and unnecessarily defensive"*. What came off the pages,
+and what to know before putting any of it back:
+
+- **Layer B is off every case page.** The whole "Explore research, programme
+  & methodology" group — B1 evidence, B2 assumptions, B3 reasoning, B4
+  alternatives, B5 access, B6 evaluation, the source appendix and "What this
+  page is, and what it is built from" — no longer renders. The records are
+  untouched: `c.layerB` is still built, `Block` is still exported, and
+  `/methodology/drawings` still renders blocks from it. **Do not replace it
+  with another accordion, summary or expandable panel.** That was the
+  instruction in as many words.
+- **Strategy → Space is the three inputs only.** Steps 01–06 and the closing
+  "the chain runs one way" paragraph are gone from `StrategyToSpace.tsx`; the
+  move, the methods, the behaviour, the journey, the principles and the
+  exploration link all still render in their own sections.
+- **The materials specification is a specification.** `SpatialSpec.tsx`
+  prints material language, palette, furniture schedule, lighting and
+  atmosphere, and no longer prints a justification per row. `Material.why`,
+  `LightCondition.why`, `Band.use`, `BrandLanguage.argument`, every
+  `override.why` and `SPEC_BASIS` are all still in the data files, where the
+  reasoning belongs; nothing renders them. `LightCondition.target` was added
+  for the owner's lighting-level requirement — **anything numeric in it is a
+  proposed target and the page prints it as "Proposed"**, because no
+  illuminance has been measured anywhere in this project.
+- **The offered / enabled / intended ladder is off the case page**, because
+  two rungs resolved to the same approved sentence on most of the eleven and
+  the third repeated the Intended outcome section above it. `LADDER` is still
+  in `company/terms.ts`.
+- **Project notes, "What is real here", "Five desks, five spatial
+  principles", the second-reading divider and the per-case hypothetical
+  paragraph are gone.** The proposal status is now **one fixed line on all
+  eleven** — *Hypothetical project — a TLR proposal, not a commissioned or
+  built work* — rather than each handoff's own paragraph. `c.disclosure.text`
+  still carries the approved wording.
+- **Model 01 shows five axonometrics in one row**, numbered 01–05, replacing
+  the three-plus-two composite. The owner chose the five-column arrangement
+  explicitly; do not go back. The shared scale is carried by
+  `axonExtent()` + the `uniform` prop on `SceneAxon` — five drawings each
+  framed to their own contents would look identical and compare nothing.
+- **`(held constant)` is stripped on the way to a case page** in
+  `portfolio.ts`, not in the data.
+
+The line the reduction does not cross: everything above is a change to what
+the public pages **print**. Nothing was deleted from the research records,
+the handoffs, the framework or the validation data, and `npm run validate`
+still checks all of it.
 
 ### Project state
 

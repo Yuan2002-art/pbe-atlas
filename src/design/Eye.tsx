@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+import type { Pose } from "@/design/people";
+import { Silhouette } from "@/design/Entourage";
+
 /* ===========================================================================
    The eye-level view.
 
@@ -252,66 +255,53 @@ export function Person({
   h = 1.72,
   flip,
   seated,
+  pose,
 }: {
   x: number;
   y: number;
   h?: number;
   flip?: boolean;
+  /** Kept for the callers that already say `seated`; it selects the
+   *  seated pose rather than squashing a standing one. */
   seated?: boolean;
+  pose?: Pose;
 }) {
-  const top = seated ? h * 0.76 : h;
   const [fx, fy] = eye(x, y, 0);
-  const [, hy] = eye(x, y, top);
-  const px = fx;
-  const s = (fy - hy) / 1.76;
-  const f = flip ? -1 : 1;
-  if (s < 3) return null;
-
+  const [, hy] = eye(x, y, h);
+  /* The projected height of a standing person at this point. The pose
+     decides how much of it to use — a seated figure is short because the
+     pose is short, not because the caller passed a smaller number. */
+  const tall = fy - hy;
+  if (tall < 5) return null;
   return (
-    <g className="ax__fig" transform={`translate(${px} ${r(fy)})`}>
-      <circle cx={0} cy={r(-s * 1.55)} r={r(s * 0.21)} />
-      <path
-        d={
-          seated
-            ? `M0 ${r(-s * 1.34)} L0 ${r(-s * 0.72)} M0 ${r(-s * 1.1)} L${r(
-                f * s * 0.42,
-              )} ${r(-s * 0.9)} M0 ${r(-s * 0.72)} L${r(f * s * 0.5)} ${r(
-                -s * 0.72,
-              )} L${r(f * s * 0.5)} 0`
-            : `M0 ${r(-s * 1.34)} L0 ${r(-s * 0.62)} M0 ${r(-s * 1.12)} L${r(
-                f * s * 0.4,
-              )} ${r(-s * 0.84)} M0 ${r(-s * 0.62)} L${r(-s * 0.26)} 0 M0 ${r(
-                -s * 0.62,
-              )} L${r(s * 0.3)} 0`
-        }
-      />
-    </g>
+    <Silhouette
+      x={fx}
+      y={r(fy)}
+      h={tall}
+      pose={pose ?? (seated ? "sit" : "stand")}
+      flip={flip}
+    />
   );
 }
 
-/** A seated-height wheelchair user, drawn the same way a standing figure is.
- *  Present in the drawing because every surface in these proposals has to
- *  be reachable from this height, and a reach that is only claimed in a
+/** A wheelchair user, drawn the same way everybody else is. Present in
+ *  the drawing because every surface in these proposals has to be
+ *  reachable from this height, and a reach that is only claimed in a
  *  caption is a reach nobody checked. */
 export function Seated({ x, y, flip }: { x: number; y: number; flip?: boolean }) {
   const [fx, fy] = eye(x, y, 0);
-  const [, hy] = eye(x, y, 1.3);
-  const s = (fy - hy) / 1.4;
+  const [, hy] = eye(x, y, 1.72);
+  const tall = fy - hy;
   const f = flip ? -1 : 1;
-  if (s < 3) return null;
+  if (tall < 5) return null;
   return (
-    <g className="ax__fig" transform={`translate(${fx} ${r(fy)})`}>
-      <circle cx={0} cy={r(-s * 1.2)} r={r(s * 0.18)} />
-      <path
-        d={`M0 ${r(-s * 1.02)} L0 ${r(-s * 0.55)} M0 ${r(-s * 0.86)} L${r(
-          f * s * 0.42,
-        )} ${r(-s * 0.72)} M0 ${r(-s * 0.55)} L${r(f * s * 0.46)} ${r(-s * 0.55)}`}
-      />
+    <g>
+      <Silhouette x={fx} y={r(fy)} h={tall} pose="wheel" flip={flip} />
       <circle
         className="ey__wheel"
-        cx={r(f * s * 0.12)}
-        cy={r(-s * 0.26)}
-        r={r(s * 0.26)}
+        cx={r(fx + f * tall * 0.055)}
+        cy={r(fy - tall * 0.145)}
+        r={r(tall * 0.145)}
       />
     </g>
   );

@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+import { poseForPoint } from "@/design/materials";
+import type { Pose } from "@/design/people";
+import { Silhouette } from "@/design/Entourage";
 import {
   cameraFor,
   depthOf,
@@ -56,7 +59,7 @@ export const EYE_STAMP =
 export function SceneEye({
   scene,
   compact,
-  label = EYE_STAMP,
+  label = null,
   className,
 }: {
   scene: Scene;
@@ -88,7 +91,15 @@ export function SceneEye({
     })),
     ...people.map((p, i) => ({
       depth: depthOf(cam, p),
-      node: <Person key={`p${i}`} at={p} cam={cam} flip={i % 2 === 1} />,
+      node: (
+        <Person
+          key={`p${i}`}
+          at={p}
+          cam={cam}
+          flip={i % 2 === 1}
+          pose={poseForPoint(scene, p, i)}
+        />
+      ),
     })),
   ].sort((a, b) => b.depth - a.depth);
 
@@ -504,26 +515,24 @@ function CageView({
    they stand. That is what makes the view readable as a room, and it is
    what makes `scale.ts`'s drawing test checkable by eye. */
 
-function Person({ at, cam, flip }: { at: Pt2; cam: Camera; flip?: boolean }) {
+function Person({
+  at,
+  cam,
+  flip,
+  pose = "stand",
+}: {
+  at: Pt2;
+  cam: Camera;
+  flip?: boolean;
+  pose?: Pose;
+}) {
   const project = projector(cam);
   const [fx, fy] = project([at[0], at[1], 0]);
   const [, hy] = project([at[0], at[1], 1.72]);
-  const s = (fy - hy) / 1.76;
-  if (s < 4) return null;
-  const f = flip ? -1 : 1;
+  const tall = fy - hy;
+  if (tall < 7) return null;
   const r = (n: number) => Math.round(n * 100) / 100;
-  return (
-    <g className="ax__fig" transform={`translate(${fx} ${r(fy)})`}>
-      <circle cx={0} cy={r(-s * 1.55)} r={r(s * 0.21)} />
-      <path
-        d={`M0 ${r(-s * 1.34)} L0 ${r(-s * 0.62)} M0 ${r(-s * 1.12)} L${r(
-          f * s * 0.4,
-        )} ${r(-s * 0.84)} M0 ${r(-s * 0.62)} L${r(-s * 0.26)} 0 M0 ${r(-s * 0.62)} L${r(
-          s * 0.3,
-        )} 0`}
-      />
-    </g>
-  );
+  return <Silhouette x={fx} y={r(fy)} h={tall} pose={pose} flip={flip} />;
 }
 
 /* ---- Framing -------------------------------------------------------------- */

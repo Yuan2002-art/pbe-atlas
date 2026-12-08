@@ -1,7 +1,8 @@
 import { Axon, Edge, Figure, Panel, Plate, Shape, Slab } from "@/design/Axon";
+import { bandFor, poseForPoint } from "@/design/materials";
+import { poseAt } from "@/design/people";
 import { iso, K, ribbon, type P3 } from "@/design/projection";
 import {
-  AXON_STAMP,
   anchorOf,
   backToFront,
   keyOf,
@@ -45,15 +46,21 @@ export function SceneAxon({
   scene,
   className,
   compact,
-  label = AXON_STAMP,
+  label = null,
+  uniform,
 }: {
   scene: Scene;
   className?: string;
   /** A thumbnail: no leader labels, so a card-sized drawing is a shape. */
   compact?: boolean;
   label?: string | null;
+  /** A shared viewBox size, from `axonExtent` across several scenes. Each
+   *  drawing is then centred inside the same box, so five drawings side by
+   *  side are at ONE scale and a big arrangement looks big. Without it every
+   *  drawing is framed to its own contents and the five are incomparable. */
+  uniform?: { w: number; h: number };
 }) {
-  const view = frameFor(scene, compact);
+  const view = frameFor(scene, compact, uniform);
 
   return (
     <Axon view={view} label={label} className={compact ? "ax--thumb" : undefined}>
@@ -74,8 +81,15 @@ export function SceneAxon({
         <ElementSolid key={`${e.name}-${i}`} el={e} />
       ))}
 
+      {/* The people are doing what the thing they are standing at is
+          for — see `poseForPoint`. Nothing is chosen per drawing. */}
       {scene.people.map((p, i) => (
-        <Figure key={`p${i}`} at={[p[0], p[1], 0]} flip={i % 2 === 1} />
+        <Figure
+          key={`p${i}`}
+          at={[p[0], p[1], 0]}
+          flip={i % 2 === 1}
+          pose={poseForPoint(scene, p, i)}
+        />
       ))}
 
       {!compact &&
@@ -124,7 +138,16 @@ function AxonNumber({ n, el, at }: { n: number; el: Element; at: readonly [numbe
    is eleven numbers to keep in step with eleven scenes, and they would not
    stay in step. */
 
-function frameFor(scene: Scene, compact?: boolean): string {
+/** The box one scene needs, before any sharing. Exported so a page can take
+ *  the largest across a set and hand it back as `uniform`. */
+export function axonExtent(scene: Scene, compact?: boolean): { w: number; h: number } {
+  const b = boundsFor(scene);
+  const mx = compact ? 16 : 28;
+  const my = compact ? 16 : 30;
+  return { w: b.w + mx * 2, h: b.h + my * 2 + 16 };
+}
+
+function boundsFor(scene: Scene) {
   const pts: P3[] = [];
   for (const r of scene.rooms) {
     const [x, y] = r.at;
@@ -135,15 +158,25 @@ function frameFor(scene: Scene, compact?: boolean): string {
   for (const p of scene.people) pts.push([p[0], p[1], 0], [p[0], p[1], 1.8]);
   if (pts.length === 0) pts.push([0, 0, 0], [1, 1, 1]);
 
-  const b = isoBounds(pts);
+  return isoBounds(pts);
+}
+
+function frameFor(
+  scene: Scene,
+  compact?: boolean,
+  uniform?: { w: number; h: number },
+): string {
+  const b = boundsFor(scene);
   const mx = compact ? 16 : 28;
   const my = compact ? 16 : 30;
-  return [
-    Math.round(b.x - mx),
-    Math.round(b.y - my),
-    Math.round(b.w + mx * 2),
-    Math.round(b.h + my * 2 + 16),
-  ].join(" ");
+  const w = uniform ? uniform.w : b.w + mx * 2;
+  const h = uniform ? uniform.h : b.h + my * 2 + 16;
+  /* Centred in the shared box rather than padded from one corner, so a
+     small arrangement sits in the middle of its column instead of drifting
+     to the top left of it. */
+  const x = b.x + b.w / 2 - w / 2;
+  const y = b.y + b.h / 2 - h / 2;
+  return [Math.round(x), Math.round(y), Math.round(w), Math.round(h)].join(" ");
 }
 
 /* ---- The existing room ----------------------------------------------------
@@ -300,7 +333,10 @@ export function Vignette({ scene, node }: { scene: Scene; node: string }) {
       {backToFront(shown).map((e, i) => (
         <ElementSolid key={i} el={e} />
       ))}
-      <Figure at={person} flip />
+      {/* Doing what the element this step happens at is for. The
+          vignette's whole subject is the step, so a figure standing idle
+          beside it would be the one thing in the picture saying nothing. */}
+      <Figure at={person} flip pose={poseAt(bandFor(focus[0]).id, formOf(focus[0]))} />
     </svg>
   );
 }

@@ -1,5 +1,4 @@
 import {
-  PLAN_STAMP,
   backToFront,
   centreOf,
   clusterPieces,
@@ -29,8 +28,16 @@ import {
 
    A measured drawing. There is no dimension string, no grid, no north
    point and no door swing, because every one of those is a claim about a
-   venue nobody has surveyed. The room is a dashed outline marked as an
-   indicative extent and the stamp inside the viewBox says the rest.
+   venue nobody has surveyed. The room is a dashed outline, and the
+   figure's own caption outside the drawing says it is conceptual.
+
+   THE STAMP INSIDE THE VIEWBOX IS GONE, and that reverses a rule this
+   project wrote down. It said a caption can be cropped out of a
+   screenshot and a line in the picture cannot. True — and in a proposal
+   whose every figure caption already reads "Conceptual plan", it meant
+   the word conceptual appeared twice on one drawing and four times on
+   one screen. The owner struck them in review (December 2026). The
+   caption is the one statement that remains.
 
    THE PEOPLE ARE THE SCALE. Same rule as the axonometric: a plan with no
    figures in it is a plan of anything at any size.
@@ -96,9 +103,6 @@ export function Plan({
           <PlanNumber key={`n${k.n}`} n={k.n} el={k.el} at={marks[i]} />
         ))}
 
-      <text className="pl__stamp" x={vx + 8} y={vy + vh - 10}>
-        {PLAN_STAMP}
-      </text>
     </svg>
   );
 }

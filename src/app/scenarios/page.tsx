@@ -92,28 +92,15 @@ export default function Scenarios() {
           Written down because the first round of design exploration
           produced buildings, and the reason it produced buildings is that
           nobody had said what size a TLR proposal is. */}
+      {/* The statement, and nothing else. The designs / does-not columns and
+          the drawing-test callout under them were struck on the owner's
+          December 2026 editorial review: three ways of saying one thing,
+          at the top of the page, before any work. `SPATIAL_SCALE` still
+          holds all of it — the drawing test is what `scale.ts` exists to
+          hold the design to, and it is not a thing to read. */}
       <section className="tlr-shell sc-scale">
         <p className="sc-scale__label">{SPATIAL_SCALE.label}</p>
         <p className="sc-scale__statement">{SPATIAL_SCALE.statement}</p>
-        <div className="sc-scale__cols">
-          <div>
-            <p className="sc-scale__h">What a proposal designs</p>
-            <ul className="sc-scale__list sc-scale__list--yes">
-              {SPATIAL_SCALE.designs.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="sc-scale__h">What it does not</p>
-            <ul className="sc-scale__list sc-scale__list--no">
-              {SPATIAL_SCALE.doesNot.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <p className="sc-scale__test">{SPATIAL_SCALE.drawingTest}</p>
       </section>
 
       {MODELS.map((model, i) => {
@@ -320,11 +307,7 @@ export default function Scenarios() {
 
                 <p className="sc-footing__evidence">
                   {totalEvidence === 0 ? (
-                    <>
-                      <strong>No records in the Research Atlas.</strong> This model rests
-                      on separately sourced client intelligence, held apart from the
-                      frozen Research Core.
-                    </>
+                    <strong>No records in the Research Atlas.</strong>
                   ) : (
                     <>
                       {model.atlasEvent && (

@@ -272,7 +272,7 @@ export const M03 = {
     /* The handoff answers the question this field was reserved for: all
        three cases state the same objective, held constant on purpose. That
        is the model's finding, not an assumption. */
-    value: "Technical Credibility — held constant across all three opportunities." as string | null,
+    value: "Technical Credibility" as string | null,
     needs: "",
   },
   realWorld:

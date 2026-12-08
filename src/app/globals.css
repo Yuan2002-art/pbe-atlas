@@ -13276,6 +13276,12 @@ body {
 
   .xt__link { color: var(--signal-deep); text-decoration: underline; }
 
+  .xt__more {
+    margin: 0.5rem 0 0;
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.05em;
+  }
+
   .xt__row {
     list-style: none;
     margin: 0.8rem 0 0;
@@ -14727,14 +14733,6 @@ body {
      thing this section must not become is a dense technical table a
      client skips. The swatches carry the only drawn marks in it. */
 
-  .spec__lede {
-    max-width: 62ch;
-    margin: 0.4rem 0 0;
-    font-family: var(--font-sans), sans-serif;
-    font-size: var(--t-body);
-    line-height: var(--lh-read);
-    color: var(--graphite);
-  }
 
   .spec__h {
     margin: 2.2rem 0 0.9rem;
@@ -14776,13 +14774,6 @@ body {
     color: var(--ink);
   }
 
-  .spec__mat-is {
-    margin: 0.2rem 0 0;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
-    color: var(--ink);
-  }
 
   .spec__mat-finish {
     margin: 0.15rem 0 0;
@@ -14792,13 +14783,6 @@ body {
     color: var(--graphite);
   }
 
-  .spec__mat-why {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
-    color: var(--graphite);
-  }
 
   /* ---- The swatches ----------------------------------------------------
      Drawn, never photographed. A photograph of birch ply is a promise
@@ -14839,40 +14823,12 @@ body {
      Explained once above the table. Printed per row, one band's sentence
      appeared six times on a single case. */
 
-  .spec__bands {
-    display: grid;
-    gap: 0.5rem 1.6rem;
-    margin: 0 0 1.3rem;
-    padding: 0;
-    list-style: none;
-    grid-template-columns: 1fr;
-  }
 
   @media (min-width: 52rem) {
-    .spec__bands { grid-template-columns: 1fr 1fr; }
   }
 
-  .spec__bands > li {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 0.75rem;
-    align-items: baseline;
-  }
 
-  .spec__band-label {
-    font-family: var(--font-mono), monospace;
-    font-size: var(--t-caption);
-    letter-spacing: var(--tr-label);
-    text-transform: uppercase;
-    color: var(--ink);
-  }
 
-  .spec__band-use {
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-tight);
-    color: var(--graphite);
-  }
 
   /* ---- The schedule ----------------------------------------------------- */
 
@@ -14933,7 +14889,6 @@ body {
     color: var(--graphite);
   }
 
-  .spec__use { color: var(--graphite); }
 
   .spec__row--on td { background: color-mix(in srgb, var(--signal) 14%, transparent); }
   .spec__row--on .spec__piece span { color: var(--signal-deep); }
@@ -14949,19 +14904,10 @@ body {
   }
 
   .spec__light > li {
-    display: grid;
-    grid-template-columns: 2.4rem 1fr;
-    gap: 0.9rem;
     padding-top: 0.9rem;
     border-top: 1px solid var(--rule);
   }
 
-  .spec__light-n {
-    font-family: var(--font-mono), monospace;
-    font-size: var(--t-caption);
-    letter-spacing: var(--tr-label);
-    color: var(--graphite);
-  }
 
   .spec__light-label {
     margin: 0;
@@ -14982,14 +14928,6 @@ body {
     color: var(--ink);
   }
 
-  .spec__light-why {
-    margin: 0.4rem 0 0;
-    max-width: 62ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
-    color: var(--graphite);
-  }
 
   .spec__light-on {
     margin: 0.5rem 0 0;
@@ -15004,26 +14942,7 @@ body {
     color: var(--ink);
   }
 
-  .spec__note {
-    margin: 0.8rem 0 0;
-    max-width: 62ch;
-    font-family: var(--font-mono), monospace;
-    font-size: var(--t-caption);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--tr-label);
-    color: var(--graphite);
-  }
 
-  .spec__basis {
-    margin: 2rem 0 0;
-    padding-top: 0.9rem;
-    border-top: 2px solid var(--ink);
-    max-width: 72ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
-    color: var(--graphite);
-  }
 
   /* ---- The brand's material language ------------------------------------
      Sits above the palette and is drawn as a block rather than as more
@@ -15032,114 +14951,73 @@ body {
      practice. The Signal Green rule down its left edge is the same mark
      the site uses everywhere for "this is the thing that turns". */
 
-  .lang {
-    margin: 1.6rem 0 0;
-    padding: 1.3rem 0 1.3rem 1.3rem;
-    border-left: 3px solid var(--signal);
-    background: var(--paper-raised);
-    border-radius: 0 10px 10px 0;
+
+
+
+
+
+  @media (min-width: 52rem) {
   }
 
-  .lang__who {
-    margin: 0;
-    font-family: var(--font-mono), monospace;
-    font-size: var(--t-caption);
-    letter-spacing: var(--tr-label);
-    text-transform: uppercase;
-    color: var(--graphite);
-  }
 
-  .lang__headline {
-    margin: 0.45rem 0 0;
-    max-width: 30ch;
+
+
+
+
+
+
+
+
+  /* ---- The specification's own furniture -------------------------------
+     Four kept statements and nothing else: the material language in one
+     line, the posture line, a proposed lighting target, the atmosphere.
+     Everything that used to argue for them is in the data files. */
+
+  .spec__lang {
+    margin: 1.2rem 0 0;
+    max-width: 44ch;
     font-family: var(--font-display), sans-serif;
     font-size: var(--t-h3);
     font-weight: 500;
     line-height: var(--lh-title);
     letter-spacing: var(--tr-title);
     color: var(--ink);
+    border-left: 3px solid var(--signal);
+    padding-left: 1.1rem;
   }
 
-  .lang__argument {
-    margin: 0.7rem 2rem 0 0;
-    max-width: 66ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body);
-    line-height: var(--lh-read);
-    color: var(--ink);
-  }
-
-  .lang__grid {
-    display: grid;
-    gap: 1.1rem 2rem;
-    margin: 1.4rem 1.3rem 0 0;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--rule);
-    grid-template-columns: 1fr;
-  }
-
-  @media (min-width: 52rem) {
-    .lang__grid { grid-template-columns: 1fr 1fr; }
-  }
-
-  .lang__k {
-    margin: 0;
+  .spec__lang-k {
+    display: block;
+    margin-bottom: 0.35rem;
     font-family: var(--font-mono), monospace;
     font-size: var(--t-caption);
-    letter-spacing: var(--tr-label);
-    text-transform: uppercase;
-    color: var(--graphite);
-  }
-
-  .lang__v {
-    margin: 0.3rem 0 0;
-    font-family: var(--font-display), sans-serif;
-    font-size: var(--t-body);
-    font-weight: 500;
-    line-height: var(--lh-title);
-    letter-spacing: var(--tr-title);
-    color: var(--ink);
-  }
-
-  .lang__v--plain {
-    font-family: var(--font-reading), serif;
     font-weight: 400;
-    letter-spacing: 0;
-    line-height: var(--lh-read);
-  }
-
-  .lang__why {
-    display: block;
-    margin: 0.35rem 0 0;
-    max-width: 48ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
     color: var(--graphite);
   }
 
-  .lang__ovr {
-    margin: 0.3rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 0.7rem;
+  .spec__one {
+    margin: -0.4rem 0 1rem;
+    max-width: 62ch;
+    font-family: var(--font-reading), serif;
+    font-size: var(--t-body-sm);
+    line-height: var(--lh-read);
+    color: var(--ink);
   }
 
-  .lang__form {
-    display: inline-block;
-    padding: 0.1rem 0.45rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: 3px;
+  .spec__one--quiet { color: var(--graphite); margin-top: 0.8rem; }
+
+  .spec__light-target {
+    margin: 0.35rem 0 0;
     font-family: var(--font-mono), monospace;
     font-size: var(--t-caption);
     letter-spacing: var(--tr-label);
-    color: var(--ink);
-    background: var(--paper-sunk);
+    color: var(--signal-deep);
   }
 
-  .lang__atmos {
-    margin: 1.3rem 1.3rem 0 0;
+  .spec__atmos {
+    margin: 2rem 0 0;
     max-width: 66ch;
     font-family: var(--font-reading), serif;
     font-size: var(--t-body);
@@ -15147,21 +15025,12 @@ body {
     color: var(--ink);
   }
 
-  .lang__atmos span {
+  .spec__atmos span {
     display: block;
     font-family: var(--font-mono), monospace;
     font-size: var(--t-caption);
     letter-spacing: var(--tr-label);
     text-transform: uppercase;
-    color: var(--graphite);
-  }
-
-  .lang__basis {
-    margin: 1.1rem 1.3rem 0 0;
-    max-width: 72ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
     color: var(--graphite);
   }
 
@@ -15183,14 +15052,6 @@ body {
     white-space: nowrap;
   }
 
-  .spec__sub {
-    margin: -0.5rem 0 1rem;
-    max-width: 62ch;
-    font-family: var(--font-reading), serif;
-    font-size: var(--t-body-sm);
-    line-height: var(--lh-read);
-    color: var(--graphite);
-  }
 
   /* ---- Axonometric ---------------------------------------------------- */
 
@@ -15269,6 +15130,38 @@ body {
     stroke: var(--ink);
     stroke-width: 2.1;
     stroke-linecap: round;
+  }
+
+  /* --- the entourage -------------------------------------------------
+     Three parts, one tone. The head and the torso are solid; the limbs
+     are stroked thin, at a width the component sets in the figure's own
+     units so it stays proportional at any size. Nothing here sets a
+     width or a size: `Entourage.tsx` does, because the width has to be in
+     the same units as the geometry.
+
+     `paint-order: stroke fill` is doing real work. The limbs are drawn
+     first and the body over them, but a round line cap at the shoulder
+     still pokes a stub out past the coat; painting the stroke under its
+     own fill hides it. */
+  .ppl__body {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .ppl__limb {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    paint-order: stroke fill;
+  }
+
+  /* What a figure is holding — a sheet, a product. Outlined rather than
+     solid so it does not read as part of the body. */
+  .ppl__hold {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-linejoin: round;
   }
 
   .ax__lead {
@@ -17960,13 +17853,77 @@ body {
     border: 1px solid rgba(23, 23, 22, 0.14);
     border-radius: 12px;
   }
-  .m01-compare svg { display: block; width: 100%; height: auto; }
-  .m01-compare figcaption {
-    margin: 0.7rem 0 0;
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: rgba(23, 23, 22, 0.62);
-    max-width: 52rem;
+  /* ---- Model 01: the five spatial explorations, one row ----------------
+     The owner selected the five-column row in December 2026, over the
+     three-plus-two composite that was here. Five isometrics in a row need
+     more width than the 64rem reading shell, so the row breaks out of it
+     — and it breaks out with `width` and a negative margin rather than
+     with a transform, because a transform would take the row out of flow
+     and the section below it would slide underneath.
+
+     THE SHARED SCALE IS CARRIED IN THE SVG, NOT IN THE CSS. Every drawing
+     is handed the same viewBox size (`axonExtent` in the page), so equal
+     CSS columns mean equal drawing scale. Setting a column width here and
+     letting each svg frame itself would look identical and compare
+     nothing. */
+
+  .m01-axons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.4rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64rem) {
+    .m01-axons {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.6rem;
+      width: min(94vw, 90rem);
+      margin-left: calc(50% - min(47vw, 45rem));
+      /* The row escapes the section's own padded band, so it carries the
+         band's colour out with it. Without this the leftmost drawing sits
+         on bare paper and the strip looks like a layout bug rather than a
+         deliberate wide plate. */
+      padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1rem, 3vw, 2rem);
+      background: var(--paper-sunk);
+    }
+  }
+
+  .m01-axons__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .m01-axons__n {
+    font: 600 0.72rem ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    color: var(--signal-deep);
+  }
+
+  .m01-axons__plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-sunk);
+    border-radius: 8px;
+    padding: 0.5rem;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .m01-axons__plate .ax {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .m01-axons__name {
+    font-size: var(--t-caption);
+    line-height: 1.35;
+    color: rgba(23, 23, 22, 0.78);
   }
 
   /* ---- Scene cards on the model landing pages ------------------------- */
@@ -17984,8 +17941,27 @@ body {
     .sc-row--five { grid-template-columns: repeat(5, 1fr); }
   }
 
+  /* ---- ALIGNED, ROW BY ROW ---------------------------------------------
+     The five cards carry titles of one, two and three lines, and the row
+     used to settle wherever each card's own content left it: five plates
+     at five heights, five links at five heights, nothing lining up across
+     the row. The fix is structural rather than cosmetic — the card is a
+     flex column, the plate has a fixed aspect so every drawing sits in a
+     box of the same height, the title reserves two lines whether it needs
+     them or not, and the spatial principle takes the slack so the link
+     pins to the bottom edge on all five.
+
+     A longer title therefore grows INTO its reserved rows rather than
+     pushing everything under it down. That is what keeps the bilingual
+     rendering aligned too: a translation that runs a line longer lands in
+     the same reserved space. */
+
+  .sc { display: flex; }
+
   .sc__link {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     background: var(--paper-raised);
     border: 1px solid rgba(23, 23, 22, 0.14);
     border-radius: 10px;
@@ -17998,14 +17974,17 @@ body {
   .sc__link:hover { border-color: var(--signal-deep); }
 
   .sc__plate {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--paper-sunk);
     border-radius: 6px;
     padding: 0.35rem;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
   }
   .sc__plate .pl,
-  .sc__plate .ax { max-height: 9rem; }
+  .sc__plate .ax { width: 100%; max-height: 100%; }
 
   .sc__plates {
     display: grid;
@@ -18016,6 +17995,7 @@ body {
   .sc__title {
     display: block;
     margin-top: 0.7rem;
+    min-height: calc(2 * 1.25em);
     font-size: var(--t-body);
     font-weight: 650;
     line-height: 1.25;
@@ -18023,12 +18003,14 @@ body {
   .sc__sub {
     display: block;
     margin-top: 0.2rem;
+    min-height: 1.2em;
     font: 500 0.7rem ui-monospace, monospace;
     letter-spacing: 0.04em;
     color: rgba(23, 23, 22, 0.5);
   }
   .sc__principle {
     display: block;
+    flex: 1 0 auto;
     margin-top: 0.4rem;
     font-size: var(--t-caption);
     line-height: 1.4;

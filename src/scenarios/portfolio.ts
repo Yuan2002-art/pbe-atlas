@@ -725,7 +725,13 @@ export function buildCase(e: PortfolioEntry): DevelopedCase {
   /* The objective a client reads. Two cases state their objective with
      their own methodology inside it; `client-language.ts` holds the
      restatement and the approved text is reproduced in Layer B. */
-  const objective = CLIENT_OBJECTIVE[e.stem]?.read ?? cr(plain(sectionOf(e, 2)));
+  /* `(held constant)` is a note to a reader of the model, not part of the
+     objective: it says this objective is the same on the other two
+     opportunities. Printed on a case page it is a parenthesis about an
+     experiment the page is not running. The approved text in the handoff
+     is untouched; it is stripped on the way to the page. */
+  const objective = (CLIENT_OBJECTIVE[e.stem]?.read ?? cr(plain(sectionOf(e, 2))))
+    .replace(/\s*\(held constant\)/gi, "");
   const rec = sectionOf(e, 5);
   const split = splitHeadline(cr(recommendationHead(rec)));
   const recHead = split.head;

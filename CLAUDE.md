@@ -549,6 +549,17 @@ navigation and surface, not content: nothing above was put back.
   `scenarios/model-02/index.ts` — the data is untouched, the page prints less.
   This is the same move as Layer B on a case page, and **it is not to be
   replaced by another accordion.**
+- **One page, one answer to a pointer.** `/scenarios` carries two sets of
+  links: the three Model cards at the top (`.sc-jump__card`) and the eleven
+  scenario entries below them (`.sc-comm__card`). The three filled with
+  `--signal-sunk` on hover and the eleven did not, so the same page answered
+  a pointer two ways. The eleven now use the same token and the same 140ms
+  and keep the heavier border and shadow they already had. Three states are
+  written apart on purpose: hover sits inside `@media (hover: hover)` so a
+  phone does not leave the fill stuck on the last card tapped, `:active` is
+  the press and is the one state that does not lift, and `:focus-visible`
+  looks exactly like hover.
+
 - **`npm run hero-pack` writes the hero-image production pack.** Eleven
   folders, the four priority cases first, each holding the case's plan,
   axonometric and eye-level view as SVG and as a 2048px PNG, plus the slot id,
@@ -595,7 +606,7 @@ still checks all of it.
   five Experience Translation methods lead with plain names and the
   question each asks (The Product · The Person · The Brand · The Setting ·
   The Connection), keeping the `-driven` labels underneath for handoffs;
-  the split masthead is a full-bleed hero on a CC BY-SA Commons
+  the split masthead is a full-bleed hero photograph
   photograph; and `design/references.ts` + `VisualReferences.tsx` draw
   curated reference grids that class every picture as documentary,
   inspiration or conceptual. **Automatic image retrieval is not built** —
@@ -885,17 +896,21 @@ uses; there is deliberately no second copy of the rules.
   principle drawings, and an override there would be a way to replace
   approved content with a photograph.
 
-  **The eleven scenario heroes are installed, and two of them are stand-ins.**
-  Nine are architectural concept visualisations of the case's own proposal;
-  `m03-c1-hero` and `m03-c3-hero` are thematic images of the subject rather
-  than of the installation. That distinction is a `provisional: true` flag on
-  the slot, not a hand-typed caption, for exactly the reason the caption is
-  assembled from `kind` — a sentence someone has to remember to write is a
-  sentence someone will forget. `assetLabel()` in `case-types.ts` turns the
-  flag into *"Concept imagery by TLR — a temporary cover, not the proposed
-  installation."* and `npm run validate` refuses `provisional` on anything but
-  a conceptual image. Replacing either file means deleting the flag in the
-  same edit.
+  **All eleven scenario heroes are installed, and all eleven are
+  visualisations of the case's own proposal.** Two were not at first:
+  `m03-c1-hero` and `m03-c3-hero` arrived as thematic images of the subject
+  rather than of the installation, and carried a `provisional: true` flag on
+  the slot which turned the caption into *"Concept imagery by TLR — a
+  temporary cover, not the proposed installation."* The owner replaced both
+  on 10 December 2026 and the flag came off.
+
+  **`provisional` stays, and nothing carries it.** It is a flag rather than a
+  hand-typed caption for exactly the reason the caption is assembled from
+  `kind` — a sentence someone has to remember to write is a sentence someone
+  will forget — and `npm run validate` refuses it on anything but a
+  conceptual image. It is the guard for the next stand-in, which is a
+  question still open: the brand marks rendered into s01-1, s01-3 and s01-5
+  are flagged for the owner and unresolved.
 
   Two things the installation changed around the picture. **A supplied hero
   gets its own frame ratio** — `.s12__hero--photo`, 16:9 on a phone and 2:1 on
@@ -905,6 +920,19 @@ uses; there is deliberately no second copy of the rules.
   "conceptual (labelled) or documentary (licensed) · no event marks" tells
   whoever makes the picture what it has to be, so it prints under a reserved
   frame and never under a picture that has arrived.
+
+  **The welcome frame is a video still, and its rights are not settled.**
+  The homepage masthead was a CC BY-SA Wikimedia photograph of the New York
+  Marathon; on 10 December 2026 the owner replaced it with a frame from a
+  third party's YouTube video of the SATISFY × adidas Circle Pit. The video
+  page states no licence, which means no reuse grant. Three things follow,
+  and none of them is optional: the channel bug stays in the frame rather
+  than being painted out, the credit names the channel and links to the
+  video, and **this does not go to production until the owner has
+  permission.** `MASTHEAD` in `company/imagery.ts` carries the note. The
+  grayscale grade stays for the same reason it was there before — the frame
+  has a stage, a band's LED screen and two brands' kit in it, and none of
+  them is TLR's.
 
   **Pictures must be visible where people browse.** The card carries
   `heroImage` (the first image) and `CaseThumb` draws it in the register, the

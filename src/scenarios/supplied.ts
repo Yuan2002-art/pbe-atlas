@@ -130,14 +130,15 @@ export const SUPPLIED: Record<string, Slot> = {
      says so. Installed at the sizes supplied — 1774×887 and 1672×941,
      both inside the 2000px limit, so nothing was resized.
 
-     NINE ARE VISUALISATIONS OF THE PROPOSAL. TWO ARE NOT, and that is the
-     one distinction this block exists to keep. Wall to Rock and Field
-     Notes came as thematic editorial pictures — a climber on a crag, a
-     walker writing in a notebook — rather than as drawings of the
-     installations those cases propose. They carry `provisional: true`,
-     which changes the printed caption to say they are temporary covers
-     and not the proposed installation. Replacing either with a real
-     visualisation means deleting that one word. */
+     ALL ELEVEN ARE NOW VISUALISATIONS OF THE PROPOSAL. Wall to Rock and
+     Field Notes first arrived as thematic editorial pictures — a climber
+     on a crag, a walker writing in a notebook — rather than as drawings
+     of the installations those cases propose, and carried
+     `provisional: true` so the caption said they were temporary covers.
+     The owner replaced both on 10 December 2026 with visualisations of
+     the actual installations, so the flag came off and they caption like
+     the other nine. `provisional` itself stays in `case-types.ts`: it is
+     the guard for the next stand-in, and nothing carries it today. */
 
   /* -- Model 01 · Nike × Formula 1 -------------------------------------- */
 
@@ -204,12 +205,8 @@ export const SUPPLIED: Record<string, Slot> = {
   "m03-c1-hero": {
     src: "/images/supplied/m03-c1-hero.jpg",
     alt:
-      "A climber in a grey shell bridged between a smooth concrete wall and a rock outcrop, a city skyline and snowy mountains behind.",
+      "An instructor holds a rubber sample out to two climbers across a mobile plywood and steel teaching table, more samples and a climbing shoe laid on its top, a rail of rock specimens and a plywood bouldering wall behind.",
     kind: "conceptual",
-    /* NOT A PICTURE OF THE PROPOSAL. Wall to Rock proposes an indoor
-       educational installation; this is a thematic editorial picture of
-       the idea behind it. Temporary, and captioned as temporary. */
-    provisional: true,
   },
 
   "m03-c2-hero": {
@@ -222,12 +219,8 @@ export const SUPPLIED: Record<string, Slot> = {
   "m03-c3-hero": {
     src: "/images/supplied/m03-c3-hero.jpg",
     alt:
-      "A walker in a green shell sitting on a mossy rock writing in a notebook, a camera and a folded map beside her, a glacial lake and cloud-covered peaks behind.",
+      "A woman pins a drawn card to one of five freestanding mesh panels hung with observation cards and tags; another reads a card at a trestle worktable of filed cards, two more visitors looking on, forest and a granite face beyond the open timber shelter.",
     kind: "conceptual",
-    /* NOT A PICTURE OF THE PROPOSAL — see m03-c1-hero. Field Notes
-       proposes a shared archive installation; this is the subject, not
-       the space. */
-    provisional: true,
   },
 };
 

@@ -112,8 +112,10 @@ export default async function CompanyProfile({
           no transparency. Lose any one of them and a bright frame in a
           replacement photograph takes the headline with it.
 
-          The credit is on the hero, not in a colophon. The licence is
-          CC BY-SA 4.0 and attribution is a condition of it. */}
+          The credit is on the hero, not in a colophon, and it links to
+          the source. The present frame is a still from a third party's
+          video and carries no reuse grant — see the note on MASTHEAD in
+          `company/imagery.ts`. */}
       <header className="mast">
         {hero && (
           <>

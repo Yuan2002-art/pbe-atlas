@@ -8398,14 +8398,40 @@ body {
     border-radius: 10px;
     background: var(--paper-raised);
     text-decoration: none;
-    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    transition: border-color 140ms ease, background 140ms ease,
+      transform 140ms ease, box-shadow 140ms ease;
   }
 
-  .sc-comm__card:hover,
-  .sc-comm__card:focus-visible {
+  /* THE SAME ANSWER AS THE THREE MODEL CARDS AT THE TOP OF THE PAGE.
+     `.sc-jump__card` goes to `--signal-sunk` with an ink border on
+     hover; these eleven had the ink border and the lift but no fill, so
+     the two halves of the same page answered a pointer differently.
+     Same token, same 140ms, and the card keeps its shadow, which is the
+     heavier treatment it already had.
+
+     Three states, deliberately written apart. Hover is behind
+     `(hover: hover)` so a phone does not leave the fill stuck on the
+     last card tapped; `:active` is the press, and it is the one state
+     that does not lift, because a card that rises under a finger reads
+     as the finger having missed. Focus-visible is the keyboard's, and
+     it is the same picture as hover so the page looks the same however
+     it is being driven. */
+  .sc-comm__card:focus-visible,
+  .sc-comm__card:active {
     border-color: var(--ink);
-    transform: translateY(-2px);
+    background: var(--signal-sunk);
     box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+
+  .sc-comm__card:focus-visible { transform: translateY(-2px); }
+
+  @media (hover: hover) {
+    .sc-comm__card:hover {
+      border-color: var(--ink);
+      background: var(--signal-sunk);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 8%, transparent);
+    }
   }
 
   .sc-comm__who {
@@ -16978,11 +17004,17 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 62% 42%;
+    /* THE FOCAL POINT IS THE TWO RUNNERS, a little right of centre and
+       just below the middle of the frame. A wide viewport crops top and
+       bottom only, so Y is what is doing the work here; X matters on a
+       phone, where the box is taller than it is wide and the crop is
+       horizontal instead. */
+    object-position: 52% 48%;
     /* Atmosphere, not subject. The grade also pulls the colour out of the
        several brands visible in the picture, which is the point: none of
-       them is TLR's. */
-    filter: grayscale(100%) contrast(1.06) brightness(0.74);
+       them is TLR's — and this frame has a stage, a band's LED screen and
+       two brands' kit in it. */
+    filter: grayscale(100%) contrast(1.1) brightness(0.88);
   }
 
   .mast__scrim {
@@ -17598,12 +17630,15 @@ body {
 
   @media (max-width: 659px) {
     .mast { min-height: auto; }
-    .mast__bg { object-position: 55% 40%; filter: grayscale(100%) brightness(0.56); }
+    /* A 375px-wide crop of this frame is one runner and two spectators,
+       so the focal point moves to the runners and the picture goes
+       darker still: the type matters more than the atmosphere here. */
+    .mast__bg { object-position: 54% 46%; filter: grayscale(100%) contrast(1.08) brightness(0.78); }
     .mast__scrim {
       background: linear-gradient(
         180deg,
-        rgba(10, 10, 9, 0.84) 0%,
-        rgba(10, 10, 9, 0.9) 100%
+        rgba(10, 10, 9, 0.78) 0%,
+        rgba(10, 10, 9, 0.88) 100%
       );
     }
     .mast__credit {

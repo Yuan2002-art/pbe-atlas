@@ -382,13 +382,23 @@ export const MASTHEAD: {
   licence: string;
   sourceUrl: string;
 } | null = {
-  src: "/images/events/new-york-city-marathon-2026/hero.jpg",
+  /* THE WELCOME FRAME, chosen by the owner on 10 December 2026: a still
+     from "What the F happened at the Satisfy X Adidas Circle Pit
+     weekend?!". It replaces a Wikimedia photograph of the New York
+     Marathon, which was correctly licensed but was a road race rather
+     than the kind of event this practice studies.
+
+     RIGHTS ARE NOT ESTABLISHED. The video page states no licence, which
+     means the Standard YouTube Licence and no reuse grant. The channel
+     bug is left in the frame rather than painted out, the credit below
+     names the channel and links to the source, and the owner is to
+     settle permission before this goes to production. */
+  src: "/images/company/welcome-circle-pit.jpg",
   alt:
-    "A lead pack of six marathon runners on a New York street, photographers and spectators behind them.",
-  credit: "Nrbelex",
-  licence: "CC BY-SA 4.0 · Wikimedia Commons",
-  sourceUrl:
-    "https://commons.wikimedia.org/wiki/File:2024_New_York_City_Marathon_Elite_Men_Leaders.jpg",
+    "Two runners sprinting up a dark pump track at dusk between a live band on a stage and a crowd of spectators filming them, desert hills behind.",
+  credit: "SATISFY × adidas — The Circle Pit",
+  licence: "Video still · Believe in the Run via YouTube",
+  sourceUrl: "https://www.youtube.com/watch?v=T27YlyMjkpw",
 };
 
 export const STUDIO_SHOT = {

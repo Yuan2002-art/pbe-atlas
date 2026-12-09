@@ -21,7 +21,7 @@ import { StrategyToSpace } from "@/design/StrategyToSpace";
 import { TranslationRow } from "@/design/TranslationRow";
 import { VisualReferences } from "@/design/VisualReferences";
 import {
-  ASSET_KIND_LABEL,
+  assetLabel,
   KIND_MEANING,
   type DevelopedCase,
   type Item,
@@ -154,10 +154,22 @@ function Slot({
     : fallback
       ? "fallback"
       : "reserved";
-  const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
+  const label = assetLabel(picture);
   return (
     <figure className="s12__slot">
-      <span className={`${frame}${showing === "fallback" ? " s12__hero--drawn" : ""}`}>
+      {/* A SUPPLIED PICTURE BRINGS ITS OWN PROPORTION WITH IT. The frame
+          is 4:3 on a phone and 21:9 on a desktop because that is the band
+          the eye-level drawing wants; the supplied heroes are 2:1 and
+          16:9, and `object-fit: cover` inside a 4:3 box throws away a
+          third of a 2:1 picture. `--photo` sets a ratio close to what was
+          supplied, so the crop is a few per cent either side instead. */}
+      <span
+        className={
+          `${frame}` +
+          (showing === "fallback" ? " s12__hero--drawn" : "") +
+          (showing === "picture" ? ` ${frame}--photo` : "")
+        }
+      >
         {showing === "picture" ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={picture.src ?? ""} alt={picture.alt ?? ""} />
@@ -167,10 +179,17 @@ function Slot({
           <span className="s12__slot-label">{waiting}</span>
         )}
       </span>
+      {/* THE NOTE IS A COMMISSIONING SPEC, NOT A CAPTION. "conceptual
+          (labelled) or documentary (licensed) · no event marks" tells
+          whoever makes the picture what it has to be; printed under a
+          picture that has arrived it reads as a description of what the
+          reader is looking at. It stays with the reserved frame. */}
       <figcaption className="s12__slot-cap">
         {showing === "fallback"
           ? fallbackNote
-          : [label, picture.credit, note].filter(Boolean).join(" · ")}
+          : showing === "picture"
+            ? [label, picture.credit].filter(Boolean).join(" · ")
+            : [label, picture.credit, note].filter(Boolean).join(" · ")}
       </figcaption>
     </figure>
   );

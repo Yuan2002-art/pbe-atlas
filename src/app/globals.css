@@ -11331,6 +11331,24 @@ body {
     display: block;
   }
 
+  /* ---- A supplied hero brings its own proportion ----------------------
+     The reserved band is 4:3 on a phone and 21:9 on a desktop, which is
+     what the eye-level drawing wants: a drawing of a room is a wide
+     drawing. The supplied visualisations are 2:1 and 16:9, and
+     `object-fit: cover` inside a 4:3 box throws away a third of a 2:1
+     picture — on the screen most people will read these on.
+
+     So a frame with a picture in it takes a ratio close to the pictures:
+     16:9 on a phone, 2:1 above it. The nine 2:1 renders then sit in a
+     desktop frame of exactly their own shape and lose nothing at all,
+     and the widest crop anywhere is about a ninth off the sides. The
+     drawn stand-in keeps the band it was designed for. */
+  .s12__hero--photo { aspect-ratio: 16 / 9; }
+
+  @media (min-width: 768px) {
+    .s12__hero--photo { aspect-ratio: 2 / 1; }
+  }
+
   /* The frame owns the ratio, so a supplied file changes what is inside it
      and nothing around it. */
   .s12__hero > img,

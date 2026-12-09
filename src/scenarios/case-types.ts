@@ -98,9 +98,30 @@ export interface SourceRecord {
 export type AssetKind = "conceptual" | "documentary";
 
 export const ASSET_KIND_LABEL: Record<AssetKind, string> = {
-  conceptual: "Conceptual image — not a photograph of an existing activation",
+  /* The same sentence the drawn stand-in already carries, so a case that
+     gains a supplied visualisation does not change what its caption says
+     — only what is inside the frame. The longer form this replaced
+     ("Conceptual image — not a photograph of an existing activation")
+     said the same thing at three times the length, on a line that sits
+     under every picture on the site. */
+  conceptual: "Concept visualisation by TLR.",
   documentary: "Documentary photograph",
 };
+
+/* A CONCEPTUAL IMAGE THAT DOES NOT DEPICT THE PROPOSAL IT STANDS ON.
+
+   Wall to Rock and Field Notes were supplied as thematic editorial
+   pictures rather than as visualisations of the installations those two
+   cases propose — a climber on a crag, a walker writing in a notebook.
+   They are honest pictures of a subject and dishonest pictures of a
+   proposal, and the difference is invisible to a reader unless the
+   caption draws it.
+
+   So it is a field, not a hand-typed caption. The caption is still
+   assembled, which is the guarantee `kind` exists for: a temporary cover
+   cannot lose its warning because somebody edited a string. */
+export const PROVISIONAL_LABEL =
+  "Concept imagery by TLR — a temporary cover, not the proposed installation.";
 
 export interface Slot {
   /** Null until the owner supplies the file. */
@@ -108,9 +129,21 @@ export interface Slot {
   /** Required with `src`: what the picture shows, for a screen reader. */
   alt?: string;
   kind?: AssetKind;
+  /** A conceptual image standing in for a proposal it does not show.
+   *  Only meaningful with `kind: "conceptual"`; `npm run validate`
+   *  refuses it anywhere else. */
+  provisional?: boolean;
   /** Required with a documentary photograph. */
   credit?: string;
   sourceUrl?: string;
+}
+
+/** The label printed under a supplied picture. One function, so the case
+ *  board and the model pages cannot caption the same picture two ways. */
+export function assetLabel(slot: Slot): string | null {
+  if (!slot.src || !slot.kind) return null;
+  if (slot.kind === "conceptual" && slot.provisional) return PROVISIONAL_LABEL;
+  return ASSET_KIND_LABEL[slot.kind];
 }
 
 /** A reserved slot with the note that belongs under it. */

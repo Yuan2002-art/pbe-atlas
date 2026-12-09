@@ -885,6 +885,27 @@ uses; there is deliberately no second copy of the rules.
   principle drawings, and an override there would be a way to replace
   approved content with a photograph.
 
+  **The eleven scenario heroes are installed, and two of them are stand-ins.**
+  Nine are architectural concept visualisations of the case's own proposal;
+  `m03-c1-hero` and `m03-c3-hero` are thematic images of the subject rather
+  than of the installation. That distinction is a `provisional: true` flag on
+  the slot, not a hand-typed caption, for exactly the reason the caption is
+  assembled from `kind` — a sentence someone has to remember to write is a
+  sentence someone will forget. `assetLabel()` in `case-types.ts` turns the
+  flag into *"Concept imagery by TLR — a temporary cover, not the proposed
+  installation."* and `npm run validate` refuses `provisional` on anything but
+  a conceptual image. Replacing either file means deleting the flag in the
+  same edit.
+
+  Two things the installation changed around the picture. **A supplied hero
+  gets its own frame ratio** — `.s12__hero--photo`, 16:9 on a phone and 2:1 on
+  a desktop — because the reserved frame is 4:3 / 21:9 for the eye-level
+  drawing and `object-fit: cover` would throw a third of a 2:1 render away on
+  a phone. And **the slot's `note` is a commissioning spec, not a caption**:
+  "conceptual (labelled) or documentary (licensed) · no event marks" tells
+  whoever makes the picture what it has to be, so it prints under a reserved
+  frame and never under a picture that has arrived.
+
   **Pictures must be visible where people browse.** The card carries
   `heroImage` (the first image) and `CaseThumb` draws it in the register, the
   shared list row, the event comparison table and the map preview card. For a

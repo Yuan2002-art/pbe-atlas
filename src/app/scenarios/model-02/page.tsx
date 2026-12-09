@@ -9,7 +9,7 @@ import { sceneFor } from "@/design/scenes";
 import { developedById } from "@/scenarios/developed";
 import { BRAND_EXPRESSIONS, EXPRESSIONS_NOTE } from "@/design/concepts/expressions";
 import { modelPlate } from "@/company/imagery";
-import { ASSET_KIND_LABEL, type Slot as SlotType } from "@/scenarios/case-types";
+import { assetLabel, type Slot as SlotType } from "@/scenarios/case-types";
 import { supplied } from "@/scenarios/supplied";
 import { Compare } from "@/scenarios/model-02/Compare";
 import {
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
 
 function Plate({ id, slot, waiting }: { id: string; slot: SlotType; waiting: string }) {
   const picture = supplied(id, slot);
-  const label = picture.src && picture.kind ? ASSET_KIND_LABEL[picture.kind] : null;
+  const label = assetLabel(picture);
   return (
     <figure className="s12__slot">
       <span className="m02__plate">

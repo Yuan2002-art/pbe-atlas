@@ -121,6 +121,114 @@ export const SUPPLIED: Record<string, Slot> = {
     credit: "Nike ACG trail shoe on a trade display. Publisher not established.",
     sourceUrl: "https://www.nike.com/acg",
   },
+
+  /* ---- The eleven scenario heroes ---------------------------------------
+     Supplied by the owner on 9 December 2026, generated outside this
+     repository from the production pack `npm run hero-pack` writes. Every
+     one is AI-assisted conceptual imagery: none of these spaces exists,
+     none of these pictures is a photograph, and the caption under each
+     says so. Installed at the sizes supplied — 1774×887 and 1672×941,
+     both inside the 2000px limit, so nothing was resized.
+
+     NINE ARE VISUALISATIONS OF THE PROPOSAL. TWO ARE NOT, and that is the
+     one distinction this block exists to keep. Wall to Rock and Field
+     Notes came as thematic editorial pictures — a climber on a crag, a
+     walker writing in a notebook — rather than as drawings of the
+     installations those cases propose. They carry `provisional: true`,
+     which changes the printed caption to say they are temporary covers
+     and not the proposed installation. Replacing either with a real
+     visualisation means deleting that one word. */
+
+  /* -- Model 01 · Nike × Formula 1 -------------------------------------- */
+
+  "s01-1-hero": {
+    src: "/images/supplied/s01-1-hero.jpg",
+    alt:
+      "Clear-walled modular display cages in a concrete hall, a racing suit and helmet lit in one of them, garment rails and a glass-topped table in the others, visitors walking between them. A Swoosh and an F1 mark are rendered on the structure above.",
+    kind: "conceptual",
+  },
+
+  "s01-2-hero": {
+    src: "/images/supplied/s01-2-hero.jpg",
+    alt:
+      "Two visitors and a host handling garments and material samples on a ply flight-case table in a store, printed fabric panels hung either side, shelved retail behind.",
+    kind: "conceptual",
+  },
+
+  "s01-3-hero": {
+    src: "/images/supplied/s01-3-hero.jpg",
+    alt:
+      "A tall room with a circular overhead screen showing a racing car, people sitting on low concrete benches with red cushions, a display wall of shoes and a racing suit to one side, a pinned wall of photographs to the other.",
+    kind: "conceptual",
+  },
+
+  "s01-4-hero": {
+    src: "/images/supplied/s01-4-hero.jpg",
+    alt:
+      "Five people seated on ply flight-case stools around a flight-case table strewn with samples, a garment rail and a helmet behind them, a pinned board of photographs along the right-hand wall.",
+    kind: "conceptual",
+  },
+
+  "s01-5-hero": {
+    src: "/images/supplied/s01-5-hero.jpg",
+    alt:
+      "An outdoor evening setting under tensioned shades with a city skyline behind: a red-walled pavilion with garment rails and a helmet on a plinth, a curved overhead screen showing a racing car, and a tall panel reading HOME STRAIGHT AUSTIN with a Swoosh and an F1 mark.",
+    kind: "conceptual",
+  },
+
+  /* -- Model 02 · UTMB Mont-Blanc ----------------------------------------- */
+
+  "s02-1-hero": {
+    src: "/images/supplied/s02-1-hero.jpg",
+    alt:
+      "Two people at a stainless drainage bench in a concrete room, one pouring water from a jug through an orange trail shoe the other is holding. Wet-rock photographs hang on frames behind, outsoles are laid out on a low bench, and a window shows a snowy mountain face.",
+    kind: "conceptual",
+  },
+
+  "s02-2-hero": {
+    src: "/images/supplied/s02-2-hero.jpg",
+    alt:
+      "A corner of a store: a wall-mounted reading wall of mountain photographs with midsole sections on shelves and material swatches below it, a tray of muddy outsoles on a timber worktop in front, and two people at a table with a shoe between them.",
+    kind: "conceptual",
+  },
+
+  "s02-3-hero": {
+    src: "/images/supplied/s02-3-hero.jpg",
+    alt:
+      "A long curved metal counter lit from within, shoe parts and whole shoes under glass vitrines along it, three visitors examining one at the near end, low planted rocks to the right.",
+    kind: "conceptual",
+  },
+
+  /* -- Model 03 · Arc’teryx --------------------------------------------- */
+
+  "m03-c1-hero": {
+    src: "/images/supplied/m03-c1-hero.jpg",
+    alt:
+      "A climber in a grey shell bridged between a smooth concrete wall and a rock outcrop, a city skyline and snowy mountains behind.",
+    kind: "conceptual",
+    /* NOT A PICTURE OF THE PROPOSAL. Wall to Rock proposes an indoor
+       educational installation; this is a thematic editorial picture of
+       the idea behind it. Temporary, and captioned as temporary. */
+    provisional: true,
+  },
+
+  "m03-c2-hero": {
+    src: "/images/supplied/m03-c2-hero.jpg",
+    alt:
+      "A repair bench in a daylit room: someone sewing a shell garment at a machine while two visitors lean in to watch, tools on a pegboard wall, crates stacked under the benches, a snowy mountain beyond the glazing.",
+    kind: "conceptual",
+  },
+
+  "m03-c3-hero": {
+    src: "/images/supplied/m03-c3-hero.jpg",
+    alt:
+      "A walker in a green shell sitting on a mossy rock writing in a notebook, a camera and a folded map beside her, a glacial lake and cloud-covered peaks behind.",
+    kind: "conceptual",
+    /* NOT A PICTURE OF THE PROPOSAL — see m03-c1-hero. Field Notes
+       proposes a shared archive installation; this is the subject, not
+       the space. */
+    provisional: true,
+  },
 };
 
 /** The picture for a slot, if one has been supplied, and the reserved

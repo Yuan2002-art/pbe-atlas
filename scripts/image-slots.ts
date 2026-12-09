@@ -135,6 +135,15 @@ function faults(id: string, s: Slot): string[] {
   if (s.kind === "documentary" && !s.credit) {
     out.push(`${id}: a documentary photograph needs a credit — an uncredited photo is an unsourced claim`);
   }
+  /* `provisional` changes the caption to say the picture is a temporary
+     cover rather than a view of the proposal. It is meaningless on a
+     photograph of something that exists, and on one it would read as a
+     disclaimer about a real place. */
+  if (s.provisional && s.kind !== "conceptual") {
+    out.push(
+      `${id}: provisional belongs on a conceptual image — it says the picture is not the proposal it stands on`,
+    );
+  }
   return out;
 }
 

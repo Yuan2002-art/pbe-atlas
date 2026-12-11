@@ -523,17 +523,26 @@ export default async function CompanyProfile({
             <h2 className="tlr-band__title">{FOUNDER.title}</h2>
           </div>
 
-          <div className="tlr-founder">
-            {FOUNDER.portrait ? (
+          {/* THE RESERVED PORTRAIT FRAME IS GONE, AND SO IS THE AWAITING
+              LINE. Both were honest while there was nowhere else to send a
+              reader; since December 2026 there is — `/company/about` carries
+              the founder, her competition photograph and the
+              acknowledgements. A dashed box next to a live link to the real
+              thing is not a gap being shown, it is a gap being advertised.
+
+              `FOUNDER.portrait` stays null and stays wired: a portrait has
+              still not been supplied, and the competition frame on the About
+              page is not one. Supply one and this section shows it again. */}
+          <div
+            className={`tlr-founder${FOUNDER.portrait ? "" : " tlr-founder--solo"}`}
+          >
+            {FOUNDER.portrait && (
               <figure className="tlr-founder__portrait">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={FOUNDER.portrait.src} alt={FOUNDER.portrait.alt} />
-                <figcaption>{FOUNDER.portrait.credit}</figcaption>
-              </figure>
-            ) : (
-              <figure className="tlr-founder__slot">
-                <div className="tlr-founder__frame" aria-hidden />
-                <figcaption>Portrait to be supplied</figcaption>
+                {FOUNDER.portrait.credit && (
+                  <figcaption>{FOUNDER.portrait.credit}</figcaption>
+                )}
               </figure>
             )}
             <div>
@@ -555,9 +564,14 @@ export default async function CompanyProfile({
                 ))
               ) : null}
               {/* The biography is owner-supplied and reproduced as written.
-                  The portrait and contact details are not, and nothing is
-                  invented in their place. */}
-              <p className="tlr-founder__pending">{FOUNDER.awaiting}</p>
+                  What used to sit here was `FOUNDER.awaiting` — a line saying
+                  the portrait and contact details were still to come. The
+                  About page is the better answer to the same question. */}
+              <p className="tlr-more">
+                <Link href="/company/about#founder" className="tlr-link">
+                  Meet the founder &rarr;
+                </Link>
+              </p>
             </div>
           </div>
         </div>

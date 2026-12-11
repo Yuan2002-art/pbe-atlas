@@ -49,6 +49,16 @@ export function SiteFooter() {
           </p>
         </div>
 
+        <nav aria-label="Company">
+          <p className="label mb-3">Company</p>
+          <ul className="tlr-footer__links">
+            <li><Link href="/">The practice</Link></li>
+            <li><Link href="/company/about">About TLR</Link></li>
+            <li><Link href="/company/about#founder">Founder</Link></li>
+            <li><Link href="/company/about#acknowledgements">Acknowledgements</Link></li>
+          </ul>
+        </nav>
+
         <nav aria-label="Research Atlas">
           <p className="label mb-3">Research Atlas</p>
           <ul className="tlr-footer__links">

@@ -5757,7 +5757,9 @@ body {
   }
 
   @media (min-width: 1000px) {
-    .tlr-footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+    .tlr-footer__grid {
+      grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+    }
   }
 
   .tlr-footer__wordmark {
@@ -7993,6 +7995,9 @@ body {
 
   @media (min-width: 760px) {
     .tlr-founder { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+    /* No portrait supplied: the biography takes the whole width rather than
+       sitting in the second column with an empty first one beside it. */
+    .tlr-founder--solo { grid-template-columns: minmax(0, 1fr); }
   }
 
 
@@ -12129,6 +12134,26 @@ body {
   }
 
   .s12__foot a { min-height: 44px; display: inline-flex; align-items: center; }
+
+  .s12__foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+
+  /* PROMINENT, AND STILL FURNITURE. The last case in the review sequence
+     offers About TLR beside the way back; it reads in Signal Green and
+     underlines on the rule rather than becoming a button, because a button
+     in a footer of mono labels would be the loudest thing on the page. */
+  .s12__foot-on {
+    color: var(--signal-deep);
+    border-bottom: 2px solid var(--signal);
+    padding-bottom: 0.1rem;
+  }
+
+  .s12__foot-on:hover,
+  .s12__foot-on:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* =========================================================================
      LAYER B — the register.
@@ -18535,6 +18560,248 @@ body {
   .pl--thumb .pl__num,
   .pl--thumb .pl__room-name,
   .pl--thumb .pl__room-note { display: none; }
+
+
+  /* =========================================================================
+     ABOUT TLR — /company/about
+
+     Three sections in reading order, each one an anchor a presenter can
+     jump to: founder, acknowledgements, closing. Inside @layer components
+     with everything else, for the reason written at the top of this file.
+
+     EVERY ANCHOR CLEARS THE STICKY HEADER. `scroll-margin-top` is on the
+     section, not on a spacer div, so the id and the offset can never drift
+     apart — and the page still reads straight down with no hash at all.
+     ====================================================================== */
+
+  .ab-sec {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    scroll-margin-top: calc(var(--header) + 1rem);
+  }
+
+  .ab-sec--founder { padding-top: clamp(2rem, 5vw, 3.25rem); }
+
+  .ab-title {
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h3);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .ab-lede {
+    margin-top: 0.4rem;
+    font-size: var(--t-body-sm);
+    line-height: 1.5;
+    color: var(--graphite);
+    max-width: 52ch;
+  }
+
+  .ab-sec--thanks { border-top: var(--hairline) solid var(--rule); }
+
+  /* ---- The founder --------------------------------------------------------
+     Identity and photograph together on a desktop, stacked on a phone. The
+     picture leads on a phone because it is the thing a reader recognises
+     first; on a desktop it sits beside the name rather than above it. */
+
+  .ab-founder {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  @media (min-width: 60rem) {
+    .ab-founder {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+  }
+
+  /* THE FRAME IS THE PICTURE'S OWN. A competition frame is landscape and
+     carries its setting in the corners, so it is not cropped to a portrait
+     box — the officials, the blocks and the meet are the reason it is on
+     the page. `aspect-ratio` is deliberately absent. */
+  .ab-founder__fig {
+    margin: 0;
+  }
+
+  .ab-founder__fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .ab-founder__fig figcaption {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    color: var(--pencil);
+  }
+
+  .ab-founder__eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+
+  .ab-founder__name {
+    margin-top: 0.5rem;
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h2);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tr-display);
+    font-weight: 500;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .ab-founder__known { color: var(--graphite); }
+
+  .ab-founder__standfirst {
+    margin-top: 0.75rem;
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--signal-deep);
+  }
+
+  .ab-founder__body {
+    margin-top: 1rem;
+    font-size: var(--t-body);
+    line-height: 1.65;
+    color: var(--graphite);
+    max-width: 46ch;
+  }
+
+  /* ---- Acknowledgements ---------------------------------------------- */
+
+  .ab-thanks__title {
+    font-family: var(--font-display), sans-serif;
+    font-size: var(--t-h2);
+    line-height: var(--lh-display);
+    letter-spacing: var(--tr-display);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .ab-thanks__groups {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  @media (min-width: 46rem) {
+    .ab-thanks__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .ab-thanks__label {
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+    color: var(--graphite);
+    padding-bottom: 0.6rem;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+  }
+
+  .ab-thanks__list {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .ab-thanks__list li {
+    font-size: var(--t-body);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .ab-thanks__note {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    color: var(--pencil);
+    max-width: 62ch;
+  }
+
+  /* ---- The closing screen ---------------------------------------------
+     Tall enough to hold a projector on its own through Q&A, and ordinary
+     on a phone: `min-height` is in viewport units with a small floor, so a
+     375px screen does not get a screen and a half of empty dark. */
+
+  .ab-close {
+    display: grid;
+    align-items: center;
+    min-height: min(78vh, 620px);
+    padding-block: clamp(3.5rem, 10vw, 7rem);
+  }
+
+  .ab-close__inner {
+    display: grid;
+    justify-items: start;
+    gap: 0;
+  }
+
+  .ab-close__headline {
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(2.25rem, 7vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    color: var(--paper);
+    text-wrap: balance;
+    max-width: 18ch;
+  }
+
+  .ab-close__line {
+    margin-top: clamp(1.25rem, 3vw, 1.75rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--pencil);
+    max-width: 44ch;
+  }
+
+  .ab-close__mark {
+    margin-top: clamp(2.5rem, 7vw, 4.5rem);
+    font-family: var(--font-display), sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--signal);
+  }
+
+  .ab-close__back {
+    margin-top: 1.1rem;
+    font-family: var(--font-mono), monospace;
+    font-size: var(--t-meta);
+    letter-spacing: var(--tr-label);
+    text-transform: uppercase;
+  }
+
+  .ab-close__back a {
+    color: rgba(247, 246, 242, 0.62);
+    text-decoration: none;
+    border-bottom: var(--hairline) solid transparent;
+    padding-bottom: 0.15rem;
+  }
+
+  .ab-close__back a:hover,
+  .ab-close__back a:focus-visible {
+    color: var(--paper);
+    border-bottom-color: var(--signal);
+  }
 
 
 }

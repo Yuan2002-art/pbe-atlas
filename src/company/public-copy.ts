@@ -458,6 +458,93 @@ export const FOUNDER = {
   awaiting: "Portrait, image credit and contact details to be supplied.",
 } as const;
 
+/* ---- The About page -------------------------------------------------------
+   Owner-supplied, approved 10 December 2026 for `/company/about`, and
+   reproduced exactly as written. This is the copy the Capstone final review
+   closes on, so nothing here is paraphrased, reordered or filled in.
+
+   IT IS NOT THE SAME COPY AS THE HOMEPAGE SECTION, and the difference is
+   deliberate rather than drift. The homepage carries the longer biography
+   approved on 27 November; this is the short spoken version, and its
+   standfirst reads "Athlete. Designer. Strategist." where the homepage
+   reads "Athlete. Architect. Strategist." Both were given by the owner.
+   If one is ever to win, that is the owner's call, not a tidy-up.
+
+   THE LEAD PHOTOGRAPH IS NOT A PORTRAIT. It is a competition frame: the
+   founder on the starting block, with the officials, the blocks and the
+   meet around her. `FOUNDER.portrait` is therefore still null — a portrait
+   has not been supplied, and this is not one. No photographer credit, meet
+   name or date came with the file, so none is printed: an invented credit
+   is the same failure as an invented source. */
+
+export const ABOUT = {
+  title: "About TLR",
+  lede: "Who TLR is, who built it, and the work it came out of.",
+
+  founder: {
+    anchor: "founder",
+    eyebrow: "Founder & Strategy Lead",
+    name: "Hsin Yuan Hung",
+    knownAs: "Ruta",
+    standfirst: "Athlete. Designer. Strategist.",
+    body:
+      "As a former competitive swimmer from Taiwan with experience in " +
+      "triathlon, I bring an athlete’s understanding of performance to " +
+      "architecture, retail design, and brand strategy. I developed TLR " +
+      "through my Master of Science in Architecture capstone at Syracuse " +
+      "University.",
+    image: {
+      src: "/images/company/ruta-competition-swimming.webp",
+      alt: "Ruta Hung on the starting block at a competitive swimming meet.",
+      /* No photographer, meet or date was supplied with the file. The
+         caption says what the picture is and claims nothing further. */
+      credit: null as string | null,
+      note: "Competition photograph. Photographer and meet not recorded.",
+    },
+  },
+
+  acknowledgements: {
+    anchor: "acknowledgements",
+    title: "Acknowledgements",
+    /* Names, spellings and the group labels are from Prospectus V5 p. 19.
+       They are academic acknowledgements and nothing more is claimed of
+       them: no endorsement of TLR as a practice, and no advisory role in
+       any commission on this site. */
+    groups: [
+      {
+        label: "Capstone advisors",
+        items: [
+          "Michael Speaks",
+          "Edgar Rodríguez",
+          "Erin Cuevas",
+          "Zachary Matthews",
+        ],
+      },
+      {
+        label: "Syracuse University",
+        items: [
+          "School of Architecture",
+          "Master of Science in Architecture",
+          "Space / Brand / Strategy",
+          "Fall 2026 Capstone",
+        ],
+      },
+    ],
+    /* Image and source credits stay with their own assets, where a reader
+       meets the picture rather than in a list at the end. */
+    note:
+      "Image and source credits are carried with each picture and record, " +
+      "on the page where it appears.",
+  },
+
+  closing: {
+    anchor: "closing",
+    headline: "Performance made meaningful.",
+    line: "Research & strategy for performance brands and physical experiences.",
+    back: "Back to TLR home",
+  },
+} as const;
+
 /* ---- The temporary wordmark ------------------------------------------------
    Typographic, until the final logo is supplied. Flagged here rather than
    buried in the header so that replacing it is one obvious edit. */

@@ -587,6 +587,47 @@ the public pages **print**. Nothing was deleted from the research records,
 the handoffs, the framework or the validation data, and `npm run validate`
 still checks all of it.
 
+### `/company/about` — About TLR, and why it is not `/about`
+
+The page the Capstone final review closes on: founder, acknowledgements,
+closing, in one scroll, in that order. The presentation runs Care &
+Conditions (`/scenarios/m03-c2`) → About TLR → `#founder` →
+`#acknowledgements` → `#closing`, so each section carries a stable id and
+`scroll-margin-top: calc(var(--header) + 1rem)` clears the sticky header.
+Arriving with no hash lands on the founder, because the founder section is
+the top of the page — the page title is set as a label inside it rather than
+as a screen of its own.
+
+**`/about` is the Atlas method page and stays that way.** It is linked from
+the header menu, the footer and the Methodology pages; renaming it would
+break every one of those. Company is now a header group — The practice (`/`)
+and About TLR — and the footer gained a Company column with the two anchors.
+
+Three things in it are deliberate and easy to undo by accident:
+
+1. **The lead image is a competition photograph, not a portrait**, and it is
+   used at its own landscape proportions. The swimmer, the block she is on
+   and the meet around her all stay in frame; a 4:5 portrait crop would take
+   the setting out, which is the one thing the picture is for. `.ab-founder`
+   therefore sets no `aspect-ratio`.
+2. **No credit was invented.** The supplied file carries no photographer,
+   meet or date, so the caption says *"Competition photograph. Photographer
+   and meet not recorded."* and `founder.image.credit` is null. Rule 1,
+   applied to a picture.
+3. **`FOUNDER.portrait` on the homepage stays null.** The homepage founder
+   section used to reserve a portrait frame; because the competition frame
+   is not a portrait, the frame was removed rather than filled, and a
+   *Meet the founder →* link stands in its place. The reserved frame is not
+   to be reinstated with this image.
+
+The standfirst reads *"Athlete. Designer. Strategist."* while the homepage
+biography reads *"Athlete. Architect. Strategist."* Both are owner-approved
+wordings for two different places; they are not a drift to be reconciled.
+
+Every word on the page comes from `ABOUT` in `company/public-copy.ts`,
+including the advisor names and spellings, which reproduce Prospectus V5
+p. 19 exactly.
+
 ### Project state
 
 - Research = complete · Framework = approved · KPI / Measurement = approved ·

@@ -276,7 +276,17 @@ function sentence(s: string): string {
 
 /* ---- The page ------------------------------------------------------------ */
 
-export function CaseBoard({ c }: { c: DevelopedCase }) {
+export function CaseBoard({
+  c,
+  onward,
+}: {
+  c: DevelopedCase;
+  /** An extra link in the case footer, beside "All scenarios" and never
+   *  instead of it. `/scenarios/m03-c2` is the last case in the review
+   *  sequence and uses it to reach About TLR; the route decides which case
+   *  that is, so this component stays ignorant of the running order. */
+  onward?: { href: string; label: string };
+}) {
   /* The conceptual scene this case is drawn from. One per case, and the
      plan, the axonometric and the journey vignettes all come out of it —
      see `design/scene.ts` for why that is one object and not three. */
@@ -636,9 +646,16 @@ export function CaseBoard({ c }: { c: DevelopedCase }) {
         <span>
           TLR / {c.code} · {c.model}
         </span>
-        <Link href="/scenarios" className="s12b__link">
-          ← All scenarios
-        </Link>
+        <span className="s12__foot-nav">
+          <Link href="/scenarios" className="s12b__link">
+            ← All scenarios
+          </Link>
+          {onward && (
+            <Link href={onward.href} className="s12b__link s12__foot-on">
+              {onward.label} →
+            </Link>
+          )}
+        </span>
       </footer>
     </article>
   );

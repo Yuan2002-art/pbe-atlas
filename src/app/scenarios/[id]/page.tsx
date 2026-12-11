@@ -153,7 +153,20 @@ export default async function ScenarioPage({
           <div className="s12-nav">
             <BackLink fallback={{ href: "/scenarios", label: "Scenarios" }} />
           </div>
-          <CaseBoard c={developed} />
+          {/* THE LAST CASE IN THE REVIEW SEQUENCE GETS ONE MORE DOOR.
+              `m03-c2` — Care & Conditions — is where the presentation
+              leaves the work and introduces the practice, so its footer
+              offers About TLR beside the link back to all scenarios. The
+              running order is a property of the review, not of the case,
+              which is why it is named here and not in `CaseBoard`. */}
+          <CaseBoard
+            c={developed}
+            onward={
+              developed.id === "m03-c2"
+                ? { href: "/company/about", label: "About TLR" }
+                : undefined
+            }
+          />
         </div>
       </div>
     );

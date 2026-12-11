@@ -30,10 +30,17 @@ import { WORDMARK } from "@/company/public-copy";
    filtered links such as `/?brand=arcteryx` still work: `/` forwards any
    request carrying map filters, with the query intact. See `src/app/page.tsx`.
 
-   Two groups open as menus because each collects five or six destinations
-   that are peers of one another; Company and Scenarios are single pages and
-   stay single links. Clicking a group's own label still navigates, so the
-   menu is never something you must open to get anywhere.
+   Clicking a group's own label still navigates, so the menu is never
+   something you must open to get anywhere.
+
+   COMPANY IS A GROUP TOO, since December 2026: the practice page at `/` and
+   `/company/about`, which is About TLR — the founder, the Capstone advisors
+   and the closing statement. It is a group rather than a second top-level
+   item because About belongs under Company and because the group component
+   is already keyboard-reachable; see the toggle button below.
+
+   `/about` is NOT that page. It is the Atlas method page and stays where it
+   is, inside Research Atlas, with every link to it unchanged.
    =========================================================================== */
 
 interface NavLink {
@@ -51,7 +58,19 @@ interface NavGroup {
 }
 
 const NAV: NavGroup[] = [
-  { href: "/", label: "Company", owns: [] },
+  {
+    href: "/",
+    label: "Company",
+    owns: ["/company"],
+    links: [
+      { href: "/", label: "The practice", note: "What TLR is and how it works" },
+      {
+        href: "/company/about",
+        label: "About TLR",
+        note: "The founder, the advisors, the closing",
+      },
+    ],
+  },
   {
     href: "/atlas",
     label: "Research Atlas",

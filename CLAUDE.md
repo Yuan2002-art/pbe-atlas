@@ -611,18 +611,24 @@ Three things in it are deliberate and easy to undo by accident:
    the setting out, which is the one thing the picture is for. `.ab-founder`
    therefore sets no `aspect-ratio`.
 2. **No credit was invented.** The supplied file carries no photographer,
-   meet or date, so the caption says *"Competition photograph. Photographer
-   and meet not recorded."* and `founder.image.credit` is null. Rule 1,
-   applied to a picture.
+   meet or date. The caption first said so on the page; the owner replaced
+   it on 10 December 2026 with *"Ruta Hung on the starting block at a
+   competitive swimming meet."*, which describes the picture and asserts no
+   credit. `founder.image.credit` stays **null**, so the gap is recorded in
+   `public-copy.ts` rather than printed — and a photographer supplied later
+   appears in the caption with no other edit.
 3. **`FOUNDER.portrait` on the homepage stays null.** The homepage founder
    section used to reserve a portrait frame; because the competition frame
    is not a portrait, the frame was removed rather than filled, and a
    *Meet the founder →* link stands in its place. The reserved frame is not
    to be reinstated with this image.
 
-The standfirst reads *"Athlete. Designer. Strategist."* while the homepage
-biography reads *"Athlete. Architect. Strategist."* Both are owner-approved
-wordings for two different places; they are not a drift to be reconciled.
+**Both pages carry the Prospectus standfirst**, *"Athlete. Designer.
+Strategist."* They diverged briefly — the homepage read *"Athlete.
+Architect. Strategist."* — and the owner settled it on 10 December 2026.
+The string is still written twice, in `FOUNDER` and in `ABOUT`, because the
+copy around it on the two pages is different and approved separately;
+merging them would couple an edit to one page to the other.
 
 Every word on the page comes from `ABOUT` in `company/public-copy.ts`,
 including the advisor names and spellings, which reproduce Prospectus V5

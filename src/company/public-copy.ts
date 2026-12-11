@@ -444,8 +444,15 @@ export const FOUNDER = {
   /* Owner-supplied editorial copy, approved 2026-11-27, reproduced as
      written. Nothing here is inferred: no architectural licensure, no
      athletic record beyond the words given, no additional credential. The
-     wording remains subject to the owner's final approval. */
-  standfirst: "Athlete. Architect. Strategist.",
+     wording remains subject to the owner's final approval.
+
+     THE STANDFIRST IS THE PROSPECTUS WORDING, ON BOTH PAGES. It read
+     "Athlete. Architect. Strategist." here and "Athlete. Designer.
+     Strategist." on About until 10 December 2026, when the owner settled
+     it in favour of the Prospectus line everywhere. One string would be
+     tidier, but the two pages carry different approved copy around it and
+     collapsing them would couple an edit to one page to the other. */
+  standfirst: "Athlete. Designer. Strategist.",
   biography: [
     "A former world-class swimmer from Taiwan, Ruta brings an athlete's understanding of performance together with architectural design, brand experience and strategic research.",
     "Currently pursuing a Master of Science in Architecture at Syracuse University, she has developed experience across spatial design, retail environments and brand experience through academic research and professional practice, including a summer retail design internship at Gensler Shanghai.",
@@ -465,10 +472,10 @@ export const FOUNDER = {
 
    IT IS NOT THE SAME COPY AS THE HOMEPAGE SECTION, and the difference is
    deliberate rather than drift. The homepage carries the longer biography
-   approved on 27 November; this is the short spoken version, and its
-   standfirst reads "Athlete. Designer. Strategist." where the homepage
-   reads "Athlete. Architect. Strategist." Both were given by the owner.
-   If one is ever to win, that is the owner's call, not a tidy-up.
+   approved on 27 November; this is the short spoken version. The two
+   standfirsts did differ, and on 10 December 2026 the owner settled both
+   on the Prospectus line, "Athlete. Designer. Strategist." The rest of the
+   two texts stays apart on purpose.
 
    THE LEAD PHOTOGRAPH IS NOT A PORTRAIT. It is a competition frame: the
    founder on the starting block, with the officials, the blocks and the
@@ -496,10 +503,17 @@ export const ABOUT = {
     image: {
       src: "/images/company/ruta-competition-swimming.webp",
       alt: "Ruta Hung on the starting block at a competitive swimming meet.",
-      /* No photographer, meet or date was supplied with the file. The
-         caption says what the picture is and claims nothing further. */
+      /* NO PHOTOGRAPHER, MEET OR DATE WAS SUPPLIED WITH THE FILE, and none
+         has been invented. The caption used to say so on the page; on
+         10 December 2026 the owner replaced it with the sentence below,
+         which describes the picture and claims nothing about its origin.
+         That is still an honest caption — it asserts no credit — but the
+         gap is now recorded here rather than printed, the same way the
+         specification's reasoning is. `credit` stays null, so if a
+         photographer is ever supplied the caption gains it automatically
+         and nothing else has to change. */
       credit: null as string | null,
-      note: "Competition photograph. Photographer and meet not recorded.",
+      note: "Ruta Hung on the starting block at a competitive swimming meet.",
     },
   },
 
